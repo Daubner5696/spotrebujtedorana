@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, Q = {};
 let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], sound: true, voice: true, snow: true, ...load('cfg', {}) };
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 26; // zapisuje vydat.py
+const VERSION = 27; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -193,13 +193,23 @@ function act(p, name) {
   if (p.el) move(p.el.querySelector('.art'), name);
 }
 // Vysoký obsah zmenší tak, aby ho postavy pod ním nezakryli ani pri výskoku
-function tight(html, room = 436) {
+function tight(html, room = 414) {
   panel.innerHTML = `<div class="tight">${html}</div>`; const el = panel.firstChild;
   for (let k = 1; k > .55 && el.getBoundingClientRect().height / stage.getBoundingClientRect().height * 1080 / zoomNow() > room; k -= .04) el.style.zoom = k;
 }
+// Najväčšie písmo otázky, pri ktorom sa kartička ešte zmestí nad postavičky (zoom obrazu na výsledok nemá vplyv)
+async function bigText(card, room) {
+  const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:0;right:0;visibility:hidden'; box.innerHTML = card; panel.append(box);
+  const q = box.querySelector('.q'), pic = box.querySelector('.pic'); let size = 108;
+  if (pic) await pic.decode().catch(() => 0); // bez načítanej fotky by jej výška bola nula
+  const limit = pic ? Math.max(pic.offsetHeight, 300) : room;
+  for (; size > 58; size -= 5) { box.firstChild.style.setProperty('--q', size + 'px'); if ((pic ? q : box).offsetHeight <= limit && q.scrollWidth <= q.clientWidth) break; }
+  box.remove(); return card.replace('<div class="label', `<div style="--q:${size}px" class="label`);
+}
+const solved = card => card.replace('class="label', 'class="label over').replace('class="q ', 'class="q done '); // vyhodnotenie: bez hlavičky, miesto patrí odpovediam
 // Jemné prelínanie: keď sa v hre vymení obsah obrazovky, starý sa rozplynie a nový nabehne.
 // Prekreslenie tej istej obrazovky (napr. pribudne hlas) sa neprelína, inak by blikala.
-const sceneKey = () => { const x = panel.querySelector('.q, .bubble, .reveal b, h2'); return x ? x.className + x.textContent + !!panel.querySelector('.scale') + (panel.querySelector('.pic')?.src.slice(-60) || '') : ''; };
+const sceneKey = () => { const x = panel.querySelector('.q, .trick, .bubble, .reveal b, h2'); return x ? x.className + x.textContent + !!panel.querySelector('.scale') + (panel.querySelector('.pic')?.src.slice(-60) || '') : ''; };
 let lastScene = '', lastDoor = true;
 new MutationObserver(list => {
   const key = sceneKey(), door = stage.classList.contains('door'), soft = mode === 'game' && !door && !lastDoor && key !== lastScene;
@@ -431,9 +441,9 @@ function home(hint = '') {
     <div class="lead">${button('start', esc(T('start')), start, s ? '' : 'wide')}${s ? button('season', `<span><small>${esc(T('season', { x: until }))}</small>${esc(L(s.name)).replace(/ (a|and|і|та|й) /, ' $1<br>').replace(/ (?=[^<]*$)/g, '&nbsp;')}<br><em>${esc(T('s_' + seasonMode()))}</em></span>${clay() && s.image ? thing(s.id) : `<i class="emoji">${s.icon}</i>`}`, () => { cfg.seasons = { ...cfg.seasons, [s.id]: after(['mix', 'only', 'off'], seasonMode()) }; saveCfg(); home(); }, 'season ' + seasonMode()) : ''}</div>
     <div class="tiles">${tile('questions', art('svet', '🌍'), rules.hints ? T('hints') : seasonMode() === 'only' ? L(s.name) : `${T('c_' + country())} · ${allTopics() ? T('all') : T('some', { n: chosen().length, m: topics().length })}`, rules.hints ? T('ownq') : T('lvl' + cfg.level))}${tile('game', art('crown', '👑'), L(rules.name), T('len' + cfg.len))}${tile('look', art('dark', '💡'), T('_name'), `${T('gfx_' + cfg.gfx)} · ${T(cfg.sound ? 'on' : 'off')}`)}</div>
     ${!hint && hello && all().includes(hello.p) ? `<p class="hello"><b>${esc(fullName(hello.p))}</b>${esc(hello.text)}</p>` : `<p>${esc(hint || (news ? T('newhint', { n: news.version }) : all().length ? L(rules.desc) : T('samewifi')))}</p>`}
-    <div class="qr">${url ? `<img src="${qrImage()}" alt="${esc(T('scan'))}" decoding="sync">` : ''}${esc(T('scan'))}<span>${esc(url.replace('http://', ''))}</span></div><div class="slots">${slots.join('')}</div>${button('bye', `⏻ ${esc(T('bye'))}`, askExit)}</div>`, back === 'bye' ? '#bye' : back ? '#g_' + back : '#start');
+    <div class="qr">${url ? `<img src="${qrImage()}" alt="${esc(T('scan'))}" decoding="sync">` : ''}${esc(T('scan'))}<span>${esc(url.replace('http://', ''))}</span></div><div class="slots">${slots.join('')}</div></div>`, back && back !== 'bye' ? '#g_' + back : '#start');
 }
-// Ukončenie: otázka, potom svetlo zabliká a zhasne. Appku zavrie Späť (režim 'closed'), OK hru znova otvorí
+// Ukončenie krokom Späť v menu: otázka, potom svetlo zabliká a zhasne. Appku zavrie Späť (režim 'closed'), OK hru znova otvorí
 let asleep = false;
 function askExit() {
   mode = 'topics'; page = 'bye'; Sfx.play('pop');
@@ -629,8 +639,8 @@ async function vote(i, n) {
   if (options.length === 1) return options[0];
   calm();
   for (const p of all()) p.pick = null;
-  const paint = win => {
-    tight(`<h2>${esc(T('vote'))}</h2><div class="options">${options.map((c, k) => `<div class="option ${win == null ? '' : win === k ? 'win' : 'lose'}"><i>${topicIcon(c)}</i>${esc(L(packOf(c).name))}<div class="votes">${all().filter(p => p.pick === k).map(mini).join('')}</div></div>`).join('')}</div>`);
+  const paint = (win, text) => {
+    tight(`<h2>${esc(T('vote'))}</h2><div class="options">${options.map((c, k) => `<div class="option ${win == null ? '' : win === k ? 'win' : 'lose'}"><i>${topicIcon(c)}</i>${esc(L(packOf(c).name))}<div class="votes">${all().filter(p => p.pick === k).map(mini).join('')}</div></div>`).join('')}</div>${text ? `<p class="say">${esc(text)}</p>` : ''}`);
   };
   setClock(12000); paint();
   each(p => ({ v: 'vote', options: options.map(o => clay() && has3d(o) ? L(packOf(o).name, p.lang) : packName(o, p.lang)), icons: clay() ? options.map(o => has3d(o) ? look3d(o) : null) : null }));
@@ -639,14 +649,16 @@ async function vote(i, n) {
   const counts = options.map((_, k) => all().filter(p => p.pick === k).length), best = Math.max(...counts);
   const win = shuffle(options.map((_, k) => k).filter(k => counts[k] === best))[0];
   const kind = !best ? 'vote_none' : counts.filter(c => c === best).length > 1 ? 'vote_tie' : best === all().length && best > 1 ? 'vote_all' : 'vote', r = remark(kind);
-  paint(win); Sfx.play('good');
-  if (r) { panel.querySelector('.tight').insertAdjacentHTML('beforeend', `<p class="say">${esc(r.text)}</p>`); sayLine(r.line); }
+  paint(win, r && r.text); Sfx.play('good');
+  if (r) sayLine(r.line);
   each(p => wait('w_vote', 'w_tv', { x: packName(options[win], p.lang) }));
   await rest(r ? 1500 + r.text.length * 32 : 1900);
   return options[win];
 }
 
 /* ---------- Triky ---------- */
+const POWER_COLOR = { ice: '#8fd0ea', ketchup: '#f0857a', mould: '#a9c8ae', slam: '#f3b04a', dark: '#5b7186', flip: '#c6a2ea', foil: '#c3ced6', double: '#ffd21f' };
+const sign = id => clay() ? thing(id) : POWER_ICON[id];
 async function sabotage() {
   calm();
   const order = ranking();
@@ -656,7 +668,7 @@ async function sabotage() {
     const hits = shuffle(rules.powers.filter(x => POWERS[x])), self = shuffle(rules.powers.filter(x => x in POWERS && !POWERS[x] && !(x === 'foil' && p.foiled)));
     p.offer = [...hits.slice(0, self.length ? size - 1 : size), ...self.slice(0, 1)];
   }
-  const paint = () => { panel.innerHTML = `<div class="big"><h2 style="font-size:110px">${esc(T('tricks'))}</h2><p style="margin-top:18px">${esc(T('trickshint'))}</p>${clay() ? `<div class="parade">${rules.powers.filter(x => x in POWERS).map(x => thing(x)).join('')}</div>` : ''}</div>`; };
+  const paint = () => { panel.innerHTML = `<div class="big"><h2 style="font-size:88px">${esc(T('tricks'))}</h2><p>${esc(T('trickshint'))}</p><div class="deck">${rules.powers.filter(x => x in POWERS).map(x => `<div class="tcard" style="--t:${POWER_COLOR[x]}"><i>${sign(x)}</i><b>${esc(T('p_' + x))}</b></div>`).join('')}</div></div>`; };
   setClock(18000); paint(); drawCast();
   each(p => ({ v: 'power', powers: p.offer.map(id => ({ id, self: !POWERS[id] })), targets: all().filter(x => x !== p).map(x => ({ id: x.id, name: x.name, look: x.look })) }));
   input = (p, m) => {
@@ -670,29 +682,30 @@ async function sabotage() {
   const list = all().map(p => p.attack).filter(Boolean), attacks = shuffle(list.filter(a => POWERS[a.power]));
   for (const p of all()) mood(p, 'idle');
   each(p => attacks.some(a => a.target === p) ? wait('w_hit', 'w_hit2') : wait('w_safe', 'w_tv'));
-  const say = (text, power) => { panel.innerHTML = `<div class="big">${clay() && power ? thing(power, 'font-size:230px') : ''}<h2>${esc(text)}</h2></div>`; };
+  // Kartička triku: vľavo obrázok, vpravo kto komu a čo sa stane
+  const say = (power, title, text, from, to) => { panel.innerHTML = `<div class="trick" style="--t:${POWER_COLOR[power]}"><i>${sign(power)}</i><div>${from ? `<div class="pair">${mini(from)}<span>${esc(from.name)}</span><em>➜</em>${mini(to)}<span>${esc(to.name)}</span></div>` : ''}<h2>${esc(title)}</h2>${text ? `<small>${esc(text)}</small>` : ''}</div></div>`; };
   for (const a of list.filter(x => !POWERS[x.power])) {
     a.from.fx = [...a.from.fx, a.power]; if (a.power === 'foil') a.from.foiled = true;
     Sfx.play(a.power); FX.burst('foil', a.from.x, 760, 14); act(a.from, 'hop');
   }
   drawCast();
-  if (!attacks.length) { say(T('notricks')); return rest(1800); }
+  if (!attacks.length) { say('foil', T('notricks')); return rest(1800); }
   for (const a of attacks) {
-    say(`${a.from.name}: ${T('p_' + a.power)}`, a.power);
+    say(a.power, T('p_' + a.power), T('d_' + a.power), a.from, a.target);
     let { from, target } = a;
     act(from, 'throw'); await fly(a.power, from, target);
     if (target.fx.includes('foil')) {
-      say(T('bounced'), 'foil'); Sfx.play('foil'); FX.burst('foil', target.x, 750);
+      say('foil', T('p_foil'), T('bounced'), target, from); Sfx.play('foil'); FX.burst('foil', target.x, 750);
       [from, target] = [target, from]; await fly(a.power, from, target);
       if (target.fx.includes('foil')) { FX.burst('foil', target.x, 750); Sfx.play('foil'); await rest(400); continue; }
     }
     if (target.fx.filter(f => POWERS[f]).length >= 2 || target.fx.includes(a.power)) {
-      a.from.score += 100; drawTags(); say(T('full', { name: target.name })); await rest(1300); continue;
+      a.from.score += 100; drawTags(); say(a.power, T('p_' + a.power), T('full', { name: target.name })); await rest(1300); continue;
     }
     target.fx = [...target.fx, a.power]; mood(target, 'hit'); from.stats.evil++; target.stats.hit++;
     Sfx.play(a.power); FX.burst(a.power, target.x, 740); if (a.power === 'slam') quake();
     drawCast(); act(target, 'shake');
-    await rest(750);
+    await rest(1300); // čas prečítať kartičku
   }
   await rest(500);
 }
@@ -709,14 +722,14 @@ async function question(pack, label, ms, level, final = false) {
   const q = draw(pack, level), order = shuffle([0, 1, 2, 3]), right = order.indexOf(0), text = q.text(cfg.lang);
   const answers = l => { const a = q.answers(l); return order.map(i => a[i]); };
   for (const p of all()) { p.pick = null; p.gain = 0; p.time = 0; mood(p, p.fx.some(f => POWERS[f]) ? 'hit' : 'think'); }
-  const card = `<div class="label ${q.img ? 'has' : ''} ${SMALL[q.img] ? 'flat' : ''}"><header><span>${topicIcon(pack)} ${esc(L(packOf(pack).name))}</span><span>${esc(T('lvl' + q.level))} · ${esc(label)}</span></header><div class="q ${text.length > 56 ? 'long' : ''}">${esc(text)}</div>${q.img ? `<img class="pic" src="${pic(q.img)}" alt="">` : ''}</div>`;
+  let card = `<div class="label ${q.img ? 'has' : ''} ${SMALL[q.img] ? 'flat' : ''}"><header><span>${topicIcon(pack)} ${esc(L(packOf(pack).name))}</span><span>${esc(T('lvl' + q.level))} · ${esc(label)}</span></header><div class="q ${text.length > 56 ? 'long' : ''}">${esc(text)}</div>${q.img ? `<img class="pic" src="${pic(q.img)}" alt="">` : ''}</div>`;
   if (q.img) { const im = new Image(); im.src = pic(q.img); await im.decode().catch(() => 0); } // fotka sa ukáže naraz s otázkou
-  panel.innerHTML = card; drawCast();
+  card = await bigText(card, 335); panel.innerHTML = card; drawCast();
   arrive(panel.firstChild);
   each(() => wait('w_read', 'w_soon')); if (packOf(pack).sound) Sfx.play(packOf(pack).sound);
   await rest(1800 + text.length * 32 + (q.img ? 1200 : 0));
 
-  setClock(ms); panel.innerHTML = `${card}<p>${esc(T(final ? 'finalhint' : 'onphone'))}</p>`; Sfx.play('pop');
+  setClock(ms); panel.innerHTML = card.replace('</span><span>', `</span><b>📱 ${esc(T(final ? 'finalhint' : 'onphone'))}</b><span>`); Sfx.play('pop');
   each(p => ({ v: 'question', img: q.img, q: q.text(p.lang), answers: answers(p.lang), fx: p.fx.filter(f => POWERS[f]) }));
   input = (p, m) => {
     if (m.t !== 'answer' || p.pick !== null || !(m.i >= 0 && m.i < 4)) return;
@@ -739,7 +752,7 @@ async function question(pack, label, ms, level, final = false) {
     p.fx = []; mood(p, ok ? 'ok' : 'bad');
   }
   const list = answers(cfg.lang), fact = q.fact(cfg.lang);
-  tight(`${card.replace('class="q ', 'class="q done ')}<div class="answers">${list.map((a, i) => `<div class="answer ${i === right ? 'yes' : 'no'}"><span>${esc(a)}</span><span>${all().filter(p => p.pick === i).map(mini).join('')}</span></div>`).join('')}</div>${fact ? `<p class="fact">${esc(fact)}</p>` : ''}`);
+  tight(`${solved(card)}<div class="answers">${list.map((a, i) => `<div class="answer ${i === right ? 'yes' : 'no'}"><span>${esc(a)}</span><span>${all().filter(p => p.pick === i).map(mini).join('')}</span></div>`).join('')}</div>${fact ? `<p class="fact">${esc(fact)}</p>` : ''}`);
   drawCast(); Sfx.play(good.length ? 'good' : 'bad');
   for (const p of all()) { act(p, p.pick === right ? 'cheer' : 'shake'); if (p.pick === right) FX.burst('good', p.x, 680, 12); }
   each(p => ({ v: 'result', ok: p.pick === right, title: p.pick === right ? 'ok' : p.pick === null ? 'late' : 'bad',
@@ -757,9 +770,9 @@ async function hintRound(label) {
   const k = shuffle(free)[0]; used.add('h:' + k); localStorage.setItem('used2', JSON.stringify([...used]));
   const row = l => L(HINTS, l)[k], order = shuffle([0, 1, 2, 3]), right = order.indexOf(0), answers = l => order.map(i => row(l)[4 + i]);
   const [text, ...rest3] = row(cfg.lang), hints = rest3.slice(0, 3), loss = n => Math.round(points[n] * wrong), key = 'h' + Math.random();
-  const card = `<div class="label"><header><span>${esc(T('hints'))}</span><span>${esc(label)}</span></header><div class="q ${text.length > 44 ? 'long' : ''}">${esc(text)}</div></div>`;
+  let card = `<div class="label"><header><span>${esc(T('hints'))}</span><span>${esc(label)}</span></header><div class="q ${text.length > 44 ? 'long' : ''}">${esc(text)}</div></div>`;
   for (const p of all()) { p.pick = null; p.gain = 0; p.time = 0; p.bet = null; p.fx = []; mood(p, 'think'); }
-  panel.innerHTML = card; drawCast(); each(() => wait('w_read', 'w_soon')); Sfx.play('pop');
+  card = await bigText(card, 335); panel.innerHTML = card; drawCast(); each(() => wait('w_read', 'w_soon')); Sfx.play('pop');
   arrive(panel.firstChild);
   await rest(1200 + text.length * 32);
 
@@ -804,7 +817,7 @@ async function hintRound(label) {
     p.score += p.gain; if (ok) { p.stats.right++; p.stats.time += p.time; } mood(p, ok ? 'ok' : 'bad');
   }
   const fact = row(cfg.lang)[8];
-  tight(`${card.replace('class="q ', 'class="q done ')}<div class="answers">${answers(cfg.lang).map((a, i) => `<div class="answer ${i === right ? 'yes' : 'no'}"><span>${esc(a)}</span><span>${all().filter(p => p.pick === i).map(p => `<em>${p.gain > 0 ? '+' : '−'}${Math.abs(p.gain)}</em>${mini(p)}`).join('')}</span></div>`).join('')}</div><p class="fact">${esc(fact)}</p>`);
+  tight(`${solved(card)}<div class="answers">${answers(cfg.lang).map((a, i) => `<div class="answer ${i === right ? 'yes' : 'no'}"><span>${esc(a)}</span><span>${all().filter(p => p.pick === i).map(p => `<em>${p.gain > 0 ? '+' : '−'}${Math.abs(p.gain)}</em>${mini(p)}`).join('')}</span></div>`).join('')}</div><p class="fact">${esc(fact)}</p>`);
   drawCast(); Sfx.play(all().some(p => p.pick === right) ? 'good' : 'bad');
   for (const p of all()) { act(p, p.pick === right ? 'cheer' : 'shake'); if (p.pick === right) FX.burst('good', p.x, 680, 12); }
   each(p => ({ v: 'result', ok: p.pick === right, title: p.pick === right ? 'ok' : p.pick === null ? 'late' : 'bad',
@@ -829,8 +842,9 @@ async function estimate() {
   const e = ESTIMATES[k], unit = e.unit ? ' ' + e.unit : '', year = e.min >= 1500 && !e.unit;
   const num = n => (year ? String(n) : String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0')) + unit;
   const card = `<div class="label"><header><span>${esc(T('estimate'))}</span></header><div class="q">${esc(L(e.text))}</div></div>`;
+  const ask = await bigText(card, 290);
   for (const p of all()) { p.pick = null; p.gain = 0; mood(p, 'think'); }
-  setClock(25000); panel.innerHTML = `${card}<p>${esc(num(e.min))} – ${esc(num(e.max))}</p>`; drawCast();
+  setClock(25000); panel.innerHTML = `${ask}<p style="font-size:54px;font-weight:700">${esc(num(e.min))} – ${esc(num(e.max))}</p>`; drawCast();
   each(p => ({ v: 'estimate', q: L(e.text, p.lang), min: e.min, max: e.max, step: e.step, unit, year }));
   input = (p, m) => {
     if (m.t !== 'estimate' || p.pick !== null || !Number.isFinite(m.n)) return;
