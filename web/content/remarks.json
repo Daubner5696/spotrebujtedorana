@@ -1,0 +1,203 @@
+{
+ "sk": {
+  "vote": [
+   "Rozhodnuté. Podávam na stôl.",
+   "Dobrá voľba. Aspoň niekto tu má vkus."
+  ],
+  "vote_all": [
+   "Všetci za jedno? To sa v tejto chladničke nestáva.",
+   "Jednohlasne. Až mi slza padla do nálevu."
+  ],
+  "vote_tie": [
+   "Rovnosť hlasov. Losoval som uhorkou.",
+   "Nerozhodne. Tak som rozhodol ja."
+  ],
+  "vote_none": [
+   "Nikto nič? Tak vyberám ja.",
+   "Ticho ako v mrazničke. Vybral som za vás."
+  ],
+  "tricks": [
+   "Čas na podrazy. Vyberte si obeť.",
+   "Koniec dobrých susedských vzťahov. Vytiahnite triky.",
+   "Kto má veľa bodov, nech sa teraz radšej prikrčí."
+  ],
+  "lead_new": [
+   "Máme nové vedenie! Ostatní vidia už len chrbát.",
+   "Výmena na čele! Na polici to vrie."
+  ],
+  "lead_same": [
+   "Stále na čele. To si priam pýta trik od susedov.",
+   "Prvé miesto drží pevne ako moje viečko."
+  ],
+  "tight": [
+   "Na čele je to tesné. Rozhodnúť môže jediná otázka.",
+   "Rozdiel na čele je tenší než plátok šunky."
+  ],
+  "fall": [
+   "Pozor, padáš ako chlieb maslom nadol.",
+   "Ešte pred chvíľou vyššie, teraz bližšie ku košu."
+  ],
+  "rise": [
+   "Pekný výstup. Z kúta police rovno medzi lahôdky.",
+   "Niekto tu rýchlo dozrieva."
+  ],
+  "est_hit": [
+   "Presne na číslo! To nie je odhad, to je jasnovidectvo.",
+   "Presná trefa. Kto ti našepkával?"
+  ],
+  "est_near": [
+   "Najbližšie zo všetkých. Oko ako šéfkuchár.",
+   "Tesne vedľa, ale na výhru to stačí."
+  ],
+  "est_far": [
+   "Najbližšie, a aj tak ďaleko. Ostatných radšej nekomentujem.",
+   "Toto vyhralo? Tak to bol teda večer."
+  ],
+  "sort_all": [
+   "Všetkých osem správne. Smetiari tlieskajú.",
+   "Bez jedinej chyby. Takto má vyzerať poriadok."
+  ],
+  "sort_best": [
+   "Najlepší poriadok v celej chladničke.",
+   "Pár vecí skončilo zle, ale stále je to najlepší výkon."
+  ],
+  "sort_bad": [
+   "Toto nebolo triedenie, to bol ohňostroj.",
+   "Víťaz triedenia? Skôr ten, kto narobil najmenej škody."
+  ]
+ },
+ "en": {
+  "vote": [
+   "Settled. Dinner is served.",
+   "Good choice. At least someone here has taste."
+  ],
+  "vote_all": [
+   "All agreed? That never happens in this fridge.",
+   "Unanimous. A tear just fell into my brine."
+  ],
+  "vote_tie": [
+   "A tie. I drew lots with a pickle.",
+   "A draw. So I decided."
+  ],
+  "vote_none": [
+   "Nobody? Then I choose.",
+   "Quiet as a freezer. I picked for you."
+  ],
+  "tricks": [
+   "Time for dirty tricks. Pick your victim.",
+   "So much for good neighbours. Bring out the tricks.",
+   "If you have a lot of points, now is the time to duck."
+  ],
+  "lead_new": [
+   "We have a new leader! The rest only see their back.",
+   "A change at the top! The shelf is boiling."
+  ],
+  "lead_same": [
+   "Still in the lead. That is just asking for a trick.",
+   "Holding first place as tight as my lid."
+  ],
+  "tight": [
+   "It is close at the top. One question could decide it.",
+   "The gap at the top is thinner than a slice of ham."
+  ],
+  "fall": [
+   "Careful, you are falling like toast, butter side down.",
+   "Higher a moment ago, closer to the bin now."
+  ],
+  "rise": [
+   "Nice climb. From the back of the shelf to the fine foods.",
+   "Someone is ripening fast here."
+  ],
+  "est_hit": [
+   "Exactly right! That is not a guess, that is fortune telling.",
+   "Bullseye. Who whispered it to you?"
+  ],
+  "est_near": [
+   "Closest of all. An eye like a head chef.",
+   "Just off, but good enough to win."
+  ],
+  "est_far": [
+   "The closest, and still miles off. I will not comment on the rest.",
+   "That was the winner? What an evening."
+  ],
+  "sort_all": [
+   "All eight correct. The bin men are applauding.",
+   "Not a single mistake. That is what tidy looks like."
+  ],
+  "sort_best": [
+   "The tidiest one in the whole fridge.",
+   "A few things went astray, but it is still the best result."
+  ],
+  "sort_bad": [
+   "That was not sorting, that was fireworks.",
+   "Sorting winner? More like the one who did the least damage."
+  ]
+ },
+ "uk": {
+  "vote": [
+   "Вирішено. Подаю на стіл.",
+   "Добрий вибір. Хоч хтось тут має смак."
+  ],
+  "vote_all": [
+   "Усі за одне? У цьому холодильнику такого не буває.",
+   "Одноголосно. Аж сльоза впала в розсіл."
+  ],
+  "vote_tie": [
+   "Голосів порівну. Я тягнув жереб огірком.",
+   "Нічия. Тож вирішив я."
+  ],
+  "vote_none": [
+   "Ніхто нічого? Тоді вибираю я.",
+   "Тихо, як у морозилці. Я вибрав за вас."
+  ],
+  "tricks": [
+   "Час для капостей. Вибирайте жертву.",
+   "Кінець добросусідству. Діставайте капості.",
+   "У кого багато балів, краще зараз пригнутися."
+  ],
+  "lead_new": [
+   "У нас новий лідер! Решта бачить лише спину.",
+   "Зміна на вершині! На полиці аж кипить."
+  ],
+  "lead_same": [
+   "Досі попереду. Це просто проситься на капость.",
+   "Перше місце тримається міцно, як моя кришка."
+  ],
+  "tight": [
+   "Попереду дуже щільно. Усе може вирішити одне запитання.",
+   "Різниця на вершині тонша за скибку шинки."
+  ],
+  "fall": [
+   "Обережно, падаєш, як хліб маслом донизу.",
+   "Щойно вище, а тепер ближче до смітника."
+  ],
+  "rise": [
+   "Гарний підйом. З кутка полиці просто до делікатесів.",
+   "Хтось тут швидко дозріває."
+  ],
+  "est_hit": [
+   "Точнісінько! Це не здогад, це ясновидіння.",
+   "Просто в ціль. Хто тобі підказав?"
+  ],
+  "est_near": [
+   "Найближче з усіх. Око, як у шеф-кухаря.",
+   "Трохи повз, але для перемоги досить."
+  ],
+  "est_far": [
+   "Найближче, а все одно далеко. Решту краще не коментую.",
+   "І це перемогло? Ну й вечір."
+  ],
+  "sort_all": [
+   "Усі вісім правильно. Сміттярі аплодують.",
+   "Жодної помилки. Оце так порядок."
+  ],
+  "sort_best": [
+   "Найкращий порядок у всьому холодильнику.",
+   "Дещо потрапило не туди, але це все одно найкращий результат."
+  ],
+  "sort_bad": [
+   "Це було не сортування, це був феєрверк.",
+   "Перемога в сортуванні? Радше найменше шкоди."
+  ]
+ }
+}

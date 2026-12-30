@@ -28,6 +28,13 @@
     "paused": "Hra je pozastavená",
     "resume": "Pokračovať",
     "quit": "Ukončiť hru",
+    "bye": "Ukončiť",
+    "bye_ask": "Naozaj chcete odísť?",
+    "bye_text": "Potraviny ostanú samé v tme.",
+    "bye_yes": "Zhasnúť a odísť",
+    "bye_no": "Ostať",
+    "bye_night": "Dobrú noc",
+    "bye_keys": "Späť zavrie hru. OK ju znova otvorí.",
     "otherscreen": "Hra beží na inej obrazovke. Ak ju chceš hrať tu, obnov stránku.",
     "loadfail": "Hru sa nepodarilo načítať. Vypni ju a spusti znova.",
     "act0": "Spodná zásuvka",
@@ -146,7 +153,7 @@
     "final2": "Kto to dnes prežije?",
     "shelf": "Polica {n} z {m}",
     "skip": "OK = preskočiť",
-    "skipintro": "Preskočiť: ľubovoľné tlačidlo",
+    "skipintro": "Preskočte stlačením ľubovoľného tlačidla",
     "again": "Ešte jedna noc",
     "tomenu": "Zavrieť chladničku",
     "cheer1": "Gratulujem! Dnes ťa nikto nevyhodí.",
@@ -194,7 +201,8 @@
     "host_hints": "Každých 10 sekúnd prezradím ďalšiu nápovedu. Kto odpovie správne skôr, získa viac. Zlá odpoveď zoberie polovicu.",
     "ownq": "Vlastné otázky",
     "ownq_note": "V móde Nápovedy sa nepoužijú, má vlastné otázky.",
-    "voice": "Hlas Náleva"
+    "voice": "Hlas Náleva",
+    "snow": "Padajúci sneh"
   },
   "en": {
     "_name": "English",
@@ -225,6 +233,13 @@
     "paused": "Game paused",
     "resume": "Resume",
     "quit": "End game",
+    "bye": "Exit",
+    "bye_ask": "Really leaving?",
+    "bye_text": "The food will be left alone in the dark.",
+    "bye_yes": "Lights out",
+    "bye_no": "Stay",
+    "bye_night": "Good night",
+    "bye_keys": "Back closes the game. OK opens it again.",
     "otherscreen": "The game is running on another screen. Reload the page to play here.",
     "loadfail": "The game could not load. Close it and start it again.",
     "act0": "Bottom drawer",
@@ -343,7 +358,7 @@
     "final2": "Who survives tonight?",
     "shelf": "Shelf {n} of {m}",
     "skip": "OK = skip",
-    "skipintro": "Skip: press any button",
+    "skipintro": "Press any button to skip",
     "again": "One more night",
     "tomenu": "Close the fridge",
     "cheer1": "Congratulations! Nobody is throwing you out today.",
@@ -391,7 +406,8 @@
     "host_hints": "Every 10 seconds I give away another hint. The sooner you get it right, the more you score. A wrong answer costs half.",
     "ownq": "Own questions",
     "ownq_note": "Not used in Hints mode, which has its own questions.",
-    "voice": "Brine's voice"
+    "voice": "Brine's voice",
+    "snow": "Falling snow"
   },
   "uk": {
     "_name": "Українська",
@@ -422,6 +438,13 @@
     "paused": "Гру призупинено",
     "resume": "Продовжити",
     "quit": "Завершити гру",
+    "bye": "Вийти",
+    "bye_ask": "Справді хочете піти?",
+    "bye_text": "Продукти залишаться самі в темряві.",
+    "bye_yes": "Вимкнути світло",
+    "bye_no": "Залишитися",
+    "bye_night": "На добраніч",
+    "bye_keys": "«Назад» закриє гру. OK відкриє її знову.",
     "otherscreen": "Гра відкрита на іншому екрані. Щоб грати тут, онови сторінку.",
     "loadfail": "Не вдалося завантажити гру. Закрий її та запусти знову.",
     "act0": "Нижня шухляда",
@@ -540,7 +563,7 @@
     "final2": "Хто сьогодні вціліє?",
     "shelf": "Полиця {n} з {m}",
     "skip": "OK = пропустити",
-    "skipintro": "Пропустити: будь-яка кнопка",
+    "skipintro": "Натисніть будь-яку кнопку, щоб пропустити",
     "again": "Ще одна ніч",
     "tomenu": "Зачинити холодильник",
     "cheer1": "Вітаю! Сьогодні тебе ніхто не викине.",
@@ -588,6 +611,7 @@
     "host_hints": "Кожні 10 секунд я відкриваю нову підказку. Хто раніше відповість правильно, отримає більше. Помилка забирає половину.",
     "ownq": "Власні запитання",
     "ownq_note": "У режимі «Підказки» не діє: він має власні запитання.",
-    "voice": "Голос Розсолу"
+    "voice": "Голос Розсолу",
+    "snow": "Сніг"
   }
 }
