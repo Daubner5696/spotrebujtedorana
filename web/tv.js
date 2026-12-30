@@ -218,10 +218,10 @@ async function intro() {
   const nap = ms => new Promise(r => { if (skipped) return r(); const t = setTimeout(r, ms); skip = () => { skipped = true; clearTimeout(t); r(); }; });
   const digits = $('#intro .digits'), logo = $('#logo'), extras = [];
   dark.style.opacity = 1; $('#intro').classList.add('on');
-  // 23:59 tiká, o polnoci gong a vlny, hodiny sa rozplynú, zabliká svetlo a chladnička sa pomaly rozsvieti
-  for (let i = 0; i < 3; i++) { Sfx.play('tick'); digits.animate([{ opacity: .45 }, { opacity: 1 }], 420); await nap(850); }
+  // 23:59:56 až :59 tiká po sekundách, o polnoci gong a vlny, hodiny sa rozplynú, zabliká svetlo a chladnička sa pomaly rozsvieti
+  for (let s = 56; s < 60; s++) { digits.textContent = '23:59:' + s; Sfx.play('tick'); digits.animate([{ opacity: .6 }, { opacity: 1 }], 300); await nap(1000); }
   if (!skipped) {
-    digits.textContent = '00:00'; Sfx.play('gong');
+    digits.textContent = '00:00:00'; Sfx.play('gong');
     digits.animate([{ transform: 'scale(1.3)' }, { transform: 'scale(.97)', offset: .25 }, { transform: 'none' }], { duration: 900, easing: 'ease-out' });
     for (let i = 0; i < 3; i++) { const ring = document.createElement('i'); $('#intro').append(ring); ring.animate([{ transform: 'scale(.2)', opacity: 0 }, { opacity: .7, offset: .12 }, { transform: 'scale(2.6)', opacity: 0 }], { duration: 2800, delay: i * 480, easing: 'ease-out', fill: 'both' }); }
   }

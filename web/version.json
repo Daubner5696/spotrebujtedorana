@@ -1,7 +1,7 @@
 {
-  "version": 13,
+  "version": 14,
   "shell": 1,
-  "notes": "Predvolená je 2D verzia. 3D je odľahčené. Postavičky nezakrývajú text. Aktualizácia je v Nastaveniach. Nový úvod s gongom, lepky v menu a ľahší výber nastavení.",
+  "notes": "Predvolená je 2D verzia. 3D je odľahčené. Postavičky nezakrývajú text. Aktualizácia je v Nastaveniach. Úvod odpočítava sekundy a zaznie gong. Lepky v menu a ľahší výber nastavení.",
   "files": {
     "art.js": "89fa0299542a94af6fe049a207dddb102e194d21f31acdf4a324667ae79ebd10",
     "clay/chladnicka.webp": "1251345459d62903cfdf4d44ee9686cd6b22678cc0f8401704e30d690a719e98",
@@ -33,7 +33,7 @@
     "fx.js": "49d703152eff79751268fbb0719be748a58d081983b1857d80f96bd33631b632",
     "phone.html": "2605f0c37c08d8d6eb9cd3868a5f2bed5b69f51d68b866486b383be51ed18327",
     "qr.js": "778599f0c3b8e18e589e81aa901659dc45af8f5fa515c868c1e9714a62ebae26",
-    "tv.html": "19bef891d7729ad82eb54a27fbd7da2e40e981e38d8c32b18a2cc98938750e63",
-    "tv.js": "8d0c40dc927560ef515373265a73bb2e073c42fe5f3c84749395b71d7d3843a7"
+    "tv.html": "cac4248126c868ecb3b8ae6acc045172c042d7bcfa195beba0ba798fa057baec",
+    "tv.js": "f4de98b94ca76948d77cafb07e85e0a9993d87d432a6ab9b69e0a639cd16f86b"
   }
 }
