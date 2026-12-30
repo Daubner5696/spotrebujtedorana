@@ -55,7 +55,8 @@
   .price { position:absolute; top:916px; height:88px; background:var(--paper); color:var(--ink); border-radius:6px; border-top:10px solid var(--c); text-align:center; font-weight:700; padding-top:2px; overflow:hidden; white-space:nowrap; } .price span { display:block; height:40px; line-height:40px; }
   .price b { display:block; font-family:var(--stamp); font-size:30px; line-height:32px; } .price.off { opacity:.45; }
 
-  #panel { left:96px; right:96px; top:128px; height:500px; display:flex; flex-direction:column; justify-content:center; gap:22px; z-index:2; }
+  #ghost { pointer-events:none; } #ghost * { animation:none !important; }
+  #panel, #ghost { left:96px; right:96px; top:128px; height:500px; display:flex; flex-direction:column; justify-content:center; gap:22px; z-index:2; }
   h1 { font-size:128px; line-height:.88; font-weight:700; letter-spacing:-.03em; text-transform:uppercase; }
   h2 { font-size:76px; line-height:1; font-weight:700; letter-spacing:-.015em; text-wrap:balance; }
   p { font-size:36px; }
@@ -137,24 +138,24 @@
   .clay .answer.no { opacity:1; background:#2b4653; color:#d3e2e8; box-shadow:inset 0 3px 0 rgba(255,255,255,.12), inset 0 -6px 0 rgba(0,0,0,.25), 0 7px 0 rgba(0,0,0,.24); } .clay .answer.yes { box-shadow:inset 0 4px 0 rgba(255,255,255,.35), inset 0 -7px 0 rgba(0,50,20,.35), 0 9px 0 rgba(0,0,0,.26); }
   .clay .option.lose { opacity:.55; } .clay #bar { box-shadow:inset 0 3px 0 rgba(255,255,255,.35), 0 3px 6px rgba(0,0,0,.5); height:18px; top:1014px; } .clay .scale:before { background:linear-gradient(#ffe9b8,#c98f3a); height:16px; } .clay .bubble { rotate:.5deg; }
   .clay h1 { color:#ffcf3d; text-shadow:0 1px 0 #ffe894,0 3px 0 #e9a51a,0 6px 0 #c98309,0 9px 0 #a06205,0 18px 18px rgba(0,0,0,.6); } .clay h2 { text-shadow:0 2px 8px rgba(0,0,0,.6); } .clay.morning h2, .clay #menu h2 { text-shadow:none; }
-  .clay #panel p { text-shadow:0 2px 6px rgba(0,0,0,.7); }
+  .clay :is(#panel,#ghost) p { text-shadow:0 2px 6px rgba(0,0,0,.7); }
   .clay #door { background:#d9c79a url(clay/dvere.webp) 0 0/100% 100%; box-shadow:none; } .clay #door i { display:none; }
   .clay .season .thing { width:146px; height:146px; flex:none; margin:0; } .clay .season.off .thing { filter:grayscale(1); opacity:.5; } .clay .option .emo { font-size:130px; line-height:190px; }
   .clay .slot.on { border-radius:18px 22px 16px 20px; box-shadow:0 8px 0 rgba(0,0,0,.24); } .clay .season { box-shadow:inset 0 -7px 0 rgba(150,100,0,.25), 0 9px 0 rgba(0,0,0,.26); }
   .clay .price { box-shadow:0 5px 0 rgba(0,0,0,.28); color:#10232c; }
   .thing { display:inline-block; width:1.3em; height:1.3em; vertical-align:-.32em; background:url(clay/veci.webp) 0 0/800% 400%; } .thing b { position:absolute; inset:0; display:grid; place-content:center; font:700 34px/1 var(--cond); color:#b3201a; white-space:nowrap; rotate:-20deg; } .thing[style*="84px"] b { rotate:none; color:#5a3200; font-size:32px; }
   .option .thing { width:190px; height:190px; margin:0 auto; } .clay .option i { font-size:20px; line-height:1; } .clay .toggle { display:flex; align-items:center; gap:10px; } .toggle .thing { width:62px; height:62px; flex:none; } #fly .thing { width:150px; height:150px; margin:-15px; }
-  .big > .thing { width:1em; height:1em; vertical-align:0; } .parade { display:flex; justify-content:center; gap:18px; margin-top:34px; } .parade .thing { width:150px; height:150px; animation:cheer .8s steps(6) infinite alternate; } .parade .thing:nth-child(even) { animation-delay:-.8s; }
+  .big > .thing { width:1em; height:1em; vertical-align:0; } .parade { display:flex; justify-content:center; gap:18px; margin-top:34px; } .parade .thing { width:150px; height:150px; animation:cheer .8s ease-in-out infinite alternate; } .parade .thing:nth-child(even) { animation-delay:-.8s; }
   .nalev { width:406px; height:500px; background:url(clay/nalev.webp) 0 0/400% 100%; background-position-x:var(--pose); animation:speak .56s steps(1) 6; } @keyframes speak { 0% { background-position-x:0; } 50% { background-position-x:var(--pose); } }
-  .clay .host { grid-template-columns:406px 1fr; gap:60px; } .clay .host .jar { animation:talk .5s steps(5) 8 alternate; }
+  .clay .host { grid-template-columns:406px 1fr; gap:60px; } .clay .host .jar { animation:talk .5s ease-in-out 8 alternate; }
   .sprite { width:100%; height:100%; background:url(clay/potraviny.webp) 0 0/800% 400%; transform-origin:50% 97%; } .actor .sprite { position:absolute; left:-44px; top:-71px; width:264px; height:299px; } .mini .sprite { height:52px; } .pin .sprite { width:86px; height:97px; margin:-8px 0 0 -5px; }
   .sprite.is-dark { filter:brightness(.22); } .sprite.is-ice { filter:saturate(.45) brightness(1.18) hue-rotate(12deg); } .sprite.is-flip { rotate:180deg; transform-origin:50% 50%; }
   .clay .art { height:220px; position:relative; } .clay .actor:before { content:""; position:absolute; left:18px; top:209px; width:140px; height:20px; border-radius:50%; background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent); } .clay.climb .actor:before { scale:.62; }
-  .clay .bob { animation:none; will-change:transform; } .clay .actor[data-mood=think] .bob { animation:ponder 1.8s steps(7) infinite alternate; } .clay .actor[data-mood=ok] .bob { animation:cheer .62s steps(6) infinite alternate; } .clay .actor[data-mood=bad] .bob { animation:slump 1.6s steps(6) infinite alternate; } .clay .actor[data-mood=hit] .bob { animation:shiver .24s steps(2) infinite alternate; }
+  .clay .bob { animation:none; will-change:transform; } .clay .actor[data-mood=think] .bob { animation:ponder 1.8s ease-in-out infinite alternate; } .clay .actor[data-mood=ok] .bob { animation:cheer .62s ease-in-out infinite alternate; } .clay .actor[data-mood=bad] .bob { animation:slump 1.6s ease-in-out infinite alternate; } .clay .actor[data-mood=hit] .bob { animation:shiver .24s steps(2) infinite alternate; }
   @keyframes ponder { from { transform:rotate(-3.5deg); } to { transform:rotate(3.5deg) scale(1.01,.985); } } @keyframes cheer { from { transform:scale(1.07,.92); } to { transform:translateY(-12px) scale(.99,1.02); } } @keyframes slump { from { transform:none; } to { transform:rotate(3deg) scale(1.04,.92); } } @keyframes shiver { from { transform:translateX(-3px); } to { transform:translateX(3px); } }
   .clay #logo { top:64px; height:1016px; overflow:hidden; } .clay #logo h1 { line-height:1.1; letter-spacing:-.01em; text-shadow:0 2px 0 #ffe894,0 5px 0 #e9a51a,0 10px 0 #c98309,0 15px 0 #a06205,0 20px 0 #7d4b02,0 34px 26px rgba(0,0,0,.65); } #logo .line { display:block; } .clay #logo .line + .line { color:#ff8b3d; text-shadow:0 2px 0 #ffc08f,0 5px 0 #e26a1d,0 10px 0 #bd4f0c,0 15px 0 #953a05,0 20px 0 #6f2a02,0 34px 26px rgba(0,0,0,.65); }
   .walker:not(.there) .nalev { animation:none; opacity:.01; } .walker.there .walk { opacity:0; animation:none; }
-  .letter { display:inline-block; rotate:var(--r); animation:letter 1.5s steps(6) var(--d) infinite alternate; } @keyframes letter { from { translate:0 5px; } to { translate:0 -9px; } }
+  .letter { display:inline-block; rotate:var(--r); animation:letter 1.5s ease-in-out var(--d) infinite alternate; } @keyframes letter { from { translate:0 5px; } to { translate:0 -9px; } }
   .clay #logo p { margin-top:22px; background:var(--paper); rotate:-2deg; border-radius:16px 20px 14px 22px; box-shadow:0 12px 18px rgba(0,0,0,.5); } .walker { position:absolute; left:757px; bottom:14px; width:406px; height:500px; scale:.86; transform-origin:50% 100%; } .walk { position:absolute; left:10px; bottom:0; width:341px; height:535px; background:url(clay/chodza.webp) 0 0/600% 100%; animation:walk .84s steps(6) infinite; } @keyframes walk { to { background-position-x:120%; } }
   #stage.low .actor .bob, #stage.paused .actor .bob, .low .letter, .low .parade .thing { animation:none; }
   #menu { inset:0; z-index:10; background:rgba(8,18,24,.9); color:#fff; display:none; place-content:center; justify-items:center; gap:44px; } #menu.on { display:grid; } #menu div { display:flex; gap:24px; }
@@ -167,6 +168,7 @@
   <div id="shelf"></div><div id="rail"></div><div id="bar"></div><div id="tags"></div>
   <div id="cast"></div>
   <div id="door"><i></i></div>
+  <div id="ghost" aria-hidden="true"></div>
   <main id="panel" aria-live="polite"></main>
   <div id="fly"></div><div id="dark"></div>
   <div id="intro"><div class="digits">23:59:56</div></div><div id="logo"></div>

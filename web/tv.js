@@ -170,6 +170,20 @@ function tight(html, room = 436) {
   panel.innerHTML = `<div class="tight">${html}</div>`; const el = panel.firstChild;
   for (let k = 1; k > .55 && el.getBoundingClientRect().height / stage.getBoundingClientRect().height * 1080 > room; k -= .04) el.style.zoom = k;
 }
+// Jemné prelínanie: keď sa v hre vymení obsah obrazovky, starý sa rozplynie a nový nabehne.
+// Prekreslenie tej istej obrazovky (napr. pribudne hlas) sa neprelína, inak by blikala.
+const sceneKey = () => { const x = panel.querySelector('.q, .bubble, .reveal b, h2'); return x ? x.className + x.textContent + !!panel.querySelector('.scale') : ''; };
+let lastScene = '', lastDoor = true;
+new MutationObserver(list => {
+  const key = sceneKey(), door = stage.classList.contains('door'), soft = mode === 'game' && !door && !lastDoor && key !== lastScene;
+  lastScene = key; lastDoor = door;
+  if (!soft) return;
+  const ghost = $('#ghost'), old = list.flatMap(m => [...m.removedNodes]).filter(n => n.nodeType === 1 && !n.isConnected);
+  ghost.getAnimations().forEach(a => a.cancel()); ghost.replaceChildren(...old);
+  for (const el of ghost.querySelectorAll('[id]')) el.removeAttribute('id');
+  ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220 / speed, easing: 'ease-out', fill: 'forwards' }).onfinish = () => ghost.replaceChildren();
+  for (const el of panel.children) el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 340 / speed, delay: 50 / speed, easing: 'ease-out', fill: 'backwards' });
+}).observe(panel, { childList: true });
 const quake = () => stage.animate([0, -18, 14, -8, 4, 0].map(y => ({ translate: `0 ${y}px` })), 380);
 const mini = p => `<span class="mini">${clay() ? clayFood(p.look, p.mood) : food(p.look)}</span>`;
 // 3D obrázok má každá bežná téma v spoločnom hárku, sezóna vlastný súbor clay/<id>.webp ("image": true v seasons.json)
@@ -277,9 +291,9 @@ async function intro3d(nap, skipped, extras, logo) {
   if (!skipped()) letters.forEach((el, i) => el.animate([{ transform: 'translateY(-900px) rotate(40deg)' }, { transform: 'translateY(0) scale(1.25,.6)', offset: .62 }, { transform: 'translateY(-46px) scale(.92,1.1)', offset: .8 }, { transform: 'none' }], { duration: 720, delay: i * 75, fill: 'backwards', easing: 'ease-in' }));
   for (let i = 0; i < letters.length && !skipped(); i++) { setTimeout(() => { if (!skipped()) Sfx.play('thud'); }, 440); await nap(75); }
   await nap(700);
-  // Nálev prikráča zľava: posun ide po rovnakých krokoch ako obrázky chôdze, aby sa nohy nešmýkali
+  // Nálev plynulo prikráča zľava
   const jar = document.createElement('div'), step = 420; jar.className = 'walker'; jar.innerHTML = '<div class="nalev" style="--pose:33.333%"></div><div class="walk"></div>'; logo.append(jar); // stojaci je pripravený vopred, inak by na TV pri výmene na chvíľu zmizol
-  if (!skipped()) { jar.animate([{ transform: 'translateX(-1590px)' }, { transform: 'none' }], { duration: step * 6, easing: 'steps(18)' }); extras.forEach((el, i) => pose(el, FOOD_IDS[[3, 4, 2, 5, 1, 6, 0, 7][i]], 'think')); }
+  if (!skipped()) { jar.animate([{ transform: 'translateX(-1590px)' }, { transform: 'none' }], { duration: step * 6, easing: 'linear' }); extras.forEach((el, i) => pose(el, FOOD_IDS[[3, 4, 2, 5, 1, 6, 0, 7][i]], 'think')); }
   for (let i = 0; i < 6 && !skipped(); i++) { Sfx.play('thud'); await nap(step); }
   jar.classList.add('there'); await nap(450);
   if (!skipped()) { stamp.style.opacity = 1; stamp.animate([{ transform: 'scale(2.4) rotate(8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 220); Sfx.play('slam'); quake(); extras.forEach((el, i) => setTimeout(() => pose(el, FOOD_IDS[[3, 4, 2, 5, 1, 6, 0, 7][i]], 'ok'), i * 60)); FX.rain(); jar.firstChild.style.setProperty('--pose', '66.667%'); }
@@ -648,7 +662,7 @@ async function standings() {
   for (const p of all()) { const step = Math.max(0, Math.min(HALF, Math.floor(p.score / (cfg.len * 1000) * (HALF + 1)))); p.gain = step - p.step; p.step = step; p.fx = []; }
   list.forEach((p, i) => show(p, wait('w_place', 'w_score', { n: 0, place: i + 1, score: p.score })));
   await climb(4000, 'mid');
-  stage.classList.remove('climb'); calm();
+  await climbDown();
 }
 
 /* ---------- Finále: lezenie na hornú policu ---------- */
@@ -668,13 +682,15 @@ async function climb(ms, kind = 'final') {
   }
   await rest(ms); for (const p of all()) mood(p, 'idle');
 }
+// Postavy najprv zídu z políc, až potom sa ukáže ďalší text, inak by ho zakryli
+async function climbDown() { stage.classList.remove('climb'); panel.innerHTML = ''; calm(); drawCast(); await rest(800); }
 async function finale() {
   calm(); setNight(3, .94); Sfx.music(true, true);
   each(() => wait('w_tv', '')); await hostSays('host_finale', T('act3'));
   for (const p of all()) p.gain = 0;
   await climb(4200, 'first');
   for (let n = 1; n <= 10 && !all().some(p => p.step >= TOP); n++) {
-    stage.classList.remove('climb'); setNight(3, Math.min(1, .94 + n * .006));
+    await climbDown(); setNight(3, Math.min(1, .94 + n * .006));
     await question(shuffle(packsNow())[0], T('finaleq', { a: n }), Math.min(12000, rules.answerSeconds * 1000), cfg.level || 2 + n % 2, true);
     calm(); await climb(2400);
   }
