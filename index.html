@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotrebujte do rána – inštalácia</title>
+<link rel="icon" type="image/png" href="ikona.png">
+<link rel="apple-touch-icon" href="ikona.png">
+<meta name="description" content="Rodinný kvíz na televízor. Mobily sú ovládače.">
+<meta name="theme-color" content="#2f8a82">
+<style>
+  :root { color-scheme:light; --ink:#17303d; --paper:#fffdf6; --tag:#ffd21f; --pop:#e2382d; --teal:#2f8a82; --deep:#10252b; }
+  * { box-sizing:border-box; min-width:0; }
+  body { margin:0; background:var(--deep); color:var(--ink); font:18px/1.5 "Roboto Condensed",Bahnschrift,"Arial Narrow",Arial,sans-serif; overflow-x:clip; }
+  .band { padding:clamp(34px,6vw,76px) max(5vw,18px); } .band > * { max-width:1100px; margin-inline:auto; }
+  h1, h2 { text-wrap:balance; font-weight:700; } p { margin:0 0 10px; max-width:62ch; }
+  h2 { font-size:clamp(34px,5vw,58px); line-height:1.1; margin:0 auto 14px; color:var(--tag); }
+  h3 { font-size:28px; line-height:1.15; margin:0 0 10px; }
+  /* Dvere chladničky */
+  #hero { background:var(--teal) url(web/clay/dvere.webp) 50% 50%/cover; min-height:min(100vh,56vw); display:grid; align-items:center; padding-inline:max(11vw,26px) max(7vw,26px); }
+  #hero > div { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:20px 40px; align-items:center; width:100%; }
+  h1 { margin:0 0 .22em; font-size:clamp(44px,8.4vw,118px); line-height:1.12; letter-spacing:-.02em; text-transform:uppercase; color:var(--tag); rotate:-2deg; text-shadow:0 .03em 0 #e0a800,0 .06em 0 #8a5a00; }
+  #hero p { color:#fff; font-size:clamp(19px,2vw,25px); line-height:1.35; }
+  .nalev { justify-self:center; width:min(100%,380px); aspect-ratio:520/640; background:url(web/clay/nalev.webp) 66.667% 0/400% 100%; transform-origin:50% 100%; animation:talk .9s steps(5) infinite alternate; } @keyframes talk { to { transform:rotate(3deg) scale(1.01,.98); } }
+  .clay { border-radius:18px 22px 17px 24px; box-shadow:inset 0 4px 0 rgba(255,255,255,.6),inset 0 -7px 0 rgba(110,70,20,.2),0 10px 16px rgba(0,0,0,.42); }
+  .get { display:inline-block; margin:10px 0 18px; background:var(--pop); color:#fff; font-weight:700; font-size:clamp(22px,2.6vw,32px); line-height:1.2; padding:18px 32px 22px; text-decoration:none; rotate:-1deg; box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 0 -7px 0 rgba(90,0,0,.3),0 10px 16px rgba(0,0,0,.42); } .get[aria-disabled] { background:#33505e; }
+  #hero .note { font-size:17px; max-width:52ch; }
+  /* Polica s potravinami */
+  #cast { max-width:none; background:#0a1820 url(web/clay/chladnicka.webp) 50% calc(100% + 10.6vw)/cover; display:flex; justify-content:center; padding:clamp(40px,7vw,110px) 3vw clamp(26px,4vw,60px); } #cast > div { width:min(12%,150px); aspect-ratio:264/299; animation:bob 1.4s steps(5) infinite alternate; } #cast > div:nth-child(even) { animation-delay:-.7s; } @keyframes bob { to { transform:translateY(-6px) scaleY(1.02); } }
+  .sprite { width:100%; height:100%; background:url(web/clay/potraviny.webp) 0 0/800% 400%; }
+  main { background:linear-gradient(#2f8a82,#246d69); color:#fff; }
+  .pick { display:flex; flex-wrap:wrap; gap:14px 32px; margin:22px auto 30px; } .pick div { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-weight:700; }
+  button { font:inherit; font-weight:700; min-height:50px; padding:8px 20px 12px; border:0; border-radius:14px 17px 13px 18px; background:#d3e4e0; color:var(--ink); cursor:pointer; box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 5px 8px rgba(0,0,0,.3); } button[aria-pressed=true] { background:var(--tag); }
+  :focus-visible { outline:4px solid #fff; outline-offset:3px; }
+  /* Kroky sú magnetky */
+  .step { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:20px 44px; align-items:center; margin:0 0 34px; padding:34px 38px 40px; background:var(--paper); color:var(--ink); rotate:-.5deg; } .step:nth-child(even) { rotate:.5deg; }
+  .step:before { content:""; position:absolute; left:50%; top:-15px; width:34px; height:34px; margin-left:-17px; border-radius:50%; background:var(--pop); box-shadow:inset 0 5px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(90,0,0,.3),0 5px 7px rgba(0,0,0,.4); } .step:nth-child(3n+2):before { background:var(--tag); } .step:nth-child(3n):before { background:#4fb3d9; }
+  .step b { background:var(--tag); padding:0 6px; border-radius:5px; }
+  .tv { background:var(--deep); border:11px solid #0b1318; border-radius:16px; aspect-ratio:16/9; padding:4.5% 6%; color:#e9f4f7; display:flex; flex-direction:column; justify-content:center; gap:5px; font-size:clamp(13px,1.7vw,18px); line-height:1.25; box-shadow:inset 0 0 0 2px #2c4650,0 8px 12px rgba(0,0,0,.35); }
+  .tv strong { font-size:1.25em; margin-bottom:4px; } .tv span { padding:5px 12px; border-radius:8px; display:flex; justify-content:space-between; gap:10px; overflow-wrap:anywhere; } .tv .on { background:var(--tag); color:var(--ink); font-weight:700; }
+  #help { background:var(--deep); } details { background:var(--paper); border-radius:16px 19px 15px 20px; margin-bottom:14px; padding:0 24px; box-shadow:inset 0 -5px 0 rgba(110,70,20,.2),0 6px 10px rgba(0,0,0,.4); } summary { cursor:pointer; font-weight:700; font-size:21px; padding:14px 0 18px; } details p { padding-bottom:16px; }
+  code { font-family:Consolas,monospace; overflow-wrap:anywhere; }
+  @media (max-width:720px) { #hero { min-height:0; padding-block:64px 44px; background-size:auto 100%; } #hero > div { grid-template-columns:minmax(0,1fr); } .nalev { width:min(62%,230px); } .step { grid-template-columns:minmax(0,1fr); padding:32px 22px 32px; } .tv { font-size:15px; } #cast { flex-wrap:wrap; } #cast > div { width:24%; } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
+</style>
+</head>
+<body>
+<header id="hero" class="band"><div>
+  <div>
+    <h1>Spotrebujte<br>do rána</h1>
+    <p>Kvíz pre 1 až 8 hráčov na Google TV a Android TV. Televízor je javisko, mobily sú ovládače.</p>
+    <a class="get clay" id="get" aria-disabled="true">Appka sa pripravuje</a>
+    <p class="note">Toto je skúšobná beta verzia. Pred inštaláciou novej appky treba starú odinštalovať. Nové otázky si hra stiahne tlačidlom Aktualizovať.</p>
+  </div>
+  <div class="nalev" role="img" aria-label="Nálev, moderátor hry"></div>
+</div></header>
+<div id="cast" aria-hidden="true"></div>
+
+<main class="band">
+  <h2>Nainštaluj hru do televízora</h2>
+  <p>Zaberie to asi 10 minút a robí sa to iba raz. Vyber, čo máš, a návod sa prispôsobí.</p>
+  <div class="pick" id="pick"></div>
+  <div id="steps"></div>
+</main>
+
+<section class="band" id="help">
+  <h2>Keď to nejde</h2>
+  <div>
+    <details><summary>V nastaveniach nevidím neznáme zdroje</summary><p>Na Google TV treba najprv zapnúť režim pre vývojárov, je to krok 2. Názvy a poradie položiek sa líšia podľa značky. Hľadaj slová „neznáme zdroje“, „neznáme aplikácie“ alebo „Unknown sources“.</p></details>
+    <details><summary>Televízor píše, že aplikácia sa nenainštalovala</summary><p>Skontroluj voľné miesto v TV a stiahni súbor znova. Ak si hru už mal(a) nainštalovanú z iného zdroja, najprv ju odinštaluj.</p></details>
+    <details><summary>Mobil hru nenačíta</summary><p>Mobil musí byť na rovnakej Wi‑Fi ako televízor. Vypni na ňom VPN a nepoužívaj sieť pre hostí, tá zariadenia od seba často oddeľuje.</p></details>
+    <details><summary>Hra na TV seká</summary><p>Zavri ostatné aplikácie a hru spusti znova. Na slabšom televízore si sama uberie efekty.</p></details>
+    <details><summary>Treba na mobil niečo inštalovať?</summary><p>Nie. Hra sa na mobile otvorí v prehliadači po naskenovaní QR kódu.</p></details>
+  </div>
+</section>
+
+<script src="web/art.js"></script>
+<script>
+{
+  const APK = 'spotrebujte-do-rana.apk';
+  const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '', repo = location.pathname.split('/')[1];
+  const page = owner ? location.host + '/' + repo : 'adresa tejto stránky', apk = `https://github.com/${owner}/${repo}/releases/latest/download/${APK}`;
+  const $ = s => document.querySelector(s);
+  // Tlačidlo ožije samo, keď je na GitHube vydaná appka. Pri výpadku kontroly radšej ponúkne odkaz.
+  if (owner) fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`).then(r => r.status !== 404, () => true).then(ok => { if (!ok) return; const a = $('#get'); a.href = apk; a.textContent = 'Stiahnuť hru (APK)'; a.removeAttribute('aria-disabled'); });
+  if (window.clayFood) $('#cast').innerHTML = FOOD_IDS.map((f, i) => `<div>${clayFood(f, i % 3 ? 'idle' : 'ok')}</div>`).join('');
+
+  const tv = (title, rows, on) => `<div class="tv" role="img" aria-label="Obrazovka TV: ${title}, vybrané ${[].concat(rows[on])[0]}"><strong>${title}</strong>${rows.map((r, i) => { const [a, b = ''] = [].concat(r); return `<span class="${i === on ? 'on' : ''}">${a}<i>${b}</i></span>`; }).join('')}</div>`;
+  const pick = { tv: 'google', how: 'down' };
+  const CHOICES = { tv: ['Televízor', { google: 'Google TV', old: 'Staršia Android TV' }], how: ['Cez', { down: 'Downloader (odporúčam)', web: 'Prehliadač v TV' }] };
+
+  function draw() {
+    const g = pick.tv === 'google', d = pick.how === 'down', app = d ? 'Downloader' : 'Prehliadač';
+    const steps = [
+      d ? ['Nainštaluj Downloader', 'Na TV otvor <b>Obchod Play</b> alebo hľadanie, napíš <b>Downloader</b> a daj Inštalovať. Je to bezplatná aplikácia od AFTVnews.', tv('Hľadať', ['Downloader', 'Inštalovať'], 1)]
+        : ['Otvor prehliadač v TV', 'Ak ho televízor nemá, nainštaluj si nejaký z <b>Obchodu Play</b>. V takom prípade je však jednoduchší Downloader.', tv('Aplikácie', ['Prehliadač', 'Obchod Play', 'YouTube'], 0)],
+      ...(g ? [['Zapni režim pre vývojárov', 'Choď do <b>Nastavenia → Systém → Informácie</b>. Zíď na riadok so zostavou (Build) a stlač na ňom OK sedemkrát. Bez toho Google TV ďalší krok neukáže.', tv('Informácie', ['Názov zariadenia', 'Verzia systému', ['Zostava Android TV OS', '7× OK']], 2)]] : []),
+      [`Povoľ inštaláciu pre ${d ? 'Downloader' : 'prehliadač'}`, `Choď do <b>Nastavenia → ${g ? 'Aplikácie' : 'Predvoľby zariadenia'} → Zabezpečenie a obmedzenia → Neznáme zdroje</b>. Zapni iba položku ${app}.`, tv('Neznáme zdroje', [[app, 'povolené'], ['Iná aplikácia', 'nepovolené']], 0)],
+      ['Stiahni hru', `V aplikácii ${app} zadaj adresu:<br><code><b>${page}</b></code><br>Na stránke vyber červené tlačidlo na stiahnutie.${d ? ' Ak Downloader požiada o prístup k súborom, povoľ ho.' : ''}`, tv(app, [page, 'Stiahnuť hru (APK)'], 1)],
+      ['Potvrď inštaláciu', 'Po stiahnutí sa televízor spýta, či chceš aplikáciu nainštalovať. Daj <b>Inštalovať</b> a potom <b>Otvoriť</b>. Povolenie z predošlého nastavenia potom pokojne znova vypni.', tv('Nainštalovať túto aplikáciu?', ['Zrušiť', 'Inštalovať'], 1)],
+      ['Pripojte mobily a hrajte', 'Pripojte mobily na <b>rovnakú Wi‑Fi</b> ako televízor a naskenujte QR kód z obrazovky. Každý si zadá meno a vyberie potravinu.', tv('Spotrebujte do rána', ['Naskenuj a vlez dnu', 'Začať noc'], 1)],
+    ];
+    $('#steps').innerHTML = steps.map(([h, t, pic], i) => `<section class="step clay"><div><h3>${i + 1}. ${h}</h3><p>${t}</p></div>${pic}</section>`).join('');
+    $('#pick').innerHTML = Object.entries(CHOICES).map(([k, [name, o]]) => `<div role="group" aria-label="${name}">${name}: ${Object.entries(o).map(([v, text]) => `<button id="${k}-${v}" aria-pressed="${pick[k] === v}">${text}</button>`).join('')}</div>`).join('');
+    for (const b of document.querySelectorAll('#pick button')) b.onclick = () => { const [k, v] = b.id.split('-'); pick[k] = v; draw(); document.getElementById(b.id).focus(); };
+  }
+  draw();
+}
+</script>
+</body>
+</html>

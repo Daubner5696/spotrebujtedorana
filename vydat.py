@@ -1,0 +1,152 @@
+"""Pripraví novú verziu na nahratie na GitHub.
+
+Použitie:  py vydat.py "Čo je nové"
+Skontroluje obsah, zvýši číslo verzie a zapíše web/version.json.
+"""
+import hashlib
+import json
+import os
+import re
+import sys
+
+from updater import REQUIRED, SAFE_PATH, SHELL
+
+WEB = os.environ.get("KVIZ_WEB", os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
+POWERS = {"ice", "ketchup", "mould", "slam", "dark", "flip", "foil", "double"}
+COLORS = {"wall", "wall2", "shelf", "text", "ink", "paper", "tag", "pop"}
+
+
+def load(name):
+    with open(os.path.join(WEB, "content", name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def problems():
+    lang = load("lang.json")
+    langs = set(lang)
+    if "en" not in langs:
+        yield "Angličtina (en) musí ostať, používa sa ako náhrada."
+    keys = set().union(*lang.values())
+    for code, texts in lang.items():
+        if keys - texts.keys():
+            yield f"Jazyku {code} chýbajú texty: {', '.join(sorted(keys - texts.keys()))}"
+
+    def names(where, obj):
+        if not isinstance(obj, dict) or langs - obj.keys():
+            yield f"{where}: chýba preklad do niektorého jazyka"
+
+    packs = load("packs.json")
+    ids = [p["id"] for p in packs["packs"]]
+    if len(ids) != len(set(ids)):
+        yield "Dve témy majú rovnaké id."
+    seasons = load("seasons.json")
+    for s in seasons:
+        if s["id"] in ids or not all(re.fullmatch(r"(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", s[k]) for k in ("from", "to")):
+            yield f"Sezóna {s['id']}: id už má iná téma alebo je zlý dátum (má byť MM-DD)."
+        if s.get("on", "auto") not in (True, False, "auto"):
+            yield f"Sezóna {s['id']}: on môže byť true, false alebo \"auto\"."
+    for p in packs["packs"] + seasons:
+        yield from names(f"Téma {p['id']}", p["name"])
+        if p["id"] == "matika":  # príklady si hra vymýšľa sama
+            continue
+        path = os.path.join(WEB, "content", "q", p["id"] + ".json")
+        if not os.path.exists(path):
+            yield f"Téme {p['id']} chýba súbor s otázkami"
+            continue
+        questions = load(f"q/{p['id']}.json")
+        yield from names(f"Otázky {p['id']}", questions)
+        levels = questions.pop("levels", [])
+        if any(x not in (1, 2, 3) for x in levels) or any(len(rows) != len(levels) for rows in questions.values()):
+            yield f"Otázky {p['id']}: levels musí mať pre každú otázku číslo 1, 2 alebo 3"
+        if len({len(rows) for rows in questions.values()}) != 1 or not all(questions.values()):
+            yield f"Otázky {p['id']}: každý jazyk musí mať rovnaký počet otázok v rovnakom poradí"
+        for code, rows in questions.items():
+            seen = set()
+            for q in rows:
+                if len(q) not in (5, 6) or not all(isinstance(x, str) and x.strip() for x in q):
+                    yield f"{p['id']}/{code}: otázka musí mať text, 4 odpovede a prípadne zaujímavosť: {q}"
+                elif len(set(q[1:5])) != 4:
+                    yield f"{p['id']}/{code}: odpovede sa opakujú: {q[0]}"
+                elif q[0] in seen:
+                    yield f"{p['id']}/{code}: otázka je tam dvakrát: {q[0]}"
+                else:
+                    seen.add(q[0])
+    for p in packs["presets"]:
+        yield from names(f"Výber {p['id']}", p["name"])
+        if not p["packs"] or set(p["packs"]) - set(ids):
+            yield f"Výber {p['id']} odkazuje na neznámu tému."
+
+    quips, art = load("quips.json"), open(os.path.join(WEB, "art.js"), encoding="utf-8").read()
+    foods = set(re.findall(r"^  (\w+): \{ color:", art, re.M))
+    yield from names("Hlášky", quips)
+    for code, rows in quips.items():
+        for food in foods:
+            q = rows.get(food, {})
+            if not q.get("name") or not all(q.get(k) and all(isinstance(x, str) and x.strip() for x in q[k]) for k in ("in", "ok", "bad", "win", "last")):
+                yield f"Hlášky {code}/{food}: chýba názov alebo niektorá hláška."
+
+    modes, themes = load("modes.json"), load("themes.json")
+    if not modes or not themes:
+        yield "Treba aspoň jeden režim a jednu schému."
+    for m in modes:
+        yield from names(f"Režim {m['id']}", m["name"])
+        yield from names(f"Popis režimu {m['id']}", m["desc"])
+        if set(m["powers"]) - POWERS or not 5 <= m["answerSeconds"] <= 120:
+            yield f"Režim {m['id']}: neznámy trik alebo zlý čas."
+    for t in themes:
+        yield from names(f"Schéma {t['id']}", t["name"])
+        if not COLORS <= t["colors"].keys() or not all(
+                re.fullmatch(r"#[0-9a-f]{6}", x) for x in t["colors"].values()):
+            yield f"Schéma {t['id']} má chýbajúcu alebo zlú farbu."
+    for e in load("estimates.json"):
+        yield from names("Odhad", e["text"])
+        if not e["min"] <= e["answer"] <= e["max"] or e["step"] <= 0:
+            yield f"Odhad má zlý rozsah: {e['text']}"
+    for s in load("sorts.json"):
+        for obj in (s["left"], s["right"], *(x["text"] for x in s["items"])):
+            yield from names("Triedenie", obj)
+        if {x["side"] for x in s["items"]} != {0, 1}:
+            yield "Triedenie musí mať položky na oboch stranách."
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    errors = list(problems())
+    files = {}
+    for folder, _, names in os.walk(WEB):
+        for name in names:
+            full = os.path.join(folder, name)
+            path = os.path.relpath(full, WEB).replace(os.sep, "/")
+            if path == "version.json":
+                continue
+            if not SAFE_PATH.fullmatch(path):
+                errors.append(f"Nepovolený názov súboru: {path}")
+                continue
+            with open(full, "rb") as f:
+                body = f.read()
+            # GitHub a Git môžu meniť konce riadkov, preto ich zjednotíme.
+            if path.endswith((".html", ".js", ".css", ".json", ".svg")) and b"\r\n" in body:
+                body = body.replace(b"\r\n", b"\n")
+                with open(full, "wb") as f:
+                    f.write(body)
+            files[path] = hashlib.sha256(body).hexdigest()
+    errors += [f"Chýba súbor {p}" for p in sorted(REQUIRED - files.keys())]
+    if errors:
+        print("Verziu nejde vydať:\n- " + "\n- ".join(errors))
+        return 1
+    target = os.path.join(WEB, "version.json")
+    old = 0
+    if os.path.exists(target):
+        with open(target, encoding="utf-8") as f:
+            old = json.load(f)["version"]
+    manifest = {"version": old + 1, "shell": SHELL, "notes": " ".join(sys.argv[1:]),
+                "files": dict(sorted(files.items()))}
+    with open(target, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(f"Verzia {old + 1} je pripravená. Nahraj na GitHub celý priečinok web.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
