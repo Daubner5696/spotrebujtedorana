@@ -1,0 +1,764 @@
+{
+ "sk": [
+  [
+   "Čo vyrábala firma Nintendo po svojom vzniku v roku 1889?",
+   "Hracie karty",
+   "Bábiky",
+   "Hodinky",
+   "Prvé videohry prišli až o desiatky rokov neskôr."
+  ],
+  [
+   "Ktoré zviera je národným zvieraťom Škótska?",
+   "Jednorožec",
+   "Ovca",
+   "Jeleň",
+   "Nájdeš ho aj v kráľovskom erbe."
+  ],
+  [
+   "Aký tvar má trus vombata?",
+   "Kocka",
+   "Hviezda",
+   "Špirála",
+   "Kocky sa neodkotúľajú, a tak si nimi vombat značí územie."
+  ],
+  [
+   "S ktorým zvieraťom neúspešne bojovala austrálska armáda v roku 1932?",
+   "Emu",
+   "Kengura",
+   "Králik",
+   "Vojaci mali guľomety, no vtáky im stále unikali."
+  ],
+  [
+   "Na čo sa pôvodne predávala modelína Play-Doh?",
+   "Čistenie tapiet",
+   "Lepenie okien",
+   "Pečenie",
+   "Odstraňovala z tapiet sadze z uhoľných pecí."
+  ],
+  [
+   "Čím mala byť bublinková fólia, keď ju v roku 1957 vymysleli?",
+   "Tapeta",
+   "Matrac",
+   "Pršiplášť",
+   "Obaly z nej začali robiť až o pár rokov neskôr."
+  ],
+  [
+   "Akú farbu má krv chobotnice?",
+   "Modrá",
+   "Zelená",
+   "Fialová",
+   "Môže za to meď, ktorá v nej prenáša kyslík."
+  ],
+  [
+   "Akú farbu má koža ľadového medveďa pod srsťou?",
+   "Čierna",
+   "Ružová",
+   "Sivá",
+   "Chlpy sú priehľadné, biele sa len zdajú."
+  ],
+  [
+   "Čo vyrábal Ferruccio Lamborghini pred športovými autami?",
+   "Traktory",
+   "Bicykle",
+   "Kosačky",
+   "Traktory s jeho menom jazdia dodnes."
+  ],
+  [
+   "S čím obchodovala firma Samsung po vzniku v roku 1938?",
+   "Sušené ryby",
+   "Hodvábne šaty",
+   "Dáždniky",
+   "Predávala aj rezance, elektronika prišla až neskôr."
+  ],
+  [
+   "V ktorej krajine leží mesto Batman?",
+   "Turecko",
+   "Mexiko",
+   "India",
+   "Tečie pri ňom rieka s rovnakým menom."
+  ],
+  [
+   "Čím je banán podľa botaniky?",
+   "Bobuľa",
+   "Orech",
+   "Struk",
+   "Jahoda medzi bobule prekvapivo nepatrí."
+  ],
+  [
+   "Ktoré zvieratá v roku 1968 ako prvé obleteli Mesiac a vrátili sa?",
+   "Korytnačky",
+   "Myši",
+   "Psy",
+   "Letela s nimi sovietska sonda Zond 5."
+  ],
+  [
+   "Kto bol roky čestným starostom mestečka Talkeetna na Aljaške?",
+   "Kocúr",
+   "Los",
+   "Miestny kuchár",
+   "Volal sa Stubbs a úradoval v obchode."
+  ],
+  [
+   "Ktoré zviera má vysokú hodnosť v nórskej kráľovskej garde?",
+   "Tučniak",
+   "Sob",
+   "Tuleň",
+   "Volá sa Nils Olav a býva v zoo v Edinburghu."
+  ],
+  [
+   "Za čo sa na olympiáde do roku 1948 dávali medaily okrem športu?",
+   "Umenie",
+   "Varenie",
+   "Kúzelníctvo",
+   "Súťažilo sa napríklad v maľbe, hudbe aj literatúre."
+  ],
+  [
+   "Ktorá hra z táborov bola do roku 1920 olympijským športom?",
+   "Preťahovanie lanom",
+   "Skákanie vo vreci",
+   "Vybíjaná",
+   "Na olympiádach sa objavila päťkrát."
+  ],
+  [
+   "Ktoré zvieratko sa vo Švajčiarsku nesmie chovať samotné?",
+   "Morča",
+   "Korytnačka",
+   "Mačka",
+   "Morčatá sú veľmi spoločenské, preto musia byť aspoň dve."
+  ],
+  [
+   "Čo mala na streche továreň Fiat v Turíne?",
+   "Testovaciu dráhu",
+   "Vinicu",
+   "Bazén",
+   "Hotové autá po nej jazdili hneď po výrobe."
+  ],
+  [
+   "V čom je pochovaná časť popola tvorcu obalu na čipsy Pringles?",
+   "V tube od Pringles",
+   "V sude od vína",
+   "Vo fľaši od koly",
+   "Priala si to rodina podľa jeho vlastného želania."
+  ],
+  [
+   "Čím cítia motýle chuť, keď si sadnú na rastlinu?",
+   "Nohami",
+   "Krídlami",
+   "Bruchom",
+   "Samička tak zistí, či je list vhodný pre húsenice."
+  ],
+  [
+   "Ktorý predmet z armády je na vlajke Mozambiku?",
+   "Samopal",
+   "Tank",
+   "Prilba",
+   "Je na nej aj motyka a otvorená kniha."
+  ],
+  [
+   "Po kom je pomenovaná technológia Bluetooth?",
+   "Po dánskom kráľovi",
+   "Po modrej veľrybe",
+   "Po zubárovi",
+   "Harald Modrozub spájal kmene, Bluetooth spája zariadenia."
+  ],
+  [
+   "Ktorý tovar v roku 1974 ako prvý predali v obchode cez čiarový kód?",
+   "Žuvačky",
+   "Mydlo",
+   "Banány",
+   "Bol to balíček Wrigley's v štáte Ohio."
+  ],
+  [
+   "Čo pokazené sa ako jedno z prvých predalo na eBay?",
+   "Laserové ukazovátko",
+   "Hriankovač",
+   "Gitara",
+   "Kupujúci zbieral práve pokazené ukazovátka."
+  ],
+  [
+   "Čo sledovala prvá webkamera na univerzite v Cambridgei?",
+   "Kanvicu s kávou",
+   "Parkovisko",
+   "Akvárium",
+   "Vedci chceli vidieť, či je ešte káva, a nechodiť zbytočne."
+  ],
+  [
+   "Ako čo sa v USA v 30. rokoch 19. storočia predával kečup?",
+   "Liek",
+   "Farba na vlasy",
+   "Leštidlo",
+   "Lekár Bennett ho odporúčal na trávenie."
+  ],
+  [
+   "Čím platili Aztékovia na trhu?",
+   "Kakaovými bôbmi",
+   "Ulitami",
+   "Kukuricou",
+   "Niektorí ich dokonca falšovali."
+  ],
+  [
+   "Čím sa v starovekom Ríme pralo oblečenie?",
+   "Močom",
+   "Vínom",
+   "Mliekom",
+   "Obsahuje čpavok, ktorý rozpúšťa mastnotu."
+  ],
+  [
+   "Čím sa gumovala ceruzka, kým neboli gumy?",
+   "Chlebom",
+   "Syrom",
+   "Kožou",
+   "Striedka z chleba sa pri kreslení používa dodnes."
+  ],
+  [
+   "Čo nosí tučniak okatý partnerke do hniezda?",
+   "Kamienky",
+   "Ryby",
+   "Kvety",
+   "Kamienky si tučniaky z hniezd navzájom aj kradnú."
+  ],
+  [
+   "Čo vraj jedli britskí piloti, aby lepšie videli v noci?",
+   "Mrkvu",
+   "Čučoriedky",
+   "Pečeň",
+   "Bola to výhovorka, ktorá mala zakryť nový radar."
+  ],
+  [
+   "Ktorú plodinu pestovali v roku 1995 v raketopláne Columbia?",
+   "Zemiaky",
+   "Tekvice",
+   "Cibuľu",
+   "Hľuzy narástli takmer rovnaké ako na Zemi."
+  ],
+  [
+   "Ktoré ovocie sa nesmie nosiť do metra v Singapure?",
+   "Durian",
+   "Mango",
+   "Ananás",
+   "Mnohým páchne tak, že ho zakazujú aj hotely."
+  ],
+  [
+   "Z čoho boli sošky Oscara počas druhej svetovej vojny?",
+   "Zo sadry",
+   "Z dreva",
+   "Zo skla",
+   "Kovu bolo málo. Po vojne ich vymenili za pravé."
+  ],
+  [
+   "Čo sa v skutočnosti volá Big Ben?",
+   "Zvon",
+   "Hodiny",
+   "Most",
+   "Veža sa volá Alžbetina, Big Ben je veľký zvon v nej."
+  ]
+ ],
+ "en": [
+  [
+   "What did Nintendo make when it was founded in 1889?",
+   "Playing cards",
+   "Dolls",
+   "Watches",
+   "Its first video games came decades later."
+  ],
+  [
+   "What is the national animal of Scotland?",
+   "Unicorn",
+   "Sheep",
+   "Stag",
+   "You can find it on the royal coat of arms too."
+  ],
+  [
+   "What shape is wombat poo?",
+   "Cube",
+   "Star",
+   "Spiral",
+   "Cubes do not roll away, so wombats use them to mark territory."
+  ],
+  [
+   "Which animal did the Australian army fail to beat in 1932?",
+   "Emu",
+   "Kangaroo",
+   "Rabbit",
+   "The soldiers had machine guns, but the birds kept getting away."
+  ],
+  [
+   "What was Play-Doh originally sold for?",
+   "Cleaning wallpaper",
+   "Sealing windows",
+   "Baking",
+   "It removed coal soot from wallpaper."
+  ],
+  [
+   "What was bubble wrap meant to be when it was invented in 1957?",
+   "Wallpaper",
+   "Mattress",
+   "Raincoat",
+   "It became packaging only a few years later."
+  ],
+  [
+   "What colour is octopus blood?",
+   "Blue",
+   "Green",
+   "Purple",
+   "It is because of copper, which carries the oxygen."
+  ],
+  [
+   "What colour is a polar bear's skin under the fur?",
+   "Black",
+   "Pink",
+   "Grey",
+   "The hairs are see-through and only look white."
+  ],
+  [
+   "What did Ferruccio Lamborghini make before sports cars?",
+   "Tractors",
+   "Bicycles",
+   "Lawnmowers",
+   "Tractors with his name are still made today."
+  ],
+  [
+   "What did Samsung trade in when it started in 1938?",
+   "Dried fish",
+   "Silk dresses",
+   "Umbrellas",
+   "It sold noodles too. Electronics came much later."
+  ],
+  [
+   "In which country is the city of Batman?",
+   "Turkey",
+   "Mexico",
+   "India",
+   "A river of the same name flows nearby."
+  ],
+  [
+   "What is a banana, botanically speaking?",
+   "Berry",
+   "Nut",
+   "Pod",
+   "Surprisingly, a strawberry is not a berry."
+  ],
+  [
+   "Which animals were first to fly around the Moon and return, in 1968?",
+   "Tortoises",
+   "Mice",
+   "Dogs",
+   "They flew aboard the Soviet probe Zond 5."
+  ],
+  [
+   "Who was the honorary mayor of Talkeetna, Alaska, for years?",
+   "A cat",
+   "A moose",
+   "The local cook",
+   "His name was Stubbs and his office was a shop."
+  ],
+  [
+   "Which animal holds a high rank in the Norwegian King's Guard?",
+   "Penguin",
+   "Reindeer",
+   "Seal",
+   "His name is Nils Olav and he lives at Edinburgh Zoo."
+  ],
+  [
+   "Besides sport, what earned Olympic medals until 1948?",
+   "Art",
+   "Cooking",
+   "Magic tricks",
+   "There were contests in painting, music and literature."
+  ],
+  [
+   "Which summer camp game was an Olympic sport until 1920?",
+   "Tug of war",
+   "Sack race",
+   "Dodgeball",
+   "It appeared at five Olympic Games."
+  ],
+  [
+   "Which pet may not be kept alone in Switzerland?",
+   "Guinea pig",
+   "Tortoise",
+   "Cat",
+   "Guinea pigs are very social, so you need at least two."
+  ],
+  [
+   "What did the Fiat factory in Turin have on its roof?",
+   "A test track",
+   "A vineyard",
+   "A swimming pool",
+   "Finished cars were driven there straight away."
+  ],
+  [
+   "What holds some of the ashes of the man who designed the Pringles can?",
+   "A Pringles can",
+   "A wine barrel",
+   "A cola bottle",
+   "His family carried out his own wish."
+  ],
+  [
+   "What do butterflies taste with when they land on a plant?",
+   "Their feet",
+   "Their wings",
+   "Their belly",
+   "That is how a female checks if a leaf suits caterpillars."
+  ],
+  [
+   "Which military item is on the flag of Mozambique?",
+   "Assault rifle",
+   "Tank",
+   "Helmet",
+   "The flag also shows a hoe and an open book."
+  ],
+  [
+   "Who is Bluetooth named after?",
+   "A Danish king",
+   "A blue whale",
+   "A dentist",
+   "Harald Bluetooth united tribes, Bluetooth unites devices."
+  ],
+  [
+   "What was the first shop item sold by its barcode, in 1974?",
+   "Chewing gum",
+   "Soap",
+   "Bananas",
+   "It was a pack of Wrigley's in Ohio."
+  ],
+  [
+   "Which broken thing was one of the first items sold on eBay?",
+   "Laser pointer",
+   "Toaster",
+   "Guitar",
+   "The buyer collected broken laser pointers."
+  ],
+  [
+   "What did the first webcam at Cambridge University watch?",
+   "A coffee pot",
+   "A car park",
+   "A fish tank",
+   "Scientists wanted to see if there was any coffee left."
+  ],
+  [
+   "What was ketchup sold as in the USA in the 1830s?",
+   "Medicine",
+   "Hair dye",
+   "Polish",
+   "Doctor Bennett recommended it for digestion."
+  ],
+  [
+   "What did the Aztecs pay with at the market?",
+   "Cocoa beans",
+   "Snail shells",
+   "Corn",
+   "Some people even made fake ones."
+  ],
+  [
+   "What did the ancient Romans wash clothes with?",
+   "Urine",
+   "Wine",
+   "Milk",
+   "It contains ammonia, which breaks down grease."
+  ],
+  [
+   "What did people rub out pencil with before erasers?",
+   "Bread",
+   "Cheese",
+   "Leather",
+   "Some artists still use soft bread today."
+  ],
+  [
+   "What does an Adélie penguin bring its partner for the nest?",
+   "Pebbles",
+   "Fish",
+   "Flowers",
+   "Penguins also steal pebbles from each other's nests."
+  ],
+  [
+   "What did British wartime pilots supposedly eat to see at night?",
+   "Carrots",
+   "Blueberries",
+   "Liver",
+   "The story helped to hide the new radar."
+  ],
+  [
+   "Which crop was grown aboard the shuttle Columbia in 1995?",
+   "Potatoes",
+   "Pumpkins",
+   "Onions",
+   "The tubers were almost the same as on Earth."
+  ],
+  [
+   "Which fruit is not allowed on the Singapore metro?",
+   "Durian",
+   "Mango",
+   "Pineapple",
+   "It smells so strong that hotels ban it as well."
+  ],
+  [
+   "What were Oscar statuettes made of during World War II?",
+   "Plaster",
+   "Wood",
+   "Glass",
+   "Metal was scarce. After the war they were swapped for real ones."
+  ],
+  [
+   "What is Big Ben, strictly speaking?",
+   "The bell",
+   "The clock",
+   "The bridge",
+   "The tower is Elizabeth Tower. Big Ben is the great bell inside."
+  ]
+ ],
+ "uk": [
+  [
+   "Що виробляла Nintendo після заснування 1889 року?",
+   "Гральні карти",
+   "Ляльки",
+   "Годинники",
+   "Перші відеоігри з'явилися лише через десятки років."
+  ],
+  [
+   "Яка тварина є національною твариною Шотландії?",
+   "Єдиноріг",
+   "Вівця",
+   "Олень",
+   "Його можна побачити й на королівському гербі."
+  ],
+  [
+   "Якої форми послід вомбата?",
+   "Куб",
+   "Зірка",
+   "Спіраль",
+   "Кубики не котяться, тож вомбат позначає ними територію."
+  ],
+  [
+   "З якою твариною безуспішно воювала армія Австралії 1932 року?",
+   "Ему",
+   "Кенгуру",
+   "Кролик",
+   "Солдати мали кулемети, але птахи постійно втікали."
+  ],
+  [
+   "Для чого спочатку продавали пластилін Play-Doh?",
+   "Чищення шпалер",
+   "Заклеювання вікон",
+   "Випікання",
+   "Ним прибирали зі шпалер сажу від вугільних печей."
+  ],
+  [
+   "Чим мала стати бульбашкова плівка, коли її винайшли 1957 року?",
+   "Шпалери",
+   "Матрац",
+   "Дощовик",
+   "Пакувати в неї почали лише за кілька років."
+  ],
+  [
+   "Якого кольору кров восьминога?",
+   "Синя",
+   "Зелена",
+   "Фіолетова",
+   "Це через мідь, яка переносить у ній кисень."
+  ],
+  [
+   "Якого кольору шкіра білого ведмедя під хутром?",
+   "Чорна",
+   "Рожева",
+   "Сіра",
+   "Шерстинки прозорі й лише здаються білими."
+  ],
+  [
+   "Що виробляв Ферруччо Ламборґіні до спортивних авто?",
+   "Трактори",
+   "Велосипеди",
+   "Газонокосарки",
+   "Трактори з його ім'ям випускають і досі."
+  ],
+  [
+   "Чим торгувала фірма Samsung після заснування 1938 року?",
+   "Сушена риба",
+   "Шовкові сукні",
+   "Парасольки",
+   "Продавала й локшину, а електроніка з'явилася пізніше."
+  ],
+  [
+   "У якій країні є місто Батман?",
+   "Туреччина",
+   "Мексика",
+   "Індія",
+   "Поруч тече річка з такою самою назвою."
+  ],
+  [
+   "Чим є банан з погляду ботаніки?",
+   "Ягода",
+   "Горіх",
+   "Стручок",
+   "А полуниця, як не дивно, до ягід не належить."
+  ],
+  [
+   "Які тварини 1968 року першими облетіли Місяць і повернулися?",
+   "Черепахи",
+   "Миші",
+   "Собаки",
+   "Вони летіли на радянському зонді «Зонд-5»."
+  ],
+  [
+   "Хто роками був почесним мером містечка Талкітна на Алясці?",
+   "Кіт",
+   "Лось",
+   "Місцевий кухар",
+   "Його звали Стаббс, а «працював» він у крамниці."
+  ],
+  [
+   "Яка тварина має високе звання в норвезькій королівській гвардії?",
+   "Пінгвін",
+   "Північний олень",
+   "Тюлень",
+   "Його звати Нільс Улав, і живе він у зоопарку Единбурга."
+  ],
+  [
+   "За що, крім спорту, до 1948 року давали олімпійські медалі?",
+   "Мистецтво",
+   "Кулінарія",
+   "Фокуси",
+   "Змагалися, наприклад, у живописі, музиці та літературі."
+  ],
+  [
+   "Яка таборова гра була олімпійським видом спорту до 1920 року?",
+   "Перетягування каната",
+   "Біг у мішках",
+   "Вибивний",
+   "Вона була на п'яти Олімпіадах."
+  ],
+  [
+   "Яку тваринку у Швейцарії не можна тримати саму?",
+   "Морська свинка",
+   "Черепаха",
+   "Кішка",
+   "Морські свинки дуже товариські, тож треба щонайменше дві."
+  ],
+  [
+   "Що було на даху заводу Fiat у Турині?",
+   "Випробувальний трек",
+   "Виноградник",
+   "Басейн",
+   "Готові авто виїжджали туди одразу після складання."
+  ],
+  [
+   "У чому поховано частину праху творця упаковки Pringles?",
+   "Туба від Pringles",
+   "Винна бочка",
+   "Пляшка з-під коли",
+   "Родина виконала його власне бажання."
+  ],
+  [
+   "Чим метелики відчувають смак, коли сідають на рослину?",
+   "Ногами",
+   "Крилами",
+   "Черевцем",
+   "Так самиця перевіряє, чи підходить листок гусені."
+  ],
+  [
+   "Який військовий предмет є на прапорі Мозамбіку?",
+   "Автомат",
+   "Танк",
+   "Шолом",
+   "На ньому є ще мотика й розгорнута книга."
+  ],
+  [
+   "На честь кого названо технологію Bluetooth?",
+   "Данський король",
+   "Синій кит",
+   "Стоматолог",
+   "Гаральд Синьозубий об'єднував племена, а Bluetooth — пристрої."
+  ],
+  [
+   "Який товар 1974 року першим продали за штрихкодом?",
+   "Жувальна гумка",
+   "Мило",
+   "Банани",
+   "Це була пачка Wrigley's у штаті Огайо."
+  ],
+  [
+   "Яку зламану річ однією з перших продали на eBay?",
+   "Лазерна указка",
+   "Тостер",
+   "Гітара",
+   "Покупець колекціонував саме зламані указки."
+  ],
+  [
+   "За чим стежила перша вебкамера в Кембриджському університеті?",
+   "Кавник",
+   "Парковка",
+   "Акваріум",
+   "Науковці хотіли бачити, чи ще є кава, і не ходити дарма."
+  ],
+  [
+   "Як що продавали кетчуп у США в 1830-х роках?",
+   "Ліки",
+   "Фарба для волосся",
+   "Засіб для полірування",
+   "Лікар Беннетт радив його для травлення."
+  ],
+  [
+   "Чим ацтеки платили на ринку?",
+   "Какао-боби",
+   "Равлики",
+   "Кукурудза",
+   "Дехто їх навіть підробляв."
+  ],
+  [
+   "Чим у Стародавньому Римі прали одяг?",
+   "Сеча",
+   "Вино",
+   "Молоко",
+   "У ній є аміак, який розчиняє жир."
+  ],
+  [
+   "Чим стирали олівець до появи гумок?",
+   "Хліб",
+   "Сир",
+   "Шкіра",
+   "М'якушку художники використовують і досі."
+  ],
+  [
+   "Що пінгвін Аделі приносить партнерці для гнізда?",
+   "Камінці",
+   "Риба",
+   "Квіти",
+   "Пінгвіни ще й крадуть камінці одне в одного."
+  ],
+  [
+   "Що нібито їли британські пілоти, щоб краще бачити вночі?",
+   "Морква",
+   "Чорниця",
+   "Печінка",
+   "Ця вигадка мала приховати новий радар."
+  ],
+  [
+   "Яку культуру 1995 року вирощували на шатлі «Колумбія»?",
+   "Картопля",
+   "Гарбузи",
+   "Цибуля",
+   "Бульби виросли майже такі самі, як на Землі."
+  ],
+  [
+   "Який фрукт не можна проносити в метро Сінгапуру?",
+   "Дуріан",
+   "Манго",
+   "Ананас",
+   "Він так сильно пахне, що його забороняють і готелі."
+  ],
+  [
+   "З чого робили статуетки «Оскара» під час Другої світової?",
+   "Гіпс",
+   "Дерево",
+   "Скло",
+   "Металу бракувало. Після війни їх обміняли на справжні."
+  ],
+  [
+   "Що насправді називається Біг-Бен?",
+   "Дзвін",
+   "Годинник",
+   "Міст",
+   "Вежа зветься Єлизаветинською, а Біг-Бен — це дзвін у ній."
+  ]
+ ]
+}

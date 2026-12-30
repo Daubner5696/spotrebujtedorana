@@ -64,6 +64,64 @@
   "sort_bad": [
    "Toto nebolo triedenie, to bol ohňostroj.",
    "Víťaz triedenia? Skôr ten, kto narobil najmenej škody."
+  ],
+  "last_out": [
+   "Dátum prešiel. Z koša však ešte môžeš škodiť.",
+   "Spotrebované. Kôš je dole, výťah nechodí.",
+   "Ten zápach ťa prezradil. Zbohom, polica."
+  ],
+  "last_two": [
+   "Ostali dvaja. Jeden pôjde na raňajky, druhý do koša.",
+   "Poslední dvaja. Teraz sa ukáže, kto má lepšie konzervanty."
+  ],
+  "last_tie": [
+   "Pokazili sa všetci naraz! Dávam vám poslednú šancu.",
+   "Všetci po záruke? To neuznávam. Ešte jedna otázka."
+  ],
+  "team_push": [
+   "Lano sa hýbe! Na druhej strane sa už šmýkajú.",
+   "Pekne potiahnuté. Toľko sily by som v potravinách nehľadal.",
+   "Ťahajte, ťahajte! Kôš sa sám nenaplní."
+  ],
+  "team_turn": [
+   "Obrat! Kto ťahal, toho teraz ťahajú.",
+   "Lano ide opačným smerom. Toto mám rád."
+  ],
+  "team_tight": [
+   "Lano je napnuté a ani o milimeter. Počujem, ako praská.",
+   "Sily sú vyrovnané. Prehrá ten, kto prvý zaváha."
+  ],
+  "team_edge": [
+   "Pozor na kôš! Ešte jedno potiahnutie a je plný.",
+   "Niekto tam už pozerá do koša zhora. Zachráni ho len správna odpoveď."
+  ],
+  "team_ko": [
+   "A je po nich! Celý tím letí do koša.",
+   "Stiahnutí až na dno! Takto sa u nás robí poriadok na polici."
+  ],
+  "team_win": [
+   "Spolu ste čerství ako ráno. Celá polica je vaša!",
+   "Toto bola tímová práca. Dojíma ma to, a to som len pohár uhoriek.",
+   "Víťazný tím! Roztiahnite sa, miesta máte dosť."
+  ],
+  "potato": [
+   "Bum! Z teba je teraz pečené jedlo.",
+   "Držať horúci zemiak je umenie. Pustiť ho včas ešte väčšie.",
+   "Trochu pripálené, ale podávať sa to dá.",
+   "Pach spáleniny ide až ku mne do pohára."
+  ],
+  "liar_best": [
+   "Klameš, až sa z viečka práši. Naleteli ti!",
+   "Tvojmu klamstvu by som uveril aj ja. A ja som ho videl písať.",
+   "Najlepšie klamstvo kola! Takto sa predáva starý rožok."
+  ],
+  "liar_none": [
+   "Nikto nenaletel. Klamať sa ešte musíte učiť.",
+   "Všetci našli pravdu. To je na túto chladničku podozrivé."
+  ],
+  "liar_all": [
+   "Pravda ležala na stole a nikto ju nechcel.",
+   "Ani jeden správne! Klamári tu majú raj."
   ]
  },
  "en": {
@@ -131,6 +189,64 @@
   "sort_bad": [
    "That was not sorting, that was fireworks.",
    "Sorting winner? More like the one who did the least damage."
+  ],
+  "last_out": [
+   "Past the date. You can still cause trouble from the bin.",
+   "Expired. The bin is down there, the lift is broken.",
+   "The smell gave you away. Goodbye, shelf."
+  ],
+  "last_two": [
+   "Two left. One is for breakfast, one is for the bin.",
+   "The last two. Now we see who has better preservatives."
+  ],
+  "last_tie": [
+   "Everyone went off at once! I am giving you one last chance.",
+   "All past the date? I refuse. One more question."
+  ],
+  "team_push": [
+   "The rope is moving! The other side is already slipping.",
+   "Nice pull. I did not expect such strength from groceries.",
+   "Pull, pull! The bin will not fill itself."
+  ],
+  "team_turn": [
+   "A turnaround! The pullers are being pulled.",
+   "The rope is going the other way. I like this."
+  ],
+  "team_tight": [
+   "The rope is tight and not a millimetre either way. I can hear it creak.",
+   "It is even. Whoever hesitates first loses."
+  ],
+  "team_edge": [
+   "Mind the bin! One more pull and it is full.",
+   "Someone is already looking down into the bin. Only a right answer can help."
+  ],
+  "team_ko": [
+   "And they are gone! The whole team goes in the bin.",
+   "Dragged right to the bottom! That is how we tidy a shelf here."
+  ],
+  "team_win": [
+   "Together you are fresh as the morning. The whole shelf is yours!",
+   "That was teamwork. I am moved, and I am only a jar of pickles.",
+   "The winning team! Spread out, there is plenty of room."
+  ],
+  "potato": [
+   "Boom! Now you are a baked dish.",
+   "Holding a hot potato is an art. Letting go in time is a greater one.",
+   "A little burnt, but still fit to serve.",
+   "I can smell the burning all the way in my jar."
+  ],
+  "liar_best": [
+   "You lie like a pro. They fell for it!",
+   "Even I would have believed your lie. And I watched you write it.",
+   "The best lie of the round! That is how you sell a stale roll."
+  ],
+  "liar_none": [
+   "Nobody fell for it. You still have to learn how to lie.",
+   "Everyone found the truth. Suspicious for this fridge."
+  ],
+  "liar_all": [
+   "The truth was on the table and nobody wanted it.",
+   "Not one correct! This is a paradise for liars."
   ]
  },
  "uk": {
@@ -198,6 +314,64 @@
   "sort_bad": [
    "Це було не сортування, це був феєрверк.",
    "Перемога в сортуванні? Радше найменше шкоди."
+  ],
+  "last_out": [
+   "Термін минув. Але зі смітника ще можна капостити.",
+   "Прострочено. Смітник унизу, ліфт не працює.",
+   "Тебе видав запах. Прощавай, полице."
+  ],
+  "last_two": [
+   "Лишилося двоє. Один піде на сніданок, другий у смітник.",
+   "Останні двоє. Зараз побачимо, у кого кращі консерванти."
+  ],
+  "last_tie": [
+   "Зіпсувалися всі одразу! Даю вам останній шанс.",
+   "Усі прострочені? Не визнаю. Ще одне запитання."
+  ],
+  "team_push": [
+   "Канат рухається! На тому боці вже ковзають.",
+   "Гарно потягнули. Такої сили від продуктів я не чекав.",
+   "Тягніть, тягніть! Смітник сам не наповниться."
+  ],
+  "team_turn": [
+   "Поворот! Хто тягнув, того тепер тягнуть.",
+   "Канат пішов в інший бік. Оце я люблю."
+  ],
+  "team_tight": [
+   "Канат натягнутий, і ні на міліметр. Чую, як він тріщить.",
+   "Сили рівні. Програє той, хто перший завагається."
+  ],
+  "team_edge": [
+   "Обережно, смітник! Ще один ривок, і він повний.",
+   "Хтось там уже дивиться у смітник згори. Врятує лише правильна відповідь."
+  ],
+  "team_ko": [
+   "І все! Уся команда летить у смітник.",
+   "Стягнули на саме дно! Отак у нас прибирають на полиці."
+  ],
+  "team_win": [
+   "Разом ви свіжі, як ранок. Уся полиця ваша!",
+   "Оце командна робота. Я зворушений, а я ж лише банка огірків.",
+   "Команда-переможець! Розташовуйтеся, місця вистачить."
+  ],
+  "potato": [
+   "Бум! Тепер ти печена страва.",
+   "Тримати гарячу картоплю — мистецтво. Вчасно кинути — ще більше.",
+   "Трохи пригоріло, але подавати можна.",
+   "Запах горілого чути аж у моїй банці."
+  ],
+  "liar_best": [
+   "Брешеш і не червонієш. Тобі повірили!",
+   "Твоїй брехні повірив би і я. А я все бачив.",
+   "Найкраща брехня раунду! Так продають черствий хліб."
+  ],
+  "liar_none": [
+   "Ніхто не попався. Брехати вам ще вчитися.",
+   "Усі знайшли правду. Для цього холодильника це підозріло."
+  ],
+  "liar_all": [
+   "Правда лежала на столі, і ніхто її не взяв.",
+   "Жодної правильної! Тут рай для брехунів."
   ]
  }
 }

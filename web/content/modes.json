@@ -27,6 +27,99 @@
     "finale": true
   },
   {
+    "id": "posledny",
+    "name": {
+      "sk": "Posledný v chladničke",
+      "en": "Last one fresh",
+      "uk": "Останній свіжий"
+    },
+    "desc": {
+      "sk": "Za chyby strácaš čerstvosť. Vyhráva, kto sa nepokazí.",
+      "en": "Mistakes cost freshness. The last one fresh wins.",
+      "uk": "За помилки втрачаєш свіжість. Виграє той, хто не зіпсується."
+    },
+    "powers": [
+      "ice",
+      "ketchup",
+      "mould",
+      "slam",
+      "dark",
+      "flip",
+      "foil"
+    ],
+    "answerSeconds": 15,
+    "speedBonus": false,
+    "specials": false,
+    "finale": false,
+    "last": {}
+  },
+  {
+    "id": "police",
+    "name": {
+      "sk": "Polica proti polici",
+      "en": "Shelf vs shelf",
+      "uk": "Полиця проти полиці"
+    },
+    "desc": {
+      "sk": "Dva tímy sa ťahajú lanom ponad kôš.",
+      "en": "Two teams play tug of war over the bin.",
+      "uk": "Дві команди тягнуть канат над смітником."
+    },
+    "powers": [
+      "ice",
+      "ketchup",
+      "mould",
+      "slam",
+      "dark",
+      "flip",
+      "foil",
+      "double"
+    ],
+    "answerSeconds": 18,
+    "speedBonus": true,
+    "specials": false,
+    "finale": false,
+    "teams": true
+  },
+  {
+    "id": "zemiak",
+    "name": {
+      "sk": "Horúci zemiak",
+      "en": "Hot potato",
+      "uk": "Гаряча картопля"
+    },
+    "desc": {
+      "sk": "Odpovedz a hoď ho ďalej, kým nevybuchne.",
+      "en": "Answer and throw it on before it blows up.",
+      "uk": "Відповідай і кидай далі, доки не вибухнула."
+    },
+    "powers": [],
+    "answerSeconds": 15,
+    "speedBonus": false,
+    "specials": false,
+    "finale": false,
+    "potato": true
+  },
+  {
+    "id": "klamar",
+    "name": {
+      "sk": "Klamár",
+      "en": "Liar",
+      "uk": "Брехун"
+    },
+    "desc": {
+      "sk": "Vymysli klamstvo a nájdi pravdu. Má vlastné otázky.",
+      "en": "Make up a lie and spot the truth. Uses its own questions.",
+      "uk": "Вигадай брехню і знайди правду. Має власні запитання."
+    },
+    "powers": [],
+    "answerSeconds": 28,
+    "speedBonus": false,
+    "specials": false,
+    "finale": false,
+    "liar": true
+  },
+  {
     "id": "blesk",
     "name": {
       "sk": "Rýchlovka",
