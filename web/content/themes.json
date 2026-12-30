@@ -55,5 +55,24 @@
       "tag": "#ffb547",
       "pop": "#c8324a"
     }
+  },
+  {
+    "id": "vianoce",
+    "name": {
+      "sk": "Vianočná",
+      "cs": "Vánoční",
+      "en": "Christmas",
+      "uk": "Різдвяний"
+    },
+    "colors": {
+      "wall": "#2a6b57",
+      "wall2": "#123f35",
+      "shelf": "#ffffff",
+      "text": "#fff8e8",
+      "ink": "#17332b",
+      "paper": "#fffdf6",
+      "tag": "#ffd166",
+      "pop": "#d3262b"
+    }
   }
 ]
