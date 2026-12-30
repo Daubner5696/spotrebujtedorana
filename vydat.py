@@ -31,8 +31,8 @@ def problems():
         if keys - texts.keys():
             yield f"Jazyku {code} chýbajú texty: {', '.join(sorted(keys - texts.keys()))}"
 
-    def names(where, obj):
-        if not isinstance(obj, dict) or langs - obj.keys():
+    def names(where, obj):  # čeština môže chýbať, hra vtedy ukáže slovenčinu
+        if not isinstance(obj, dict) or langs - {"cs"} - obj.keys():
             yield f"{where}: chýba preklad do niektorého jazyka"
 
     packs = load("packs.json")
@@ -55,10 +55,16 @@ def problems():
             continue
         questions = load(f"q/{p['id']}.json")
         yield from names(f"Otázky {p['id']}", questions)
-        levels = questions.pop("levels", [])
-        if any(x not in (1, 2, 3) for x in levels) or any(len(rows) != len(levels) for rows in questions.values()):
+        levels, skip = questions.pop("levels", []), questions.pop("skip", None)
+        if skip is not None and (len(skip) != len(levels) or set(skip) - {"", "sk", "ua"}):
+            yield f"Otázky {p['id']}: skip musí mať pre každú otázku \"\", \"sk\" alebo \"ua\""
+        short = questions.get("cs", [])
+        if len(short) > len(levels):
+            yield f"Otázky {p['id']}: čeština má viac otázok než ostatné jazyky"
+        full = {k: v for k, v in questions.items() if k != "cs"}
+        if any(x not in (1, 2, 3) for x in levels) or any(len(rows) != len(levels) for rows in full.values()):
             yield f"Otázky {p['id']}: levels musí mať pre každú otázku číslo 1, 2 alebo 3"
-        if len({len(rows) for rows in questions.values()}) != 1 or not all(questions.values()):
+        if len({len(rows) for rows in full.values()}) != 1 or not all(full.values()):
             yield f"Otázky {p['id']}: každý jazyk musí mať rovnaký počet otázok v rovnakom poradí"
         for code, rows in questions.items():
             seen = set()
@@ -71,10 +77,9 @@ def problems():
                     yield f"{p['id']}/{code}: otázka je tam dvakrát: {q[0]}"
                 else:
                     seen.add(q[0])
-    for p in packs["presets"]:
-        yield from names(f"Výber {p['id']}", p["name"])
-        if not p["packs"] or set(p["packs"]) - set(ids):
-            yield f"Výber {p['id']} odkazuje na neznámu tému."
+    for p in packs["packs"]:
+        if p.get("for", "sk") not in ("sk", "ua"):
+            yield f"Téma {p['id']}: for môže byť \"sk\" alebo \"ua\""
 
     quips, art = load("quips.json"), open(os.path.join(WEB, "art.js"), encoding="utf-8").read()
     foods = set(re.findall(r"^  (\w+): \{ color:", art, re.M))
