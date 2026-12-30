@@ -93,7 +93,7 @@ public final class Updater {
         JSONObject m = manifest();
         String notes = m.optString("notes");
         return new JSONObject().put("current", version).put("configured", true).put("version", m.getInt("version"))
-                .put("available", m.getInt("version") > version).put("notes", notes.substring(0, Math.min(200, notes.length())))
+                .put("available", m.getInt("version") > version).put("notes", notes.substring(0, Math.min(600, notes.length())))
                 .put("needsApp", m.optInt("shell", 1) > SHELL);
     }
 
