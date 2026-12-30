@@ -84,7 +84,7 @@ const Sfx = (() => {
     flip: () => tone(250, .4, { to: 900, vol: .2, type: 'sine' }), double: () => [659, 988, 1319, 988, 1319, 1976].forEach((f, i) => tone(f, .16, { at: i * .07, vol: .2, type: 'square' })), foil: () => hiss(5000, .35, { type: 'highpass', vol: .3 }),
     // chladnička: cmuknutie tesnenia, vrznutie pántu, cinknutie fliaš; zatvorenie = buchnutie a cinknutie
     door: () => { tone(95, .16, { to: 260, vol: .55, type: 'sine' }); hiss(900, .22, { vol: .5 }); for (let i = 0; i < 7; i++) tone(210 + i * 24 + (i % 2) * 30, .11, { at: .3 + i * .09, vol: .05, type: 'sawtooth', to: 260 + i * 26 }); [2100, 2650, 1900].forEach((f, i) => tone(f, .3, { at: .62 + i * .13, vol: .07, type: 'sine' })); hiss(420, .8, { at: .35, vol: .12 }); tone(120, .9, { at: .9, vol: .06, type: 'sine' }); },
-    shut: () => { hiss(700, .5, { vol: .12 }); tone(85, .35, { at: .62, to: 34, vol: .8, type: 'sine' }); hiss(420, .22, { at: .62, vol: .6 }); [2300, 1850].forEach((f, i) => tone(f, .25, { at: .7 + i * .08, vol: .07, type: 'sine' })); },
+    shut: () => { hiss(700, .75, { vol: .12 }); tone(85, .35, { at: .86, to: 34, vol: .8, type: 'sine' }); hiss(420, .22, { at: .86, vol: .6 }); [2300, 1850].forEach((f, i) => tone(f, .25, { at: .94 + i * .08, vol: .07, type: 'sine' })); },
     // zvončeky k vianočným otázkam (ľudová melódia Jingle Bells, 1857)
     bells: () => [[659, 0], [659, .2], [659, .4], [659, .8], [659, 1], [659, 1.2], [659, 1.6], [784, 1.8], [523, 2], [587, 2.3], [659, 2.4]].forEach(([f, at]) => { tone(f * 2, .5, { at, vol: .13, type: 'sine' }); tone(f * 5.4, .18, { at, vol: .035, type: 'sine' }); hiss(7500, .07, { at, vol: .09, type: 'highpass' }); }),
     // polnočný gong: neladné tóny s dlhým dozvukom; neónka: bzučanie a cvakanie
@@ -107,14 +107,14 @@ const Sfx = (() => {
       step++; next += beat;
     }
   }
-  // Tichý bzukot kompresora v menu: dva nízke tóny, trochu šumu a pomalé kolísanie
+  // Tichý bzukot kompresora v menu: nízke tóny, pár vyšších pre malé reproduktory TV, trochu šumu a pomalé kolísanie
   let humming = null;
   function hum(on) {
     if (on && !humming && ready()) {
       const g = ac.createGain(), lfo = ac.createOscillator(), depth = ac.createGain(), f = ac.createBiquadFilter(), s = ac.createBufferSource(), sg = ac.createGain(), nodes = [lfo, s];
-      g.gain.setValueAtTime(.0001, ac.currentTime); g.gain.linearRampToValueAtTime(.05, ac.currentTime + 2.5);
-      for (const [hz, vol] of [[100, .7], [150, .25], [200, .3]]) { const o = ac.createOscillator(), v = ac.createGain(); o.type = 'sine'; o.frequency.value = hz; v.gain.value = vol; o.connect(v).connect(g); nodes.push(o); }
-      lfo.frequency.value = .23; depth.gain.value = .012; lfo.connect(depth).connect(g.gain);
+      g.gain.setValueAtTime(.0001, ac.currentTime); g.gain.linearRampToValueAtTime(.14, ac.currentTime + 2.5);
+      for (const [hz, vol] of [[100, .7], [150, .25], [200, .4], [300, .2], [400, .12]]) { const o = ac.createOscillator(), v = ac.createGain(); o.type = 'sine'; o.frequency.value = hz; v.gain.value = vol; o.connect(v).connect(g); nodes.push(o); }
+      lfo.frequency.value = .23; depth.gain.value = .03; lfo.connect(depth).connect(g.gain);
       s.buffer = noise; s.loop = true; f.type = 'lowpass'; f.frequency.value = 260; sg.gain.value = .5; s.connect(f).connect(sg).connect(g);
       g.connect(out); nodes.forEach(n => n.start()); humming = { g, nodes };
     } else if (!on && humming) {
@@ -124,17 +124,24 @@ const Sfx = (() => {
   }
   // Hlas Náleva: krátke nahrávky z voice/, každá sa načíta raz; ak chýba, ostane ticho
   const clips = {};
-  let talking = null;
-  async function say(name) {
-    if (!ready()) return false;
-    const wanted = say.last = {}, clip = await (clips[name] ||= fetch(`voice/${name}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && ac.decodeAudioData(b)).catch(() => { delete clips[name]; return null; }));
-    if (!clip || say.last !== wanted || !ready()) return false;
-    if (talking) try { talking.stop(); } catch { /* už dohovoril */ }
-    const g = ac.createGain(); talking = ac.createBufferSource(); talking.buffer = clip; g.gain.value = 1.7;
-    talking.connect(g).connect(out); talking.start(); return true;
+  let talking = [];
+  const hush = () => { say.last = null; for (const s of talking) try { s.stop(); } catch { /* už dohovoril */ } talking = []; };
+  const clip = name => clips[name] ||= fetch(`voice/${name}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && ac.decodeAudioData(b)).catch(() => { delete clips[name]; return null; });
+  // Prehrá nahrávky za sebou (názov potraviny a potom hlášku). Vráti celkovú dĺžku v sekundách, 0 = nehrá nič
+  async function say(...names) {
+    if (!ready()) return 0;
+    const wanted = say.last = {}, list = (await Promise.all(names.map(clip))).filter(Boolean);
+    if (!list.length || say.last !== wanted || !ready()) return 0;
+    hush(); say.last = wanted;
+    let at = 0;
+    for (const c of list) {
+      const g = ac.createGain(), s = ac.createBufferSource(); s.buffer = c; g.gain.value = 1.7;
+      s.connect(g).connect(out); s.start(ac.currentTime + at); talking.push(s); at += c.duration + .1;
+    }
+    return at - .1;
   }
   return {
-    on: true, hum, say, wake: ready, get humming() { return !!humming; },
+    on: true, hum, say, hush, wake: ready, get humming() { return !!humming; },
     play(name) { if (play[name]) play[name](); },
     music(on, isTense = false) { tense = isTense; clearInterval(timer); if (on) timer = setInterval(music, 150); },
   };
