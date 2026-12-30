@@ -2,6 +2,14 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 27
+
+- Väčšie písmo: otázky aj odpovede sa ľahšie čítajú z gauča.
+- Triky sú kartičky s obrázkom. Pri útoku vidno, kto komu a čo sa stane.
+- Zaujímavosť po otázke je na žltom lístočku.
+- Nálevov komentár pri hlasovaní je väčší a nezakrýva postavičky.
+- Tlačidlo Ukončiť je preč. Hru ukončíte v menu krokom Späť na ovládači.
+
 ## Verzia 26
 
 - Obrázkové otázky: 112 nových, z toho nová téma Vlajky, logá áut, stavby, zvieratá a obrazy. Obrázok je aj v mobile.
