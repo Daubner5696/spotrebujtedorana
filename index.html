@@ -14,8 +14,9 @@
   body { margin:0; background:var(--deep); color:var(--ink); font:18px/1.5 "Roboto Condensed",Bahnschrift,"Arial Narrow",Arial,sans-serif; overflow-x:clip; }
   .band { padding:clamp(34px,6vw,76px) max(5vw,18px); } .band > * { max-width:1100px; margin-inline:auto; }
   h1, h2 { text-wrap:balance; font-weight:700; } p { margin:0 0 10px; max-width:62ch; }
-  h2 { font-size:clamp(34px,5vw,58px); line-height:1.1; margin:0 auto 14px; color:var(--tag); }
-  h3 { font-size:28px; line-height:1.15; margin:0 0 10px; }
+  h2 { font-size:clamp(30px,4.4vw,50px); line-height:1.1; margin:0 auto 14px; color:var(--tag); }
+  h3 { font-size:26px; line-height:1.2; margin:0 0 10px; }
+  h2, h3, summary { font-family:Verdana,"DejaVu Sans",Roboto,Arial,sans-serif; letter-spacing:-.01em; }
   /* Dvere chladničky */
   #hero { background:var(--teal) url(web/clay/dvere.webp) 50% 50%/cover; min-height:min(100vh,56vw); display:grid; align-items:center; padding-inline:max(11vw,26px) max(7vw,26px); }
   #hero > div { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:20px 40px; align-items:center; width:100%; }
@@ -38,7 +39,7 @@
   .step b { background:var(--tag); padding:0 6px; border-radius:5px; }
   .tv { background:var(--deep); border:11px solid #0b1318; border-radius:16px; aspect-ratio:16/9; padding:4.5% 6%; color:#e9f4f7; display:flex; flex-direction:column; justify-content:center; gap:5px; font-size:clamp(13px,1.7vw,18px); line-height:1.25; box-shadow:inset 0 0 0 2px #2c4650,0 8px 12px rgba(0,0,0,.35); }
   .tv strong { font-size:1.25em; margin-bottom:4px; } .tv span { padding:5px 12px; border-radius:8px; display:flex; justify-content:space-between; gap:10px; overflow-wrap:anywhere; } .tv .on { background:var(--tag); color:var(--ink); font-weight:700; }
-  #help { background:var(--deep); } details { background:var(--paper); border-radius:16px 19px 15px 20px; margin-bottom:14px; padding:0 24px; box-shadow:inset 0 -5px 0 rgba(110,70,20,.2),0 6px 10px rgba(0,0,0,.4); } summary { cursor:pointer; font-weight:700; font-size:21px; padding:14px 0 18px; } details p { padding-bottom:16px; }
+  #help { background:var(--deep); } details { background:var(--paper); border-radius:16px 19px 15px 20px; margin-bottom:14px; padding:0 24px; box-shadow:inset 0 -5px 0 rgba(110,70,20,.2),0 6px 10px rgba(0,0,0,.4); } summary { cursor:pointer; font-weight:700; font-size:19px; padding:14px 0 18px; } details p { padding-bottom:16px; }
   code { font-family:Consolas,monospace; overflow-wrap:anywhere; }
   @media (max-width:720px) { #hero { min-height:0; padding-block:64px 44px; background-size:auto 100%; } #hero > div { grid-template-columns:minmax(0,1fr); } .nalev { width:min(62%,230px); } .step { grid-template-columns:minmax(0,1fr); padding:32px 22px 32px; } .tv { font-size:15px; } #cast { flex-wrap:wrap; } #cast > div { width:24%; } }
   @media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
