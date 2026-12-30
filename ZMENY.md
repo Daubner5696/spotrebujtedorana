@@ -1,0 +1,111 @@
+# Zoznam zmien
+
+Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
+
+## Verzia 25
+
+- Plynulejší úvod aj pohyby postáv. Otvárajú sa len dvere a je ich dobre počuť.
+- Nové: Čítam na mobile. Otázky aj nápovedy veľkým písmom v jazyku hráča.
+- 36 nových otázok o Vianociach a Novom roku.
+- Vločky už nezamŕzajú vo vzduchu. Čeština je preč.
+
+## Verzia 24
+
+- Počas odpovedania vidíš v rohu, koľko sekúnd zostáva, a pásik ide plynulo.
+- Úvodné hodiny sa pretáčajú po čísliciach až do polnoci.
+- Nápis v úvode a prechod na chladničku sú plynulejšie.
+- Úvod aj Nálevovu reč preskočíš ľubovoľným tlačidlom.
+
+## Verzia 23
+
+- Vyše 400 otázok: pribudol Vesmír, Ľudské telo, Vynálezy, Technika, Hry, Slová, Rekordy a Európa.
+- Vyber si krajinu Svet, Slovensko alebo Ukrajina, potom témy alebo všetko.
+- Nálev hovorí po slovensky všetky svoje vety a ohlási aj víťaza.
+- Dvere chladničky sa otvárajú plynulejšie a v 3D bez steny.
+
+## Verzia 22
+
+- Postavičky stoja na polici na jednom mieste pri každej veľkosti obrazu.
+- Nový mód Nápovedy, hlas Náleva a zvuky na mobile.
+
+## Verzia 21
+
+- Nový mód Nápovedy so stávkami.
+- Nálev hovorí názvy potravín, dá sa to vypnúť.
+- Zvuky a triky počuť aj na mobile.
+- Plynulejšie prepínanie vzhľadu.
+
+## Verzia 20
+
+- Vianočný vzhľad s čiapkami pre 2D.
+- Veľkosť obrazu mení len obsah, pozadie ostáva.
+- Jemné prechody.
+- Tichý bzukot chladničky v menu.
+- Číslo verzie je v Nastaveniach.
+
+## Verzia 19
+
+- Vianočný vzhľad s čiapkami pre 2D.
+- Veľkosť obrazu mení len obsah, pozadie ostáva.
+- Jemné prechody.
+- Tichý bzukot chladničky v menu.
+- Predvolená je 2D verzia, 3D je odľahčené.
+
+## Verzia 18
+
+- Vianočný vzhľad s čiapkami pre 2D.
+- Veľkosť obrazu mení len obsah, pozadie ostáva.
+- Jemné prechody.
+- Tichý bzukot chladničky v menu.
+- Predvolená je 2D verzia, 3D je odľahčené.
+
+## Verzia 17
+
+- Jemné prechody medzi obrazovkami a plynulejší pohyb.
+- Predvolená je 2D verzia, 3D je odľahčené.
+- Postavičky nezakrývajú text.
+- Aktualizácia je v Nastaveniach.
+- Nový úvod s gongom.
+
+## Verzia 16
+
+- Predvolená je 2D verzia.
+- 3D je odľahčené.
+- Postavičky nezakrývajú text a v úvode nemiznú.
+- Aktualizácia je v Nastaveniach.
+- Úvod odpočítava sekundy a zaznie gong.
+- Lepky v menu, ľahší výber.
+
+## Verzia 15
+
+- Predvolená je 2D verzia.
+- 3D je odľahčené.
+- Postavičky nezakrývajú text a v úvode nemiznú.
+- Aktualizácia je v Nastaveniach.
+- Úvod odpočítava sekundy a zaznie gong.
+- Lepky v menu, ľahší výber.
+
+## Verzia 14
+
+- Predvolená je 2D verzia.
+- 3D je odľahčené.
+- Postavičky nezakrývajú text.
+- Aktualizácia je v Nastaveniach.
+- Úvod odpočítava sekundy a zaznie gong.
+- Lepky v menu a ľahší výber nastavení.
+
+## Verzia 13
+
+- Predvolená je 2D verzia.
+- 3D je odľahčené.
+- Postavičky nezakrývajú text.
+- Aktualizácia je v Nastaveniach.
+- Nový úvod s gongom, lepky v menu a ľahší výber nastavení.
+
+## Verzia 12
+
+- Obraz sa správne prispôsobí televízoru a jeho veľkosť sa dá nastaviť.
+
+## Verzia 11
+
+- Nálev komentuje suroviny a mená hráčov

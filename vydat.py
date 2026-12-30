@@ -31,8 +31,8 @@ def problems():
         if keys - texts.keys():
             yield f"Jazyku {code} chýbajú texty: {', '.join(sorted(keys - texts.keys()))}"
 
-    def names(where, obj):  # čeština môže chýbať, hra vtedy ukáže slovenčinu
-        if not isinstance(obj, dict) or langs - {"cs"} - obj.keys():
+    def names(where, obj):
+        if not isinstance(obj, dict) or langs - obj.keys():
             yield f"{where}: chýba preklad do niektorého jazyka"
 
     packs = load("packs.json")
@@ -58,10 +58,7 @@ def problems():
         levels, skip = questions.pop("levels", []), questions.pop("skip", None)
         if skip is not None and (len(skip) != len(levels) or set(skip) - {"", "sk", "ua"}):
             yield f"Otázky {p['id']}: skip musí mať pre každú otázku \"\", \"sk\" alebo \"ua\""
-        short = questions.get("cs", [])
-        if len(short) > len(levels):
-            yield f"Otázky {p['id']}: čeština má viac otázok než ostatné jazyky"
-        full = {k: v for k, v in questions.items() if k != "cs"}
+        full = questions
         if any(x not in (1, 2, 3) for x in levels) or any(len(rows) != len(levels) for rows in full.values()):
             yield f"Otázky {p['id']}: levels musí mať pre každú otázku číslo 1, 2 alebo 3"
         if len({len(rows) for rows in full.values()}) != 1 or not all(full.values()):
