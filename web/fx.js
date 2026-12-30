@@ -1,0 +1,109 @@
+'use strict';
+/* ---------- Častice: jedno plátno v polovičnom rozlíšení, kreslí len keď treba ---------- */
+const FX = (() => {
+  let ctx, parts = [], running = false, last = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    ctx.clearRect(0, 0, 960, 540);
+    parts = parts.filter(p => (p.life -= dt) > 0 && p.y < 1150);
+    for (const p of parts) {
+      p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+      ctx.save(); ctx.globalAlpha = Math.min(1, p.life * 3); ctx.translate(p.x / 2, p.y / 2); ctx.rotate(p.r);
+      ctx.fillStyle = p.color; const s = p.size / 2;
+      if (p.shape === 'shard') { ctx.beginPath(); ctx.moveTo(-s, s * .6); ctx.lineTo(0, -s); ctx.lineTo(s * .7, s * .7); ctx.fill(); }
+      else if (p.shape === 'paper') ctx.fillRect(-s, -s * .5, s * 2, s);
+      else { ctx.beginPath(); ctx.arc(0, 0, s, 0, 7); ctx.fill(); }
+      ctx.restore();
+    }
+    if (parts.length) requestAnimationFrame(frame); else { running = false; ctx.clearRect(0, 0, 960, 540); }
+  }
+  const LOOK = {
+    ice: ['shard', ['#fff', '#aee4f7', '#6cc4e6']], ketchup: ['dot', ['#d42a1e', '#f0503f']], mould: ['dot', ['#8fb39a', '#dcebd9', '#4f7560']],
+    slam: ['shard', ['#ffd21f', '#fff']], dark: ['dot', ['#22313a', '#4a5a66']], flip: ['paper', ['#7a3fa0', '#caa3e6']], foil: ['shard', ['#fff', '#c9d3d8']],
+    good: ['dot', ['#ffd21f', '#fff']], confetti: ['paper', ['#e2382d', '#ffd21f', '#3b7fd9', '#4c9a3f', '#fff']],
+  };
+  return {
+    low: false,
+    init(canvas) { ctx = canvas.getContext('2d'); },
+    burst(kind, x, y, n = 26) {
+      if (this.low) n = Math.ceil(n / 4);
+      const [shape, colors] = LOOK[kind];
+      for (let i = 0; i < n && parts.length < 150; i++) {
+        const a = rnd(0, 6.28), v = rnd(120, 620);
+        parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 220, g: 1300, r: rnd(0, 6), vr: rnd(-9, 9), life: rnd(.6, 1.3), size: rnd(10, 30), color: colors[i % colors.length], shape });
+      }
+      this.go();
+    },
+    rain() {
+      for (let i = 0; i < (this.low ? 25 : 110); i++) parts.push({ x: rnd(0, 1920), y: rnd(-900, -20), vx: rnd(-60, 60), vy: rnd(160, 320), g: 60, r: rnd(0, 6), vr: rnd(-6, 6), life: 6, size: rnd(16, 32), color: LOOK.confetti[1][i % 5], shape: 'paper' });
+      this.go();
+    },
+    go() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } },
+  };
+})();
+
+/* ---------- Zvuky: všetko sa vytvára za behu, bez zvukových súborov ---------- */
+const Sfx = (() => {
+  let ac, out, noise, timer, step = 0, next = 0, tense = false;
+  function ready() {
+    if (!Sfx.on) return false;
+    try {
+      if (!ac) {
+        ac = new AudioContext(); out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination);
+        noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+        const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (ac.state !== 'running') { ac.resume(); return false; }
+      return true;
+    } catch { return false; }
+  }
+  function tone(f, len = .15, { at = 0, vol = .25, type = 'triangle', to } = {}) {
+    if (!ready()) return;
+    const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+    o.connect(g).connect(out); o.start(t); o.stop(t + len);
+  }
+  function hiss(freq, len, { at = 0, vol = .4, type = 'lowpass' } = {}) {
+    if (!ready()) return;
+    const t = ac.currentTime + at, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noise; f.type = type; f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+    s.connect(f).connect(g).connect(out); s.start(t); s.stop(t + len);
+  }
+  const play = {
+    pop: () => tone(420, .1, { to: 760 }), tick: () => tone(1100, .04, { vol: .12, type: 'square' }), move: () => tone(520, .05, { vol: .12 }),
+    whoosh: () => hiss(1400, .35, { vol: .2, type: 'bandpass' }), thud: () => { tone(110, .3, { to: 40, vol: .6, type: 'sine' }); hiss(500, .15); },
+    ice: () => [1800, 2300, 2900, 2100].forEach((f, i) => tone(f, .25, { at: i * .05, vol: .12, type: 'sine' })),
+    ketchup: () => { hiss(700, .4, { vol: .5 }); tone(190, .3, { to: 70, vol: .3 }); }, mould: () => [160, 150, 170, 140].forEach((f, i) => tone(f, .12, { at: i * .08, type: 'sawtooth', vol: .15 })),
+    slam: () => { tone(80, .5, { to: 30, vol: .8, type: 'sine' }); hiss(350, .4, { vol: .7 }); }, dark: () => tone(500, .6, { to: 60, vol: .25, type: 'sine' }),
+    flip: () => tone(250, .4, { to: 900, vol: .2, type: 'sine' }), foil: () => hiss(5000, .35, { type: 'highpass', vol: .3 }),
+    // chladnička: cmuknutie tesnenia, vrznutie pántu, cinknutie fliaš; zatvorenie = buchnutie a cinknutie
+    door: () => { tone(95, .16, { to: 260, vol: .55, type: 'sine' }); hiss(900, .22, { vol: .5 }); for (let i = 0; i < 7; i++) tone(210 + i * 24 + (i % 2) * 30, .11, { at: .3 + i * .09, vol: .05, type: 'sawtooth', to: 260 + i * 26 }); [2100, 2650, 1900].forEach((f, i) => tone(f, .3, { at: .62 + i * .13, vol: .07, type: 'sine' })); hiss(420, .8, { at: .35, vol: .12 }); tone(120, .9, { at: .9, vol: .06, type: 'sine' }); },
+    shut: () => { hiss(700, .5, { vol: .12 }); tone(85, .35, { at: .62, to: 34, vol: .8, type: 'sine' }); hiss(420, .22, { at: .62, vol: .6 }); [2300, 1850].forEach((f, i) => tone(f, .25, { at: .7 + i * .08, vol: .07, type: 'sine' })); },
+    // zvončeky k vianočným otázkam (ľudová melódia Jingle Bells, 1857)
+    bells: () => [[659, 0], [659, .2], [659, .4], [659, .8], [659, 1], [659, 1.2], [659, 1.6], [784, 1.8], [523, 2], [587, 2.3], [659, 2.4]].forEach(([f, at]) => { tone(f * 2, .5, { at, vol: .13, type: 'sine' }); tone(f * 5.4, .18, { at, vol: .035, type: 'sine' }); hiss(7500, .07, { at, vol: .09, type: 'highpass' }); }),
+    good: () => [523, 659, 784].forEach((f, i) => tone(f, .25, { at: i * .08 })), bad: () => [220, 185].forEach((f, i) => tone(f, .3, { at: i * .16, type: 'sawtooth', vol: .15 })),
+    drum: () => { for (let i = 0; i < 16; i++) hiss(300, .06, { at: i * .07, vol: .1 + i * .015 }); }, win: () => [523, 523, 523, 698, 880, 784, 1047].forEach((f, i) => tone(f, .35, { at: [0, .12, .24, .36, .56, .76, .96][i], vol: .3 })),
+  };
+  // Zakrádavá nočná hudba: basa po špičkách a sem-tam kvapka
+  const BASS = [110, 0, 131, 0, 147, 0, 131, 123, 110, 0, 98, 0, 82, 0, 98, 104];
+  function music() {
+    if (!ready()) return;
+    const beat = tense ? .17 : .24;
+    if (next < ac.currentTime) next = ac.currentTime + .05;
+    while (next < ac.currentTime + .4) {
+      const at = next - ac.currentTime, f = BASS[step % 16];
+      if (f) tone(f, .2, { at, vol: .2 });
+      if (step % 4 === 2) hiss(6000, .04, { at, vol: .05, type: 'highpass' });
+      if (step % 16 === 13) tone(1320, .12, { at, vol: .04, type: 'sine', to: 1760 });
+      step++; next += beat;
+    }
+  }
+  return {
+    on: true,
+    play(name) { if (play[name]) play[name](); },
+    music(on, isTense = false) { tense = isTense; clearInterval(timer); if (on) timer = setInterval(music, 150); },
+  };
+})();

@@ -1,0 +1,89 @@
+'use strict';
+// Všetky kresby hry ako SVG. Používa ich TV aj mobil, preto nič nesťahujú.
+const INK = '#22313a';
+const FOODS = {
+  avokado: { color: '#7fa83a', face: 55, body: `<path d="M60 12c17 0 24 17 27 35 3 16 17 25 17 44 0 24-19 37-44 37S16 115 16 91c0-19 14-28 17-44 3-18 10-35 27-35z" fill="#3f6b2b"/><path d="M60 21c12 0 18 14 20 30 2 17 15 24 15 41 0 18-15 28-35 28s-35-10-35-28c0-17 13-24 15-41 2-16 8-30 20-30z" fill="#d3e27c"/><circle cx="60" cy="96" r="17" fill="#8a4f28"/><circle cx="54" cy="90" r="5" fill="#b87a4a"/>` },
+  syr: { color: '#f2b21b', face: 88, body: `<path d="M10 66 88 18q22 14 22 44v60q0 6-6 6H16q-6 0-6-6z" fill="#f7c22e"/><path d="M10 66 88 18q22 14 22 44l-4 4z" fill="#ffe07a"/><circle cx="30" cy="112" r="8" fill="#d99a10"/><circle cx="96" cy="112" r="6" fill="#d99a10"/><circle cx="100" cy="80" r="4" fill="#d99a10"/><circle cx="20" cy="78" r="4" fill="#d99a10"/>` },
+  vajce: { color: '#e9d3b4', face: 76, body: `<path d="M60 14c24 0 42 38 42 68 0 28-18 46-42 46S18 110 18 82c0-30 18-68 42-68z" fill="#fbead2"/><path d="M60 128c24 0 42-18 42-46-10 26-60 34-82 14 5 20 20 32 40 32z" fill="#e6caa3"/><ellipse cx="42" cy="42" rx="7" ry="12" fill="#fff" transform="rotate(24 42 42)"/>` },
+  redkovka: { color: '#e23a72', face: 80, body: `<path d="M58 40C40 34 26 18 32 4c14 2 24 14 28 32C62 18 72 6 88 6c4 16-10 30-28 34z" fill="#4c9a3f"/><path d="M60 34c28 0 44 18 44 42 0 28-26 44-44 54-18-10-44-26-44-54 0-24 16-42 44-42z" fill="#e23a72"/><path d="M60 130c-10-5-22-12-31-22 18 8 44 8 62 0-9 10-21 17-31 22z" fill="#fff"/><ellipse cx="34" cy="60" rx="6" ry="11" fill="#ff86aa" transform="rotate(28 34 60)"/>` },
+  mlieko: { color: '#3b7fd9', face: 78, body: `<path d="M42 8h36v12H42z" fill="#dfe9ef"/><path d="M42 20h36l24 28H18z" fill="#c4d6e2"/><path d="M18 48h84v80H18z" fill="#fff"/><path d="M18 104h84v24H18z" fill="#3b7fd9"/><path d="M18 104q14-9 28 0t28 0 28 0v7H18z" fill="#3b7fd9"/><path d="M88 48h14v80H88z" fill="#17303d" opacity=".1"/>` },
+  baklazan: { color: '#7a3fa0', face: 82, body: `<path d="M60 26c16 0 22 14 28 34 5 16 14 22 14 38 0 20-18 31-42 31S18 118 18 98c0-16 9-22 14-38 6-20 12-34 28-34z" fill="#6b3391"/><path d="M34 74c-5 9-9 14-9 24" stroke="#a877cc" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M56 6h9l2 16c12 2 20 9 23 20l-14-4-8 10-8-10-8 10-8-10-14 4c3-11 11-18 24-20z" fill="#4c9a3f"/>` },
+  mrkva: { color: '#f0802a', face: 66, body: `<path d="M56 32C44 24 38 12 42 2c10 4 15 14 17 26C60 14 64 4 74 0c5 12 0 24-10 32z" fill="#4c9a3f"/><path d="M60 28c26 0 38 10 36 28-3 28-22 62-36 76-14-14-33-48-36-76-2-18 10-28 36-28z" fill="#f0802a"/><g stroke="#c95f14" stroke-width="4" stroke-linecap="round"><path d="M36 96h14M72 104h11M56 116h9M26 46h9"/></g>` },
+  klobasa: { color: '#b8432f', face: 74, body: `<path d="M60 4l9 14H51zM60 142l9-14H51z" fill="#e8c9a0"/><rect x="26" y="14" width="68" height="118" rx="34" fill="#b8432f"/><path d="M40 40v64" stroke="#de7a5f" stroke-width="8" stroke-linecap="round"/><g stroke="#8d2c1c" stroke-width="4" stroke-linecap="round"><path d="M70 32l12 6M72 108l12 6M36 116l10 5"/></g>` },
+};
+const FOOD_IDS = Object.keys(FOODS);
+
+function face(mood, y) {
+  const eye = (x, dx, dy) => `<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="${x + dx}" cy="${y + dy}" r="4.6" fill="${INK}"/>`;
+  const line = d => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const L = 46, R = 74, m = y + 20;
+  switch (mood) {
+    case 'think': return eye(L, 3, -4) + eye(R, 3, -4) + line(`M52 ${m + 2}h14`);
+    case 'ready': return eye(L, 0, 2) + eye(R, 0, 2) + `<path d="M34 ${y - 11}h24v9H34zM62 ${y - 11}h24v9H62z" fill="${INK}"/>` + line(`M50 ${m}q12 8 20-3`);
+    case 'ok': return line(`M37 ${y + 3}q9-13 18 0M65 ${y + 3}q9-13 18 0`) + `<path d="M46 ${m - 4}h28q-1 17-14 17T46 ${m - 4}z" fill="${INK}"/><path d="M53 ${m + 8}q7-5 14 0-3 5-7 5t-7-5z" fill="#ff7d7d"/>`;
+    case 'bad': return eye(L, -1, 4) + eye(R, 1, 4) + line(`M36 ${y - 12}l16-5M84 ${y - 12}l-16-5M50 ${m + 6}q10-10 20 0`);
+    case 'hit': return line(`M39 ${y - 6}l12 12M51 ${y - 6}l-12 12M69 ${y - 6}l12 12M81 ${y - 6}l-12 12M46 ${m + 3}q5-7 9 0t9 0 9 0`);
+    default: return eye(L, 1, 1) + eye(R, -1, 1) + line(`M50 ${m}q10 8 20 0`);
+  }
+}
+
+const OVERLAY = {
+  ice: `<path d="M10 10 104 4l12 20-4 120-98 4L4 40z" fill="#aee4f7" opacity=".68"/><path d="M10 10 104 4l12 20-4 120-98 4L4 40z" fill="none" stroke="#fff" stroke-width="4"/><path d="M22 26 40 24 24 70zM92 92l8-1-6 34z" fill="#fff" opacity=".85"/>`,
+  ketchup: `<path d="M14 34q-4-22 20-22 8-14 26-8 20-10 28 8 22 0 18 24 6 12-4 18-4 4-4 20 0 9-6 9t-6-9V62q-8 4-14 0v32q0 9-7 9t-7-9V60q-8 4-14 0v14q0 8-6 8t-6-8V60q-14-4-18-26z" fill="#d42a1e"/><path d="M28 24q8-7 18-4" stroke="#ff8d80" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+  mould: `<g fill="#8fb39a"><circle cx="28" cy="36" r="17"/><circle cx="46" cy="24" r="12"/><circle cx="92" cy="104" r="18"/><circle cx="76" cy="118" r="12"/><circle cx="22" cy="96" r="10"/></g><g fill="none" stroke="#e6f3e4" stroke-width="5" stroke-dasharray="2 5"><circle cx="28" cy="36" r="17"/><circle cx="46" cy="24" r="12"/><circle cx="92" cy="104" r="18"/><circle cx="76" cy="118" r="12"/><circle cx="22" cy="96" r="10"/></g><g fill="#4f7560"><circle cx="24" cy="34" r="4"/><circle cx="34" cy="40" r="3"/><circle cx="94" cy="100" r="4"/><circle cx="86" cy="110" r="3"/></g>`,
+  slam: `<g fill="#ffd21f" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"><path d="M22 0l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/><path d="M60-10l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/><path d="M98 0l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/></g>`,
+  foil: `<path d="M8 84 22 92l12-10 14 10 12-10 12 10 14-10 12 10 14-8-6 48-14 6H28l-14-6z" fill="#c9d3d8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M22 92l10 24-8 18M48 92l-4 20 10 24M72 92l8 22-8 22M98 92l-8 20 6 20" stroke="#8d9ba3" stroke-width="3" fill="none"/>`,
+  double: `<g transform="rotate(14 96 26)"><circle cx="96" cy="26" r="22" fill="#ffd21f" stroke="${INK}" stroke-width="3"/><text x="96" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="24" fill="${INK}">×2</text></g>`,
+  sale: `<g transform="rotate(-10 60 116)"><rect x="12" y="98" width="96" height="36" rx="5" fill="#ffd21f" stroke="#e2382d" stroke-width="4"/><text x="60" y="126" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="27" fill="#e2382d">−50 %</text></g>`,
+  crown: `<path d="M36 10 30-14l16 10L60-20 74-4l16-10-6 24z" fill="#ffd21f" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`,
+};
+
+function food(id, mood = 'idle', effects = []) {
+  const f = FOODS[id] || FOODS.vajce, dark = effects.includes('dark');
+  const arms = mood === 'ok' ? 'M20 84Q2 70 4 48M100 84q18-14 16-36' : mood === 'think' ? 'M20 86Q4 96 10 108M100 90q14 2 4-14' : 'M20 86Q6 96 8 112M100 86q14 10 12 26';
+  let inner = `<path d="M46 122v22h-9M74 122v22h9${arms}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${f.body}${face(mood, f.face)}`;
+  if (dark) inner = `<g opacity=".16">${inner}</g><path d="M34 ${f.face}a11 11 0 0 1 22 0zM64 ${f.face}a11 11 0 0 1 22 0z" fill="#ffe98a"/>`;
+  if (effects.includes('flip')) inner = `<g transform="rotate(180 60 74)">${inner}</g>`;
+  return `<svg viewBox="0 0 120 150" overflow="visible" aria-hidden="true">${inner}${effects.map(e => OVERLAY[e] || '').join('')}</svg>`;
+}
+
+function hostArt() {
+  const pickle = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-13" y="-40" width="26" height="80" rx="13" fill="#6f9a35"/><g fill="#a9c962"><circle cx="-4" cy="-22" r="3"/><circle cx="5" cy="-4" r="3"/><circle cx="-5" cy="14" r="3"/></g></g>`;
+  return `<svg viewBox="0 0 220 270" overflow="visible" aria-hidden="true"><path d="M76 238v26H58M144 238v26h18" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 62q0-16 16-16h132q16 0 16 16v164q0 18-18 18H46q-18 0-18-18z" fill="#dbe99a"/>${pickle(58, 100, 8)}${pickle(96, 94, -6)}${pickle(134, 98, 10)}${pickle(166, 104, -9)}
+  <path d="M28 62q0-16 16-16h132q16 0 16 16v164q0 18-18 18H46q-18 0-18-18z" fill="#e9f7ef" opacity=".32" stroke="#fff" stroke-width="5"/>
+  <rect x="24" y="14" width="172" height="34" rx="8" fill="#d5452b"/><path d="M40 16v30M62 16v30M84 16v30M106 16v30M128 16v30M150 16v30M172 16v30" stroke="#a83220" stroke-width="5"/>
+  <circle cx="82" cy="104" r="23" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="138" cy="104" r="23" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M105 102h10" stroke="${INK}" stroke-width="5"/><g class="pupils"><circle cx="85" cy="106" r="8" fill="${INK}"/><circle cx="135" cy="106" r="8" fill="${INK}"/></g>
+  <path d="M110 134c-8-8-22-6-30 4-6 8-16 8-22 2 4 16 26 20 38 12 6-4 10-8 14-8s8 4 14 8c12 8 34 4 38-12-6 6-16 6-22-2-8-10-22-12-30-4z" fill="#f3efe4" stroke="${INK}" stroke-width="4"/>
+  <rect x="44" y="172" width="132" height="50" rx="4" fill="#fffdf6"/><text x="110" y="210" text-anchor="middle" font-family="monospace" font-weight="700" font-size="38" fill="#d5452b">1987</text><path d="M44 62v80" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/></svg>`;
+}
+
+// Zabudnuté veci v pozadí police
+const PROPS = `<g fill="currentColor"><path d="M64 322V150q0-28 22-46V30h40v74q22 18 22 46v172zM92 8h28v16H92z"/><path d="M176 322V196h130v126zM168 170h146v20H168z"/><path d="M334 322v-60q0-10 10-10h96q10 0 10 10v60zM350 246q42-34 84 0z"/>
+<path d="M1470 322v-70h150v70zM1478 246q8-30 34-30 26 0 34 28 8-28 34-28t34 30z"/><path d="M1650 322V120q0-20 20-20h62q20 0 20 20v202zM1662 92V74h78v18z"/><path d="M1780 322V206q0-44 30-64V84h28v58q30 20 30 64v116zM1806 58h36v20h-36z"/></g>`;
+
+const icon = body => `<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`;
+const POWER_ICON = {
+  ice: icon(`<path d="M32 5 56 18v28L32 59 8 46V18z" fill="#aee4f7"/><path d="M8 18l24 13 24-13M32 31v28" fill="none"/>`),
+  ketchup: icon(`<path d="M27 4h10l2 14H25z" fill="#fff"/><path d="M20 26q0-8 8-8h8q8 0 8 8v28q0 6-6 6H26q-6 0-6-6z" fill="#d42a1e"/><path d="M20 34h24v14H20z" fill="#fffdf6"/>`),
+  mould: icon(`<circle cx="26" cy="28" r="17" fill="#8fb39a"/><circle cx="43" cy="42" r="14" fill="#a9c8ae"/><circle cx="22" cy="24" r="3" fill="#4f7560"/><circle cx="32" cy="34" r="3" fill="#4f7560"/><circle cx="46" cy="43" r="3" fill="#4f7560"/>`),
+  slam: icon(`<path d="M14 6h26v52H14z" fill="#e9f3f6"/><path d="M14 24h26M34 13v6M34 30v10" fill="none"/><path d="M48 18l9-5M49 32h11M48 46l9 5" fill="none" stroke="#e2382d" stroke-width="4"/>`),
+  dark: icon(`<path d="M32 6a18 18 0 0 1 11 32v8H21v-8A18 18 0 0 1 32 6z" fill="#4a5a66"/><path d="M23 52h18M27 58h10M10 10l44 44" fill="none"/>`),
+  flip: icon(`<path d="M8 32h48" fill="none"/><path d="M20 26V10m0 0-7 8m7-8 7 8M44 38v16m0 0-7-8m7 8 7-8" fill="none" stroke="#7a3fa0" stroke-width="5"/>`),
+  foil: icon(`<path d="M32 5l22 8v18c0 14-10 23-22 28C20 54 10 45 10 31V13z" fill="#c9d3d8"/><path d="M32 5v54M10 28l44 8M14 44l36-26" fill="none" stroke="#fff"/>`),
+  double: icon(`<circle cx="32" cy="32" r="26" fill="#ffd21f"/><text x="32" y="42" text-anchor="middle" stroke="none" font-family="Arial,sans-serif" font-weight="900" font-size="27" fill="${INK}">×2</text>`),
+};
+
+/* ---------- 3D verzia: obrázky z web/clay/, používa ich TV aj mobil ---------- */
+// potraviny.webp má 8 stĺpcov (potraviny) a 4 riadky (nálady), veci.webp 8 × 4 vecí v tomto poradí
+const CLAY_ROW = { idle: 0, ready: 0, think: 1, ok: 2, bad: 3, hit: 3 };
+const THINGS = ['ice', 'ketchup', 'mould', 'slam', 'dark', 'flip', 'foil', 'double', 'splat', 'spores', 'bowl', 'crown', 'crystals', 'stars', 'tag', 'paper', 'svet', 'slovensko', 'cesko', 'dejepis', 'matika', 'veda', 'priroda', 'kultura', 'sport', 'jedlo'];
+const HEAD = { avokado: -25, syr: -25, vajce: -9, redkovka: -43, mlieko: -25, baklazan: -41, mrkva: -43, klobasa: -36 }; // kde má postavička vrch hlavy
+const thing = (id, style = '', text = '') => { const n = THINGS.indexOf(id); return `<i class="thing" style="${n < 0 ? `background:url(clay/${id}.webp) center/contain no-repeat` : `background-position:${n % 8 / 7 * 100}% ${Math.floor(n / 8) / 3 * 100}%`};${style}">${text && `<b>${text}</b>`}</i>`; };
+function clayFood(id, mood = 'idle', effects = []) {
+  const h = HEAD[id], put = (what, size, x, y, text) => thing(what, `position:absolute;width:${size}px;height:${size}px;left:${x}px;top:${y}px`, text);
+  const top = { ketchup: () => put('splat', 176, 0, h + 14), mould: () => put('spores', 172, 2, 22), foil: () => put('bowl', 196, -10, 76), ice: () => put('crystals', 190, -7, 62), slam: () => put('stars', 138, 19, h - 66),
+    crown: () => put('crown', 104, 36, h - 76), sale: () => put('tag', 152, 12, 88, '−50 %'), double: () => put('double', 84, 124, h - 4, '×2') };
+  const cls = ['dark', 'flip', 'ice'].filter(e => effects.includes(e)).map(e => 'is-' + e).join(' ');
+  return `<div class="sprite ${cls}" style="background-position:${FOOD_IDS.indexOf(id) / 7 * 100}% ${CLAY_ROW[mood] / 3 * 100}%"></div>${effects.map(e => top[e] ? top[e]() : '').join('')}`;
+}
