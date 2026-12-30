@@ -134,9 +134,9 @@ const Sfx = (() => {
   function hum(on) {
     if (on && !humming && ready()) {
       const g = ac.createGain(), lfo = ac.createOscillator(), depth = ac.createGain(), f = ac.createBiquadFilter(), s = ac.createBufferSource(), sg = ac.createGain(), nodes = [lfo, s];
-      g.gain.setValueAtTime(.0001, ac.currentTime); g.gain.linearRampToValueAtTime(.14, ac.currentTime + 2.5);
+      g.gain.setValueAtTime(.0001, ac.currentTime); g.gain.linearRampToValueAtTime(.045, ac.currentTime + 2.5);
       for (const [hz, vol] of [[100, .7], [150, .25], [200, .4], [300, .2], [400, .12]]) { const o = ac.createOscillator(), v = ac.createGain(); o.type = 'sine'; o.frequency.value = hz; v.gain.value = vol; o.connect(v).connect(g); nodes.push(o); }
-      lfo.frequency.value = .23; depth.gain.value = .03; lfo.connect(depth).connect(g.gain);
+      lfo.frequency.value = .23; depth.gain.value = .01; lfo.connect(depth).connect(g.gain);
       s.buffer = noise; s.loop = true; f.type = 'lowpass'; f.frequency.value = 260; sg.gain.value = .5; s.connect(f).connect(sg).connect(g);
       g.connect(out); nodes.forEach(n => n.start()); humming = { g, nodes };
     } else if (!on && humming) {
@@ -148,7 +148,15 @@ const Sfx = (() => {
   const clips = {};
   let talking = [];
   const hush = () => { say.last = null; talkEnd = 0; for (const s of talking) try { s.stop(); } catch { /* už dohovoril */ } talking = []; };
-  const load = name => clips[name] || (clips[name] = fetch(`voice/${name}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && ac.decodeAudioData(b)).catch(() => { delete clips[name]; return null; }));
+  // Rozbalená nahrávka zaberá asi 5 MB, preto v pamäti ostáva len posledných osem súborov. Keď sa niektorá nerozbalí, uvoľní sa pamäť a skúsi sa ešte raz
+  const KEEP = 8;
+  const unpack = name => fetch(`voice/${name}.mp3`).then(r => r.ok ? r.arrayBuffer().then(b => ac.decodeAudioData(b)) : null);
+  const load = name => {
+    const c = clips[name] || unpack(name).catch(() => { for (const k in clips) if (k !== name) delete clips[k]; return unpack(name); }).catch(() => { delete clips[name]; return null; });
+    delete clips[name]; clips[name] = c; // naposledy použitá ide na koniec
+    const old = Object.keys(clips); old.slice(0, Math.max(0, old.length - KEEP)).forEach(k => delete clips[k]);
+    return c;
+  };
   let packs;
   const clip = async name => {
     packs = packs || fetch('voice/index.json').then(r => r.ok ? r.json() : {}).catch(() => { packs = null; return {}; });

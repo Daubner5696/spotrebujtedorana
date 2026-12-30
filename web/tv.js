@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], sound: true, voice: true, story: true, snow: true, ...load('cfg', {}) };
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 31; // zapisuje vydat.py
+const VERSION = 32; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -459,10 +459,12 @@ async function farewell() {
   await go(dark, [[0, 0], [.12, .7], [.2, .15], [.42, .3], [.5, .85], [.58, .4], [.75, .55], [1, 1]].map(([offset, opacity]) => ({ offset, opacity })), 1700);
   panel.innerHTML = ''; Sfx.play('shut');
   // Dva spiace obrysy očí v tme a rozlúčka
-  box.innerHTML = `<div class="night"><div class="eyes">${'<i></i>'.repeat(4)}</div><h2>${esc(T('bye_night'))}</h2><p>${esc(T('bye_keys'))}</p></div>`; box.classList.add('on');
+  box.innerHTML = `<div class="night"><div class="eyes">${(clay() ? '<i><u></u><b></b></i>' : '<i></i>').repeat(4)}</div><h2>${esc(T('bye_night'))}</h2><p>${esc(T('bye_keys'))}</p></div>`; box.classList.add('on');
   const [eyes, title, keys] = box.firstChild.children; title.style.opacity = keys.style.opacity = 0;
   await go(box, [{ opacity: 0 }, { opacity: 1 }], 500);
-  for (const [i, el] of [...eyes.children].entries()) go(el, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.08)', offset: .2 }, { transform: 'scaleY(1)', offset: .4 }, { transform: 'scaleY(1)', offset: .75 }, { transform: 'scaleY(.08)' }], 1500, { delay: i * 220 / speed });
+  // V 3D klesne na oko viečko, v 2D sa kreslené oko zúži
+  const shut = [[-84, 0], [0, .16], [-70, .36], [-70, .62], [2, 1]].map(([y, offset]) => ({ transform: `translateY(${y}%)`, offset }));
+  for (const [i, el] of [...eyes.children].entries()) if (clay()) go(el.lastChild, shut, 1900, { delay: (i > 1 ? 260 : 0) / speed }); else go(el, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.08)', offset: .2 }, { transform: 'scaleY(1)', offset: .4 }, { transform: 'scaleY(1)', offset: .75 }, { transform: 'scaleY(.08)' }], 1500, { delay: i * 220 / speed });
   await new Promise(r => setTimeout(r, 2000 / speed));
   go(title, [{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], 900); await go(keys, [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: .75 }], 1400);
   asleep = true; // až teraz, inak by podržané OK hru hneď znova otvorilo
