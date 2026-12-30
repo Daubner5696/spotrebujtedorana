@@ -1,7 +1,7 @@
 {
-  "version": 21,
+  "version": 22,
   "shell": 1,
-  "notes": "Nový mód Nápovedy so stávkami. Nálev hovorí názvy potravín, dá sa to vypnúť. Zvuky a triky počuť aj na mobile. Plynulejšie prepínanie vzhľadu.",
+  "notes": "Postavičky stoja na polici na jednom mieste pri každej veľkosti obrazu. Nový mód Nápovedy, hlas Náleva a zvuky na mobile.",
   "files": {
     "art.js": "62c036db53a4a5897129be4b9bf3a6b51aa35b48baf13d1025c07dd34b669b3a",
     "clay/chladnicka.webp": "1251345459d62903cfdf4d44ee9686cd6b22678cc0f8401704e30d690a719e98",
@@ -34,8 +34,8 @@
     "fx.js": "a8ad5bb19fc6ecf626bc21152f81b06fcb7b99f29c38b304d588052703e09e95",
     "phone.html": "9608377dba15d5cb702db679a44d19a10b2f769f94d861582b1957e2237aeb9a",
     "qr.js": "778599f0c3b8e18e589e81aa901659dc45af8f5fa515c868c1e9714a62ebae26",
-    "tv.html": "9b809d30fbfc4c88ad266a9b04511f7ad3f059abe9239f1535962c93bd5b9542",
-    "tv.js": "29ec7ebb1c66c56f57b2b2617efea69322f3fb2d0350e0303547ac47d4342127",
+    "tv.html": "3afe55d658bfe738263df7f05876a8633b2a34b136594bc52db51d921eff332b",
+    "tv.js": "9b6fa8b79b69e4d5cd3a9787d6535ad8e859f7d398d33193b6d5b6a8106e19aa",
     "voice/sk-avokado.mp3": "8fbe738323e048c5d388a3ab3c5187dad4ac2bbffa031f63fb29864ca32735f7",
     "voice/sk-baklazan.mp3": "00b6e22bd0cb9a575d0340f5070812eca783f287a9132d6a36af7e565eeee435",
     "voice/sk-klobasa.mp3": "5d332f8eac1f4e535e499025de635d9a3460cdf943a705bb203bc32638617089",

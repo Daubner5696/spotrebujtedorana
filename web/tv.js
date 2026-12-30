@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, PRESETS, MODES, THEMES, ESTIMATES, SORTS, HINTS, Q = {};
 let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'draw', packs: [], sound: true, voice: true, ...load('cfg', {}) };
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 21; // zapisuje vydat.py
+const VERSION = 22; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -129,7 +129,7 @@ const climbing = () => stage.classList.contains('climb'), slotW = () => Math.min
 const slotX = i => (climbing() ? 1124 : 960) + (i - (all().length - 1) / 2) * slotW();
 const levelY = step => FEET - Math.min(TOP, step) * 80;
 function drawCast() {
-  const list = all();
+  const list = all(); FX.zoom = climbing() ? zoomNow() : 1;
   for (const el of [...cast.children]) if (!list.some(p => p.el === el)) el.remove();
   list.forEach((p, i) => {
     if (!p.el) {
@@ -890,8 +890,8 @@ addEventListener('keydown', e => {
   if (best) { best.focus(); Sfx.play('move'); }
 });
 // innerWidth na TV zahŕňa aj to, čo prečnieva z okna, preto sa meria clientWidth
-// Pozadie vždy vyplní celú obrazovku. Nastavená veľkosť (--z) zmenší len obsah: texty, kartičky a postavy
-function fit() { const d = document.documentElement; stage.style.transform = `scale(${Math.min(d.clientWidth / 1920, d.clientHeight / 1080)})`; stage.style.setProperty('--z', FX.zoom = zoomNow()); }
+// Pozadie vždy vyplní celú obrazovku. Nastavená veľkosť (--z) zmenší texty a kartičky, postavy ostanú stáť na polici
+function fit() { const d = document.documentElement; stage.style.transform = `scale(${Math.min(d.clientWidth / 1920, d.clientHeight / 1080)})`; stage.style.setProperty('--z', zoomNow()); }
 addEventListener('resize', fit); addEventListener('load', fit); fit();
 // Nastavenie obrazu: pri prvom spustení a potom v nastaveniach. Niektoré TV orezávajú okraje, preto sa dá obraz zmenšiť.
 let calib = null;
