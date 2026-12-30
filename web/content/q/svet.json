@@ -1,5 +1,6 @@
 {
-  "levels": [1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 3, 3, 3, 2, 2, 2, 2, 3, 1, 1, 2, 2, 3],
+  "levels": [1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 3, 3, 3, 2, 2, 2, 2, 3, 1, 1, 2, 2, 3, 1, 1, 2, 1, 1, 1, 3, 2, 1],
+  "img": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "goldengate", "sydney", "petra", "fuji", "machu", "tajmahal", "angkor", "moai", "rio"],
   "sk": [
     ["Aké je hlavné mesto Austrálie?", "Canberra", "Sydney", "Melbourne", "Perth", "Mesto začali stavať v roku 1913, lebo sa o titul hádali Sydney a Melbourne."],
     ["Ktorý oceán je najväčší?", "Tichý", "Atlantický", "Indický", "Severný ľadový", "Meno mu dal moreplavec Magalhães, keď tu zažil pokojné more."],
@@ -23,7 +24,16 @@
     ["V ktorom meste stojí Koloseum?", "V Ríme", "V Aténach", "V Neapole", "V Miláne", "V staroveku sa doň zmestili desaťtisíce divákov."],
     ["Ktoré mesto je hlavným mestom Turecka?", "Ankara", "Istanbul", "Izmir", "Antalya", "Istanbul je väčší, no hlavným mestom nie je."],
     ["Na ktorých dvoch svetadieloch leží Istanbul?", "Európa a Ázia", "Ázia a Afrika", "Európa a Afrika", "Ázia a Austrália", "Rozdeľuje ho úžina Bospor."],
-    ["Ktoré mesto je hlavným mestom Kazachstanu?", "Astana", "Almaty", "Taškent", "Biškek", "V rokoch 2019 až 2022 sa volalo Nur‑Sultan."]
+    ["Ktoré mesto je hlavným mestom Kazachstanu?", "Astana", "Almaty", "Taškent", "Biškek", "V rokoch 2019 až 2022 sa volalo Nur‑Sultan."],
+    ["V ktorom meste je tento most?", "San Francisco", "New York", "Sydney", "Lisabon", "Most Golden Gate má farbu s názvom medzinárodná oranžová."],
+    ["Za čím chodia ľudia do tejto budovy v Sydney?", "Za operou a koncertmi", "Za žralokmi", "Za športom", "Za lietadlami", "Strechu pokrýva vyše milión keramických dlaždíc."],
+    ["V ktorej krajine nájdete túto stavbu vytesanú do skaly?", "Jordánsko", "Egypt", "Turecko", "Irak", "Volá sa Kláštor a patrí k starovekému mestu Petra."],
+    ["Ktorá sopka je na fotke?", "Fudži", "Vezuv", "Etna", "Kilimandžáro", "S výškou 3 776 metrov je to najvyšší vrch Japonska."],
+    ["Kto postavil toto mesto v horách?", "Inkovia", "Aztékovia", "Mayovia", "Rimania", "Machu Picchu v Peru leží asi 2 400 metrov nad morom."],
+    ["Čo je táto stavba v Indii?", "Hrobka", "Univerzita", "Pevnosť", "Kláštor", "Tádž Mahal dal cisár Šáhdžahán postaviť pre svoju manželku."],
+    ["Ktorá krajina má tento chrám aj na svojej vlajke?", "Kambodža", "Thajsko", "Vietnam", "Laos", "Angkor Vat pokladajú za najväčšiu náboženskú stavbu na svete."],
+    ["Ktorému štátu patrí ostrov s týmito sochami?", "Čile", "Peru", "Austrálii", "Ekvádoru", "Veľkonočný ostrov leží asi 3 500 kilometrov od čilskej pevniny."],
+    ["Nad ktorým mestom stojí táto socha?", "Rio de Janeiro", "Buenos Aires", "Mexiko", "Lima", "Kristus Spasiteľ meria bez podstavca 30 metrov."]
   ],
   "en": [
     ["What is the capital of Australia?", "Canberra", "Sydney", "Melbourne", "Perth", "It was founded in 1913 as a compromise between Sydney and Melbourne."],
@@ -48,7 +58,16 @@
     ["In which city is the Colosseum?", "Rome", "Athens", "Naples", "Milan", "In ancient times it held tens of thousands of spectators."],
     ["What is the capital of Turkey?", "Ankara", "Istanbul", "Izmir", "Antalya", "Istanbul is bigger, but it is not the capital."],
     ["On which two continents does Istanbul lie?", "Europe and Asia", "Asia and Africa", "Europe and Africa", "Asia and Australia", "The Bosphorus strait divides it."],
-    ["What is the capital of Kazakhstan?", "Astana", "Almaty", "Tashkent", "Bishkek", "From 2019 to 2022 it was called Nur‑Sultan."]
+    ["What is the capital of Kazakhstan?", "Astana", "Almaty", "Tashkent", "Bishkek", "From 2019 to 2022 it was called Nur‑Sultan."],
+    ["Which city is this bridge in?", "San Francisco", "New York", "Sydney", "Lisbon", "The Golden Gate Bridge is painted a colour called International Orange."],
+    ["What do people go to this Sydney building for?", "Opera and concerts", "Sharks", "Sport", "Planes", "Its roof is covered with more than a million ceramic tiles."],
+    ["In which country is this building carved into the rock?", "Jordan", "Egypt", "Turkey", "Iraq", "It is called the Monastery and belongs to the ancient city of Petra."],
+    ["Which volcano is in the photo?", "Mount Fuji", "Vesuvius", "Etna", "Kilimanjaro", "At 3,776 metres, it is the highest mountain in Japan."],
+    ["Who built this city in the mountains?", "The Incas", "The Aztecs", "The Maya", "The Romans", "Machu Picchu in Peru lies about 2,400 metres above sea level."],
+    ["What is this building in India?", "A tomb", "A university", "A fortress", "A monastery", "Emperor Shah Jahan had the Taj Mahal built for his wife."],
+    ["Which country has this temple on its flag?", "Cambodia", "Thailand", "Vietnam", "Laos", "Angkor Wat is considered the largest religious monument in the world."],
+    ["Which country owns the island with these statues?", "Chile", "Peru", "Australia", "Ecuador", "Easter Island lies about 3,500 kilometres from mainland Chile."],
+    ["Which city does this statue overlook?", "Rio de Janeiro", "Buenos Aires", "Mexico City", "Lima", "Christ the Redeemer is 30 metres tall without its pedestal."]
   ],
   "uk": [
     ["Яка столиця Австралії?", "Канберра", "Сідней", "Мельбурн", "Перт", "Місто заснували 1913 року, бо за титул сперечалися Сідней і Мельбурн."],
@@ -73,6 +92,15 @@
     ["У якому місті стоїть Колізей?", "У Римі", "В Афінах", "У Неаполі", "У Мілані", "У давнину він вміщав десятки тисяч глядачів."],
     ["Яке місто є столицею Туреччини?", "Анкара", "Стамбул", "Ізмір", "Анталія", "Стамбул більший, але він не столиця."],
     ["На яких двох частинах світу лежить Стамбул?", "Європа й Азія", "Азія й Африка", "Європа й Африка", "Азія й Австралія", "Його розділяє протока Босфор."],
-    ["Яке місто є столицею Казахстану?", "Астана", "Алмати", "Ташкент", "Бішкек", "У 2019–2022 роках воно називалося Нур‑Султан."]
+    ["Яке місто є столицею Казахстану?", "Астана", "Алмати", "Ташкент", "Бішкек", "У 2019–2022 роках воно називалося Нур‑Султан."],
+    ["У якому місті цей міст?", "Сан-Франциско", "Нью-Йорк", "Сідней", "Лісабон", "Міст Золоті Ворота має колір, що зветься міжнародний помаранчевий."],
+    ["Для чого люди ходять до цієї будівлі в Сіднеї?", "На оперу й концерти", "Дивитися на акул", "На спорт", "На літаки", "Дах укриває понад мільйон керамічних плиток."],
+    ["У якій країні ця споруда, вирубана в скелі?", "Йорданія", "Єгипет", "Туреччина", "Ірак", "Вона зветься Монастир і належить до стародавнього міста Петра."],
+    ["Який вулкан на фото?", "Фудзі", "Везувій", "Етна", "Кіліманджаро", "Це найвища гора Японії, її висота 3776 метрів."],
+    ["Хто збудував це місто в горах?", "Інки", "Ацтеки", "Мая", "Римляни", "Мачу-Пікчу в Перу лежить на висоті близько 2400 метрів над рівнем моря."],
+    ["Чим є ця споруда в Індії?", "Гробницею", "Університетом", "Фортецею", "Монастирем", "Імператор Шах-Джахан збудував Тадж-Махал для своєї дружини."],
+    ["Яка країна має цей храм на своєму прапорі?", "Камбоджа", "Таїланд", "Вʼєтнам", "Лаос", "Ангкор-Ват вважають найбільшою релігійною спорудою у світі."],
+    ["Якій державі належить острів із цими статуями?", "Чилі", "Перу", "Австралії", "Еквадору", "Острів Пасхи лежить приблизно за 3500 кілометрів від материкової частини Чилі."],
+    ["Над яким містом стоїть ця статуя?", "Ріо-де-Жанейро", "Буенос-Айрес", "Мехіко", "Ліма", "Статуя Христа-Спасителя має 30 метрів без постаменту."]
   ]
 }

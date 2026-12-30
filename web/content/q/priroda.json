@@ -1,5 +1,6 @@
 {
-  "levels": [1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 3, 2, 2, 2, 3, 3, 3, 1, 2, 2, 3],
+  "levels": [1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 3, 2, 2, 2, 3, 3, 3, 1, 2, 2, 3, 1, 2, 2, 3, 1, 2, 2, 2, 2, 1],
+  "img": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "capybara", "axolotl", "okapi", "shoebill", "redpanda", "fennec", "puffin", "narwhal", "manatee", "chamois"],
   "sk": [
     ["Koľko nôh má pavúk?", "8", "6", "10", "12", "Pavúk preto nie je hmyz, ten má nôh šesť."],
     ["Ktoré zviera je najväčšie na svete?", "Vráskavec ozrutný", "Slon africký", "Žralok veľrybí", "Vorvaň", "Je to najväčší živočích, o akom vieme, väčší než dinosaury."],
@@ -22,7 +23,17 @@
     ["Mláďaťom ktorého zvieraťa je žriebä?", "Koňa", "Kravy", "Ovce", "Srny", "Postaviť sa vie krátko po narodení."],
     ["Ktoré z týchto zvierat má odtlačky prstov veľmi podobné ľudským?", "Koala", "Mačka", "Klokan", "Medveď", "Pomáhajú jej pevnejšie sa držať konárov."],
     ["Čím sa niekedy pridŕžajú spiace morské vydry, aby ich neodnieslo?", "Labkami", "Zubami", "Chvostom", "Fúzmi", "Často sa pritom zabalia aj do morských rias."],
-    ["Ktorý maličký tvor prežil pokus vo voľnom vesmíre?", "Pomalka", "Mravec", "Pavúk", "Blcha", "Meria zvyčajne menej než milimeter."]
+    ["Ktorý maličký tvor prežil pokus vo voľnom vesmíre?", "Pomalka", "Mravec", "Pavúk", "Blcha", "Meria zvyčajne menej než milimeter."],
+    ["Ktorý hlodavec, najväčší na svete, je na fotke?", "Kapybara", "Bobor", "Nutria", "Svišť", "Dospelá kapybara váži aj vyše 50 kilogramov a výborne pláva."],
+    ["Čo dokáže tento axolotl?", "Nechať si dorásť stratenú nohu", "Meniť farbu ako chameleón", "Pľuvať jed", "Lietať nad vodou", "Vo voľnej prírode prežíva už len v kanáloch a jazerách na okraji mesta Mexiko."],
+    ["Kto je najbližší žijúci príbuzný tohto zvieraťa?", "Žirafa", "Zebra", "Kôň", "Bizón", "Volá sa okapi. Jazyk má taký dlhý, že si ním vyčistí aj uši."],
+    ["Ako sa volá tento africký vták?", "Člnozobec", "Marabu", "Pelikán", "Ibis", "Na korisť čaká bez pohybu celé dlhé minúty."],
+    ["Ktoré zviera sedí na konári?", "Panda červená", "Líška", "Medvedík čistotný", "Lemur", "S veľkou pandou nie je blízko príbuzná. Aj ona však miluje bambus."],
+    ["Na čo ešte, okrem počúvania, slúžia fenekovi veľké uši?", "Na ochladzovanie tela", "Na veslovanie v piesku", "Na uskladnenie vody", "Na plašenie hadov", "Fenek zo Sahary je najmenšia líška na svete."],
+    ["V ktorej krajine hniezdia milióny týchto vtákov?", "Na Islande", "V Egypte", "Na Kube", "V Grécku", "Je to mníšik bielobradý. Pestrý zobák má len v období hniezdenia, potom z neho farebné pláty opadajú."],
+    ["Čo v skutočnosti trčí narvalovi z hlavy?", "Zub", "Roh", "Plutva", "Kosť z nosa", "Je to špirálovito stočený kel, ktorý môže mať až tri metre."],
+    ["Čím sa živí tento morský cicavec?", "Rastlinami", "Rybami", "Krabmi", "Planktónom", "Je to lamantín. Medzi jeho najbližších príbuzných patria slony."],
+    ["Ktoré horské zviera je na fotke?", "Kamzík", "Kozorožec", "Muflón", "Srnec", "Rožky má na konci zahnuté dozadu a na rozdiel od srnca ich nezhadzuje."]
   ],
   "en": [
     ["How many legs does a spider have?", "8", "6", "10", "12", "That is why spiders are not insects, which have six."],
@@ -46,7 +57,17 @@
     ["Which animal's young is called a foal?", "A horse's", "A cow's", "A sheep's", "A deer's", "It can stand up shortly after birth."],
     ["Which of these animals has fingerprints very similar to human ones?", "Koala", "Cat", "Kangaroo", "Bear", "They help it grip branches more firmly."],
     ["What do sleeping sea otters sometimes hold on with, so they don't drift apart?", "Paws", "Teeth", "Tails", "Whiskers", "They often wrap themselves in seaweed too."],
-    ["Which tiny creature survived an experiment in open space?", "Tardigrade", "Ant", "Spider", "Flea", "It is usually less than a millimetre long."]
+    ["Which tiny creature survived an experiment in open space?", "Tardigrade", "Ant", "Spider", "Flea", "It is usually less than a millimetre long."],
+    ["Which rodent, the largest in the world, is in the photo?", "Capybara", "Beaver", "Coypu", "Marmot", "An adult capybara can weigh over 50 kilograms and swims very well."],
+    ["What can this axolotl do?", "Regrow a lost leg", "Change colour like a chameleon", "Spit venom", "Fly over water", "In the wild it survives only in canals and lakes on the edge of Mexico City."],
+    ["What is this animal’s closest living relative?", "Giraffe", "Zebra", "Horse", "Bison", "It is an okapi. Its tongue is long enough to clean its own ears."],
+    ["What is this African bird called?", "Shoebill", "Marabou", "Pelican", "Ibis", "It can stand motionless for many minutes while waiting for prey."],
+    ["Which animal is sitting on the branch?", "Red panda", "Fox", "Raccoon", "Lemur", "It is not closely related to the giant panda, but it loves bamboo too."],
+    ["Besides hearing, what do the fennec’s big ears do?", "Cool its body", "Paddle through sand", "Store water", "Scare off snakes", "The fennec from the Sahara is the smallest fox in the world."],
+    ["In which country do millions of these birds nest?", "Iceland", "Egypt", "Cuba", "Greece", "This is a puffin. Its beak is colourful only in the breeding season; afterwards it sheds the bright outer plates."],
+    ["What is actually sticking out of the narwhal’s head?", "A tooth", "A horn", "A fin", "A nose bone", "It is a spiral tusk that can grow up to three metres long."],
+    ["What does this sea mammal eat?", "Plants", "Fish", "Crabs", "Plankton", "It is a manatee. Elephants are among its closest relatives."],
+    ["Which mountain animal is in the photo?", "Chamois", "Ibex", "Mouflon", "Roe deer", "Its horns hook backwards and, unlike a deer’s antlers, are never shed."]
   ],
   "uk": [
     ["Скільки ніг має павук?", "8", "6", "10", "12", "Тому павук не комаха, адже в комах шість ніг."],
@@ -70,6 +91,16 @@
     ["Чиє дитинча називають лошам?", "Коня", "Корови", "Вівці", "Косулі", "Воно встає на ноги невдовзі після народження."],
     ["Яка з цих тварин має відбитки пальців, дуже схожі на людські?", "Коала", "Кішка", "Кенгуру", "Ведмідь", "Вони допомагають їй міцніше триматися за гілки."],
     ["Чим іноді тримаються сплячі калани, щоб їх не віднесло?", "Лапами", "Зубами", "Хвостами", "Вусами", "Часто вони ще й загортаються у водорості."],
-    ["Яка крихітна істота пережила дослід у відкритому космосі?", "Тихоходка", "Мураха", "Павук", "Блоха", "Зазвичай вона менша за міліметр."]
+    ["Яка крихітна істота пережила дослід у відкритому космосі?", "Тихоходка", "Мураха", "Павук", "Блоха", "Зазвичай вона менша за міліметр."],
+    ["Який гризун, найбільший у світі, на фото?", "Капібара", "Бобер", "Нутрія", "Бабак", "Доросла капібара може важити понад 50 кілограмів і чудово плаває."],
+    ["Що вміє цей аксолотль?", "Відростити втрачену лапу", "Змінювати колір, як хамелеон", "Плюватися отрутою", "Літати над водою", "У дикій природі він вижив лише в каналах та озерах на околиці Мехіко."],
+    ["Хто найближчий живий родич цієї тварини?", "Жирафа", "Зебра", "Кінь", "Бізон", "Це окапі. Ці тварини мають такий довгий язик, що чистять ним навіть вуха."],
+    ["Як називається цей африканський птах?", "Китоголов", "Марабу", "Пелікан", "Ібіс", "На здобич він чекає нерухомо довгі хвилини."],
+    ["Яка тварина сидить на гілці?", "Червона панда", "Лисиця", "Єнот", "Лемур", "Вона не близька родичка великої панди, але теж любить бамбук."],
+    ["Для чого, крім слуху, фенеку великі вуха?", "Щоб охолоджувати тіло", "Щоб гребти в піску", "Щоб запасати воду", "Щоб лякати змій", "Фенек із Сахари — найменша лисиця у світі."],
+    ["У якій країні гніздяться мільйони таких птахів?", "В Ісландії", "В Єгипті", "На Кубі", "У Греції", "Яскравий дзьоб ці птахи мають лише в період гніздування, а потім скидають барвисті пластинки."],
+    ["Що насправді стирчить із голови нарвала?", "Зуб", "Ріг", "Плавець", "Кістка з носа", "Це спірально закручений бивень, що може сягати трьох метрів."],
+    ["Чим харчується цей морський ссавець?", "Рослинами", "Рибою", "Крабами", "Планктоном", "Це ламантин. Серед його найближчих родичів — слони."],
+    ["Яка гірська тварина на фото?", "Сарна", "Козеріг", "Муфлон", "Козуля", "Її ріжки загнуті назад, і, на відміну від козулі, вона їх не скидає."]
   ]
 }

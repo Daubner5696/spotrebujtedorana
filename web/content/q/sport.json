@@ -1,5 +1,6 @@
 {
-  "levels": [1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 3, 3, 2, 3, 3, 2, 2, 1, 2, 1, 2],
+  "levels": [1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 3, 3, 2, 3, 3, 2, 2, 1, 2, 1, 2, 1],
+  "img": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "curling"],
   "sk": [
     ["Koľko hráčov jedného tímu začína futbalový zápas?", "11", "10", "9", "12", "Jedenásty je brankár, len on smie chytať loptu rukami."],
     ["Koľko kruhov je na olympijskej vlajke?", "5", "4", "6", "7", "Navrhol ich Pierre de Coubertin, spojené znamenajú päť svetadielov."],
@@ -22,7 +23,8 @@
     ["V ktorom športe sa cez sieť odbíja košík?", "Bedminton", "Tenis", "Volejbal", "Squash", "Klasický košík je z peria a korku."],
     ["V ktorom meste sa hrá tenisový turnaj Roland Garros?", "V Paríži", "V Londýne", "V Monaku", "V Madride", "Hrá sa na antuke."],
     ["Koľko jamiek má bežné veľké golfové ihrisko?", "18", "9", "12", "21", "Jamka má priemer necelých 11 centimetrov."],
-    ["Z ktorej krajiny pochádza džudo?", "Japonsko", "Čína", "Kórea", "Thajsko", "Názov možno preložiť ako jemná cesta."]
+    ["Z ktorej krajiny pochádza džudo?", "Japonsko", "Čína", "Kórea", "Thajsko", "Názov možno preložiť ako jemná cesta."],
+    ["Ktorý šport sa hrá na tomto ľade?", "Curling", "Hokej", "Krasokorčuľovanie", "Short track", "Žulový kameň váži takmer 20 kilogramov."]
   ],
   "en": [
     ["How many players per team start a football match?", "11", "10", "9", "12", "One of them is the goalkeeper, the only one who may use hands."],
@@ -46,7 +48,8 @@
     ["In which sport do players hit a shuttlecock over a net?", "Badminton", "Tennis", "Volleyball", "Squash", "The classic shuttlecock is made of feathers and cork."],
     ["In which city is the Roland Garros tennis tournament played?", "Paris", "London", "Monaco", "Madrid", "It is played on clay."],
     ["How many holes does a normal full-size golf course have?", "18", "9", "12", "21", "A hole is just under 11 centimetres wide."],
-    ["Which country does judo come from?", "Japan", "China", "Korea", "Thailand", "The name can be translated as the gentle way."]
+    ["Which country does judo come from?", "Japan", "China", "Korea", "Thailand", "The name can be translated as the gentle way."],
+    ["Which sport is played on this ice?", "Curling", "Ice hockey", "Figure skating", "Short track", "The granite stone weighs almost 20 kilograms."]
   ],
   "uk": [
     ["Скільки гравців однієї команди починають футбольний матч?", "11", "10", "9", "12", "Один із них воротар, лише він може брати м’яч руками."],
@@ -70,6 +73,7 @@
     ["У якому спорті через сітку відбивають волан?", "Бадмінтон", "Теніс", "Волейбол", "Сквош", "Класичний волан роблять з пір'я та корка."],
     ["У якому місті проходить тенісний турнір Ролан Гаррос?", "У Парижі", "У Лондоні", "У Монако", "У Мадриді", "Грають на ґрунті."],
     ["Скільки лунок має звичайне велике поле для гольфу?", "18", "9", "12", "21", "Діаметр лунки трохи менший за 11 сантиметрів."],
-    ["З якої країни походить дзюдо?", "Японія", "Китай", "Корея", "Таїланд", "Назву можна перекласти як «м'який шлях»."]
+    ["З якої країни походить дзюдо?", "Японія", "Китай", "Корея", "Таїланд", "Назву можна перекласти як «м'який шлях»."],
+    ["У який спорт грають на цьому льоду?", "Керлінг", "Хокей", "Фігурне катання", "Шорт-трек", "Гранітний камінь важить майже 20 кілограмів."]
   ]
 }

@@ -1,5 +1,6 @@
 {
-  "levels": [1, 2, 1, 2, 2, 2, 3, 3, 2, 2, 1, 1, 1, 2, 2, 3, 1, 2, 1, 2, 1, 2, 2],
+  "levels": [1, 2, 1, 2, 2, 2, 3, 3, 2, 2, 1, 1, 1, 2, 2, 3, 1, 2, 1, 2, 1, 2, 2, 1, 1, 2, 1],
+  "img": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "orava", "mostsnp", "krivan", "bojnice"],
   "sk": [
     ["Ktorý vrch je najvyšší na Slovensku?", "Gerlachovský štít", "Lomnický štít", "Kriváň", "Rysy", "Meria 2 655 metrov a je najvyšší v celých Karpatoch."],
     ["Ktorá rieka preteká Košicami?", "Hornád", "Hron", "Váh", "Poprad", "Tečie ďalej do Maďarska, kde ho volajú Hernád."],
@@ -23,7 +24,11 @@
     ["Na ktorom hrade sa nakrúcal upírsky film Nosferatu z roku 1922?", "Oravský hrad", "Spišský hrad", "Bojnický zámok", "Trenčiansky hrad", "Stojí vysoko na skale nad riekou Orava."],
     ["V ktorej časti Slovenska leží Zemplínska šírava?", "Na východe", "Na západe", "Na severozápade", "V strede", "Vodná nádrž leží pri meste Michalovce."],
     ["Ktorá obec je známa drevenicami s bielymi ornamentmi?", "Čičmany", "Vlkolínec", "Ždiar", "Špania Dolina", "Vzory vraj najprv chránili drevo pred slnkom."],
-    ["Ktoré mesto má pre množstvo kostolov prezývku Malý Rím?", "Trnava", "Komárno", "Zvolen", "Senica", "Od 16. storočia v ňom sídlil ostrihomský arcibiskup."]
+    ["Ktoré mesto má pre množstvo kostolov prezývku Malý Rím?", "Trnava", "Komárno", "Zvolen", "Senica", "Od 16. storočia v ňom sídlil ostrihomský arcibiskup."],
+    ["Ktorý hrad je na fotke?", "Oravský", "Spišský", "Trenčiansky", "Strečno", "Nakrúcal sa tu slávny nemý film o upírovi Nosferatu."],
+    ["Čo je na vrchole pylónu tohto mosta?", "Reštaurácia", "Hotel", "Hvezdáreň", "Kaplnka", "Most SNP v Bratislave otvorili v roku 1972."],
+    ["Ktorý vrch je na fotke aj na slovenských centoch?", "Kriváň", "Gerlach", "Chopok", "Rysy", "Je na minciach s hodnotou jeden, dva a päť centov."],
+    ["Čo sa skrýva pod týmto zámkom v Bojniciach?", "Jaskyňa", "Soľná baňa", "Stanica metra", "Zlatá baňa", "Jaskyňa leží priamo pod nádvorím a dá sa do nej ísť na prehliadke."]
   ],
   "en": [
     ["Which mountain is the highest in Slovakia?", "Gerlachovský štít", "Lomnický štít", "Kriváň", "Rysy", "At 2,655 metres it is the highest peak in all the Carpathians."],
@@ -48,7 +53,11 @@
     ["At which castle was the 1922 vampire film Nosferatu shot?", "Orava Castle", "Spiš Castle", "Bojnice Castle", "Trenčín Castle", "It stands high on a rock above the river Orava."],
     ["In which part of Slovakia is Zemplínska šírava?", "In the east", "In the west", "In the north-west", "In the centre", "The reservoir lies near the town of Michalovce."],
     ["Which village is known for log houses with white ornaments?", "Čičmany", "Vlkolínec", "Ždiar", "Špania Dolina", "The patterns are said to have first protected wood from the sun."],
-    ["Which town is nicknamed Little Rome for its many churches?", "Trnava", "Komárno", "Zvolen", "Senica", "The archbishop of Esztergom lived there from the 16th century."]
+    ["Which town is nicknamed Little Rome for its many churches?", "Trnava", "Komárno", "Zvolen", "Senica", "The archbishop of Esztergom lived there from the 16th century."],
+    ["Which castle is in the photo?", "Orava Castle", "Spiš Castle", "Trenčín Castle", "Strečno Castle", "The famous silent vampire film Nosferatu was shot here."],
+    ["What is at the top of this bridge’s pylon?", "A restaurant", "A hotel", "An observatory", "A chapel", "The SNP Bridge in Bratislava opened in 1972."],
+    ["Which mountain is in the photo and also on Slovak cent coins?", "Kriváň", "Gerlach", "Chopok", "Rysy", "It is on the one, two and five cent coins."],
+    ["What is hidden beneath this castle in Bojnice?", "A cave", "A salt mine", "A metro station", "A gold mine", "The cave lies right under the courtyard and is part of the tour."]
   ],
   "uk": [
     ["Яка гора найвища у Словаччині?", "Герлаховський Штит", "Ломницький Штит", "Кривань", "Риси", "Має 2655 метрів і є найвищою в усіх Карпатах."],
@@ -73,6 +82,10 @@
     ["У якому замку знімали фільм про вампіра «Носферату» 1922 року?", "Оравський замок", "Спішський замок", "Бойницький замок", "Тренчинський замок", "Він стоїть високо на скелі над річкою Орава."],
     ["У якій частині Словаччини лежить Земплінська Ширава?", "На сході", "На заході", "На північному заході", "У центрі", "Водосховище лежить біля міста Михайлівці."],
     ["Яке село відоме дерев'яними хатами з білими орнаментами?", "Чичмани", "Влколінець", "Ждіар", "Шпаня Доліна", "Кажуть, що візерунки спершу захищали дерево від сонця."],
-    ["Яке місто через безліч храмів називають Малим Римом?", "Трнава", "Комарно", "Зволен", "Сениця", "Від XVI століття там жив естергомський архієпископ."]
+    ["Яке місто через безліч храмів називають Малим Римом?", "Трнава", "Комарно", "Зволен", "Сениця", "Від XVI століття там жив естергомський архієпископ."],
+    ["Який замок на фото?", "Оравський", "Списький", "Тренчинський", "Стречно", "Тут знімали славетний німий фільм про вампіра «Носферату»."],
+    ["Що міститься на верхівці пілона цього мосту?", "Ресторан", "Готель", "Обсерваторія", "Каплиця", "Міст СНП у Братиславі відкрили 1972 року."],
+    ["Яка гора на фото і водночас на словацьких центах?", "Кривань", "Герлах", "Хопок", "Риси", "Вона є на монетах номіналом один, два і пʼять центів."],
+    ["Що ховається під цим замком у Бойницях?", "Печера", "Соляна шахта", "Станція метро", "Золота шахта", "Печера лежить просто під подвірʼям, і її показують на екскурсії."]
   ]
 }

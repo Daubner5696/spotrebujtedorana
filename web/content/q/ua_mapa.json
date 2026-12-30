@@ -1,5 +1,6 @@
 {
-  "levels": [1, 1, 2, 1, 1, 2, 2, 2, 2, 2, 2, 1, 3, 2, 2, 3, 3, 2],
+  "levels": [1, 1, 2, 1, 1, 2, 2, 2, 2, 2, 2, 1, 3, 2, 2, 3, 3, 2, 1, 1],
+  "img": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "sofia", "swallow"],
   "sk": [
     ["Ktorá rieka preteká Kyjevom?", "Dneper", "Dnester", "Južný Bug", "Tisa", "Vlieva sa do Čierneho mora."],
     ["Ako sa volá najvyšší vrch Ukrajiny?", "Hoverla", "Petros", "Pip Ivan", "Roman‑Koš", "Leží v Karpatoch a meria 2 061 metrov."],
@@ -18,7 +19,9 @@
     ["Ktoré mesto je na jar známe kvitnúcimi sakurami?", "Užhorod", "Charkiv", "Žytomyr", "Sumy", "Leží na rieke Už pri hraniciach so Slovenskom."],
     ["Ktorá oblasť je na Ukrajine rozlohou najväčšia?", "Odeská", "Kyjevská", "Charkivská", "Ľvovská", "Má vyše 33 tisíc štvorcových kilometrov."],
     ["Čím je výnimočná stanica kyjevského metra Arsenaľna?", "Je veľmi hlboko", "Nemá schody", "Je pod riekou", "Je zo skla", "Leží asi 105 metrov pod zemou."],
-    ["Čo sú Oleškivské piesky v Chersonskej oblasti?", "Piesočná púšť", "Pláž v Odese", "Soľná baňa", "Ostrov", "Patria k najväčším piesočným územiam v Európe."]
+    ["Čo sú Oleškivské piesky v Chersonskej oblasti?", "Piesočná púšť", "Pláž v Odese", "Soľná baňa", "Ostrov", "Patria k najväčším piesočným územiam v Európe."],
+    ["Ako sa volá tento chrám v Kyjive?", "Sofijský", "Andrejský", "Vladimírsky", "Michalský", "Založili ho v 11. storočí a patrí do svetového dedičstva UNESCO."],
+    ["Ako sa volá tento zámoček nad Čiernym morom?", "Lastovičie hniezdo", "Orlie hniezdo", "Morská panna", "Biela plachta", "Stojí na útese na Kryme od roku 1912."]
   ],
   "en": [
     ["Which river flows through Kyiv?", "Dnipro", "Dniester", "Southern Bug", "Tisza", "It flows into the Black Sea."],
@@ -38,7 +41,9 @@
     ["Which city is known for its cherry blossoms in spring?", "Uzhhorod", "Kharkiv", "Zhytomyr", "Sumy", "It lies on the river Uzh near the Slovak border."],
     ["Which region of Ukraine is the largest by area?", "Odesa", "Kyiv", "Kharkiv", "Lviv", "It covers more than 33,000 square kilometres."],
     ["What is special about the Kyiv metro station Arsenalna?", "It is very deep", "It has no stairs", "It is under a river", "It is made of glass", "It is about 105 metres below ground."],
-    ["What are the Oleshky Sands in the Kherson region?", "A sandy desert", "A beach in Odesa", "A salt mine", "An island", "They are among the largest sand areas in Europe."]
+    ["What are the Oleshky Sands in the Kherson region?", "A sandy desert", "A beach in Odesa", "A salt mine", "An island", "They are among the largest sand areas in Europe."],
+    ["What is this cathedral in Kyiv called?", "Saint Sophia", "St Andrew’s", "St Volodymyr’s", "St Michael’s", "It was founded in the 11th century and is a UNESCO World Heritage Site."],
+    ["What is this little castle above the Black Sea called?", "Swallow’s Nest", "Eagle’s Nest", "The Mermaid", "White Sail", "It has stood on a cliff in Crimea since 1912."]
   ],
   "uk": [
     ["Яка річка тече через Київ?", "Дніпро", "Дністер", "Південний Буг", "Тиса", "Вона впадає в Чорне море."],
@@ -58,6 +63,8 @@
     ["Яке місто навесні славиться цвітом сакур?", "Ужгород", "Харків", "Житомир", "Суми", "Лежить на річці Уж біля кордону зі Словаччиною."],
     ["Яка область України найбільша за площею?", "Одеська", "Київська", "Харківська", "Львівська", "Її площа понад 33 тисячі квадратних кілометрів."],
     ["Чим особлива станція київського метро «Арсенальна»?", "Вона дуже глибока", "Не має сходів", "Вона під річкою", "Вона зі скла", "Вона приблизно за 105 метрів під землею."],
-    ["Що таке Олешківські піски на Херсонщині?", "Піщана пустеля", "Пляж в Одесі", "Соляна шахта", "Острів", "Це одна з найбільших піщаних територій Європи."]
+    ["Що таке Олешківські піски на Херсонщині?", "Піщана пустеля", "Пляж в Одесі", "Соляна шахта", "Острів", "Це одна з найбільших піщаних територій Європи."],
+    ["Як називається цей київський собор?", "Софійський", "Андріївський", "Володимирський", "Михайлівський", "Його заснували в XI столітті, і він належить до спадщини ЮНЕСКО."],
+    ["Як називається цей замочок над Чорним морем?", "Ластівчине гніздо", "Орлине гніздо", "Русалка", "Біле вітрило", "Він стоїть на скелі в Криму з 1912 року."]
   ]
 }

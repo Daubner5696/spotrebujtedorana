@@ -1,5 +1,6 @@
 {
-  "levels": [1, 1, 1, 1, 2, 1, 1, 2, 2, 1, 3, 3, 2, 3, 2, 3, 2, 2, 1, 1, 2, 1],
+  "levels": [1, 1, 1, 1, 2, 1, 1, 2, 2, 1, 3, 3, 2, 3, 2, 3, 2, 2, 1, 1, 2, 1, 2, 1, 1, 2, 2, 2, 3, 3, 3, 2],
+  "img": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "monalisa", "starry", "scream", "klimt", "wave", "venus", "gothic", "theremin", "hurdygurdy", "didgeridoo"],
   "sk": [
     ["Ako sa volá čarodejnícka škola Harryho Pottera?", "Rokfort", "Narnia", "Mordor", "Azkaban", "Vlak do školy odchádza z nástupišťa 9 a 3/4."],
     ["V ktorom filme vystupuje lev Simba?", "Leví kráľ", "Madagaskar", "Kniha džunglí", "Tarzan", "Príbeh sa inšpiroval aj Shakespearovým Hamletom."],
@@ -22,7 +23,17 @@
     ["V ktorom meste býva detektív Sherlock Holmes?", "V Londýne", "V Paríži", "V Edinburghu", "V Dubline", "Jeho adresa je Baker Street 221B."],
     ["Kto napísal hru Rómeo a Júlia?", "William Shakespeare", "Charles Dickens", "Oscar Wilde", "Molière", "Dej sa odohráva najmä v talianskej Verone."],
     ["Kto namaľoval obraz Hviezdna noc?", "Vincent van Gogh", "Pablo Picasso", "Claude Monet", "Salvador Dalí", "Vznikol v roku 1889 počas liečby v Saint‑Rémy."],
-    ["Ktorá kapela nahrala pieseň Bohemian Rhapsody?", "Queen", "ABBA", "The Beatles", "Pink Floyd", "Vyšla v roku 1975 a trvá takmer šesť minút."]
+    ["Ktorá kapela nahrala pieseň Bohemian Rhapsody?", "Queen", "ABBA", "The Beatles", "Pink Floyd", "Vyšla v roku 1975 a trvá takmer šesť minút."],
+    ["V ktorom múzeu visí tento obraz?", "Louvre", "Prado", "Uffizi", "Ermitáž", "V roku 1911 ho ukradli. Našiel sa až po dvoch rokoch v Taliansku."],
+    ["Kto namaľoval tento obraz?", "Vincent van Gogh", "Claude Monet", "Pablo Picasso", "Paul Cézanne", "Hviezdnu noc namaľoval v roku 1889 podľa výhľadu z okna liečebne."],
+    ["Ako sa volá tento obraz Edvarda Muncha?", "Výkrik", "Samota", "Búrka", "Nočná mora", "Munch vytvoril viac verzií. Dve z nich ukradli a neskôr našli."],
+    ["Kto namaľoval tento obraz s pravým zlatom?", "Gustav Klimt", "Alfons Mucha", "Egon Schiele", "Henri Matisse", "Obraz sa volá Bozk a visí vo Viedni."],
+    ["Ktorá hora sa krčí v pozadí za vlnou?", "Fudži", "Everest", "Matterhorn", "Ararat", "Hokusai vytvoril celú sériu 36 pohľadov na horu Fudži."],
+    ["Ktorá bohyňa stojí v mušli na tomto obraze?", "Venuša", "Minerva", "Diana", "Juno", "Botticelli ju namaľoval v 15. storočí. Obraz visí vo Florencii."],
+    ["Kto pózoval maliarovi Grantovi Woodovi pre túto dvojicu?", "Jeho sestra a zubár", "Jeho rodičia", "Farár s manželkou", "Dvaja herci", "Obraz sa volá Americká gotika. Meno dostal podľa okna v pozadí."],
+    ["Ako sa hrá na tento nástroj?", "Bez dotyku", "Sláčikom", "Dychom", "Nohami", "Volá sa teremin. Ruky sa iba pohybujú vo vzduchu pri anténach."],
+    ["Čo rozoznieva struny na tomto nástroji?", "Koleso s kľukou", "Kladivká", "Sláčik", "Brnkadlo", "Volá sa niniera. Koleso sa o struny trie ako nekonečný sláčik."],
+    ["Kto tradične hrá na tieto nástroje?", "Pôvodní Austrálčania", "Maoriovia", "Zuluovia", "Inuiti", "Didžeridu sa vyrába z kmeňa, ktorý zvnútra vyhlodali termity."]
   ],
   "en": [
     ["What is Harry Potter's school of magic called?", "Hogwarts", "Narnia", "Mordor", "Azkaban", "The school train leaves from platform nine and three-quarters."],
@@ -46,7 +57,17 @@
     ["In which city does the detective Sherlock Holmes live?", "London", "Paris", "Edinburgh", "Dublin", "His address is 221B Baker Street."],
     ["Who wrote the play Romeo and Juliet?", "William Shakespeare", "Charles Dickens", "Oscar Wilde", "Molière", "The story takes place mostly in Verona, Italy."],
     ["Who painted The Starry Night?", "Vincent van Gogh", "Pablo Picasso", "Claude Monet", "Salvador Dalí", "He painted it in 1889 during treatment in Saint‑Rémy."],
-    ["Which band recorded the song Bohemian Rhapsody?", "Queen", "ABBA", "The Beatles", "Pink Floyd", "It came out in 1975 and is almost six minutes long."]
+    ["Which band recorded the song Bohemian Rhapsody?", "Queen", "ABBA", "The Beatles", "Pink Floyd", "It came out in 1975 and is almost six minutes long."],
+    ["Which museum has this painting?", "The Louvre", "The Prado", "The Uffizi", "The Hermitage", "It was stolen in 1911 and turned up in Italy two years later."],
+    ["Who painted this picture?", "Vincent van Gogh", "Claude Monet", "Pablo Picasso", "Paul Cézanne", "He painted The Starry Night in 1889, inspired by the view from his asylum window."],
+    ["What is this Edvard Munch picture called?", "The Scream", "Solitude", "The Storm", "Nightmare", "Munch made several versions. Two of them were stolen and later recovered."],
+    ["Who painted this picture using real gold?", "Gustav Klimt", "Alphonse Mucha", "Egon Schiele", "Henri Matisse", "It is called The Kiss and hangs in Vienna."],
+    ["Which mountain sits in the background behind the wave?", "Mount Fuji", "Everest", "Matterhorn", "Ararat", "Hokusai made a whole series called Thirty-Six Views of Mount Fuji."],
+    ["Which goddess stands in the shell in this painting?", "Venus", "Minerva", "Diana", "Juno", "Botticelli painted her in the 15th century. The picture hangs in Florence."],
+    ["Who posed for Grant Wood as this couple?", "His sister and his dentist", "His parents", "A priest and his wife", "Two actors", "The painting is called American Gothic, after the window in the background."],
+    ["How do you play this instrument?", "Without touching it", "With a bow", "By blowing", "With your feet", "It is called a theremin. You just move your hands in the air near its antennas."],
+    ["What makes the strings of this instrument sound?", "A wheel with a crank", "Hammers", "A bow", "A pick", "It is a hurdy-gurdy. The wheel rubs the strings like an endless bow."],
+    ["Who traditionally plays these instruments?", "Aboriginal Australians", "Māori", "Zulus", "Inuit", "A didgeridoo is made from a trunk hollowed out by termites."]
   ],
   "uk": [
     ["Як називається школа чарів Гаррі Поттера?", "Гоґвортс", "Нарнія", "Мордор", "Азкабан", "Потяг до школи вирушає з платформи 9 і 3/4."],
@@ -70,6 +91,16 @@
     ["У якому місті живе детектив Шерлок Холмс?", "У Лондоні", "У Парижі", "В Единбурзі", "У Дубліні", "Його адреса — Бейкер‑стріт, 221Б."],
     ["Хто написав п'єсу «Ромео і Джульєтта»?", "Вільям Шекспір", "Чарльз Діккенс", "Оскар Вайлд", "Мольєр", "Дія відбувається переважно в італійській Вероні."],
     ["Хто написав картину «Зоряна ніч»?", "Вінсент ван Гог", "Пабло Пікассо", "Клод Моне", "Сальвадор Далі", "Він створив її 1889 року під час лікування в Сен‑Ремі."],
-    ["Який гурт записав пісню Bohemian Rhapsody?", "Queen", "ABBA", "The Beatles", "Pink Floyd", "Вона вийшла 1975 року й триває майже шість хвилин."]
+    ["Який гурт записав пісню Bohemian Rhapsody?", "Queen", "ABBA", "The Beatles", "Pink Floyd", "Вона вийшла 1975 року й триває майже шість хвилин."],
+    ["У якому музеї висить ця картина?", "Лувр", "Прадо", "Уффіці", "Ермітаж", "1911 року її викрали. Знайшли лише через два роки в Італії."],
+    ["Хто намалював цю картину?", "Вінсент ван Гог", "Клод Моне", "Пабло Пікассо", "Поль Сезанн", "«Зоряну ніч» він створив 1889 року за краєвидом із вікна лікарні."],
+    ["Як називається ця картина Едварда Мунка?", "Крик", "Самотність", "Буря", "Нічне жахіття", "Мунк створив кілька версій. Дві з них викрали, а згодом знайшли."],
+    ["Хто намалював цю картину зі справжнім золотом?", "Густав Клімт", "Альфонс Муха", "Егон Шіле", "Анрі Матісс", "Картина зветься «Поцілунок» і висить у Відні."],
+    ["Яка гора ховається на задньому плані за хвилею?", "Фудзі", "Еверест", "Маттергорн", "Арарат", "Хокусай створив цілу серію «36 видів гори Фудзі»."],
+    ["Яка богиня стоїть у мушлі на цій картині?", "Венера", "Мінерва", "Діана", "Юнона", "Боттічеллі намалював її в XV столітті. Картина висить у Флоренції."],
+    ["Хто позував Гранту Вуду для цієї пари?", "Його сестра і стоматолог", "Його батьки", "Священник із дружиною", "Двоє акторів", "Картина зветься «Американська готика» — за вікном на задньому плані."],
+    ["Як грають на цьому інструменті?", "Не торкаючись", "Смичком", "Дмухаючи", "Ногами", "Він зветься терменвокс. Руки лише рухаються в повітрі біля антен."],
+    ["Що змушує звучати струни цього інструмента?", "Колесо з ручкою", "Молоточки", "Смичок", "Медіатор", "Це колісна ліра. Колесо треться об струни, мов нескінченний смичок."],
+    ["Хто традиційно грає на цих інструментах?", "Корінні австралійці", "Маорі", "Зулуси", "Інуїти", "Діджериду роблять зі стовбура, який зсередини виїли терміти."]
   ]
 }

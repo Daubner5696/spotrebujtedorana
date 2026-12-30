@@ -1,5 +1,7 @@
 {
-  "levels": [1, 1, 1, 2, 2, 2, 2, 1, 2, 2, 1, 2, 2, 2, 2, 1],
+  "levels": [1, 1, 1, 2, 2, 2, 2, 1, 2, 2, 1, 2, 2, 2, 2, 1, 1, 2, 2, 2],
+  "skip": ["ua", "ua", "ua", "", "", "", "", "", "", "", "sk", "sk", "", "sk", "", "sk", "", "", "", ""],
+  "img": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "stonehenge", "hagia", "neuschwanstein", "matterhorn"],
   "sk": [
     ["Ktoré mesto je hlavným mestom Ukrajiny?", "Kyjev", "Ľvov", "Odesa", "Charkiv", "Leží na oboch brehoch rieky Dneper."],
     ["Čo dáva ukrajinskému boršču červenú farbu?", "Cvikla", "Paradajky", "Paprika", "Červená kapusta", "Tradíciu varenia boršču na Ukrajine zapísali v roku 2022 do UNESCO."],
@@ -16,7 +18,11 @@
     ["Čo je fujara, slovenský nástroj zapísaný v UNESCO?", "Dlhá pastierska píšťala", "Drevený bubon", "Husle", "Zvon", "Môže merať až 1,8 metra."],
     ["Ktoré hlavné mesto je k Bratislave najbližšie?", "Viedeň", "Praha", "Budapešť", "Varšava", "Centrá miest delí len asi 55 kilometrov."],
     ["Čoho Slovensko vyrába najviac na svete, ak rátame počet na obyvateľa?", "Áut", "Bicyklov", "Lietadiel", "Televízorov", "Ročne ich tu vyrobia okolo milióna."],
-    ["V ktorom pohorí leží Štrbské pleso?", "Vysoké Tatry", "Malá Fatra", "Alpy", "Slovenské rudohorie", "V roku 1970 sa tam konali majstrovstvá sveta v lyžovaní."]
+    ["V ktorom pohorí leží Štrbské pleso?", "Vysoké Tatry", "Malá Fatra", "Alpy", "Slovenské rudohorie", "V roku 1970 sa tam konali majstrovstvá sveta v lyžovaní."],
+    ["V ktorej krajine stoja tieto kamene?", "Anglicko", "Írsko", "Francúzsko", "Nórsko", "Menšie modré kamene do Stonehenge priviezli až z Walesu."],
+    ["V ktorom meste stojí táto stavba?", "Istanbul", "Atény", "Káhira", "Jeruzalem", "Hagia Sofia bola chrámom, mešitou aj múzeom. Od roku 2020 je znova mešitou."],
+    ["V ktorej krajine stojí tento rozprávkový zámok?", "Nemecko", "Rakúsko", "Francúzsko", "Švajčiarsko", "Neuschwanstein dal postaviť bavorský kráľ Ľudovít II."],
+    ["Obal ktorej čokolády preslávil tento vrch?", "Toblerone", "Milka", "Lindt", "Ritter Sport", "Matterhorn je na hraniciach Švajčiarska a Talianska."]
   ],
   "en": [
     ["What is the capital of Ukraine?", "Kyiv", "Lviv", "Odesa", "Kharkiv", "It lies on both banks of the Dnipro river."],
@@ -34,7 +40,11 @@
     ["What is the fujara, a Slovak instrument on a UNESCO list?", "A long shepherd's flute", "A wooden drum", "A violin", "A bell", "It can be up to 1.8 metres long."],
     ["Which capital city is closest to Bratislava?", "Vienna", "Prague", "Budapest", "Warsaw", "The city centres are only about 55 kilometres apart."],
     ["What does Slovakia make more of per person than any other country?", "Cars", "Bicycles", "Planes", "Televisions", "About a million are made there every year."],
-    ["In which mountains is the lake Štrbské pleso?", "High Tatras", "Malá Fatra", "Alps", "Slovak Ore Mountains", "It hosted the Nordic World Ski Championships in 1970."]
+    ["In which mountains is the lake Štrbské pleso?", "High Tatras", "Malá Fatra", "Alps", "Slovak Ore Mountains", "It hosted the Nordic World Ski Championships in 1970."],
+    ["In which country do these stones stand?", "England", "Ireland", "France", "Norway", "Stonehenge’s smaller bluestones were brought all the way from Wales."],
+    ["Which city is this building in?", "Istanbul", "Athens", "Cairo", "Jerusalem", "Hagia Sophia has been a church, a mosque and a museum. It became a mosque again in 2020."],
+    ["In which country is this fairy-tale castle?", "Germany", "Austria", "France", "Switzerland", "Neuschwanstein was built for King Ludwig II of Bavaria."],
+    ["Which chocolate’s wrapper made this mountain famous?", "Toblerone", "Milka", "Lindt", "Ritter Sport", "The Matterhorn stands on the border of Switzerland and Italy."]
   ],
   "uk": [
     ["Яке місто є столицею України?", "Київ", "Львів", "Одеса", "Харків", "Воно лежить на обох берегах Дніпра."],
@@ -52,7 +62,10 @@
     ["Що таке фуяра, словацький інструмент зі списку ЮНЕСКО?", "Довга пастуша сопілка", "Дерев'яний барабан", "Скрипка", "Дзвін", "Вона може мати до 1,8 метра."],
     ["Яка столиця найближча до Братислави?", "Відень", "Прага", "Будапешт", "Варшава", "Між центрами міст лише близько 55 кілометрів."],
     ["Чого Словаччина виробляє найбільше у світі на одного жителя?", "Автомобілів", "Велосипедів", "Літаків", "Телевізорів", "Щороку їх там роблять близько мільйона."],
-    ["У яких горах лежить озеро Штрбське Плесо?", "Високі Татри", "Мала Фатра", "Альпи", "Словацькі Рудні гори", "1970 року там відбувся чемпіонат світу з лижного спорту."]
-  ],
-  "skip": ["ua", "ua", "ua", "", "", "", "", "", "", "", "sk", "sk", "", "sk", "", "sk"]
+    ["У яких горах лежить озеро Штрбське Плесо?", "Високі Татри", "Мала Фатра", "Альпи", "Словацькі Рудні гори", "1970 року там відбувся чемпіонат світу з лижного спорту."],
+    ["У якій країні стоять ці камені?", "Англія", "Ірландія", "Франція", "Норвегія", "Менші блакитні камені привезли до Стоунгенджа аж з Уельсу."],
+    ["У якому місті стоїть ця споруда?", "Стамбул", "Афіни", "Каїр", "Єрусалим", "Свята Софія була храмом, мечеттю й музеєм. Із 2020 року вона знову мечеть."],
+    ["У якій країні стоїть цей казковий замок?", "Німеччина", "Австрія", "Франція", "Швейцарія", "Нойшванштайн збудували для баварського короля Людвіга II."],
+    ["Обгортка якого шоколаду прославила цю гору?", "Toblerone", "Milka", "Lindt", "Ritter Sport", "Маттергорн стоїть на кордоні Швейцарії та Італії."]
+  ]
 }

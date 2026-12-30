@@ -1,5 +1,6 @@
 {
-  "levels": [1, 1, 1, 1, 2, 1, 2, 2, 2, 3, 2, 2, 3],
+  "levels": [1, 1, 1, 1, 2, 1, 2, 2, 2, 3, 2, 2, 3, 1, 2, 2, 2, 1, 2],
+  "img": ["", "", "", "", "", "", "", "", "", "", "", "", "", "jupiter", "mars", "pillars", "jwst", "iss", "sputnik"],
   "sk": [
     ["Koľko planét má Slnečná sústava?", "8", "7", "9", "10", "Pluto sa od roku 2006 radí medzi trpasličie planéty."],
     ["Ktorá planéta je najbližšie k Slnku?", "Merkúr", "Venuša", "Mars", "Zem", "Rok na nej trvá len 88 pozemských dní."],
@@ -13,7 +14,13 @@
     ["Akú farbu má obloha pri zapadajúcom Slnku na Marse?", "Modrú", "Zelenú", "Červenú", "Fialovú", "Spôsobuje to jemný prach v tamojšom vzduchu."],
     ["Na ktorej planéte stojí obrovská sopka Olympus Mons?", "Mars", "Venuša", "Merkúr", "Zem", "Je vyše dvojnásobne vyššia než Everest."],
     ["Ktorá sonda je od Zeme najďalej?", "Voyager 1", "Voyager 2", "Pioneer 10", "New Horizons", "Štartovala v roku 1977 a nesie platňu so zvukmi Zeme."],
-    ["Na ktorom mesiaci Saturnu sú jazerá kvapalného metánu?", "Titan", "Enceladus", "Mimas", "Rhea", "V roku 2005 na ňom pristála sonda Huygens."]
+    ["Na ktorom mesiaci Saturnu sú jazerá kvapalného metánu?", "Titan", "Enceladus", "Mimas", "Rhea", "V roku 2005 na ňom pristála sonda Huygens."],
+    ["Ktorá planéta je na snímke?", "Jupiter", "Saturn", "Venuša", "Neptún", "Veľká červená škvrna je búrka väčšia než celá Zem."],
+    ["Čo farbí túto planétu do hrdzava?", "Oxid železa", "Síra", "Piesok zo zlata", "Červené riasy", "Na Marse je aj najvyššia sopka slnečnej sústavy, Olympus Mons."],
+    ["Ako sa volá tento slávny útvar z plynu a prachu?", "Stĺpy stvorenia", "Prsty boha", "Kozmické komíny", "Nebeské veže", "Je v Orlej hmlovine. Preslávila ho snímka Hubblovho ďalekohľadu z roku 1995."],
+    ["Aký vesmírny ďalekohľad má toto zlaté zrkadlo?", "Webbov", "Hubblov", "Keplerov", "Spitzerov", "Zrkadlo skladá 18 šesťuholníkov pokrytých tenučkou vrstvou zlata."],
+    ["Čo je na snímke?", "Medzinárodná vesmírna stanica", "Hubblov ďalekohľad", "Raketa Saturn V", "Sonda Voyager", "Okolo Zeme obehne približne za 90 minút."],
+    ["Ktorá krajina vypustila túto prvú umelú družicu Zeme?", "Sovietsky zväz", "USA", "Nemecko", "Čína", "Sputnik 1 odštartoval 4. októbra 1957 a zo Zeme bolo počuť jeho pípanie."]
   ],
   "en": [
     ["How many planets are in the Solar System?", "8", "7", "9", "10", "Pluto has been counted as a dwarf planet since 2006."],
@@ -28,7 +35,13 @@
     ["What colour is the sky around the setting Sun on Mars?", "Blue", "Green", "Red", "Purple", "It is caused by the fine dust in the air there."],
     ["On which planet is the giant volcano Olympus Mons?", "Mars", "Venus", "Mercury", "Earth", "It is more than twice as high as Everest."],
     ["Which space probe is farthest from Earth?", "Voyager 1", "Voyager 2", "Pioneer 10", "New Horizons", "It was launched in 1977 and carries a record of Earth's sounds."],
-    ["Which moon of Saturn has lakes of liquid methane?", "Titan", "Enceladus", "Mimas", "Rhea", "The Huygens probe landed there in 2005."]
+    ["Which moon of Saturn has lakes of liquid methane?", "Titan", "Enceladus", "Mimas", "Rhea", "The Huygens probe landed there in 2005."],
+    ["Which planet is in the picture?", "Jupiter", "Saturn", "Venus", "Neptune", "The Great Red Spot is a storm bigger than the whole Earth."],
+    ["What gives this planet its rusty colour?", "Iron oxide", "Sulphur", "Gold sand", "Red algae", "Mars also has the tallest volcano in the solar system, Olympus Mons."],
+    ["What is this famous formation of gas and dust called?", "Pillars of Creation", "Fingers of God", "Cosmic Chimneys", "Towers of Heaven", "It lies in the Eagle Nebula. A 1995 Hubble picture made it famous."],
+    ["Which space telescope has this golden mirror?", "Webb", "Hubble", "Kepler", "Spitzer", "The mirror is made of 18 hexagons coated with a very thin layer of gold."],
+    ["What is in the picture?", "International Space Station", "Hubble telescope", "Saturn V rocket", "Voyager probe", "It circles the Earth in about 90 minutes."],
+    ["Which country launched this first artificial satellite?", "Soviet Union", "USA", "Germany", "China", "Sputnik 1 was launched on 4 October 1957 and its beeping could be heard on Earth."]
   ],
   "uk": [
     ["Скільки планет у Сонячній системі?", "8", "7", "9", "10", "Плутон з 2006 року вважають карликовою планетою."],
@@ -43,6 +56,12 @@
     ["Якого кольору небо біля Сонця, що заходить на Марсі?", "Блакитного", "Зеленого", "Червоного", "Фіолетового", "Це через дрібний пил у тамтешньому повітрі."],
     ["На якій планеті є величезний вулкан Олімп?", "Марс", "Венера", "Меркурій", "Земля", "Він більш ніж удвічі вищий за Еверест."],
     ["Який зонд найдалі від Землі?", "Вояджер‑1", "Вояджер‑2", "Піонер‑10", "Нові горизонти", "Стартував 1977 року й несе платівку зі звуками Землі."],
-    ["На якому супутнику Сатурна є озера рідкого метану?", "Титан", "Енцелад", "Мімас", "Рея", "У 2005 році на нього сів зонд «Гюйгенс»."]
+    ["На якому супутнику Сатурна є озера рідкого метану?", "Титан", "Енцелад", "Мімас", "Рея", "У 2005 році на нього сів зонд «Гюйгенс»."],
+    ["Яка планета на знімку?", "Юпітер", "Сатурн", "Венера", "Нептун", "Велика червона пляма — це буря, більша за всю Землю."],
+    ["Що надає цій планеті іржавого кольору?", "Оксид заліза", "Сірка", "Золотий пісок", "Червоні водорості", "На Марсі є й найвищий вулкан Сонячної системи, Олімп."],
+    ["Як називається це славетне утворення з газу й пилу?", "Стовпи Творіння", "Пальці бога", "Космічні димарі", "Небесні вежі", "Воно в туманності Орел. Його прославив знімок телескопа Габбла 1995 року."],
+    ["Який космічний телескоп має таке золоте дзеркало?", "Вебба", "Габбла", "Кеплера", "Спітцера", "Дзеркало складається з 18 шестикутників, вкритих тоненьким шаром золота."],
+    ["Що на знімку?", "Міжнародна космічна станція", "Телескоп Габбла", "Ракета «Сатурн-5»", "Зонд «Вояджер»", "Вона облітає Землю приблизно за 90 хвилин."],
+    ["Яка країна запустила цей перший штучний супутник Землі?", "Радянський Союз", "США", "Німеччина", "Китай", "Супутник-1 запустили 4 жовтня 1957 року, і на Землі було чути його писк."]
   ]
 }

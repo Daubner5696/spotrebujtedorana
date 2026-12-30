@@ -1,5 +1,6 @@
 {
-  "levels": [1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 2, 2, 3, 3, 3, 2, 3, 2, 1, 2, 2, 3],
+  "levels": [1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 2, 2, 3, 3, 3, 2, 3, 2, 1, 2, 2, 3, 2, 2, 2, 2, 1, 2, 3, 3],
+  "img": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "pitaya", "carambola", "artichoke", "durian", "cocoa", "peanut", "romanesco", "vanilla"],
   "sk": [
     ["Čo je základom guacamole?", "Avokádo", "Uhorka", "Hrášok", "Cuketa", "Názov pochádza z reči Aztékov."],
     ["Z ktorej krajiny je sushi?", "Japonsko", "Čína", "Thajsko", "Vietnam", "Slovo sushi označuje ochutenú ryžu, nie rybu."],
@@ -22,7 +23,15 @@
     ["Z ktorej krajiny pochádza syr feta?", "Grécko", "Francúzsko", "Španielsko", "Švajčiarsko", "Vyrába sa z ovčieho mlieka, niekedy aj s kozím."],
     ["Z ktorých orechov sa vyrába marcipán?", "Z mandlí", "Z vlašských", "Z lieskových", "Z kešu", "K mletým mandliam sa pridáva cukor."],
     ["Ktorá potravina sa pri dobrom uzavretí takmer nekazí?", "Med", "Mlieko", "Chlieb", "Jogurt", "Má veľa cukru a málo vody, preto v ňom baktérie nerastú."],
-    ["Akú farbu mali okrem žltej prvé pestované mrkvy?", "Fialovú", "Modrú", "Zelenú", "Ružovú", "Oranžová mrkva sa rozšírila až neskôr."]
+    ["Akú farbu mali okrem žltej prvé pestované mrkvy?", "Fialovú", "Modrú", "Zelenú", "Ružovú", "Oranžová mrkva sa rozšírila až neskôr."],
+    ["Na čom rastie toto dračie ovocie?", "Na kaktuse", "Na palme", "Na viniči", "Pod zemou", "Volá sa aj pitaya. Kaktus kvitne iba v noci."],
+    ["Aký tvar má plátok z tohto ovocia?", "Hviezda", "Srdce", "Štvorec", "Polmesiac", "Volá sa karambola a pochádza z juhovýchodnej Ázie."],
+    ["Ktorú časť artičoky dávame na tanier?", "Puk kvetu", "Koreň", "Plod", "Stonku s listami", "Keby sa nezberala, rozkvitla by na fialovo ako bodliak."],
+    ["Prečo toto ovocie nesmie do mnohých ázijských hotelov?", "Silno zapácha", "Farbí steny", "Je jedovaté", "Priťahuje opice", "Durian má zakázaný vstup aj do metra v Singapure."],
+    ["Čo sa vyrába zo semien týchto plodov?", "Čokoláda", "Káva", "Kari", "Marcipán", "Aztékovia platili kakaovými bôbmi ako peniazmi."],
+    ["Ktorá pochúťka dozrieva tejto rastline pod zemou?", "Arašidy", "Mandle", "Pistácie", "Kešu", "Nie sú to orechy, ale strukoviny ako hrach či fazuľa."],
+    ["Ako sa volá táto zelenina?", "Romanesco", "Kaleráb", "Pak choi", "Topinambur", "Jej ružičky tvoria špirály, v ktorých nájdete Fibonacciho čísla."],
+    ["Ktoré korenie dáva táto orchidea?", "Vanilku", "Škoricu", "Šafran", "Kardamóm", "Mimo Mexika treba kvety väčšinou opeľovať ručne, preto je vanilka drahá."]
   ],
   "en": [
     ["What is the base of guacamole?", "Avocado", "Cucumber", "Peas", "Courgette", "The name comes from the language of the Aztecs."],
@@ -46,7 +55,15 @@
     ["Which country does feta cheese come from?", "Greece", "France", "Spain", "Switzerland", "It is made from sheep's milk, sometimes with goat's milk."],
     ["Which nuts is marzipan made from?", "Almonds", "Walnuts", "Hazelnuts", "Cashews", "Sugar is added to the ground almonds."],
     ["Which food almost never spoils if it is sealed well?", "Honey", "Milk", "Bread", "Yoghurt", "It is high in sugar and low in water, so bacteria can't grow."],
-    ["Besides yellow, what colour were the first cultivated carrots?", "Purple", "Blue", "Green", "Pink", "Orange carrots became common only later."]
+    ["Besides yellow, what colour were the first cultivated carrots?", "Purple", "Blue", "Green", "Pink", "Orange carrots became common only later."],
+    ["What does this dragon fruit grow on?", "A cactus", "A palm", "A grapevine", "Underground roots", "It is also called pitaya. The cactus blooms only at night."],
+    ["What shape is a slice of this fruit?", "A star", "A heart", "A square", "A crescent", "It is called carambola, or star fruit, and comes from Southeast Asia."],
+    ["Which part of the artichoke ends up on the plate?", "The flower bud", "The root", "The fruit", "The leaf stalk", "If it were not picked, it would open into a purple flower like a thistle."],
+    ["Why is this fruit banned from many Asian hotels?", "It smells very strong", "It stains walls", "It is poisonous", "It attracts monkeys", "Durian is banned on the Singapore metro too."],
+    ["What is made from the seeds of these fruits?", "Chocolate", "Coffee", "Curry", "Marzipan", "The Aztecs used cocoa beans as money."],
+    ["Which snack ripens underground on this plant?", "Peanuts", "Almonds", "Pistachios", "Cashews", "They are not nuts but legumes, like peas and beans."],
+    ["What is this vegetable called?", "Romanesco", "Kohlrabi", "Pak choi", "Jerusalem artichoke", "Its florets form spirals that follow Fibonacci numbers."],
+    ["Which spice comes from this orchid?", "Vanilla", "Cinnamon", "Saffron", "Cardamom", "Outside Mexico the flowers are mostly pollinated by hand, which makes vanilla expensive."]
   ],
   "uk": [
     ["Що є основою гуакамоле?", "Авокадо", "Огірок", "Горошок", "Кабачок", "Назва походить із мови ацтеків."],
@@ -70,6 +87,14 @@
     ["З якої країни походить сир фета?", "Греція", "Франція", "Іспанія", "Швейцарія", "Його роблять з овечого молока, іноді з додаванням козячого."],
     ["З яких горіхів роблять марципан?", "З мигдалю", "З волоських", "З фундука", "З кеш'ю", "До меленого мигдалю додають цукор."],
     ["Який продукт майже не псується, якщо добре закритий?", "Мед", "Молоко", "Хліб", "Йогурт", "У ньому багато цукру й мало води, тож бактерії не ростуть."],
-    ["Якого кольору, крім жовтого, була перша вирощувана морква?", "Фіолетового", "Синього", "Зеленого", "Рожевого", "Помаранчева морква поширилася лише згодом."]
+    ["Якого кольору, крім жовтого, була перша вирощувана морква?", "Фіолетового", "Синього", "Зеленого", "Рожевого", "Помаранчева морква поширилася лише згодом."],
+    ["На чому росте цей драконів фрукт?", "На кактусі", "На пальмі", "На виноградній лозі", "Під землею", "Його ще називають пітаєю. Цей кактус цвіте лише вночі."],
+    ["Яку форму має скибка цього фрукта?", "Зірка", "Серце", "Квадрат", "Півмісяць", "Він зветься карамбола й походить із Південно-Східної Азії."],
+    ["Яку частину артишоку подають на стіл?", "Бутон квітки", "Корінь", "Плід", "Стебло з листям", "Якби його не зрізали, він розквітнув би фіолетовим, як будяк."],
+    ["Чому цей фрукт заборонено в багатьох азійських готелях?", "Він сильно смердить", "Фарбує стіни", "Він отруйний", "Приваблює мавп", "Дуріан заборонено і в метро Сінгапуру."],
+    ["Що виробляють із насіння цих плодів?", "Шоколад", "Каву", "Карі", "Марципан", "Ацтеки розплачувалися какао-бобами, як грошима."],
+    ["Які ласощі дозрівають у цієї рослини під землею?", "Арахіс", "Мигдаль", "Фісташки", "Кешʼю", "Це не горіхи, а бобові, як горох чи квасоля."],
+    ["Як називається цей овоч?", "Романеско", "Кольрабі", "Пак-чой", "Топінамбур", "Його суцвіття утворюють спіралі з числами Фібоначчі."],
+    ["Яку пряність дає ця орхідея?", "Ваніль", "Корицю", "Шафран", "Кардамон", "Поза Мексикою квіти переважно запилюють вручну, тому ваніль дорога."]
   ]
 }
