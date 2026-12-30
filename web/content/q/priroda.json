@@ -1,5 +1,5 @@
 {
-  "levels": [1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 3, 2, 2, 2, 3, 3, 3],
+  "levels": [1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 3, 2, 2, 2, 3, 3, 3, 1, 2, 2, 3],
   "sk": [
     ["Koľko nôh má pavúk?", "8", "6", "10", "12", "Pavúk preto nie je hmyz, ten má nôh šesť."],
     ["Ktoré zviera je najväčšie na svete?", "Vráskavec ozrutný", "Slon africký", "Žralok veľrybí", "Vorvaň", "Je to najväčší živočích, o akom vieme, väčší než dinosaury."],
@@ -18,7 +18,11 @@
     ["Pri ktorom z týchto živočíchov nosí vajíčka v brušnom vaku samec?", "Morský koník", "Klokan", "Delfín", "Losos", "Samica mu vajíčka vloží do vaku a mláďatá potom porodí on."],
     ["Akú farbu má koža ľadového medveďa pod srsťou?", "Čiernu", "Bielu", "Ružovú", "Hnedú", "Samotné chlpy sú priehľadné, biele sa len zdajú."],
     ["Ktorý z týchto živočíchov sa dožíva najvyššieho veku?", "Žralok grónsky", "Slon africký", "Šimpanz", "Krokodíl nílsky", "Vedci odhadujú, že môže žiť aspoň 250 rokov."],
-    ["Ktoré zviera robí trus v tvare kociek?", "Vombat", "Koala", "Lama", "Zajac", "Vombati si ním značia územie."]
+    ["Ktoré zviera robí trus v tvare kociek?", "Vombat", "Koala", "Lama", "Zajac", "Vombati si ním značia územie."],
+    ["Mláďaťom ktorého zvieraťa je žriebä?", "Koňa", "Kravy", "Ovce", "Srny", "Postaviť sa vie krátko po narodení."],
+    ["Ktoré z týchto zvierat má odtlačky prstov veľmi podobné ľudským?", "Koala", "Mačka", "Klokan", "Medveď", "Pomáhajú jej pevnejšie sa držať konárov."],
+    ["Čím sa niekedy pridŕžajú spiace morské vydry, aby ich neodnieslo?", "Labkami", "Zubami", "Chvostom", "Fúzmi", "Často sa pritom zabalia aj do morských rias."],
+    ["Ktorý maličký tvor prežil pokus vo voľnom vesmíre?", "Pomalka", "Mravec", "Pavúk", "Blcha", "Meria zvyčajne menej než milimeter."]
   ],
   "cs": [
     ["Kolik nohou má pavouk?", "8", "6", "10", "12", "Pavouk proto není hmyz, ten má nohou šest."],
@@ -58,7 +62,11 @@
     ["In which of these animals does the male carry the eggs in a belly pouch?", "Seahorse", "Kangaroo", "Dolphin", "Salmon", "The female places the eggs in his pouch and he gives birth."],
     ["What colour is a polar bear's skin under its fur?", "Black", "White", "Pink", "Brown", "The hairs themselves are transparent and only look white."],
     ["Which of these animals lives the longest?", "Greenland shark", "African elephant", "Chimpanzee", "Nile crocodile", "Scientists estimate it can live for at least 250 years."],
-    ["Which animal produces cube-shaped droppings?", "Wombat", "Koala", "Llama", "Hare", "Wombats use them to mark their territory."]
+    ["Which animal produces cube-shaped droppings?", "Wombat", "Koala", "Llama", "Hare", "Wombats use them to mark their territory."],
+    ["Which animal's young is called a foal?", "A horse's", "A cow's", "A sheep's", "A deer's", "It can stand up shortly after birth."],
+    ["Which of these animals has fingerprints very similar to human ones?", "Koala", "Cat", "Kangaroo", "Bear", "They help it grip branches more firmly."],
+    ["What do sleeping sea otters sometimes hold on with, so they don't drift apart?", "Paws", "Teeth", "Tails", "Whiskers", "They often wrap themselves in seaweed too."],
+    ["Which tiny creature survived an experiment in open space?", "Tardigrade", "Ant", "Spider", "Flea", "It is usually less than a millimetre long."]
   ],
   "uk": [
     ["Скільки ніг має павук?", "8", "6", "10", "12", "Тому павук не комаха, адже в комах шість ніг."],
@@ -78,6 +86,10 @@
     ["У якої з цих тварин ікру в черевній сумці виношує самець?", "Морський коник", "Кенгуру", "Дельфін", "Лосось", "Самиця відкладає ікру йому в сумку, а народжує мальків уже він."],
     ["Якого кольору шкіра білого ведмедя під хутром?", "Чорна", "Біла", "Рожева", "Коричнева", "Самі волоски прозорі, вони лише здаються білими."],
     ["Яка з цих тварин живе найдовше?", "Гренландська акула", "Африканський слон", "Шимпанзе", "Нільський крокодил", "Науковці вважають, що вона може жити щонайменше 250 років."],
-    ["Яка тварина залишає послід у формі кубиків?", "Вомбат", "Коала", "Лама", "Заєць", "Вомбати позначають ним свою територію."]
+    ["Яка тварина залишає послід у формі кубиків?", "Вомбат", "Коала", "Лама", "Заєць", "Вомбати позначають ним свою територію."],
+    ["Чиє дитинча називають лошам?", "Коня", "Корови", "Вівці", "Косулі", "Воно встає на ноги невдовзі після народження."],
+    ["Яка з цих тварин має відбитки пальців, дуже схожі на людські?", "Коала", "Кішка", "Кенгуру", "Ведмідь", "Вони допомагають їй міцніше триматися за гілки."],
+    ["Чим іноді тримаються сплячі калани, щоб їх не віднесло?", "Лапами", "Зубами", "Хвостами", "Вусами", "Часто вони ще й загортаються у водорості."],
+    ["Яка крихітна істота пережила дослід у відкритому космосі?", "Тихоходка", "Мураха", "Павук", "Блоха", "Зазвичай вона менша за міліметр."]
   ]
 }

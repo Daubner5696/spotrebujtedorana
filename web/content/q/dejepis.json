@@ -1,5 +1,5 @@
 {
-  "levels": [1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 3, 2, 3, 2, 2, 2, 3, 3],
+  "levels": [1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 3, 2, 3, 2, 2, 2, 3, 3, 1, 2, 2, 3],
   "sk": [
     ["V ktorom roku padol Berlínsky múr?", "1989", "1968", "1979", "1993", "Stál 28 rokov, od roku 1961."],
     ["V ktorom roku sa potopil Titanic?", "1912", "1898", "1923", "1939", "Potopil sa hneď na svojej prvej plavbe."],
@@ -18,7 +18,11 @@
     ["Ktorú vojnu odštartovalo vyhodenie miestodržiteľov z okna Pražského hradu v roku 1618?", "Tridsaťročnú", "Storočnú", "Husitské vojny", "Sedemročnú", "Všetci traja vyhodení muži pád prežili."],
     ["Ktorý zo siedmich divov starovekého sveta stojí dodnes?", "Veľká pyramída v Gíze", "Rodský kolos", "Maják na ostrove Faros", "Artemidin chrám v Efeze", "Je zároveň zo všetkých siedmich najstarší."],
     ["V ktorej dnešnej krajine leží Waterloo, kde v roku 1815 prehral Napoleon?", "Belgicko", "Francúzsko", "Nemecko", "Holandsko", "Po prehre ho poslali do vyhnanstva na ostrov Svätá Helena."],
-    ["Za ktoré dva odbory získala Marie Curie Nobelove ceny?", "Fyzika a chémia", "Fyzika a medicína", "Chémia a medicína", "Chémia a mier", "Je jediným človekom s Nobelovými cenami v dvoch rôznych vedách."]
+    ["Za ktoré dva odbory získala Marie Curie Nobelove ceny?", "Fyzika a chémia", "Fyzika a medicína", "Chémia a medicína", "Chémia a mier", "Je jediným človekom s Nobelovými cenami v dvoch rôznych vedách."],
+    ["Ako sa volali panovníci starovekého Egypta?", "Faraóni", "Cisári", "Šachovia", "Sultáni", "Mnohých pochovali v Údolí kráľov."],
+    ["Ktoré mesto v roku 1666 zničil veľký požiar?", "Londýn", "Paríž", "Viedeň", "Rím", "Začal sa v pekárni na ulici Pudding Lane."],
+    ["Podľa ktorého tovaru sa volajú staré obchodné cesty medzi Čínou a Európou?", "Podľa hodvábu", "Podľa soli", "Podľa čaju", "Podľa zlata", "Hodvábna cesta nebola jedna, bola to celá sieť ciest."],
+    ["Z ktorej dynastie pochádzala egyptská kráľovná Kleopatra VII.?", "Ptolemaiovci", "Habsburgovci", "Ramessovci", "Tudorovci", "Rod mal macedónsko‑grécky pôvod."]
   ],
   "cs": [
     ["Ve kterém roce padla Berlínská zeď?", "1989", "1968", "1979", "1993", "Stála 28 let, od roku 1961."],
@@ -58,7 +62,11 @@
     ["Which war began after officials were thrown from a Prague Castle window in 1618?", "Thirty Years' War", "Hundred Years' War", "Hussite Wars", "Seven Years' War", "All three men who were thrown out survived the fall."],
     ["Which of the Seven Wonders of the Ancient World still stands today?", "Great Pyramid of Giza", "Colossus of Rhodes", "Lighthouse of Alexandria", "Temple of Artemis", "It is also the oldest of the seven."],
     ["In which present-day country is Waterloo, where Napoleon lost in 1815?", "Belgium", "France", "Germany", "Netherlands", "After the defeat he was exiled to the island of Saint Helena."],
-    ["In which two fields did Marie Curie win Nobel Prizes?", "Physics and chemistry", "Physics and medicine", "Chemistry and medicine", "Chemistry and peace", "She is the only person to win Nobel Prizes in two different sciences."]
+    ["In which two fields did Marie Curie win Nobel Prizes?", "Physics and chemistry", "Physics and medicine", "Chemistry and medicine", "Chemistry and peace", "She is the only person to win Nobel Prizes in two different sciences."],
+    ["What were the rulers of ancient Egypt called?", "Pharaohs", "Emperors", "Shahs", "Sultans", "Many of them were buried in the Valley of the Kings."],
+    ["Which city was destroyed by a great fire in 1666?", "London", "Paris", "Vienna", "Rome", "It started in a bakery on Pudding Lane."],
+    ["Which goods are the old trade routes between China and Europe named after?", "Silk", "Salt", "Tea", "Gold", "The Silk Road was not one road but a whole network."],
+    ["Which dynasty did the Egyptian queen Cleopatra VII belong to?", "Ptolemies", "Habsburgs", "Ramessides", "Tudors", "The family was of Macedonian Greek origin."]
   ],
   "uk": [
     ["У якому році впав Берлінський мур?", "1989", "1968", "1979", "1993", "Він простояв 28 років, із 1961-го."],
@@ -78,6 +86,10 @@
     ["Яка війна почалася після того, як 1618 року урядовців викинули з вікна Празького Граду?", "Тридцятилітня", "Столітня", "Гуситські війни", "Семилітня", "Усі троє викинутих чоловіків вижили."],
     ["Яке з семи чудес стародавнього світу стоїть і досі?", "Велика піраміда в Гізі", "Колос Родоський", "Александрійський маяк", "Храм Артеміди в Ефесі", "Водночас воно найдавніше з усіх семи."],
     ["У якій сучасній країні лежить Ватерлоо, де 1815 року програв Наполеон?", "Бельгія", "Франція", "Німеччина", "Нідерланди", "Після поразки його заслали на острів Святої Єлени."],
-    ["У яких двох галузях Марія Кюрі отримала Нобелівські премії?", "Фізика та хімія", "Фізика та медицина", "Хімія та медицина", "Хімія та мир", "Вона єдина людина з Нобелівськими преміями у двох різних науках."]
+    ["У яких двох галузях Марія Кюрі отримала Нобелівські премії?", "Фізика та хімія", "Фізика та медицина", "Хімія та медицина", "Хімія та мир", "Вона єдина людина з Нобелівськими преміями у двох різних науках."],
+    ["Як називали правителів Стародавнього Єгипту?", "Фараони", "Імператори", "Шахи", "Султани", "Багатьох поховали в Долині царів."],
+    ["Яке місто 1666 року знищила велика пожежа?", "Лондон", "Париж", "Відень", "Рим", "Вона почалася в пекарні на вулиці Пудинг‑Лейн."],
+    ["За яким товаром названо давні торгові шляхи між Китаєм і Європою?", "За шовком", "За сіллю", "За чаєм", "За золотом", "Шовковий шлях був не один, а ціла мережа доріг."],
+    ["З якої династії походила єгипетська цариця Клеопатра VII?", "Птолемеї", "Габсбурги", "Рамессіди", "Тюдори", "Рід мав македонсько‑грецьке походження."]
   ]
 }

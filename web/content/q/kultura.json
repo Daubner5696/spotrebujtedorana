@@ -1,5 +1,5 @@
 {
-  "levels": [1, 1, 1, 1, 2, 1, 1, 2, 2, 1, 3, 3, 2, 3, 2, 3, 2, 2],
+  "levels": [1, 1, 1, 1, 2, 1, 1, 2, 2, 1, 3, 3, 2, 3, 2, 3, 2, 2, 1, 1, 2, 1],
   "sk": [
     ["Ako sa volá čarodejnícka škola Harryho Pottera?", "Rokfort", "Narnia", "Mordor", "Azkaban", "Vlak do školy odchádza z nástupišťa 9 a 3/4."],
     ["V ktorom filme vystupuje lev Simba?", "Leví kráľ", "Madagaskar", "Kniha džunglí", "Tarzan", "Príbeh sa inšpiroval aj Shakespearovým Hamletom."],
@@ -18,7 +18,11 @@
     ["Ktorý celovečerný animovaný film nakrútilo štúdio Walta Disneyho ako prvý?", "Snehulienka", "Pinocchio", "Bambi", "Popoluška", "Premiéru mal v decembri 1937."],
     ["Aké povolanie mal okrem písania autor Malého princa Antoine de Saint-Exupéry?", "Pilot", "Lekár", "Učiteľ", "Námorník", "V roku 1944 sa nevrátil z prieskumného letu nad Stredozemným morom."],
     ["Ktorý architekt navrhol podobu barcelonskej baziliky Sagrada Família?", "Antoni Gaudí", "Le Corbusier", "Gustave Eiffel", "Santiago Calatrava", "Stavať sa začala v roku 1882 a Gaudí je v nej aj pochovaný."],
-    ["Na akom nástroji sa preslávil jazzový hudobník Louis Armstrong?", "Na trúbke", "Na saxofóne", "Na klavíri", "Na kontrabase", "Prezývali ho Satchmo a preslávil aj pieseň What a Wonderful World."]
+    ["Na akom nástroji sa preslávil jazzový hudobník Louis Armstrong?", "Na trúbke", "Na saxofóne", "Na klavíri", "Na kontrabase", "Prezývali ho Satchmo a preslávil aj pieseň What a Wonderful World."],
+    ["V ktorom meste býva detektív Sherlock Holmes?", "V Londýne", "V Paríži", "V Edinburghu", "V Dubline", "Jeho adresa je Baker Street 221B."],
+    ["Kto napísal hru Rómeo a Júlia?", "William Shakespeare", "Charles Dickens", "Oscar Wilde", "Molière", "Dej sa odohráva najmä v talianskej Verone."],
+    ["Kto namaľoval obraz Hviezdna noc?", "Vincent van Gogh", "Pablo Picasso", "Claude Monet", "Salvador Dalí", "Vznikol v roku 1889 počas liečby v Saint‑Rémy."],
+    ["Ktorá kapela nahrala pieseň Bohemian Rhapsody?", "Queen", "ABBA", "The Beatles", "Pink Floyd", "Vyšla v roku 1975 a trvá takmer šesť minút."]
   ],
   "cs": [
     ["Jak se jmenuje čarodějnická škola Harryho Pottera?", "Bradavice", "Narnie", "Mordor", "Azkaban", "Vlak do školy odjíždí z nástupiště 9 a 3/4."],
@@ -58,7 +62,11 @@
     ["Which was the first feature-length animated film from Walt Disney's studio?", "Snow White", "Pinocchio", "Bambi", "Cinderella", "It premiered in December 1937."],
     ["Besides writing, what was the job of Antoine de Saint-Exupéry, author of The Little Prince?", "Pilot", "Doctor", "Teacher", "Sailor", "In 1944 he never returned from a reconnaissance flight over the Mediterranean."],
     ["Which architect shaped the Sagrada Família basilica in Barcelona?", "Antoni Gaudí", "Le Corbusier", "Gustave Eiffel", "Santiago Calatrava", "Work began in 1882 and Gaudí is buried inside."],
-    ["Which instrument made jazz musician Louis Armstrong famous?", "Trumpet", "Saxophone", "Piano", "Double bass", "Nicknamed Satchmo, he also made What a Wonderful World famous."]
+    ["Which instrument made jazz musician Louis Armstrong famous?", "Trumpet", "Saxophone", "Piano", "Double bass", "Nicknamed Satchmo, he also made What a Wonderful World famous."],
+    ["In which city does the detective Sherlock Holmes live?", "London", "Paris", "Edinburgh", "Dublin", "His address is 221B Baker Street."],
+    ["Who wrote the play Romeo and Juliet?", "William Shakespeare", "Charles Dickens", "Oscar Wilde", "Molière", "The story takes place mostly in Verona, Italy."],
+    ["Who painted The Starry Night?", "Vincent van Gogh", "Pablo Picasso", "Claude Monet", "Salvador Dalí", "He painted it in 1889 during treatment in Saint‑Rémy."],
+    ["Which band recorded the song Bohemian Rhapsody?", "Queen", "ABBA", "The Beatles", "Pink Floyd", "It came out in 1975 and is almost six minutes long."]
   ],
   "uk": [
     ["Як називається школа чарів Гаррі Поттера?", "Гоґвортс", "Нарнія", "Мордор", "Азкабан", "Потяг до школи вирушає з платформи 9 і 3/4."],
@@ -78,6 +86,10 @@
     ["Який повнометражний мультфільм студія Волта Діснея зняла першим?", "Білосніжка", "Піноккіо", "Бембі", "Попелюшка", "Прем’єра відбулася у грудні 1937 року."],
     ["Ким, крім письменника, був автор «Маленького принца» Антуан де Сент-Екзюпері?", "Пілотом", "Лікарем", "Учителем", "Моряком", "1944 року він не повернувся з розвідувального польоту над Середземним морем."],
     ["Який архітектор створив образ барселонської базиліки Саграда Фамілія?", "Антоні Гауді", "Ле Корбюзьє", "Гюстав Ейфель", "Сантьяго Калатрава", "Будувати почали 1882 року, а Гауді в ній і похований."],
-    ["На якому інструменті прославився джазовий музикант Луї Армстронг?", "На трубі", "На саксофоні", "На фортепіано", "На контрабасі", "Його прозвали Сачмо, він прославив і пісню What a Wonderful World."]
+    ["На якому інструменті прославився джазовий музикант Луї Армстронг?", "На трубі", "На саксофоні", "На фортепіано", "На контрабасі", "Його прозвали Сачмо, він прославив і пісню What a Wonderful World."],
+    ["У якому місті живе детектив Шерлок Холмс?", "У Лондоні", "У Парижі", "В Единбурзі", "У Дубліні", "Його адреса — Бейкер‑стріт, 221Б."],
+    ["Хто написав п'єсу «Ромео і Джульєтта»?", "Вільям Шекспір", "Чарльз Діккенс", "Оскар Вайлд", "Мольєр", "Дія відбувається переважно в італійській Вероні."],
+    ["Хто написав картину «Зоряна ніч»?", "Вінсент ван Гог", "Пабло Пікассо", "Клод Моне", "Сальвадор Далі", "Він створив її 1889 року під час лікування в Сен‑Ремі."],
+    ["Який гурт записав пісню Bohemian Rhapsody?", "Queen", "ABBA", "The Beatles", "Pink Floyd", "Вона вийшла 1975 року й триває майже шість хвилин."]
   ]
 }

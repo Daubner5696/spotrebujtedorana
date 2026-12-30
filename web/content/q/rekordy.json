@@ -1,0 +1,48 @@
+{
+  "levels": [1, 1, 1, 2, 3, 2, 1, 2, 2, 3, 3, 2, 3],
+  "sk": [
+    ["Ktorá budova je najvyššia na svete?", "Burdž Chalífa", "Eiffelova veža", "Empire State Building", "Šanghajská veža", "Stojí v Dubaji a meria 828 metrov."],
+    ["Ktorá hora je nad hladinou mora najvyššia?", "Mount Everest", "K2", "Kilimandžáro", "Mont Blanc", "Meria takmer 8 849 metrov."],
+    ["Ktorý vták je na svete najväčší?", "Pštros", "Orol", "Kondor", "Pelikán", "Nelieta, ale beží rýchlosťou až 70 km/h."],
+    ["Ktorá krajina má najviac obyvateľov?", "India", "Čína", "USA", "Indonézia", "Čínu predbehla v roku 2023."],
+    ["V ktorej krajine stojí najvyššia socha sveta?", "India", "Čína", "USA", "Brazília", "Socha jednoty meria 182 metrov."],
+    ["V ktorej krajine je najvyšší vodopád sveta, Angelov vodopád?", "Venezuela", "Brazília", "Kanada", "Zambia", "Meria 979 metrov."],
+    ["Ktorý ostrov je najväčší na svete?", "Grónsko", "Madagaskar", "Island", "Borneo", "Väčšinu jeho povrchu pokrýva ľad."],
+    ["Pri ktorom jazere je najnižšie položený breh na svete?", "Pri Mŕtvom mori", "Pri Bajkale", "Pri Balatone", "Pri Viktóriinom jazere", "Leží vyše 430 metrov pod hladinou oceánu."],
+    ["Ako sa volá najhlbšia oceánska priekopa?", "Mariánska", "Tonžská", "Portorická", "Japonská", "Hlboká je takmer 11 kilometrov."],
+    ["Ktorá krajina má najdlhšie morské pobrežie?", "Kanada", "Austrália", "Nórsko", "Indonézia", "S ostrovmi meria vyše 200 000 kilometrov."],
+    ["Koľko rokov mal najstarší človek, ktorého vek uznali odborníci?", "122", "112", "130", "137", "Jeanne Calmentová z Francúzska zomrela v roku 1997."],
+    ["Na ktorom kontinente namerali −89,2 °C, rekordnú zimu?", "Antarktída", "Ázia", "Severná Amerika", "Európa", "Namerali ju v roku 1983 na stanici Vostok."],
+    ["V ktorej krajine sa hovorí najväčším počtom jazykov?", "Papua‑Nová Guinea", "India", "Čína", "Nigéria", "Je ich vyše 800."]
+  ],
+  "en": [
+    ["Which building is the tallest in the world?", "Burj Khalifa", "Eiffel Tower", "Empire State Building", "Shanghai Tower", "It stands in Dubai and is 828 metres tall."],
+    ["Which mountain is the highest above sea level?", "Mount Everest", "K2", "Kilimanjaro", "Mont Blanc", "It is almost 8,849 metres high."],
+    ["Which bird is the largest in the world?", "Ostrich", "Eagle", "Condor", "Pelican", "It cannot fly but runs at up to 70 km/h."],
+    ["Which country has the most people?", "India", "China", "USA", "Indonesia", "It overtook China in 2023."],
+    ["In which country is the tallest statue in the world?", "India", "China", "USA", "Brazil", "The Statue of Unity is 182 metres tall."],
+    ["In which country is Angel Falls, the world's highest waterfall?", "Venezuela", "Brazil", "Canada", "Zambia", "It is 979 metres high."],
+    ["Which island is the largest in the world?", "Greenland", "Madagascar", "Iceland", "Borneo", "Most of its surface is covered in ice."],
+    ["Which lake has the lowest shore on land in the world?", "The Dead Sea", "Lake Baikal", "Lake Balaton", "Lake Victoria", "It lies more than 430 metres below sea level."],
+    ["What is the deepest ocean trench called?", "Mariana", "Tonga", "Puerto Rico", "Japan", "It is almost 11 kilometres deep."],
+    ["Which country has the longest coastline?", "Canada", "Australia", "Norway", "Indonesia", "With its islands it is more than 200,000 kilometres long."],
+    ["How old was the oldest person whose age was confirmed by experts?", "122", "112", "130", "137", "Jeanne Calment from France died in 1997."],
+    ["On which continent was the record low of −89.2 °C measured?", "Antarctica", "Asia", "North America", "Europe", "It was measured in 1983 at Vostok station."],
+    ["In which country are the most languages spoken?", "Papua New Guinea", "India", "China", "Nigeria", "There are more than 800 of them."]
+  ],
+  "uk": [
+    ["Яка будівля найвища у світі?", "Бурдж‑Халіфа", "Ейфелева вежа", "Емпайр‑стейт‑білдінг", "Шанхайська вежа", "Вона стоїть у Дубаї й має висоту 828 метрів."],
+    ["Яка гора найвища над рівнем моря?", "Еверест", "К2", "Кіліманджаро", "Монблан", "Її висота майже 8849 метрів."],
+    ["Який птах найбільший у світі?", "Страус", "Орел", "Кондор", "Пелікан", "Не літає, але бігає зі швидкістю до 70 км/год."],
+    ["Яка країна має найбільше населення?", "Індія", "Китай", "США", "Індонезія", "Китай вона обігнала 2023 року."],
+    ["У якій країні стоїть найвища статуя світу?", "Індія", "Китай", "США", "Бразилія", "Статуя Єдності має висоту 182 метри."],
+    ["У якій країні водоспад Анхель, найвищий у світі?", "Венесуела", "Бразилія", "Канада", "Замбія", "Його висота 979 метрів."],
+    ["Який острів найбільший у світі?", "Гренландія", "Мадагаскар", "Ісландія", "Борнео", "Більшу частину його поверхні вкриває лід."],
+    ["Біля якого озера найнижчий берег у світі?", "Мертве море", "Байкал", "Балатон", "Вікторія", "Він лежить понад 430 метрів нижче рівня океану."],
+    ["Як називається найглибша океанська западина?", "Маріанська", "Тонга", "Пуерто‑Рико", "Японська", "Її глибина майже 11 кілометрів."],
+    ["Яка країна має найдовшу берегову лінію?", "Канада", "Австралія", "Норвегія", "Індонезія", "З островами вона має понад 200 000 кілометрів."],
+    ["Скільки років мала найстарша людина, чий вік визнали фахівці?", "122", "112", "130", "137", "Жанна Кальман із Франції померла 1997 року."],
+    ["На якому континенті зафіксували −89,2 °C, рекордний мороз?", "Антарктида", "Азія", "Північна Америка", "Європа", "Його виміряли 1983 року на станції «Восток»."],
+    ["У якій країні говорять найбільшою кількістю мов?", "Папуа‑Нова Гвінея", "Індія", "Китай", "Нігерія", "Їх понад 800."]
+  ]
+}

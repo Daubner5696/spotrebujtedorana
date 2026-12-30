@@ -1,5 +1,5 @@
 {
-  "levels": [1, 1, 2, 2, 1, 1, 1, 1, 2, 1, 2, 2, 2, 3, 2, 3, 3, 2],
+  "levels": [1, 1, 2, 2, 1, 1, 1, 1, 2, 1, 2, 2, 2, 3, 2, 3, 3, 2, 1, 2, 1, 2, 3],
   "sk": [
     ["Aká je chemická značka zlata?", "Au", "Ag", "Fe", "Zn", "Skratka je z latinského slova aurum."],
     ["Ktorá planéta Slnečnej sústavy je najväčšia?", "Jupiter", "Saturn", "Zem", "Neptún", "Jeho Veľká červená škvrna je búrka väčšia než Zem."],
@@ -18,7 +18,12 @@
     ["Kto v roku 1928 objavil penicilín vďaka plesni na miske?", "Alexander Fleming", "Louis Pasteur", "Robert Koch", "Edward Jenner", "Všimol si, že okolo plesne baktérie nerastú."],
     ["Ktorá krvná skupina sa dá v núdzi podať takmer každému?", "0 Rh−", "AB Rh+", "A Rh+", "B Rh−", "Naopak, ľudia so skupinou AB Rh+ môžu prijať červené krvinky od všetkých."],
     ["Pri akej teplote leží absolútna nula, najnižšia možná teplota?", "−273,15 °C", "−196 °C", "−100 °C", "−373,15 °C", "Je to začiatok Kelvinovej stupnice, teda 0 kelvinov."],
-    ["Ktorý orgán ľudského tela je najväčší?", "Koža", "Pečeň", "Mozog", "Pľúca", "Z vnútorných orgánov je najväčšia pečeň."]
+    ["Ktorý orgán ľudského tela je najväčší?", "Koža", "Pečeň", "Mozog", "Pľúca", "Z vnútorných orgánov je najväčšia pečeň."],
+    ["Z ktorých dvoch prvkov sa skladá voda?", "Vodík a kyslík", "Vodík a uhlík", "Kyslík a dusík", "Uhlík a kyslík", "V každej molekule sú dva atómy vodíka a jeden kyslíka."],
+    ["Ktorý prvok má značku Fe?", "Železo", "Fluór", "Fosfor", "Francium", "Značka pochádza z latinského slova ferrum."],
+    ["Čo zaznamenáva seizmograf?", "Otrasy zeme", "Rýchlosť vetra", "Množstvo dažďa", "Tlak vzduchu", "Silné zemetrasenie zachytí aj na druhej strane sveta."],
+    ["Ktorá častica atómu má záporný náboj?", "Elektrón", "Protón", "Neutrón", "Fotón", "Elektróny sa pohybujú v okolí jadra."],
+    ["Koľko prvkov je dnes v periodickej tabuľke?", "118", "92", "108", "126", "Názvy posledných štyroch schválili v roku 2016."]
   ],
   "cs": [
     ["Jaká je chemická značka zlata?", "Au", "Ag", "Fe", "Zn", "Zkratka je z latinského slova aurum."],
@@ -58,7 +63,12 @@
     ["Who discovered penicillin in 1928 thanks to mould on a dish?", "Alexander Fleming", "Louis Pasteur", "Robert Koch", "Edward Jenner", "He noticed that bacteria would not grow around the mould."],
     ["Which blood group can be given to almost anyone in an emergency?", "O negative", "AB positive", "A positive", "B negative", "People with AB positive, in turn, can receive red cells from everyone."],
     ["What temperature is absolute zero, the lowest possible?", "−273.15 °C", "−196 °C", "−100 °C", "−373.15 °C", "It is where the Kelvin scale starts: 0 kelvin."],
-    ["Which organ of the human body is the largest?", "Skin", "Liver", "Brain", "Lungs", "The largest internal organ is the liver."]
+    ["Which organ of the human body is the largest?", "Skin", "Liver", "Brain", "Lungs", "The largest internal organ is the liver."],
+    ["Which two elements make up water?", "Hydrogen and oxygen", "Hydrogen and carbon", "Oxygen and nitrogen", "Carbon and oxygen", "Each molecule has two hydrogen atoms and one oxygen atom."],
+    ["Which element has the symbol Fe?", "Iron", "Fluorine", "Phosphorus", "Francium", "The symbol comes from the Latin word ferrum."],
+    ["What does a seismograph record?", "Ground shaking", "Wind speed", "Amount of rain", "Air pressure", "It can pick up a strong quake on the other side of the world."],
+    ["Which particle of an atom has a negative charge?", "Electron", "Proton", "Neutron", "Photon", "Electrons move around the nucleus."],
+    ["How many elements are in the periodic table today?", "118", "92", "108", "126", "The names of the last four were approved in 2016."]
   ],
   "uk": [
     ["Який хімічний символ золота?", "Au", "Ag", "Fe", "Zn", "Позначення походить від латинського aurum."],
@@ -78,6 +88,11 @@
     ["Хто 1928 року відкрив пеніцилін завдяки плісняві на чашці?", "Александр Флемінг", "Луї Пастер", "Роберт Кох", "Едвард Дженнер", "Він помітив, що довкола плісняви бактерії не ростуть."],
     ["Яку групу крові в екстреному разі можна перелити майже кожному?", "0 Rh−", "AB Rh+", "A Rh+", "B Rh−", "А люди з групою AB Rh+ можуть отримати еритроцити від усіх."],
     ["За якої температури лежить абсолютний нуль, найнижча можлива?", "−273,15 °C", "−196 °C", "−100 °C", "−373,15 °C", "Це початок шкали Кельвіна, тобто 0 кельвінів."],
-    ["Який орган людського тіла найбільший?", "Шкіра", "Печінка", "Мозок", "Легені", "А серед внутрішніх органів найбільша печінка."]
+    ["Який орган людського тіла найбільший?", "Шкіра", "Печінка", "Мозок", "Легені", "А серед внутрішніх органів найбільша печінка."],
+    ["З яких двох елементів складається вода?", "Водень і кисень", "Водень і вуглець", "Кисень і азот", "Вуглець і кисень", "У кожній молекулі два атоми водню й один кисню."],
+    ["Який елемент має символ Fe?", "Залізо", "Фтор", "Фосфор", "Францій", "Символ походить від латинського слова ferrum."],
+    ["Що записує сейсмограф?", "Коливання землі", "Швидкість вітру", "Кількість дощу", "Тиск повітря", "Сильний землетрус він вловить і на іншому кінці світу."],
+    ["Яка частинка атома має негативний заряд?", "Електрон", "Протон", "Нейтрон", "Фотон", "Електрони рухаються навколо ядра."],
+    ["Скільки елементів нині в періодичній таблиці?", "118", "92", "108", "126", "Назви останніх чотирьох затвердили 2016 року."]
   ]
 }

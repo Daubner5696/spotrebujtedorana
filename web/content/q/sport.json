@@ -1,5 +1,5 @@
 {
-  "levels": [1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 3, 3, 2, 3, 3, 2, 2],
+  "levels": [1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 3, 3, 2, 3, 3, 2, 2, 1, 2, 1, 2],
   "sk": [
     ["Koľko hráčov jedného tímu začína futbalový zápas?", "11", "10", "9", "12", "Jedenásty je brankár, len on smie chytať loptu rukami."],
     ["Koľko kruhov je na olympijskej vlajke?", "5", "4", "6", "7", "Navrhol ich Pierre de Coubertin, spojené znamenajú päť svetadielov."],
@@ -18,7 +18,11 @@
     ["Do čoho hráči hádzali loptu pri prvom basketbale v roku 1891?", "Do košov na broskyne", "Do sudov", "Do rybárskych sietí", "Do vedier", "Hru vymyslel učiteľ James Naismith, aby mali študenti pohyb v zime."],
     ["Ktorá gymnastka získala v roku 1976 ako prvá na olympiáde známku 10?", "Nadia Comăneciová", "Věra Čáslavská", "Larisa Latyninová", "Olga Korbutová", "Tabuľa ukázala 1.00, lebo s desiatkou nikto nerátal."],
     ["Akú farbu má dres priebežného lídra Tour de France?", "Žltú", "Zelenú", "Bielu s bodkami", "Červenú", "Žltý dres sa na pretekoch objavil v roku 1919."],
-    ["Z čoho sa vyrábajú kamene na curling?", "Zo žuly", "Z mramoru", "Z ocele", "Z betónu", "Vzácna žula na ne pochádza zo škótskeho ostrovčeka Ailsa Craig."]
+    ["Z čoho sa vyrábajú kamene na curling?", "Zo žuly", "Z mramoru", "Z ocele", "Z betónu", "Vzácna žula na ne pochádza zo škótskeho ostrovčeka Ailsa Craig."],
+    ["V ktorom športe sa cez sieť odbíja košík?", "Bedminton", "Tenis", "Volejbal", "Squash", "Klasický košík je z peria a korku."],
+    ["V ktorom meste sa hrá tenisový turnaj Roland Garros?", "V Paríži", "V Londýne", "V Monaku", "V Madride", "Hrá sa na antuke."],
+    ["Koľko jamiek má bežné veľké golfové ihrisko?", "18", "9", "12", "21", "Jamka má priemer necelých 11 centimetrov."],
+    ["Z ktorej krajiny pochádza džudo?", "Japonsko", "Čína", "Kórea", "Thajsko", "Názov možno preložiť ako jemná cesta."]
   ],
   "cs": [
     ["Kolik hráčů jednoho týmu začíná fotbalový zápas?", "11", "10", "9", "12", "Jedenáctý je brankář, jen on smí chytat míč rukama."],
@@ -58,7 +62,11 @@
     ["What did players throw the ball into when basketball began in 1891?", "Peach baskets", "Barrels", "Fishing nets", "Buckets", "Teacher James Naismith invented it to keep students active in winter."],
     ["Which gymnast was the first to score a perfect 10 at the Olympics, in 1976?", "Nadia Comăneci", "Věra Čáslavská", "Larisa Latynina", "Olga Korbut", "The scoreboard showed 1.00 because it was not built to show a ten."],
     ["What colour is the jersey of the overall leader of the Tour de France?", "Yellow", "Green", "White with dots", "Red", "The yellow jersey was introduced in 1919."],
-    ["What are curling stones made of?", "Granite", "Marble", "Steel", "Concrete", "The prized granite comes from the small Scottish island of Ailsa Craig."]
+    ["What are curling stones made of?", "Granite", "Marble", "Steel", "Concrete", "The prized granite comes from the small Scottish island of Ailsa Craig."],
+    ["In which sport do players hit a shuttlecock over a net?", "Badminton", "Tennis", "Volleyball", "Squash", "The classic shuttlecock is made of feathers and cork."],
+    ["In which city is the Roland Garros tennis tournament played?", "Paris", "London", "Monaco", "Madrid", "It is played on clay."],
+    ["How many holes does a normal full-size golf course have?", "18", "9", "12", "21", "A hole is just under 11 centimetres wide."],
+    ["Which country does judo come from?", "Japan", "China", "Korea", "Thailand", "The name can be translated as the gentle way."]
   ],
   "uk": [
     ["Скільки гравців однієї команди починають футбольний матч?", "11", "10", "9", "12", "Один із них воротар, лише він може брати м’яч руками."],
@@ -78,6 +86,10 @@
     ["Куди гравці кидали м’яч, коли 1891 року з’явився баскетбол?", "У кошики для персиків", "У бочки", "У рибальські сіті", "У відра", "Гру вигадав учитель Джеймс Нейсміт, щоб студенти рухалися взимку."],
     ["Яка гімнастка 1976 року першою на Олімпіаді отримала оцінку 10?", "Надя Команечі", "Вєра Чаславська", "Лариса Латиніна", "Ольга Корбут", "Табло показало 1.00, бо на десятку його не розрахували."],
     ["Якого кольору майка лідера загального заліку «Тур де Франс»?", "Жовта", "Зелена", "Біла в горошок", "Червона", "Жовта майка з’явилася на гонці 1919 року."],
-    ["З чого виготовляють камені для керлінгу?", "З граніту", "З мармуру", "Зі сталі", "З бетону", "Цінний граніт для них добувають на шотландському острівці Ейлса-Крейг."]
+    ["З чого виготовляють камені для керлінгу?", "З граніту", "З мармуру", "Зі сталі", "З бетону", "Цінний граніт для них добувають на шотландському острівці Ейлса-Крейг."],
+    ["У якому спорті через сітку відбивають волан?", "Бадмінтон", "Теніс", "Волейбол", "Сквош", "Класичний волан роблять з пір'я та корка."],
+    ["У якому місті проходить тенісний турнір Ролан Гаррос?", "У Парижі", "У Лондоні", "У Монако", "У Мадриді", "Грають на ґрунті."],
+    ["Скільки лунок має звичайне велике поле для гольфу?", "18", "9", "12", "21", "Діаметр лунки трохи менший за 11 сантиметрів."],
+    ["З якої країни походить дзюдо?", "Японія", "Китай", "Корея", "Таїланд", "Назву можна перекласти як «м'який шлях»."]
   ]
 }

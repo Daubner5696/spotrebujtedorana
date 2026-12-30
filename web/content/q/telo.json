@@ -1,0 +1,45 @@
+{
+  "levels": [1, 1, 1, 2, 2, 2, 2, 1, 2, 3, 3, 3],
+  "sk": [
+    ["Koľko zubov má dospelý človek so všetkými zubami múdrosti?", "32", "28", "30", "36", "Mliečnych zubov má dieťa len 20."],
+    ["Čo chráni ľudský mozog?", "Lebka", "Rebrá", "Panva", "Lopatka", "Spolu s kosťami tváre ju tvorí 22 kostí."],
+    ["Ktorá kosť je v ľudskom tele najdlhšia?", "Stehenná", "Holenná", "Ramenná", "Kľúčna", "Meria asi štvrtinu výšky človeka."],
+    ["Čo dáva krvi červenú farbu?", "Hemoglobín", "Inzulín", "Melanín", "Keratín", "Obsahuje železo a prenáša kyslík."],
+    ["Koľko chromozómov má bežná ľudská bunka?", "46", "23", "44", "48", "Polovica pochádza od matky a polovica od otca."],
+    ["Koľko kostí má novorodenec v porovnaní s dospelým?", "Viac", "Menej", "Rovnako", "Ani jednu", "Niektoré kosti počas rastu zrastú do jednej."],
+    ["Ktorý orgán dokáže dorásť, aj keď mu chýba veľká časť?", "Pečeň", "Srdce", "Mozog", "Oblička", "Preto možno kus pečene darovať inému človeku."],
+    ["Ktorý vitamín si koža tvorí na slnku?", "D", "C", "A", "B12", "Pomáha telu vstrebávať vápnik."],
+    ["Ktorý sval sa stiahne, keď máme čkanie?", "Bránica", "Srdce", "Biceps", "Jazyk", "Hlasivky sa hneď zavrú, a tak vznikne známy zvuk."],
+    ["Ktorá časť oka nemá krvné cievy a kyslík berie najmä zo vzduchu?", "Rohovka", "Sietnica", "Dúhovka", "Cievovka", "Preto musia kontaktné šošovky prepúšťať kyslík."],
+    ["Kde sa nachádza najmenší kostrový sval človeka?", "V uchu", "V oku", "V nose", "V prste", "Drží najmenšiu kosť tela, strmienok."],
+    ["Ktorá žľaza vylučuje rastový hormón?", "Hypofýza", "Štítna žľaza", "Pankreas", "Slinná žľaza", "Je veľká asi ako hrášok a leží pod mozgom."]
+  ],
+  "en": [
+    ["How many teeth does an adult have, with all the wisdom teeth?", "32", "28", "30", "36", "A child has only 20 milk teeth."],
+    ["What protects the human brain?", "The skull", "The ribs", "The pelvis", "The shoulder blade", "Together with the face it is made of 22 bones."],
+    ["Which bone in the human body is the longest?", "Thigh bone", "Shin bone", "Upper arm bone", "Collarbone", "It is about a quarter of a person's height."],
+    ["What makes blood red?", "Haemoglobin", "Insulin", "Melanin", "Keratin", "It contains iron and carries oxygen."],
+    ["How many chromosomes does a normal human cell have?", "46", "23", "44", "48", "Half come from the mother and half from the father."],
+    ["How many bones does a newborn have compared with an adult?", "More", "Fewer", "The same", "None", "Some bones grow together into one over time."],
+    ["Which organ can grow back even if a large part is missing?", "Liver", "Heart", "Brain", "Kidney", "That is why part of a liver can be donated."],
+    ["Which vitamin does skin make in sunlight?", "D", "C", "A", "B12", "It helps the body absorb calcium."],
+    ["Which muscle tightens when we have hiccups?", "Diaphragm", "Heart", "Biceps", "Tongue", "The vocal cords snap shut and make the well-known sound."],
+    ["Which part of the eye has no blood vessels and gets oxygen mostly from air?", "Cornea", "Retina", "Iris", "Choroid", "That is why contact lenses must let oxygen through."],
+    ["Where is the smallest skeletal muscle in the human body?", "In the ear", "In the eye", "In the nose", "In a finger", "It holds the smallest bone in the body, the stapes."],
+    ["Which gland releases growth hormone?", "Pituitary gland", "Thyroid gland", "Pancreas", "Salivary gland", "It is about the size of a pea and sits under the brain."]
+  ],
+  "uk": [
+    ["Скільки зубів у дорослої людини з усіма зубами мудрості?", "32", "28", "30", "36", "Молочних зубів у дитини лише 20."],
+    ["Що захищає мозок людини?", "Череп", "Ребра", "Таз", "Лопатка", "Разом з кістками обличчя він має 22 кістки."],
+    ["Яка кістка в тілі людини найдовша?", "Стегнова", "Гомілкова", "Плечова", "Ключиця", "Вона становить приблизно чверть зросту людини."],
+    ["Що надає крові червоного кольору?", "Гемоглобін", "Інсулін", "Меланін", "Кератин", "Він містить залізо й переносить кисень."],
+    ["Скільки хромосом має звичайна клітина людини?", "46", "23", "44", "48", "Половина від матері, а половина від батька."],
+    ["Скільки кісток у немовляти порівняно з дорослим?", "Більше", "Менше", "Стільки ж", "Жодної", "Деякі кістки з віком зростаються в одну."],
+    ["Який орган може відрости, навіть коли бракує великої частини?", "Печінка", "Серце", "Мозок", "Нирка", "Тому частину печінки можна віддати іншій людині."],
+    ["Який вітамін шкіра утворює на сонці?", "D", "C", "A", "B12", "Він допомагає тілу засвоювати кальцій."],
+    ["Який м'яз скорочується, коли ми гикаємо?", "Діафрагма", "Серце", "Біцепс", "Язик", "Голосові зв'язки одразу змикаються, і виникає звук."],
+    ["Яка частина ока не має судин і бере кисень переважно з повітря?", "Рогівка", "Сітківка", "Райдужка", "Судинна оболонка", "Тому контактні лінзи мають пропускати кисень."],
+    ["Де розташований найменший скелетний м'яз людини?", "У вусі", "В оці", "У носі", "У пальці", "Він тримає найменшу кістку тіла — стремінце."],
+    ["Яка залоза виділяє гормон росту?", "Гіпофіз", "Щитоподібна", "Підшлункова", "Слинна", "Вона завбільшки з горошину й лежить під мозком."]
+  ]
+}

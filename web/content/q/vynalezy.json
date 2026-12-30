@@ -1,0 +1,45 @@
+{
+  "levels": [1, 1, 1, 2, 2, 1, 2, 2, 3, 3, 2, 3],
+  "sk": [
+    ["Na aký vynález získal Alexander Graham Bell patent v roku 1876?", "Telefón", "Rádio", "Žiarovka", "Televízor", "O prvenstvo sa s ním na súdoch sporili viacerí vynálezcovia."],
+    ["V čom sa ľudia vzniesli vďaka bratom Montgolfierovcom?", "V balóne", "V lietadle", "Vo vrtuľníku", "V rakete", "Ešte pred ľuďmi v ňom letela ovca, kačica a kohút."],
+    ["Kto v roku 1903 letel s motorovým lietadlom?", "Bratia Wrightovci", "Bratia Lumièrovci", "Bratia Grimmovci", "Bratia Montgolfierovci", "Ich prvý let v ten deň trval 12 sekúnd."],
+    ["Čo vynašiel Alfred Nobel?", "Dynamit", "Pušný prach", "Raketu", "Guľomet", "Z jeho majetku vznikli Nobelove ceny."],
+    ["Ktorá rastlina inšpirovala vynález suchého zipsu?", "Lopúch", "Ruža", "Kaktus", "Púpava", "Jej plody sa vynálezcovi zachytili na srsti psa."],
+    ["Kto vymyslel písmo pre nevidiacich?", "Louis Braille", "Samuel Morse", "Louis Pasteur", "Blaise Pascal", "Vytvoril ho, keď mal asi 15 rokov."],
+    ["Ktorý spotrebič vynašiel Percy Spencer, keď sa mu vo vrecku roztopila sladkosť?", "Mikrovlnnú rúru", "Chladničku", "Vysávač", "Hriankovač", "Stál pri zariadení, ktoré vyrábalo vlny pre radar."],
+    ["V ktorej krajine vynašli papier?", "Čína", "Egypt", "Grécko", "India", "Do Európy sa jeho výroba dostala až o stáročia neskôr."],
+    ["Aké lepidlo chcel vyrobiť vedec, ktorého slabé lepidlo drží lepiace papieriky?", "Veľmi silné", "Jedlé", "Voňavé", "Svietiace", "Spencer Silver ho objavil v roku 1968."],
+    ["Akú techniku si dala patentovať herečka Hedy Lamarrová?", "Skákanie medzi frekvenciami", "Farebný film", "Nočné videnie", "Zvuk v kine", "Mala chrániť rádiom riadené torpéda pred rušením."],
+    ["Po ktorom vynálezcovi je pomenovaná jednotka výkonu?", "James Watt", "Isaac Newton", "Thomas Edison", "Alexander Bell", "Preslávil sa vylepšením parného stroja."],
+    ["Čo vynašiel Maďar László Bíró?", "Guľôčkové pero", "Ceruzku", "Fixku", "Písací stroj", "Inšpiroval ho rýchlo schnúci atrament v tlačiarni novín."]
+  ],
+  "en": [
+    ["For which invention did Alexander Graham Bell get a patent in 1876?", "Telephone", "Radio", "Light bulb", "Television", "Several inventors fought him in court over who was first."],
+    ["In what did people first fly thanks to the Montgolfier brothers?", "A balloon", "A plane", "A helicopter", "A rocket", "Before people, a sheep, a duck and a rooster flew in it."],
+    ["Who flew a powered aeroplane in 1903?", "The Wright brothers", "The Lumière brothers", "The Brothers Grimm", "The Montgolfier brothers", "Their first flight that day lasted 12 seconds."],
+    ["What did Alfred Nobel invent?", "Dynamite", "Gunpowder", "The rocket", "The machine gun", "His fortune was used to create the Nobel Prizes."],
+    ["Which plant inspired the invention of Velcro?", "Burdock", "Rose", "Cactus", "Dandelion", "Its burrs stuck to the fur of the inventor's dog."],
+    ["Who invented writing for the blind?", "Louis Braille", "Samuel Morse", "Louis Pasteur", "Blaise Pascal", "He created it when he was about 15."],
+    ["What did Percy Spencer invent after a sweet melted in his pocket?", "Microwave oven", "Fridge", "Vacuum cleaner", "Toaster", "He was standing near a device that made waves for radar."],
+    ["In which country was paper invented?", "China", "Egypt", "Greece", "India", "Paper-making reached Europe only centuries later."],
+    ["What glue was the scientist trying to make when he got sticky-note glue?", "A very strong one", "An edible one", "A scented one", "A glowing one", "Spencer Silver discovered it in 1968."],
+    ["What technique did actress Hedy Lamarr patent?", "Frequency hopping", "Colour film", "Night vision", "Cinema sound", "It was meant to protect radio-guided torpedoes from jamming."],
+    ["Which inventor is the unit of power named after?", "James Watt", "Isaac Newton", "Thomas Edison", "Alexander Bell", "He became famous for improving the steam engine."],
+    ["What did the Hungarian László Bíró invent?", "Ballpoint pen", "Pencil", "Marker pen", "Typewriter", "Quick-drying newspaper ink gave him the idea."]
+  ],
+  "uk": [
+    ["На який винахід Александер Белл отримав патент 1876 року?", "Телефон", "Радіо", "Лампочка", "Телевізор", "За першість з ним судилися кілька винахідників."],
+    ["На чому люди піднялися в небо завдяки братам Монгольф'є?", "На повітряній кулі", "На літаку", "На гелікоптері", "На ракеті", "Ще до людей на ній летіли вівця, качка й півень."],
+    ["Хто 1903 року полетів на літаку з мотором?", "Брати Райт", "Брати Люм'єр", "Брати Грімм", "Брати Монгольф'є", "Їхній перший політ того дня тривав 12 секунд."],
+    ["Що винайшов Альфред Нобель?", "Динаміт", "Порох", "Ракету", "Кулемет", "З його статків виникли Нобелівські премії."],
+    ["Яка рослина надихнула на винахід застібки‑липучки?", "Лопух", "Троянда", "Кактус", "Кульбаба", "Її колючки причепилися до шерсті собаки винахідника."],
+    ["Хто придумав шрифт для незрячих?", "Луї Брайль", "Семюел Морзе", "Луї Пастер", "Блез Паскаль", "Він створив його приблизно в 15 років."],
+    ["Що винайшов Персі Спенсер, коли в його кишені розтанули солодощі?", "Мікрохвильовку", "Холодильник", "Пилосос", "Тостер", "Він стояв біля пристрою, що створював хвилі для радара."],
+    ["У якій країні винайшли папір?", "Китай", "Єгипет", "Греція", "Індія", "До Європи його виробництво дійшло через століття."],
+    ["Який клей хотів зробити вчений, чий слабкий клей тримає стікери?", "Дуже міцний", "Їстівний", "Запашний", "Світний", "Спенсер Сілвер відкрив його 1968 року."],
+    ["Яку техніку запатентувала акторка Геді Ламар?", "Стрибки між частотами", "Кольорове кіно", "Нічне бачення", "Звук у кіно", "Вона мала захищати радіокеровані торпеди від завад."],
+    ["На честь якого винахідника названо одиницю потужності?", "Джеймс Ватт", "Ісаак Ньютон", "Томас Едісон", "Александер Белл", "Він прославився вдосконаленням парової машини."],
+    ["Що винайшов угорець Ласло Біро?", "Кулькову ручку", "Олівець", "Фломастер", "Друкарську машинку", "Його надихнуло швидковисихне чорнило газетної друкарні."]
+  ]
+}

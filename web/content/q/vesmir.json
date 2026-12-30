@@ -1,0 +1,48 @@
+{
+  "levels": [1, 1, 1, 1, 2, 1, 2, 2, 2, 3, 2, 2, 3],
+  "sk": [
+    ["Koľko planét má Slnečná sústava?", "8", "7", "9", "10", "Pluto sa od roku 2006 radí medzi trpasličie planéty."],
+    ["Ktorá planéta je najbližšie k Slnku?", "Merkúr", "Venuša", "Mars", "Zem", "Rok na nej trvá len 88 pozemských dní."],
+    ["Čo je Slnko?", "Hviezda", "Planéta", "Kométa", "Galaxia", "Zmestilo by sa doň vyše milióna Zemí."],
+    ["Ako sa volá galaxia, v ktorej žijeme?", "Mliečna cesta", "Andromeda", "Orión", "Sombrero", "Má najmenej sto miliárd hviezd."],
+    ["Ktorá žena letela do vesmíru ako prvá?", "Valentina Tereškovová", "Sally Rideová", "Mae Jemisonová", "Svetlana Savická", "V roku 1963 obletela Zem 48‑krát."],
+    ["Aké zviera bola Lajka, ktorá v roku 1957 obletela Zem?", "Pes", "Opica", "Mačka", "Myš", "Letela na družici Sputnik 2."],
+    ["Na ktorej planéte trvá jedno otočenie okolo osi dlhšie než rok?", "Venuša", "Merkúr", "Mars", "Jupiter", "Otočí sa za 243 dní, Slnko obehne za 225."],
+    ["Z čoho sú najmä prstence Saturnu?", "Z ľadu", "Z plynu", "Zo železa", "Z lávy", "Kúsky merajú od zrniek prachu až po veľkosť domu."],
+    ["Ktorá planéta sa točí takmer naležato?", "Urán", "Neptún", "Saturn", "Mars", "Jej os je sklonená asi o 98 stupňov."],
+    ["Akú farbu má obloha pri zapadajúcom Slnku na Marse?", "Modrú", "Zelenú", "Červenú", "Fialovú", "Spôsobuje to jemný prach v tamojšom vzduchu."],
+    ["Na ktorej planéte stojí obrovská sopka Olympus Mons?", "Mars", "Venuša", "Merkúr", "Zem", "Je vyše dvojnásobne vyššia než Everest."],
+    ["Ktorá sonda je od Zeme najďalej?", "Voyager 1", "Voyager 2", "Pioneer 10", "New Horizons", "Štartovala v roku 1977 a nesie platňu so zvukmi Zeme."],
+    ["Na ktorom mesiaci Saturnu sú jazerá kvapalného metánu?", "Titan", "Enceladus", "Mimas", "Rhea", "V roku 2005 na ňom pristála sonda Huygens."]
+  ],
+  "en": [
+    ["How many planets are in the Solar System?", "8", "7", "9", "10", "Pluto has been counted as a dwarf planet since 2006."],
+    ["Which planet is closest to the Sun?", "Mercury", "Venus", "Mars", "Earth", "A year there lasts only 88 Earth days."],
+    ["What is the Sun?", "A star", "A planet", "A comet", "A galaxy", "More than a million Earths would fit inside it."],
+    ["What is the name of the galaxy we live in?", "Milky Way", "Andromeda", "Orion", "Sombrero", "It has at least a hundred billion stars."],
+    ["Who was the first woman to fly into space?", "Valentina Tereshkova", "Sally Ride", "Mae Jemison", "Svetlana Savitskaya", "In 1963 she orbited the Earth 48 times."],
+    ["What animal was Laika, who orbited the Earth in 1957?", "A dog", "A monkey", "A cat", "A mouse", "She flew on the satellite Sputnik 2."],
+    ["On which planet does one spin take longer than its year?", "Venus", "Mercury", "Mars", "Jupiter", "It spins once in 243 days and circles the Sun in 225."],
+    ["What are Saturn's rings mostly made of?", "Ice", "Gas", "Iron", "Lava", "The pieces range from dust grains to the size of a house."],
+    ["Which planet spins almost lying on its side?", "Uranus", "Neptune", "Saturn", "Mars", "Its axis is tilted by about 98 degrees."],
+    ["What colour is the sky around the setting Sun on Mars?", "Blue", "Green", "Red", "Purple", "It is caused by the fine dust in the air there."],
+    ["On which planet is the giant volcano Olympus Mons?", "Mars", "Venus", "Mercury", "Earth", "It is more than twice as high as Everest."],
+    ["Which space probe is farthest from Earth?", "Voyager 1", "Voyager 2", "Pioneer 10", "New Horizons", "It was launched in 1977 and carries a record of Earth's sounds."],
+    ["Which moon of Saturn has lakes of liquid methane?", "Titan", "Enceladus", "Mimas", "Rhea", "The Huygens probe landed there in 2005."]
+  ],
+  "uk": [
+    ["Скільки планет у Сонячній системі?", "8", "7", "9", "10", "Плутон з 2006 року вважають карликовою планетою."],
+    ["Яка планета найближча до Сонця?", "Меркурій", "Венера", "Марс", "Земля", "Рік на ній триває лише 88 земних днів."],
+    ["Що таке Сонце?", "Зоря", "Планета", "Комета", "Галактика", "У ньому вмістилося б понад мільйон Земель."],
+    ["Як називається галактика, у якій ми живемо?", "Чумацький Шлях", "Андромеда", "Оріон", "Сомбреро", "У ній щонайменше сто мільярдів зір."],
+    ["Яка жінка першою полетіла в космос?", "Валентина Терешкова", "Саллі Райд", "Мей Джемісон", "Світлана Савицька", "У 1963 році вона облетіла Землю 48 разів."],
+    ["Якою твариною була Лайка, що 1957 року облетіла Землю?", "Собакою", "Мавпою", "Кішкою", "Мишею", "Вона летіла на супутнику «Супутник‑2»."],
+    ["На якій планеті один оберт навколо осі довший за рік?", "Венера", "Меркурій", "Марс", "Юпітер", "Оберт триває 243 дні, а рік — 225."],
+    ["З чого переважно складаються кільця Сатурна?", "З льоду", "З газу", "Із заліза", "З лави", "Шматки бувають від порошинки до розміру будинку."],
+    ["Яка планета обертається майже лежачи на боці?", "Уран", "Нептун", "Сатурн", "Марс", "Її вісь нахилена приблизно на 98 градусів."],
+    ["Якого кольору небо біля Сонця, що заходить на Марсі?", "Блакитного", "Зеленого", "Червоного", "Фіолетового", "Це через дрібний пил у тамтешньому повітрі."],
+    ["На якій планеті є величезний вулкан Олімп?", "Марс", "Венера", "Меркурій", "Земля", "Він більш ніж удвічі вищий за Еверест."],
+    ["Який зонд найдалі від Землі?", "Вояджер‑1", "Вояджер‑2", "Піонер‑10", "Нові горизонти", "Стартував 1977 року й несе платівку зі звуками Землі."],
+    ["На якому супутнику Сатурна є озера рідкого метану?", "Титан", "Енцелад", "Мімас", "Рея", "У 2005 році на нього сів зонд «Гюйгенс»."]
+  ]
+}

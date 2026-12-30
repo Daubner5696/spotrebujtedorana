@@ -1,0 +1,48 @@
+{
+  "levels": [1, 1, 1, 1, 1, 2, 1, 1, 2, 2, 1, 3, 3],
+  "sk": [
+    ["Koľko políčok má šachovnica?", "64", "36", "81", "100", "Na začiatku partie na nej stojí 32 figúrok."],
+    ["Ktorá šachová figúrka smie preskočiť iné?", "Jazdec", "Veža", "Strelec", "Dáma", "Pohybuje sa v tvare písmena L."],
+    ["Z ktorej krajiny pochádza Lego?", "Dánsko", "Nemecko", "Švédsko", "USA", "Názov vznikol zo slov leg godt, čiže hraj sa dobre."],
+    ["Ako sa volá fúzatý inštalatér z hier Nintendo?", "Mario", "Sonic", "Link", "Kirby", "Prvýkrát sa objavil v roku 1981 v hre Donkey Kong."],
+    ["Kto v hernom bludisku zjedáva bodky a uteká pred duchmi?", "Pac‑Man", "Sonic", "Pikachu", "Yoshi", "Hra vyšla v Japonsku v roku 1980."],
+    ["V ktorej krajine vymyslel Ernő Rubik slávnu kocku?", "Maďarsko", "Poľsko", "Rakúsko", "Fínsko", "Vznikla v roku 1974 a poskladať ju mu trvalo asi mesiac."],
+    ["Aký súčet majú protiľahlé strany bežnej hracej kocky?", "7", "6", "8", "9", "Oproti jednotke je šestka a oproti dvojke päťka."],
+    ["Z koľkých štvorčekov je každý dielik Tetrisu?", "4", "3", "5", "6", "Názov spája grécke slovo pre štyri a tenis."],
+    ["Po ktorom americkom prezidentovi dostal meno plyšový medvedík Teddy?", "Theodore Roosevelt", "Abraham Lincoln", "George Washington", "John F. Kennedy", "Na poľovačke odmietol zastreliť priviazaného medveďa."],
+    ["Koľko kariet má pokrový balíček bez žolíkov?", "52", "32", "48", "60", "Sú v ňom štyri farby po 13 kariet."],
+    ["V ktorej hre sa stavia svet z kociek a treba si dať pozor na creeperov?", "Minecraft", "Fortnite", "FIFA", "Among Us", "Predalo sa z nej vyše 300 miliónov kusov."],
+    ["Čo vyrábala firma Nintendo, keď v roku 1889 vznikla?", "Hracie karty", "Hodinky", "Kimoná", "Rádiá", "Videohry prišli až o desiatky rokov neskôr."],
+    ["Na čo pôvodne slúžila modelovacia hmota Play‑Doh?", "Na čistenie tapiet", "Na pečenie", "Na lepenie skla", "Na masáž", "Odstraňovala zo stien sadze z uhlia."]
+  ],
+  "en": [
+    ["How many squares are on a chessboard?", "64", "36", "81", "100", "A game starts with 32 pieces on it."],
+    ["Which chess piece can jump over others?", "Knight", "Rook", "Bishop", "Queen", "It moves in the shape of the letter L."],
+    ["Which country does Lego come from?", "Denmark", "Germany", "Sweden", "USA", "The name comes from the words leg godt, or play well."],
+    ["What is the name of the plumber with a moustache in Nintendo games?", "Mario", "Sonic", "Link", "Kirby", "He first appeared in the 1981 game Donkey Kong."],
+    ["Who eats dots in a maze and runs from ghosts?", "Pac‑Man", "Sonic", "Pikachu", "Yoshi", "The game came out in Japan in 1980."],
+    ["In which country did Ernő Rubik invent his famous cube?", "Hungary", "Poland", "Austria", "Finland", "It dates from 1974 and took him about a month to solve."],
+    ["What do opposite sides of a normal dice add up to?", "7", "6", "8", "9", "Six is opposite one and five is opposite two."],
+    ["How many squares make up each Tetris piece?", "4", "3", "5", "6", "The name joins the Greek word for four with tennis."],
+    ["Which US president was the teddy bear named after?", "Theodore Roosevelt", "Abraham Lincoln", "George Washington", "John F. Kennedy", "On a hunt he refused to shoot a tied-up bear."],
+    ["How many cards are in a poker deck without jokers?", "52", "32", "48", "60", "It has four suits of 13 cards each."],
+    ["In which game do you build with blocks and watch out for creepers?", "Minecraft", "Fortnite", "FIFA", "Among Us", "It has sold more than 300 million copies."],
+    ["What did Nintendo make when it was founded in 1889?", "Playing cards", "Watches", "Kimonos", "Radios", "Video games came only decades later."],
+    ["What was Play‑Doh originally used for?", "Cleaning wallpaper", "Baking", "Gluing glass", "Massage", "It removed coal soot from the walls."]
+  ],
+  "uk": [
+    ["Скільки клітинок на шахівниці?", "64", "36", "81", "100", "На початку партії на ній стоять 32 фігури."],
+    ["Яка шахова фігура може перестрибувати через інші?", "Кінь", "Тура", "Слон", "Ферзь", "Вона ходить літерою Г."],
+    ["З якої країни походить Lego?", "Данія", "Німеччина", "Швеція", "США", "Назва від слів leg godt, тобто «грайся добре»."],
+    ["Як звати вусатого сантехніка з ігор Nintendo?", "Маріо", "Сонік", "Лінк", "Кірбі", "Уперше він з'явився 1981 року в грі Donkey Kong."],
+    ["Хто в лабіринті їсть крапки й тікає від привидів?", "Пакмен", "Сонік", "Пікачу", "Йоші", "Гра вийшла в Японії 1980 року."],
+    ["У якій країні Ерне Рубік придумав свій кубик?", "Угорщина", "Польща", "Австрія", "Фінляндія", "Він створив його 1974 року, а складав близько місяця."],
+    ["Яку суму мають протилежні грані звичайного грального кубика?", "7", "6", "8", "9", "Навпроти одиниці шістка, а навпроти двійки п'ятірка."],
+    ["Зі скількох квадратиків складається кожна фігура тетрису?", "4", "3", "5", "6", "Назва поєднує грецьке слово «чотири» й теніс."],
+    ["На честь якого президента США названо ведмедика Тедді?", "Теодор Рузвельт", "Авраам Лінкольн", "Джордж Вашингтон", "Джон Кеннеді", "На полюванні він відмовився стріляти в прив'язаного ведмедя."],
+    ["Скільки карт у покерній колоді без джокерів?", "52", "32", "48", "60", "У ній чотири масті по 13 карт."],
+    ["У якій грі будують світ із блоків і остерігаються кріперів?", "Minecraft", "Fortnite", "FIFA", "Among Us", "Продано понад 300 мільйонів копій."],
+    ["Що виробляла фірма Nintendo, коли виникла 1889 року?", "Гральні карти", "Годинники", "Кімоно", "Радіо", "Відеоігри з'явилися лише через десятиліття."],
+    ["Для чого спочатку служив пластилін Play‑Doh?", "Для чищення шпалер", "Для випікання", "Для склеювання скла", "Для масажу", "Він знімав зі стін вугільну сажу."]
+  ]
+}
