@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "shell": 1,
   "notes": "Predvolená je 2D verzia. 3D je odľahčené. Postavičky nezakrývajú text a v úvode nemiznú. Aktualizácia je v Nastaveniach. Úvod odpočítava sekundy a zaznie gong. Lepky v menu, ľahší výber.",
   "files": {
@@ -34,6 +34,6 @@
     "phone.html": "2605f0c37c08d8d6eb9cd3868a5f2bed5b69f51d68b866486b383be51ed18327",
     "qr.js": "778599f0c3b8e18e589e81aa901659dc45af8f5fa515c868c1e9714a62ebae26",
     "tv.html": "3d0750b994c1f4e3af5c1ce9531caadde00440c3c95977b9a5bebfff93439515",
-    "tv.js": "f949503ed593b9eba34b045f20942d697aac886303addb9574408647c2792447"
+    "tv.js": "8e12ef0c7742850ea2d5a2b942e7844dc8086a0c234e6285dc071203e1693095"
   }
 }
