@@ -2,6 +2,11 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 31
+
+- Hra funguje aj na starších televízoroch.
+- Ak sa hra nespustí, namiesto čiernej obrazovky ukáže, čo treba aktualizovať.
+
 ## Verzia 30
 
 - Nálev už aj po ukrajinsky nahovorí všetky svoje vety, vrátane príbehov pred hrou.
