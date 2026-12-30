@@ -14,10 +14,10 @@ const after = (list, item) => list[(list.indexOf(item) + 1) % list.length];
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 
 let SEASONS = [], season = null;
-let LANG, PACKS, PRESETS, MODES, THEMES, ESTIMATES, SORTS, Q = {};
-let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'draw', packs: [], sound: true, ...load('cfg', {}) };
+let LANG, PACKS, PRESETS, MODES, THEMES, ESTIMATES, SORTS, HINTS, Q = {};
+let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'draw', packs: [], sound: true, voice: true, ...load('cfg', {}) };
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 20; // zapisuje vydat.py
+const VERSION = 21; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -40,7 +40,7 @@ function connect() {
 const raw = (id, data) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ to: id, data })); };
 function show(p, view) {
   p.view = view;
-  if (p.online) raw(p.id, { ...view, left: clock.show ? clock.left : 0, me: { name: p.name, look: p.look }, lang: p.lang, theme: colors(), gfx: clay() ? '3d' : '2d', hat: !!food.hat, paused });
+  if (p.online) raw(p.id, { ...view, left: clock.show ? clock.left : 0, me: { name: p.name, look: p.look }, lang: p.lang, theme: colors(), gfx: clay() ? '3d' : '2d', hat: !!food.hat, snd: !!cfg.sound, paused });
 }
 const each = fn => { for (const p of all()) show(p, fn(p)); };
 const wait = (title, text, v = {}) => ({ v: 'wait', title, text, vars: v });
@@ -185,7 +185,8 @@ new MutationObserver(list => {
   ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220 / speed, easing: 'ease-out', fill: 'forwards' }).onfinish = () => ghost.replaceChildren();
   for (const el of panel.children) el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 340 / speed, delay: 50 / speed, easing: 'ease-out', fill: 'backwards' });
 }).observe(panel, { childList: true });
-const zoomNow = () => Math.max(80, cfg.zoom || 100) / 100;
+const ZOOM_MIN = 70, ZOOM = 80; // predvolená veľkosť obrazu v percentách, kým si ju niekto nenastaví
+const zoomNow = () => Math.max(ZOOM_MIN, cfg.zoom || ZOOM) / 100;
 const quake = () => stage.animate([0, -18, 14, -8, 4, 0].map(y => ({ translate: `0 ${y}px` })), 380);
 const mini = p => `<span class="mini">${clay() ? clayFood(p.look, p.mood) : food(p.look)}</span>`;
 // 3D obrázok má každá bežná téma v spoločnom hárku, sezóna vlastný súbor clay/<id>.webp ("image": true v seasons.json)
@@ -214,10 +215,11 @@ function quip(p, kind) {
   const i = shuffle(free)[0]; if (i === undefined) return '';
   saidQuips.add(key(i)); return list[i];
 }
+const sayName = p => { if (cfg.voice) Sfx.say(`${cfg.lang}-${p.look}`); }; // Nálev povie nahlas názov potraviny
 let hello = null; // privítanie v menu
 function greet(p) {
   const text = quip(p, 'in'); if (!text) return;
-  hello = { p, text }; clearTimeout(greet.timer);
+  hello = { p, text }; clearTimeout(greet.timer); sayName(p);
   greet.timer = setTimeout(() => { hello = null; if (mode === 'home') home(); }, 7000);
 }
 // Po otázke okomentuje jedného hráča: najrýchlejšieho správneho alebo niekoho so zlou odpoveďou, spravodlivo dookola
@@ -227,6 +229,7 @@ async function comment() {
   const [p, kind] = shuffle(pool).sort((a, b) => a[0].teased - b[0].teased)[0] || [], text = p && quip(p, kind);
   if (!text) return;
   p.teased++; each(() => wait('w_tv', '')); drawCast(); act(p, kind === 'ok' ? 'hop' : 'shake');
+  sayName(p);
   await hostTalk(text, `${mini(p)} ${esc(fullName(p))}`, 1700 + text.length * 40, kind === 'ok' ? 2 : 3);
 }
 
@@ -330,7 +333,7 @@ function draw3(html, fallback) { // vykreslí tlačidlá do panela a zapojí ich
   stage.classList.add('door');
   keepFocus.id = document.activeElement && document.activeElement.id;
   panel.innerHTML = `<div class="page">${html}</div>`;
-  for (const [id, fn] of Object.entries(button.on)) { const el = document.getElementById(id); if (el) el.onclick = () => { el.focus(); Sfx.play('move'); fn(); }; }
+  for (const [id, fn] of Object.entries(button.on)) { const el = document.getElementById(id); if (el) el.onclick = () => { el.focus(); if (id !== 'start' || all().length) Sfx.play('move'); fn(); }; }
   button.on = {}; keepFocus(fallback);
 }
 button.on = {};
@@ -347,9 +350,10 @@ function home(hint = '') {
   });
   draw3(`<div class="home"><h1>${esc(words[0])}<br>${esc(words.slice(1).join(' '))}</h1>
     <div class="lead">${button('start', esc(T('start')), start, s ? '' : 'wide')}${s ? button('season', `<span><small>${esc(T('season', { x: until }))}</small>${esc(L(s.name)).replace(/ (a|and|і|та|й) /, ' $1<br>').replace(/ (?=[^<]*$)/g, '&nbsp;')}<br><em>${esc(T('s_' + seasonMode()))}</em></span>${clay() && s.image ? thing(s.id) : `<i class="emoji">${s.icon}</i>`}`, () => { cfg.seasons = { ...cfg.seasons, [s.id]: after(['mix', 'only', 'off'], seasonMode()) }; saveCfg(); home(); }, 'season ' + seasonMode()) : ''}</div>
-    <div class="tiles">${tile('questions', art('svet', '🌍'), seasonMode() === 'only' ? L(s.name) : cfg.packs.length === PACKS.length ? T('all') : T('some', { n: cfg.packs.length, m: PACKS.length }), T('lvl' + cfg.level))}${tile('game', art('crown', '👑'), L(rules.name), T('len' + cfg.len))}${tile('look', art('dark', '💡'), T('_name'), `${T('gfx_' + cfg.gfx)} · ${T(cfg.sound ? 'on' : 'off')}`)}</div>
+    <div class="tiles">${tile('questions', art('svet', '🌍'), rules.hints ? T('hints') : seasonMode() === 'only' ? L(s.name) : cfg.packs.length === PACKS.length ? T('all') : T('some', { n: cfg.packs.length, m: PACKS.length }), rules.hints ? T('ownq') : T('lvl' + cfg.level))}${tile('game', art('crown', '👑'), L(rules.name), T('len' + cfg.len))}${tile('look', art('dark', '💡'), T('_name'), `${T('gfx_' + cfg.gfx)} · ${T(cfg.sound ? 'on' : 'off')}`)}</div>
     ${!hint && hello && all().includes(hello.p) ? `<p class="hello"><b>${esc(fullName(hello.p))}</b>${esc(hello.text)}</p>` : `<p>${esc(hint || (news ? T('newhint', { n: news.version }) : all().length ? L(rules.desc) : T('samewifi')))}</p>`}
-    <div class="qr">${url ? qrSvg(url) : ''}${esc(T('scan'))}<span>${esc(url.replace('http://', ''))}</span></div><div class="slots">${slots.join('')}</div></div>`, back ? '#g_' + back : '#start');
+    <div class="qr">${esc(T('scan'))}<span>${esc(url.replace('http://', ''))}</span></div><div class="slots">${slots.join('')}</div></div>`, back ? '#g_' + back : '#start');
+  if (url) panel.querySelector('.qr').prepend(qrCanvas());
 }
 const pick = {};
 function settings(which, hint = '') {
@@ -363,6 +367,7 @@ function settings(which, hint = '') {
   const action = (label, key, text, fn, hot = '') => { delete pick['c_' + key]; return `<b>${esc(T(label))}</b>${button('c_' + key, `<span>${esc(text)}</span>`, fn, 'pick ' + hot)}`; };
   let rows = '', note = hint;
   if (which === 'questions') {
+    if (rules.hints && !hint) note = T('ownq_note');
     const same = p => p.packs.length === cfg.packs.length && p.packs.every(x => cfg.packs.includes(x));
     rows = chips('level', 'level', [0, 1, 2, 3], cfg.level, x => T('lvl' + x), x => { cfg.level = x; })
       + chips('presets', 'set', PRESETS.map(p => p.id), (PRESETS.find(same) || {}).id, id => id ? L(PRESETS.find(p => p.id === id).name) : T('some', { n: cfg.packs.length, m: PACKS.length }), id => { cfg.packs = [...PRESETS.find(p => p.id === id).packs]; })
@@ -378,9 +383,10 @@ function settings(which, hint = '') {
   } else {
     rows = chips('language', 'lang', Object.keys(LANG), cfg.lang, l => LANG[l]._name, l => { cfg.lang = l; applyLang(); })
       + chips('gfx', 'gfx', ['draw', 'clay'], cfg.gfx, x => T('gfx_' + x), x => { cfg.gfx = x; loadClay(); })
-      + (clay() ? '' : chips('look', 'theme', THEMES.map(x => x.id), theme.id, id => L(THEMES.find(x => x.id === id).name), id => { setTheme(THEMES.find(x => x.id === id)); lobbyChanged(); }))
+      + (clay() ? '' : chips('look', 'theme', THEMES.map(x => x.id), theme.id, id => L(THEMES.find(x => x.id === id).name), id => changeTheme(THEMES.find(x => x.id === id))))
       + chips('sound', 'sound', [1, 0], cfg.sound ? 1 : 0, x => T(x ? 'on' : 'off'), x => { cfg.sound = Sfx.on = !!x; })
-      + action('screen', 'fit', T('screen_set', { n: cfg.zoom || 100 }), () => calibrate().then(() => settings(which)))
+      + chips('voice', 'voice', [1, 0], cfg.voice ? 1 : 0, x => T(x ? 'on' : 'off'), x => { cfg.voice = !!x; })
+      + action('screen', 'fit', T('screen_set', { n: cfg.zoom || ZOOM }), () => calibrate().then(() => settings(which)))
       + action('updates', 'update', news ? T('update_to', { n: news.version }) : T('checknow'), () => { if (news) return askUpdate(); checkUpdate().then(ok => { if (mode === 'topics' && page === which) news ? askUpdate() : settings(which, T(ok ? 'uptodate' : 'checkfail')); }); }, news ? 'hot' : '');
   }
   draw3(`<div class="bar"><h2>${esc(T('m_' + which))}</h2><p>${esc(note)}</p>${button('done', esc(T('done')), () => home())}</div><div class="rows">${rows}</div>${which === 'look' ? `<small class="ver">${esc(T('version', { n: VERSION }))}</small>` : ''}`, '#done');
@@ -389,6 +395,23 @@ function setTheme(t) {
   theme = t; cfg.theme = t.id; saveCfg();
   food.hat = !clay() && t.id === 'vianoce'; stage.classList.toggle('xmas', food.hat);
   for (const [k, c] of Object.entries(colors())) document.documentElement.style.setProperty('--' + k, c);
+}
+// Zmena vzhľadu prekreslí celú obrazovku a na TV to chvíľu trvá, preto prebehne pod krátkym stmavnutím
+function changeTheme(t) {
+  const veil = $('#veil'); theme = t; cfg.theme = t.id; veil.style.opacity = 1; clearTimeout(changeTheme.timer);
+  changeTheme.timer = setTimeout(() => {
+    setTheme(t); if (mode !== 'game') lobbyChanged();
+    setTimeout(() => { veil.style.opacity = 0; }, 80);
+  }, 200);
+}
+// QR kód sa nakreslí raz a potom sa už len presúva do nového menu
+function qrCanvas() {
+  if (qrCanvas.url !== url) {
+    const m = qrMatrix(url), n = m.length + 8, k = 12, c = qrCanvas.el = document.createElement('canvas'), g = c.getContext('2d');
+    c.width = c.height = n * k; c.setAttribute('role', 'img'); c.setAttribute('aria-label', T('scan')); g.fillStyle = '#fff'; g.fillRect(0, 0, n * k, n * k); g.fillStyle = '#000';
+    m.forEach((row, y) => row.forEach((on, x) => { if (on) g.fillRect((x + 4) * k, (y + 4) * k, k, k); })); qrCanvas.url = url;
+  }
+  return qrCanvas.el;
 }
 function applyLang() {
   $('#good').textContent = T('fresh'); $('#bin b').textContent = T('bin');
@@ -438,7 +461,11 @@ const packName = (id, l) => { const p = packOf(id); return `${p.icon} ${L(p.name
 /* ---------- Priebeh noci ---------- */
 function start() {
   if (mode !== 'home' && mode !== 'topics') return;
-  if (!all().length) return home(T('needplayer'));
+  if (!all().length) { // dvere sa nedajú otvoriť: buchnú a zatrasú sa
+    home(T('needplayer')); Sfx.play('locked');
+    for (const el of [$('#door'), panel]) el.animate([0, 9, -6, 4, -2, 0].map(x => ({ transform: `translateX(${x}px)` })), 340);
+    return;
+  }
   mode = 'game'; aborted = false;
   for (const p of all()) Object.assign(p, { score: 0, step: 0, fx: [], mood: 'idle', foiled: false, teased: 0, stats: { time: 0, right: 0, evil: 0, hit: 0 } });
   night().catch(e => { hurried = null; if (e.message !== 'abort') console.error(e); }).then(choice => {
@@ -468,15 +495,18 @@ async function night() {
     setNight(now, i / n);
     if (now !== act) {
       act = now;
-      if (act === 0) await hostSays(tricks ? 'host_act0_tricks' : 'host_act0', T('act0'));
+      if (act === 0) await hostSays(rules.hints ? 'host_hints' : tricks ? 'host_act0_tricks' : 'host_act0', T('act0'));
       else {
         if (rules.specials) await (act === 1 ? estimate() : sorting());
         if (tricks) { each(() => wait('w_tv', '')); await hostSays('host_act' + act, T('act' + act)); }
       }
     }
+    if (rules.hints) await hintRound(T('question', { a: i + 1, b: n }));
+    else {
     const pack = await vote(i, n);
     if (tricks && i > 0) await sabotage();
     await question(pack, T('question', { a: i + 1, b: n }), rules.answerSeconds * 1000, cfg.level || now + 1);
+    }
     if (i % 2 === 1 || i === n - 1) await standings(); else await comment();
   }
   if (rules.finale) await finale();
@@ -532,7 +562,7 @@ async function sabotage() {
   const say = (text, power) => { panel.innerHTML = `<div class="big">${clay() && power ? thing(power, 'font-size:230px') : ''}<h2>${esc(text)}</h2></div>`; };
   for (const a of list.filter(x => !POWERS[x.power])) {
     a.from.fx = [...a.from.fx, a.power]; if (a.power === 'foil') a.from.foiled = true;
-    Sfx.play(a.power === 'foil' ? 'foil' : 'good'); FX.burst('foil', a.from.x, 760, 14); act(a.from, 'hop');
+    Sfx.play(a.power); FX.burst('foil', a.from.x, 760, 14); act(a.from, 'hop');
   }
   drawCast();
   if (!attacks.length) { say(T('notricks')); return rest(1800); }
@@ -603,6 +633,80 @@ async function question(pack, label, ms, level, final = false) {
   each(p => ({ v: 'result', ok: p.pick === right, title: p.pick === right ? 'ok' : p.pick === null ? 'late' : 'bad',
     text: p.gain > 0 ? (final ? 'climb' : 'gain') : p.gain < 0 ? 'loss' : 'correctis', vars: { n: Math.abs(p.gain), x: answers(p.lang)[right] }, fact: q.fact(p.lang) }));
   await rest((final ? 2600 : 4600) + fact.length * 40);
+}
+
+/* ---------- Mód s nápovedami ---------- */
+// Nastavenie je v modes.json: seconds = po koľkých sekundách príde ďalšia nápoveda, points = body za správnu odpoveď
+// bez nápovedy, po 1., 2. a 3., wrong = aká časť z nich sa stratí pri zlej odpovedi, bet = stávka na súpera
+async function hintRound(label) {
+  const { seconds, points, wrong, bet } = rules.hints, total = L(HINTS).length;
+  let free = [...Array(total).keys()].filter(i => !used.has('h:' + i));
+  if (!free.length) { free = [...Array(total).keys()]; free.forEach(i => used.delete('h:' + i)); }
+  const k = shuffle(free)[0]; used.add('h:' + k); localStorage.setItem('used2', JSON.stringify([...used]));
+  const row = l => L(HINTS, l)[k], order = shuffle([0, 1, 2, 3]), right = order.indexOf(0), answers = l => order.map(i => row(l)[4 + i]);
+  const [text, ...rest3] = row(cfg.lang), hints = rest3.slice(0, 3), loss = n => Math.round(points[n] * wrong), key = 'h' + Math.random();
+  const card = `<div class="label"><header><span>${esc(T('hints'))}</span><span>${esc(label)}</span></header><div class="q ${text.length > 44 ? 'long' : ''}">${esc(text)}</div></div>`;
+  for (const p of all()) { p.pick = null; p.gain = 0; p.time = 0; p.bet = null; p.fx = []; mood(p, 'think'); }
+  panel.innerHTML = card; drawCast(); each(() => wait('w_read', 'w_soon')); Sfx.play('pop');
+  panel.firstChild.animate([{ transform: 'translateY(-560px) rotate(-3deg)' }, { transform: 'translateY(14px)', offset: .75 }, { transform: 'none' }], 480);
+  await rest(1200 + text.length * 32);
+
+  if (all().length > 1) {
+    setClock(15000); panel.innerHTML = `${card}<p>${esc(T('bet_tv', { n: bet }))}</p>`;
+    each(p => ({ v: 'bet', n: bet, targets: all().filter(x => x !== p && x.online).map(x => ({ id: x.id, name: x.name, look: x.look })) }));
+    input = (p, m) => {
+      if (m.t !== 'bet' || p.bet) return;
+      const target = players.get(m.target); if (m.target && (!target || target === p)) return;
+      p.bet = { target: target || null, yes: !!m.yes }; p.view = wait('w_ready', 'w_others'); mood(p, 'ready'); drawCast(); act(p, 'hop'); Sfx.play('pop');
+    };
+    await run(() => everyone(p => p.bet));
+    for (const p of all()) mood(p, 'think');
+  }
+
+  // Nápovedy majú na obrazovke miesto od začiatku, preto pri odhalení nič neposkočí
+  let stageNo = -1;
+  const reveal = n => {
+    stageNo = n;
+    if (n === 0) tight(`${card.replace('class="q ', 'class="q done ')}<div class="hints">${hints.map((h, i) => `<div class="hint"><b>${i + 1}</b><span>${esc(h)}</span></div>`).join('')}</div><p class="worth"></p>`);
+    else { const el = panel.querySelectorAll('.hint')[n - 1]; el.classList.add('on'); el.animate([{ transform: 'scale(.9)', opacity: .3 }, { transform: 'scale(1.03)', opacity: 1, offset: .6 }, { transform: 'none' }], 380); Sfx.play('hint'); }
+    panel.querySelector('.worth').innerHTML = `<b class="plus">+${points[n]}</b><b class="minus">−${loss(n)}</b><span>${esc(T('onphone'))}</span>`;
+    for (const p of all()) if (p.pick === null) show(p, { ...p.view, stage: n, plus: points[n], minus: loss(n) });
+  };
+  setClock(seconds * points.length * 1000); drawCast();
+  for (const p of all()) p.view = { v: 'hint', key, q: row(p.lang)[0], answers: answers(p.lang), total: clock.total };
+  reveal(0);
+  input = (p, m) => {
+    if (m.t !== 'answer' || p.pick !== null || !(m.i >= 0 && m.i < 4)) return;
+    p.pick = m.i; p.stage = stageNo; p.time = clock.left / clock.total; p.view.chosen = m.i;
+    mood(p, 'ready'); drawCast(); act(p, 'hop'); Sfx.play('pop');
+  };
+  await run(() => {
+    const n = Math.min(points.length - 1, Math.floor((1 - clock.left / clock.total) * points.length));
+    if (n > stageNo) reveal(n);
+    return everyone(p => p.pick !== null);
+  });
+
+  Sfx.play('drum'); await rest(1100);
+  for (const p of all()) {
+    const ok = p.pick === right; p.gain = p.pick === null ? 0 : ok ? points[p.stage] : -loss(p.stage);
+    p.score += p.gain; if (ok) { p.stats.right++; p.stats.time += p.time; } mood(p, ok ? 'ok' : 'bad');
+  }
+  const fact = row(cfg.lang)[8];
+  tight(`${card.replace('class="q ', 'class="q done ')}<div class="answers">${answers(cfg.lang).map((a, i) => `<div class="answer ${i === right ? 'yes' : 'no'}"><span>${esc(a)}</span><span>${all().filter(p => p.pick === i).map(p => `<em>${p.gain > 0 ? '+' : '−'}${Math.abs(p.gain)}</em>${mini(p)}`).join('')}</span></div>`).join('')}</div><p class="fact">${esc(fact)}</p>`);
+  drawCast(); Sfx.play(all().some(p => p.pick === right) ? 'good' : 'bad');
+  for (const p of all()) { act(p, p.pick === right ? 'cheer' : 'shake'); if (p.pick === right) FX.burst('good', p.x, 680, 12); }
+  each(p => ({ v: 'result', ok: p.pick === right, title: p.pick === right ? 'ok' : p.pick === null ? 'late' : 'bad',
+    text: p.gain > 0 ? 'gain' : p.gain < 0 ? 'loss' : 'correctis', vars: { n: Math.abs(p.gain), x: answers(p.lang)[right] }, fact: row(p.lang)[8] }));
+  await rest(4600 + fact.length * 40);
+
+  const bets = all().filter(p => p.bet && p.bet.target && players.has(p.bet.target.id));
+  if (!bets.length) return;
+  for (const p of bets) { p.won = (p.bet.target.pick === right) === p.bet.yes; p.score += p.won ? bet : -bet; }
+  for (const p of all()) mood(p, !bets.includes(p) ? 'idle' : p.won ? 'ok' : 'bad');
+  tight(`<h2>${esc(T('bets'))}</h2><div class="bets">${bets.map(p => `<div class="${p.won ? 'won' : ''}">${mini(p)}<span>${esc(p.name)}: ${esc(p.bet.target.name)} ${esc(T(p.bet.yes ? 'bet_knows' : 'bet_not'))}</span><b>${p.won ? '+' : '−'}${bet}</b></div>`).join('')}</div>`);
+  drawCast(); Sfx.play(bets.some(p => p.won) ? 'good' : 'bad');
+  each(p => bets.includes(p) ? { v: 'result', ok: p.won, title: p.won ? 'bet_won' : 'bet_lost', text: p.won ? 'gain' : 'loss', vars: { n: bet } } : wait('w_tv', ''));
+  await rest(2600 + bets.length * 450);
 }
 
 /* ---------- Špeciálne kolá ---------- */
@@ -749,7 +853,7 @@ async function dawn() {
   panel.innerHTML = `<div class="big"><h2 style="font-size:104px">${esc(T('winner', { name: win.name }))}</h2><p class="say">${esc(quip(win, 'win'))}</p></div><div class="awards end"><button id="again">${esc(T('again'))}</button>${many ? order.slice(0, 3).map((p, i) => `<div>${mini(p)}<span>${esc(T('w_place', { n: i + 1 }))}<br>${esc(p.name)}</span></div>`).join('') : ''}<button id="tomenu">${esc(T('tomenu'))}</button></div><div style="height:30px"></div>`;
   panel.firstChild.animate([{ transform: 'scale(2.2)', opacity: 0 }, { transform: 'scale(.95)', opacity: 1, offset: .7 }, { transform: 'none' }], 420 / speed);
   each(p => ({ v: 'result', ok: p === win, title: p === win ? 'youwin' : 'w_place', text: p === win ? 'youwin2' : 'whowon', vars: { name: win.name, place: order.indexOf(p) + 1 } }));
-  let choice = ''; await rest(700);
+  let choice = ''; await rest(700); if (!choice) sayName(win);
   for (const id of ['again', 'tomenu']) $('#' + id).onclick = () => { Sfx.play('pop'); choice = id; };
   $('#again').focus(); setClock(2800, false); await run(() => choice); if (!choice) { FX.rain(); act(win, 'hop'); }
   setClock(60000, false); await run(() => choice); return choice; // bez voľby sa po minúte vráti menu
@@ -793,9 +897,9 @@ addEventListener('resize', fit); addEventListener('load', fit); fit();
 let calib = null;
 function calibrate() {
   return new Promise(done => {
-    const box = $('#calib'); cfg.zoom = cfg.zoom || 100;
+    const box = $('#calib'); cfg.zoom = cfg.zoom || ZOOM;
     box.innerHTML = `<i></i><i></i><i></i><i></i><div><h2>${esc(T('fit_title'))}</h2><p>${esc(T('fit_text'))}</p><output></output><button>−</button><button>+</button><button>${esc(T('done'))} (OK)</button></div>`;
-    const set = by => { cfg.zoom = Math.max(80, Math.min(100, cfg.zoom + by)); box.querySelector('output').textContent = cfg.zoom + ' %'; fit(); };
+    const set = by => { cfg.zoom = Math.max(ZOOM_MIN, Math.min(100, cfg.zoom + by)); box.querySelector('output').textContent = cfg.zoom + ' %'; fit(); };
     const end = () => { calib = null; saveCfg(); box.classList.remove('on'); box.innerHTML = ''; done(); };
     const [less, more, ok] = box.querySelectorAll('button'); less.onclick = () => set(-1); more.onclick = () => set(1); ok.onclick = end;
     calib = e => {
@@ -837,12 +941,17 @@ setInterval(() => { if (mode === 'game' && !paused && !FX.low) measure(); }, 150
 const fridge = () => Sfx.hum(Sfx.on && !document.hidden && ['home', 'topics'].includes(mode));
 setInterval(fridge, 1000); addEventListener('visibilitychange', fridge);
 // Vianočný vzhľad: girlanda so svetielkami a padajúci sneh
-$('#xmas').innerHTML = '<svg viewBox="0 0 1920 90"><path d="' + Array.from({ length: 6 }, (_, i) => `M${i * 320} 4q160 62 320 0`).join('') + '" fill="none" stroke="#0d2b22" stroke-width="6"/>' + Array.from({ length: 30 }, (_, i) => { const x = 32 + i * 64, u = (x % 320) / 320; return `<ellipse class="b" cx="${x}" cy="${20 + 124 * u * (1 - u)}" rx="10" ry="14" fill="${['#ff4d4d', '#ffd166', '#5ec8ff', '#7ddf64'][i % 4]}"/>`; }).join('') + '</svg>';
-$('#snow').innerHTML = Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 397) % 1900}px;width:${8 + i * 7 % 13}px;height:${8 + i * 7 % 13}px;animation-duration:${10 + i * 5 % 9}s;animation-delay:-${i * 3 % 17}s"></i>`).join('');
+// Svetielka sú dve vrstvy, ktoré sa striedajú: bliká celá vrstva, nie 30 samostatných svetiel
+{
+  const bulbs = odd => Array.from({ length: 30 }, (_, i) => { const x = 32 + i * 64, u = (x % 320) / 320; return i % 2 === odd ? `<ellipse cx="${x}" cy="${20 + 124 * u * (1 - u)}" rx="10" ry="14" fill="${['#ff4d4d', '#ffd166', '#5ec8ff', '#7ddf64'][(i >> 1) % 4]}"/>` : ''; }).join('');
+  const wire = '<path d="' + Array.from({ length: 6 }, (_, i) => `M${i * 320} 4q160 62 320 0`).join('') + '" fill="none" stroke="#0d2b22" stroke-width="6"/>';
+  $('#xmas').innerHTML = [wire, bulbs(0), bulbs(1)].map(x => `<svg viewBox="0 0 1920 90">${x}</svg>`).join('');
+}
+$('#snow').innerHTML = Array.from({ length: 12 }, (_, i) => { const d = 9 + i * 7 % 13; return `<i style="left:${(i * 397) % 1900}px;width:${d}px;height:${d}px;animation-duration:${10 + i * 5 % 9}s;animation-delay:-${i * 5 % 17}s"></i>`; }).join('');
 async function boot() {
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   let info, packs;
-  [LANG, packs, MODES, THEMES, ESTIMATES, SORTS, info] = await Promise.all([...['lang', 'packs', 'modes', 'themes', 'estimates', 'sorts'].map(f => `content/${f}.json`), '/info'].map(get));
+  [LANG, packs, MODES, THEMES, ESTIMATES, SORTS, HINTS, info] = await Promise.all([...['lang', 'packs', 'modes', 'themes', 'estimates', 'sorts', 'hints'].map(f => `content/${f}.json`), '/info'].map(get));
   PACKS = packs.packs; PRESETS = packs.presets; url = info.url;
   QUIPS = await get('content/quips.json').catch(() => ({})); // bez hlášok sa hrá normálne
   SEASONS = await get('content/seasons.json').catch(() => []); season = pickSeason();

@@ -43,7 +43,7 @@ const FX = (() => {
   };
 })();
 
-/* ---------- Zvuky: všetko sa vytvára za behu, bez zvukových súborov ---------- */
+/* ---------- Zvuky: všetko sa vytvára za behu, súbory má len hlas Náleva ---------- */
 const Sfx = (() => {
   let ac, out, noise, timer, step = 0, next = 0, tense = false;
   function ready() {
@@ -73,12 +73,15 @@ const Sfx = (() => {
     s.connect(f).connect(g).connect(out); s.start(t); s.stop(t + len);
   }
   const play = {
+    crack: () => { tone(1700 + Math.random() * 900, .09, { vol: .2, type: 'sine' }); hiss(4200, .06, { vol: .3, type: 'highpass' }); }, wipe: () => hiss(900, .16, { vol: .45, type: 'bandpass' }),
+    locked: () => { [0, .15].forEach((at, i) => { tone(92 - i * 14, .24, { at, to: 38, vol: .7 - i * .2, type: 'sine' }); hiss(320, .13, { at, vol: .5 - i * .15 }); }); },
+    hint: () => { hiss(2400, .16, { vol: .16, type: 'bandpass' }); [784, 1175].forEach((f, i) => tone(f, .3, { at: .08 + i * .11, vol: .16, type: 'sine' })); },
     pop: () => tone(420, .1, { to: 760 }), tick: () => tone(1100, .04, { vol: .12, type: 'square' }), move: () => tone(520, .05, { vol: .12 }),
     whoosh: () => hiss(1400, .35, { vol: .2, type: 'bandpass' }), thud: () => { tone(110, .3, { to: 40, vol: .6, type: 'sine' }); hiss(500, .15); },
     ice: () => [1800, 2300, 2900, 2100].forEach((f, i) => tone(f, .25, { at: i * .05, vol: .12, type: 'sine' })),
     ketchup: () => { hiss(700, .4, { vol: .5 }); tone(190, .3, { to: 70, vol: .3 }); }, mould: () => [160, 150, 170, 140].forEach((f, i) => tone(f, .12, { at: i * .08, type: 'sawtooth', vol: .15 })),
     slam: () => { tone(80, .5, { to: 30, vol: .8, type: 'sine' }); hiss(350, .4, { vol: .7 }); }, dark: () => tone(500, .6, { to: 60, vol: .25, type: 'sine' }),
-    flip: () => tone(250, .4, { to: 900, vol: .2, type: 'sine' }), foil: () => hiss(5000, .35, { type: 'highpass', vol: .3 }),
+    flip: () => tone(250, .4, { to: 900, vol: .2, type: 'sine' }), double: () => [659, 988, 1319, 988, 1319, 1976].forEach((f, i) => tone(f, .16, { at: i * .07, vol: .2, type: 'square' })), foil: () => hiss(5000, .35, { type: 'highpass', vol: .3 }),
     // chladnička: cmuknutie tesnenia, vrznutie pántu, cinknutie fliaš; zatvorenie = buchnutie a cinknutie
     door: () => { tone(95, .16, { to: 260, vol: .55, type: 'sine' }); hiss(900, .22, { vol: .5 }); for (let i = 0; i < 7; i++) tone(210 + i * 24 + (i % 2) * 30, .11, { at: .3 + i * .09, vol: .05, type: 'sawtooth', to: 260 + i * 26 }); [2100, 2650, 1900].forEach((f, i) => tone(f, .3, { at: .62 + i * .13, vol: .07, type: 'sine' })); hiss(420, .8, { at: .35, vol: .12 }); tone(120, .9, { at: .9, vol: .06, type: 'sine' }); },
     shut: () => { hiss(700, .5, { vol: .12 }); tone(85, .35, { at: .62, to: 34, vol: .8, type: 'sine' }); hiss(420, .22, { at: .62, vol: .6 }); [2300, 1850].forEach((f, i) => tone(f, .25, { at: .7 + i * .08, vol: .07, type: 'sine' })); },
@@ -119,8 +122,19 @@ const Sfx = (() => {
       g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .25); nodes.forEach(n => n.stop(t + 1.5));
     }
   }
+  // Hlas Náleva: krátke nahrávky z voice/, každá sa načíta raz; ak chýba, ostane ticho
+  const clips = {};
+  let talking = null;
+  async function say(name) {
+    if (!ready()) return false;
+    const wanted = say.last = {}, clip = await (clips[name] ||= fetch(`voice/${name}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && ac.decodeAudioData(b)).catch(() => { delete clips[name]; return null; }));
+    if (!clip || say.last !== wanted || !ready()) return false;
+    if (talking) try { talking.stop(); } catch { /* už dohovoril */ }
+    const g = ac.createGain(); talking = ac.createBufferSource(); talking.buffer = clip; g.gain.value = 1.7;
+    talking.connect(g).connect(out); talking.start(); return true;
+  }
   return {
-    on: true, hum, get humming() { return !!humming; },
+    on: true, hum, say, wake: ready, get humming() { return !!humming; },
     play(name) { if (play[name]) play[name](); },
     music(on, isTense = false) { tense = isTense; clearInterval(timer); if (on) timer = setInterval(music, 150); },
   };

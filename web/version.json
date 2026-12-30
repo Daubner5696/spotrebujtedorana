@@ -1,7 +1,7 @@
 {
-  "version": 20,
+  "version": 21,
   "shell": 1,
-  "notes": "Vianočný vzhľad s čiapkami pre 2D. Veľkosť obrazu mení len obsah, pozadie ostáva. Jemné prechody. Tichý bzukot chladničky v menu. Číslo verzie je v Nastaveniach.",
+  "notes": "Nový mód Nápovedy so stávkami. Nálev hovorí názvy potravín, dá sa to vypnúť. Zvuky a triky počuť aj na mobile. Plynulejšie prepínanie vzhľadu.",
   "files": {
     "art.js": "62c036db53a4a5897129be4b9bf3a6b51aa35b48baf13d1025c07dd34b669b3a",
     "clay/chladnicka.webp": "1251345459d62903cfdf4d44ee9686cd6b22678cc0f8401704e30d690a719e98",
@@ -13,8 +13,9 @@
     "clay/veci.webp": "b559fde5d2098bcfc8e03bf794734b3028a7c6bc34ae585627e6f67a54333206",
     "clay/vianoce.webp": "92a698cc0a51a29273cf8b2c3d75309f10e25e18de4f815ad6168066b3b98344",
     "content/estimates.json": "9cb6d0cfe35730799012238cee66c94d39caf0723e1ab6c39a4984d56af37d10",
-    "content/lang.json": "4b85d9c82da45dff707594565c7807558a1d4e01c6a3f860509d9f2e88e7df8b",
-    "content/modes.json": "c5ee160d5540ed68e50fcda71a1ea54859c827237722961746c7569137196cbd",
+    "content/hints.json": "8e6d7a77c48f3844e633fb7c65767520fe6557d89fd31bf8c1c76a238e3ab267",
+    "content/lang.json": "5ec7b5a9bc7a977c3527f169dc08c8d32e6163bba9935ca1f3a99decfd163d2a",
+    "content/modes.json": "cfd153525247ef49df536b19fa42d6e6bfadf60f2cc625502a7a2e2e44e42cc4",
     "content/packs.json": "ab108cb4b3665e6228264bc1538baca75726a97c7127b0d3d206679742564b17",
     "content/q/cesko.json": "6e7b710952f4a8a02c81433ae51a5591e8125202af53e106c2d57ae51927d025",
     "content/q/dejepis.json": "44d53d572f75a288cf73532f51d48e4634b8c753e0be3e2f000bc7f1131f9ae8",
@@ -30,10 +31,18 @@
     "content/seasons.json": "3a4b04a9aa5ea66483ba8784876a70575bd9031fe94616331ce1e385e515a4bb",
     "content/sorts.json": "de2be243687ee4c50b21727a789dae4ef2beef745569c418515c1714ebebb4de",
     "content/themes.json": "092d35e1cb31f9dad89e254e3bbf68880471d5c7c189e720d6ac1265f122ce6e",
-    "fx.js": "003cc9d3a8fba0065bd31b7959b641dc313392af26758332a158466b2838a7f8",
-    "phone.html": "72d5c5a992c81b7428d055a73b07b75ba77c0739aa6bb4a9a7bada93a8c0cff0",
+    "fx.js": "a8ad5bb19fc6ecf626bc21152f81b06fcb7b99f29c38b304d588052703e09e95",
+    "phone.html": "9608377dba15d5cb702db679a44d19a10b2f769f94d861582b1957e2237aeb9a",
     "qr.js": "778599f0c3b8e18e589e81aa901659dc45af8f5fa515c868c1e9714a62ebae26",
-    "tv.html": "2b77035739067a4d5fac68c43041eb3d8dcd13e20e6a99e5de98dbe276dba4a5",
-    "tv.js": "4b956992cc294ac72eb0ac0161170d6fdaf1bacb4c4b5a54446b0b95fa8dac43"
+    "tv.html": "9b809d30fbfc4c88ad266a9b04511f7ad3f059abe9239f1535962c93bd5b9542",
+    "tv.js": "29ec7ebb1c66c56f57b2b2617efea69322f3fb2d0350e0303547ac47d4342127",
+    "voice/sk-avokado.mp3": "8fbe738323e048c5d388a3ab3c5187dad4ac2bbffa031f63fb29864ca32735f7",
+    "voice/sk-baklazan.mp3": "00b6e22bd0cb9a575d0340f5070812eca783f287a9132d6a36af7e565eeee435",
+    "voice/sk-klobasa.mp3": "5d332f8eac1f4e535e499025de635d9a3460cdf943a705bb203bc32638617089",
+    "voice/sk-mlieko.mp3": "00461a5f02b5af4ecfc45df3f6307b58c738e7856b0d129196828ac48ad2d92b",
+    "voice/sk-mrkva.mp3": "42bbe94eb80e9ac97b6a317df6477b2ef125514b4eedcc7154f6b3cd13ba1353",
+    "voice/sk-redkovka.mp3": "089de272486555f3c9b632d4dd371974902c3e7f97b3066c4481a81ff7f1da08",
+    "voice/sk-syr.mp3": "11586ee2c040961d4e698e12783650a0788f9a9a943bcd135d6caa86652fafe6",
+    "voice/sk-vajce.mp3": "f5ccc127b5a135f8e07a514e8f0aacc7116105439dc9e3b31b1854ca9debcb8f"
   }
 }

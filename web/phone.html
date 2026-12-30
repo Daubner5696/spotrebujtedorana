@@ -12,6 +12,7 @@
   html, body { height:100%; overflow:hidden; background:var(--wall); color:var(--text); font:19px/1.3 var(--cond); user-select:none; -webkit-user-select:none; }
   body { display:flex; flex-direction:column; height:100dvh; background:linear-gradient(var(--wall),var(--wall2)); }
   #me { display:flex; align-items:center; gap:10px; padding:6px 16px; min-height:54px; font-weight:700; font-size:21px; background:var(--paper); color:var(--ink); } #me:empty { visibility:hidden; } #me svg { width:34px; height:42px; }
+  #me { padding-right:66px; } #snd { position:fixed; top:3px; right:8px; width:48px; min-height:48px; padding:10px; background:none; box-shadow:none !important; color:var(--ink); } #snd svg { display:block; width:28px; height:28px; } #snd .x { display:none; } #snd.off .x { display:inline; } #snd.off .w { display:none; }
   #time { height:7px; background:var(--pop); transform-origin:left; transform:scaleX(0); }
   main { flex:1; min-height:0; overflow:auto; padding:16px 16px max(16px,env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:12px; }
   main.center { justify-content:center; text-align:center; }
@@ -28,8 +29,10 @@
   .looks { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; } .looks button { padding:6px; } .looks svg { width:100%; height:78px; display:block; } .looks .mine { background:var(--tag); opacity:1 !important; } .looks button:disabled:not(.mine) { opacity:.25; }
   .power { display:grid; grid-template-columns:56px 1fr; gap:0 12px; text-align:left; align-items:center; } .power svg { width:56px; height:56px; grid-row:span 2; } .power small { font-weight:400; font-size:17px; }
   .targets { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .targets svg { width:64px; height:80px; display:block; margin:0 auto 4px; }
+  .targets.many { grid-template-columns:repeat(3,1fr); } .many button { font-size:17px; padding:8px 4px; } .many .sprite { width:80px; }
   #answers { position:relative; flex:1; min-height:300px; }
   #answers button { position:absolute; left:0; width:100%; height:calc(25% - 9px); transition:top .22s; color:#fff; font-size:25px; padding:6px 14px; }
+  #worth { display:flex; gap:10px; } #worth b { flex:1; text-align:center; color:#fff; border-radius:10px; padding:6px; font-size:26px; background:#1f7a43; } #worth b + b { background:#8f2a20; }
   .a0 { background:#b93227; } .a1 { background:#2457b8; } .a2 { background:#8a5a00; } .a3 { background:#1f7a43; } #answers .chosen { background:var(--tag); color:var(--ink); }
   #answers.flip { transform:rotate(180deg); }
   .cover { position:absolute; inset:-6px; z-index:3; touch-action:none; }
@@ -43,7 +46,7 @@
   .g3 { --wall:#1d3a47; --wall2:#0a1820; --text:#fff3d6; } .g3 body { background:radial-gradient(120% 60% at 50% -10%,rgba(255,190,90,.35),transparent),linear-gradient(var(--wall),var(--wall2)); }
   .g3 h1 { color:#ffcf3d; text-shadow:0 1px 0 #ffe894,0 3px 0 #c98309,0 5px 0 #a06205,0 10px 12px rgba(0,0,0,.5); }
   .g3 button { border-radius:18px 22px 16px 24px/22px 16px 24px 18px; box-shadow:inset 0 3px 0 rgba(255,255,255,.4),inset 0 -6px 0 rgba(60,30,0,.2),0 5px 9px rgba(0,0,0,.35); } .g3 .item { border-radius:24px 28px 22px 30px; box-shadow:inset 0 4px 0 #fff,inset 0 -8px 0 rgba(110,70,20,.2),0 8px 14px rgba(0,0,0,.4); }
-  .sprite { background:url(clay/potraviny.webp) 0 0/800% 400%; aspect-ratio:300/340; } #me .sprite { width:44px; } .looks .sprite { width:100%; } .targets .sprite { width:110px; margin:0 auto; } .hero .sprite { width:230px; margin:0 auto; animation:bob 1.1s steps(5) infinite alternate; transform-origin:50% 97%; } @keyframes bob { to { transform:rotate(3deg) scale(1.03,.96); } }
+  .sprite { background:url(clay/potraviny.webp) 0 0/800% 400%; aspect-ratio:300/340; } #me .sprite { width:44px; } .looks .sprite { width:100%; } .targets .sprite { width:110px; margin:0 auto; } .hero { text-align:center; } .hero .sprite { width:230px; margin:0 auto; animation:bob 1.1s steps(5) infinite alternate; transform-origin:50% 97%; } @keyframes bob { to { transform:rotate(3deg) scale(1.03,.96); } }
   .thing { display:inline-block; width:66px; height:66px; background:url(clay/veci.webp) 0 0/800% 400%; } .power .thing { grid-row:span 2; } .g3 .power { grid-template-columns:66px 1fr; } .g3 .fill .thing { width:86px; height:86px; vertical-align:middle; margin-right:12px; }
   .g3 .ketchup i { background:radial-gradient(circle at 35% 28%,#ff7466,#d42a1e 35%,#9c1509); box-shadow:0 6px 8px rgba(0,0,0,.35); } .g3 .ice { background:radial-gradient(circle at 30% 20%,#fff,#bfe8f7 35%,#6fb6d6); }
   @media (prefers-reduced-motion:reduce) { .hero .sprite { animation:none; } }
@@ -51,9 +54,10 @@
 </style>
 </head>
 <body>
-<header id="me"></header><div id="time"></div><main id="app"></main>
+<header id="me"></header><button id="snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor" stroke-linejoin="round"/><path class="w" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><div id="time"></div><main id="app"></main>
 <div id="over" role="status"><h2></h2><p></p></div>
 <script src="art.js"></script>
+<script src="fx.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s), app = $('#app'), over = $('#over');
@@ -70,11 +74,17 @@ setGfx(localStorage.getItem('gfx'));
 const pic = (id, mood) => g3 ? clayFood(id, mood) : food(id, mood), powerPic = id => g3 ? thing(id) : POWER_ICON[id];
 const T = (k, v = {}) => k ? (LANG[lang][k] || LANG.en[k] || k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '') : '';
 const buzz = p => { if (navigator.vibrate) navigator.vibrate(p); };
+// Zvuky hrajú, keď sú zapnuté na TV aj na tomto mobile. Prehliadač ich pustí až po prvom ťuknutí
+let mySound = localStorage.getItem('sound') !== '0', tvSound = true;
+const setSound = () => { Sfx.on = mySound && tvSound; $('#snd').classList.toggle('off', !mySound); $('#snd').setAttribute('aria-pressed', mySound); };
+$('#snd').onclick = () => { mySound = !mySound; localStorage.setItem('sound', mySound ? '1' : '0'); setSound(); Sfx.play('pop'); };
+for (const e of ['pointerdown', 'pointerup', 'click']) addEventListener(e, () => Sfx.wake(), true);
+app.addEventListener('click', e => { const b = e.target.closest('button'); if (b) Sfx.play(b.dataset.sfx || 'pop'); }, true);
 
 function cover(a, b) { over.classList.toggle('on', !!a); if (a) { over.children[0].textContent = T(a); over.children[1].textContent = T(b); } }
 const send = m => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
 const join = () => send({ t: 'join', name: localStorage.getItem(key('name')) || '', lang });
-function setLang(l) { lang = l; localStorage.setItem(key('lang'), l); document.documentElement.lang = l; document.title = T('title'); }
+function setLang(l) { lang = l; localStorage.setItem(key('lang'), l); document.documentElement.lang = l; document.title = T('title'); $('#snd').setAttribute('aria-label', T('sound')); }
 
 function connect() {
   clearTimeout(reconnect);
@@ -95,6 +105,7 @@ function render(m) {
   if (m.v === 'hello') return joined ? join() : form();
   stopFx.forEach(f => f()); stopFx = []; clearTimeout(retry);
   if (m.gfx) setGfx(m.gfx);
+  if ('snd' in m) { tvSound = m.snd; setSound(); }
   if ('hat' in m) food.hat = m.hat;
   if (m.me) { me = m.me; $('#me').innerHTML = pic(me.look) + esc(me.name); }
   for (const [k, c] of Object.entries(m.theme || {})) document.documentElement.style.setProperty('--' + k, c);
@@ -137,7 +148,7 @@ const views = {
   power(m) {
     const done = () => views.wait({ title: 'w_ready', text: 'w_others' });
     if (m.chosen) return done();
-    app.innerHTML = `<h2>${esc(T('picktrick'))}</h2>${m.powers.map(p => `<button class="power">${powerPic(p.id)}${esc(T('p_' + p.id))}<small>${esc(T('d_' + p.id))}</small></button>`).join('')}`;
+    app.innerHTML = `<h2>${esc(T('picktrick'))}</h2>${m.powers.map(p => `<button class="power" data-sfx="${p.id}">${powerPic(p.id)}${esc(T('p_' + p.id))}<small>${esc(T('d_' + p.id))}</small></button>`).join('')}`;
     app.querySelectorAll('button').forEach((b, i) => b.onclick = () => {
       const p = m.powers[i];
       if (p.self) { send({ t: 'power', power: p.id }); return done(); }
@@ -154,7 +165,7 @@ const views = {
     // Trik vždy skončí tak, aby na odpoveď ostalo aspoň 6 sekúnd
     const max = Math.max(1500, m.left - 6000);
     const clear = () => { stopFx.forEach(f => f()); stopFx = []; box.querySelectorAll('.cover').forEach(c => c.remove()); box.classList.remove('flip'); buttons.forEach((b, i) => { b.textContent = m.answers[i]; }); };
-    if (fx.length && !m.paused) { const t = setTimeout(clear, max); stopFx.push(() => clearTimeout(t)); buzz([60, 40, 120]); }
+    if (fx.length && !m.paused) { const t = setTimeout(clear, max); stopFx.push(() => clearTimeout(t)); buzz([60, 40, 120]); fx.forEach((f, i) => setTimeout(() => Sfx.play(f), i * 250)); }
     const add = (cls, html) => { const s = document.createElement('div'); s.className = 'cover ' + cls; s.innerHTML = html; box.append(s); return s; };
     for (const f of fx) {
       if (f === 'mould') {
@@ -162,14 +173,14 @@ const views = {
         const eat = () => buttons.forEach((b, i) => { b.textContent = [...m.answers[i]].map(c => c !== ' ' && Math.random() < share ? '●' : c).join(''); });
         eat(); const t = setInterval(() => { share -= .12; if (share <= 0) { clearInterval(t); share = 0; } eat(); }, 1500); stopFx.push(() => clearInterval(t));
       }
-      if (f === 'slam') { const t = setInterval(() => { buzz(25); place([...buttons].sort(() => Math.random() - .5)); }, 850); stopFx.push(() => clearInterval(t)); }
+      if (f === 'slam') { const t = setInterval(() => { buzz(25); Sfx.play('thud'); place([...buttons].sort(() => Math.random() - .5)); }, 850); stopFx.push(() => clearInterval(t)); }
       if (f === 'flip') box.classList.add('flip');
       if (f === 'ketchup') {
         const s = add('ketchup', Array.from({ length: 12 }, (_, i) => `<i style="left:${(i % 3) * 30}%;top:${Math.floor(i / 3) * 25}%;rotate:${i * 47}deg"></i>`).join(''));
         s.querySelectorAll('i').forEach(b => { b.hp = 5; });
         s.onpointermove = s.onpointerdown = e => {
           const b = document.elementFromPoint(e.clientX, e.clientY);
-          if (b && b.hp && b.parentNode === s) { b.hp--; b.style.opacity = .35 + b.hp * .13; if (!b.hp) b.remove(); if (!s.children.length) s.remove(); }
+          if (b && b.hp && b.parentNode === s) { b.hp--; b.style.opacity = .35 + b.hp * .13; if (!b.hp) { b.remove(); Sfx.play('wipe'); } if (!s.children.length) s.remove(); }
         };
       }
       if (f === 'dark') {
@@ -192,13 +203,33 @@ const views = {
       let hp = 14, cracks = '';
       const s = add('ice', `<svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div>${esc(T('tap'))}<b>${hp}</b>${esc(T('tap2'))}</div>`);
       s.onpointerdown = e => {
-        hp--; buzz(15); s.querySelector('b').textContent = hp;
+        hp--; buzz(15); Sfx.play(hp > 0 ? 'crack' : 'ice'); s.querySelector('b').textContent = hp;
         const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
         for (let i = 0; i < 3; i++) { const a = Math.random() * 6.3; cracks += `M${x} ${y}l${Math.cos(a) * 12} ${Math.sin(a) * 9}l${Math.cos(a + .6) * 14} ${Math.sin(a + .6) * 10}`; }
         s.firstChild.innerHTML = `<path d="${cracks}" fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/>`;
         if (hp <= 0) setTimeout(() => s.remove(), 60);
       };
     }
+  },
+  // Pri novej nápovede sa zmenia len body. Tlačidlá ostanú na mieste, aby sa nestratilo práve prebiehajúce ťuknutie
+  hint(m) {
+    total = m.total || total;
+    if (!$('#worth') || $('#worth').dataset.key !== m.key) {
+      app.innerHTML = `<p style="font-weight:700">${esc(m.q)}</p><div id="worth" data-key="${esc(m.key)}"><b></b><b></b></div><div id="answers">${m.answers.map((a, i) => `<button class="a${i}" style="top:${i * 25}%">${esc(a)}</button>`).join('')}</div>`;
+      choose([...$('#answers').children], m.chosen, i => send({ t: 'answer', i }));
+    } else if (m.stage && m.chosen == null) { buzz(30); Sfx.play('hint'); }
+    const [plus, minus] = $('#worth').children; plus.textContent = '+' + m.plus; minus.textContent = '−' + m.minus;
+  },
+  bet(m) {
+    const done = () => views.wait({ title: 'w_ready', text: 'w_others' }), pick = () => {
+      app.innerHTML = `<h2>${esc(T('bet_pick'))}</h2><div class="targets ${m.targets.length > 4 ? 'many' : ''}">${m.targets.map(t => `<button>${pic(t.look)}${esc(t.name)}</button>`).join('')}</div><button class="main">${esc(T('bet_skip'))}</button>`;
+      app.querySelectorAll('button').forEach((b, i) => b.onclick = () => { const t = m.targets[i]; if (!t) { send({ t: 'bet' }); return done(); } ask(t); });
+    }, ask = t => {
+      app.innerHTML = `<div class="hero">${pic(t.look)}</div><h2 style="text-align:center">${esc(T('bet_ask', { name: t.name }))}</h2><div class="sides"><button class="a3" style="color:#fff">${esc(T('yes'))}</button><button class="a0" style="color:#fff">${esc(T('no'))}</button></div><p style="text-align:center">±${m.n}</p><button>${esc(T('back'))}</button>`;
+      const [yes, no, back] = app.querySelectorAll('button'), go = v => { send({ t: 'bet', target: t.id, yes: v }); done(); };
+      yes.onclick = () => go(true); no.onclick = () => go(false); back.onclick = pick;
+    };
+    pick();
   },
   estimate(m) {
     let n = Math.round((m.min + m.max) / 2 / m.step) * m.step;
@@ -221,7 +252,7 @@ const views = {
     const v = { ...m.vars, ...(m.title === 'w_place' ? { n: m.vars.place } : {}) };
     app.className = 'center ' + (m.ok ? 'good' : 'bad');
     app.innerHTML = `<div class="hero">${pic(me.look, m.ok ? 'ok' : 'bad')}</div><h1>${esc(m.head || T(m.title, v))}</h1><p>${esc(T(m.text, m.vars))}</p>${m.fact ? `<p style="margin-top:14px;font-weight:700">${esc(m.fact)}</p>` : ''}`;
-    buzz(m.ok ? [40, 40, 40] : 200);
+    buzz(m.ok ? [40, 40, 40] : 200); if (!m.paused) Sfx.play(m.ok ? 'good' : 'bad');
   },
 };
 
@@ -239,9 +270,9 @@ function choose(buttons, chosen, onpick) {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !closed && ws && ws.readyState === 3) connect(); });
 
 fetch('content/lang.json').then(r => r.json()).then(l => {
-  LANG = l;
+  LANG = l; setSound();
   const want = [localStorage.getItem(key('lang')), ...(navigator.languages || []).map(x => x.slice(0, 2)), 'en'];
-  lang = want.find(x => LANG[x]) || Object.keys(LANG)[0]; document.documentElement.lang = lang; document.title = T('title');
+  setLang(want.find(x => LANG[x]) || Object.keys(LANG)[0]);
   form(); connect();
 });
 </script>
