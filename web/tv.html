@@ -50,7 +50,7 @@
   .bob { transform-origin:50% 100%; animation:bob 1.5s ease-in-out infinite alternate; }
   @keyframes bob { from { transform:scale(1,1); } to { transform:scale(1.025,.965); } }
   .low .bob, .paused .bob { animation:none; }
-  #stage.climb .actor .size { transform:scale(.62); }
+  #stage.climb .actor .size { transform:scale(.62); } .actor.dead .size { transform:scale(.6); opacity:.6; }
   .actor.star .size { transform:scale(1.45) !important; } .actor.star { z-index:3; } .actor.spot .size { transform:scale(1.2); } .actor.out:not(.spot) .size { transform:scale(.78); }
   .price { position:absolute; top:916px; height:88px; background:var(--paper); color:var(--ink); border-radius:6px; border-top:10px solid var(--c); text-align:center; font-weight:700; padding-top:2px; overflow:hidden; white-space:nowrap; } .price span { display:block; height:40px; line-height:40px; }
   .price b { display:block; font-family:var(--stamp); font-size:30px; line-height:32px; } .price.off { opacity:.45; }
@@ -87,11 +87,11 @@
   /* Dvere chladničky s magnetkami */
   #door { inset:30px; border-radius:30px; overflow:hidden; display:none; z-index:5; transform-origin:100% 50%; background:linear-gradient(100deg,var(--wall),var(--wall2)); box-shadow:inset 0 0 0 12px var(--shelf); } #door i { position:absolute; left:40px; top:330px; width:40px; height:420px; border-radius:20px; background:var(--shelf); box-shadow:inset -10px 0 0 rgba(20,50,65,.22), 10px 12px 0 rgba(20,50,65,.16); }
   /* vlastné vrstvy vopred: dvere sa pri otváraní už len otočia a zmena jedného tlačidla neprekreslí celé menu */
-  .door :is(#door,#panel) { will-change:transform; } .home button { will-change:scale; } .swing .bob, .swing #xmas svg { animation-play-state:paused; }
+  .door :is(#door,#panel) { will-change:transform; } .swing .bob, .swing #xmas svg { animation-play-state:paused; }
   .outro #tags, .outro #cast .actor:not(.extra) { opacity:0; } .outro .letter { animation-play-state:paused; }
   .door #door { display:block; } .door #panel { left:0; right:0; top:0; height:1080px; padding:0 120px 0 222px; z-index:6; transform-origin:100% 50%; } .door:not(.swing) :is(#cast,#tags,#top) { opacity:0; } /* nie visibility: prehliadač ju po skončení animácie neobnoví a postava ostane neviditeľná */
   .home > * { position:absolute; } .home h1 { left:222px; top:80px; font-size:120px; line-height:1.12; rotate:-2deg; white-space:nowrap; } .home p { left:222px; top:948px; width:1080px; font-size:34px; font-weight:700; }
-  .home button { transition:scale .15s; } .home button:focus { scale:1.05; z-index:2; }
+  /* bez zväčšovania tlačidiel: pri presúvaní trhalo vločky */ .home button:focus { z-index:2; }
   .lead { left:222px; top:376px; width:1060px; display:grid; grid-template-columns:54fr 50fr; gap:44px; } .lead .wide { grid-column:span 2; } .lead #start { font-size:80px; height:196px; text-align:center; rotate:-2deg; }
   .season { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:37px; background:#ffe27a; rotate:2deg; padding:14px 26px; } .season small { font-size:24px; white-space:nowrap; } .season em { font-style:normal; font-size:31px; color:#b3201a; } .emoji { font-style:normal; font-size:104px; line-height:1; } .season.off .emoji { filter:grayscale(1); opacity:.5; }
   .tiles { left:222px; top:622px; width:1060px; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:30px; } .tile { height:276px; font-size:38px; padding:30px 18px 16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; } .tile:nth-child(odd) { rotate:-2.5deg; } .tile:nth-child(even) { rotate:2deg; } .tile small { font-size:29px; margin-top:4px; }
@@ -100,6 +100,7 @@
   .home :is(#start,.season,.tile) { position:relative; border-radius:20px; box-shadow:inset 0 5px 0 rgba(255,255,255,.55), inset 0 -8px 0 rgba(110,70,20,.18), 0 10px 14px rgba(20,50,65,.32); }
   .home :is(#start,.season,.tile):before { content:""; position:absolute; left:50%; top:-17px; width:38px; height:38px; margin-left:-19px; border-radius:50%; background:var(--dot,#e2382d); box-shadow:inset 0 6px 0 rgba(255,255,255,.4), inset 0 -6px 0 rgba(60,0,0,.28), 0 5px 7px rgba(0,0,0,.35); }
   .home #start { --dot:#ffd21f; } .tile:nth-child(1) { --dot:#4fb3d9; } .tile:nth-child(2) { --dot:#ffd21f; } .tile:nth-child(3) { --dot:#7ac65a; }
+  #panel .page:has(> .ask) { left:0; right:0; padding:0; align-items:center; } .page > .ask { width:1300px; } .page > .leave { text-align:center; } .leave > div { justify-content:center; }
   .leave p { font-size:40px; margin-top:14px; } #panel .leave p { color:var(--ink); text-shadow:none !important; } .ask .crew { gap:18px; margin-top:26px; } .crew i { display:block; width:130px; height:162px; } .crew i > * { width:130px; height:162px; } .ask #leave { background:var(--ink); color:#fff; } .ask #leave:focus { outline-color:var(--pop); }
   .night { text-align:center; color:#8ff0c2; } .night h2 { font-size:130px; } .night p { font-size:40px; opacity:0; margin-top:26px; } .eyes { display:flex; justify-content:center; gap:26px; margin-bottom:60px; } #intro .eyes i { width:54px; height:70px; border-radius:50%; background:radial-gradient(circle at 50% 62%,#070d11 0 28%,#fff 31%); } .eyes i:nth-child(2) { margin-right:120px; }
   .home .qr { left:1436px; top:92px; width:320px; font-size:27px; rotate:3deg; } .slots { left:1334px; top:544px; display:grid; grid-template-columns:repeat(4,110px); gap:10px; }
@@ -192,20 +193,30 @@
   /* ---------- Vianočný vzhľad (2D) ---------- */
   #xmas { display:none; } .xmas #xmas { display:block; left:0; top:0; width:1920px; height:90px; z-index:5; pointer-events:none; } #xmas svg { position:absolute; left:0; top:0; width:1920px; height:90px; } #xmas svg + svg { animation:twinkle 2.4s steps(1) infinite; } #xmas svg + svg + svg { animation-delay:-1.2s; } @keyframes twinkle { 50% { opacity:.4; } }
   #veil { inset:0; z-index:15; background:#0b1318; opacity:0; transition:opacity .18s; pointer-events:none; }
-  #snow { display:none; } .xmas #snow { display:block; animation:snowin 1s .7s backwards; inset:0; z-index:1; overflow:hidden; pointer-events:none; } .xmas.door #snow { z-index:5; } .xmas:not(.door) #xmas { z-index:1; } .xmas.gala #xmas { display:none; } #snow i { position:absolute; top:-40px; background:radial-gradient(closest-side,rgba(255,255,255,.85) 35%,rgba(255,255,255,0)); will-change:transform; animation:snow linear infinite; } @keyframes snowin { from { opacity:0; } } @keyframes snow { to { transform:translate3d(0,1160px,0); } } .paused #snow i { animation-play-state:paused; } .xmas.nosnow #snow { display:none; } /* mäkký okraj a pomalý pád: vynechaná snímka nie je vidieť */
+  #snow { display:none; } .xmas:not(.nosnow) #snow { display:block; animation:snowin 1s .7s backwards; inset:0; z-index:1; overflow:hidden; pointer-events:none; } .xmas.door #snow { z-index:5; } .xmas:not(.door) #xmas { z-index:1; } .xmas.gala #xmas { display:none; } #snow i { position:absolute; top:-40px; background:radial-gradient(closest-side,rgba(255,255,255,.85) 35%,rgba(255,255,255,0)); will-change:transform; animation:snow linear infinite; } @keyframes snowin { from { opacity:0; } } @keyframes snow { to { transform:translate3d(0,1160px,0); } } .paused #snow i { animation-play-state:paused; } /* mäkký okraj: vynechaná snímka je menej vidieť */
   .xmas #shelf:before, .xmas #door:after { content:""; position:absolute; left:0; right:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 60' preserveAspectRatio='none'%3E%3Cpath d='M0 24Q60 0 120 24T240 24 360 24 480 24V60H0z' fill='white'/%3E%3C/svg%3E") 0 0/480px 100%; }
   .xmas #shelf:before { top:-16px; height:34px; } .xmas #door:after { bottom:0; height:78px; } .xmas #rail { background:linear-gradient(#e6f1f0,#9fc1ba); }
   .xmas #bulb { background:radial-gradient(closest-side,#fff3c4 30%,rgba(255,214,120,.5) 60%,transparent); }
   .low #xmas svg { animation:none !important; }
+  /* ---------- Režimy Polica proti polici, Horúci zemiak a Klamár (rezimy.js) ---------- */
+  #tug { inset:0; z-index:2; display:none; } .tug #tug { display:block; } #tug .zone { position:absolute; left:0; top:880px; width:960px; height:18px; } #tug .zone + .zone { left:960px; } .clay #tug .zone { height:12px; opacity:.75; }
+  #tug .can { position:absolute; left:870px; top:716px; width:180px; height:180px; } #tug .can svg { display:block; width:180px; height:180px; }
+  #rope { left:0; top:792px; z-index:3; display:none; transition:transform 1s cubic-bezier(.3,1.2,.5,1); } .tug:not(.gala) #rope { display:block; } #rope i { position:absolute; top:0; height:17px; border-radius:9px; background:repeating-linear-gradient(115deg,#e3bd7c 0 9px,#a9742f 9px 13px,#cf9c55 13px 19px); box-shadow:0 0 0 2px #5a3413, 0 6px 6px rgba(0,0,0,.28); } #rope b { position:absolute; left:-17px; top:-13px; width:34px; height:84px; background:var(--pop); border:3px solid #5a120d; clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%); }
+  .tug .actor { transition-duration:1s; } .tug .actor .size { transform:scale(var(--k,1)); } .tug .actor.dead .size { transform:scale(.55); }
+  #duo { position:absolute; left:50%; top:50%; translate:-50% -50%; display:flex; gap:12px; } #duo b { display:flex; align-items:center; gap:14px; background:var(--c); color:#fff; border-radius:12px; padding:7px 18px; font-size:32px; white-space:nowrap; text-shadow:0 2px 3px rgba(0,0,0,.45); } #duo b + b { flex-direction:row-reverse; } #duo em { font:700 34px var(--stamp); } #act.aside ~ #duo { opacity:0; }
+  #panel .sides, #ghost .sides { display:grid; grid-template-columns:1fr 1fr; gap:44px; } .side { background:var(--paper); color:var(--ink); border-radius:22px; border-top:22px solid var(--c); padding:18px 34px 22px; text-align:center; box-shadow:0 10px 0 rgba(20,50,65,.2); } #stage :is(#panel,#ghost) .side :is(h2,p,b,small,em) { color:var(--ink); text-shadow:none; } .side h2 { font-size:64px; margin-bottom:10px; } .side p { font-size:44px; line-height:1.2; font-weight:700; } .side small { display:block; font-size:42px; font-weight:700; } .side b { font-size:104px; line-height:1.05; } #stage .side em { display:block; font-style:normal; font-weight:700; font-size:46px; color:#1f7a43 !important; }
+  .push { display:grid; gap:24px; margin-bottom:60px; } .push h2 { text-align:center; font-size:84px; }
+  #fly #potato { width:160px; height:160px; } #potato svg { width:160px; height:160px; animation:hot var(--t,.7s) ease-in-out infinite alternate; transform-origin:50% 80%; } @keyframes hot { from { transform:rotate(-7deg) scale(.97); } to { transform:rotate(7deg) scale(1.05); } } .paused #potato svg { animation-play-state:paused; } #stage .big h2.boom { font-size:190px; color:var(--pop); } .clay .big h2.boom { color:#ff7a3d; }
+  .ask2 { font-size:50px; font-weight:700; } .lies.three { grid-template-columns:1fr 1fr 1fr; } .lies .answer { font-size:46px; } .lies .answer small { display:block; font-size:33px; line-height:1.1; opacity:.9; } .lies .answer.lie, .clay .lies .answer.lie { background:#8f2a20; color:#fff; opacity:1; }
   #menu { inset:0; z-index:10; background:rgba(8,18,24,.9); color:#fff; display:none; place-content:center; justify-items:center; gap:44px; } #menu.on { display:grid; } #menu div { display:flex; gap:24px; }
 </style>
 </head>
 <body>
 <div id="stage">
   <div id="calib"></div><div id="wall"></div><div id="bulb"></div><svg id="props" viewBox="0 0 1920 322" aria-hidden="true"></svg><div id="claybg"><i></i></div><div id="dawn"></div><div id="gala"></div><div id="ledges"></div><div id="good"></div><div id="bin"><i>🗑️</i><b></b></div><div id="meter"></div>
-  <div id="top" class="hidden"><span class="sticker" id="act"></span><span id="clock">00:00</span></div>
+  <div id="top" class="hidden"><span class="sticker" id="act"></span><div id="duo"></div><span id="clock">00:00</span></div>
   <div id="shelf"></div><div id="rail"></div><div id="bar"></div><div id="tags"></div>
-  <div id="cast"></div>
+  <div id="tug" aria-hidden="true"></div><div id="cast"></div><div id="rope" aria-hidden="true"></div>
   <div id="frame" aria-hidden="true"></div><div id="door"><i></i></div>
   <div id="ghost" aria-hidden="true"></div>
   <div id="veil"></div><div id="snow" aria-hidden="true"></div><div id="xmas" aria-hidden="true"></div>
@@ -218,6 +229,7 @@
 <script src="qr.js"></script>
 <script src="art.js"></script>
 <script src="fx.js"></script>
+<script src="rezimy.js"></script>
 <script src="tv.js"></script>
 </body>
 </html>

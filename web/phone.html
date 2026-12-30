@@ -47,6 +47,7 @@
   .read { background:var(--paper); color:var(--ink); border-top:8px solid var(--tag); border-radius:12px; padding:14px 16px; font-weight:700; font-size:32px; line-height:1.16; text-align:left; } .read ol { list-style:none; padding:0; margin:12px 0 0; height:var(--h); display:grid; align-content:start; gap:6px; font-size:.68em; font-weight:400; line-height:1.2; } .read li { padding-left:1.4em; position:relative; } .read li:before { content:attr(data-n); position:absolute; left:0; font-weight:700; color:var(--pop); }
   main.reading { overflow:hidden; } .reading #answers { min-height:184px; } .reading #answers button { font-size:22px; min-height:0; padding:2px 12px; }
   @media (max-height:640px) { .read { padding:10px 14px; } .read ol { height:7.5em; margin-top:6px; gap:2px; line-height:1.15; } .reading #answers { min-height:160px; } .reading #worth b { padding:3px; font-size:22px; } main.reading { padding:10px 14px; gap:9px; } }
+  .lies { flex:1; display:grid; gap:8px; grid-auto-rows:1fr; min-height:0; } .lies button { min-height:44px; padding:5px 12px; font-size:22px; } h2:has(+ .many) { font-size:22px; } .lies.many { gap:6px; } .lies.many button { min-height:36px; padding:2px 10px; font-size:19px; } .err { color:#fff; background:#8f2a20; border-radius:10px; padding:10px 14px; font-weight:700; } #me .team { margin-left:auto; font-size:16px; color:#fff; border-radius:8px; padding:3px 10px; }
   .good, .bad { color:#fff; } .good { background:#1f7a43; } .bad { background:#8f2a20; } .good p, .bad p { font-size:27px; font-weight:700; } main .hero svg { width:150px; height:188px; }
   /* 3D verzia */
   .g3 { --wall:#1d3a47; --wall2:#0a1820; --text:#fff3d6; } .g3 body { background:radial-gradient(120% 60% at 50% -10%,rgba(255,190,90,.35),transparent),linear-gradient(var(--wall),var(--wall2)); }
@@ -114,6 +115,7 @@ function render(m) {
   if ('snd' in m) { tvSound = m.snd; setSound(); }
   if ('hat' in m) food.hat = m.hat;
   if (m.me) { me = m.me; $('#me').innerHTML = pic(me.look) + esc(me.name); }
+  if ('team' in m) { document.body.style.background = m.team ? `linear-gradient(${m.team.bg})` : ''; if (m.team) $('#me').insertAdjacentHTML('beforeend', `<span class="team" style="background:${m.team.c}">${esc(m.team.name)}</span>`); }
   for (const [k, c] of Object.entries(m.theme || {})) document.documentElement.style.setProperty('--' + k, c);
   if (m.paused) cover('pause', 'pause2');
   frozen = m.paused; total = m.left || 0; deadline = performance.now() + total;
@@ -121,7 +123,7 @@ function render(m) {
   (views[m.v] || views.wait)(m);
 }
 
-// Čítam na mobile: pre hráča, ktorý nerozumie jazyku na TV. Dá sa zapnúť pri mene aj pri výbere postavy
+// Čítam na mobile: otázka, obrázok aj nápovedy sú aj v mobile. Hodí sa hráčovi, ktorý nerozumie jazyku na TV. Dá sa zapnúť pri mene aj pri výbere postavy
 let reading = localStorage.getItem(key('reading')) === '1';
 const switchHtml = () => `<button type="button" class="switch" id="reading" role="switch" aria-checked="${reading}"><span>${esc(T('reading'))}</span><small>${esc(T('reading2'))}</small><i></i></button>`;
 const wireSwitch = () => { $('#reading').onclick = e => { reading = !reading; localStorage.setItem(key('reading'), reading ? '1' : '0'); e.currentTarget.setAttribute('aria-checked', reading); }; };
@@ -131,7 +133,7 @@ async function picture(el, img) {
   small = small || fetch('content/img/male.json').then(r => r.json()).catch(() => ({}));
   el.onerror = () => el.remove(); el.src = (await small)[img] || `content/img/${img}.webp`;
 }
-const ask = q => reading ? `<div class="read"><div>${esc(q)}</div></div>` : `<p style="font-weight:700">${esc(q)}</p>`;
+const ask = q => reading ? `<div class="read"><div>${esc(q)}</div></div>` : ''; // bez prepínača je otázka len na TV
 // Písmo zmenší len toľko, aby sa otázka aj odpovede zmestili bez posúvania
 function fitRead() { const el = $('.read'); app.classList.toggle('reading', !!el); if (el) for (let n = 32; n >= 18; n -= 2) { el.style.fontSize = n + 'px'; if (app.scrollHeight <= app.clientHeight) break; } }
 
@@ -177,9 +179,9 @@ const views = {
     });
   },
   question(m) {
-    app.innerHTML = `${ask(m.q)}${m.img ? `<img class="pic" alt="">` : ''}<div id="answers">${m.answers.map((a, i) => `<button class="a${i}">${esc(a)}</button>`).join('')}</div>`;
+    app.innerHTML = `${ask(m.q)}${reading && m.img ? `<img class="pic" alt="">` : ''}<div id="answers">${m.answers.map((a, i) => `<button class="a${i}">${esc(a)}</button>`).join('')}</div>`;
     fitRead();
-    if (m.img) picture($('.pic'), m.img);
+    if (reading && m.img) picture($('.pic'), m.img);
     const box = $('#answers'), buttons = [...box.children], fx = m.chosen == null ? m.fx : [];
     const place = order => order.forEach((b, row) => { b.style.top = row * 25 + '%'; });
     place(buttons);
@@ -247,19 +249,36 @@ const views = {
   },
   bet(m) {
     const done = () => views.wait({ title: 'w_ready', text: 'w_others' }), pick = () => {
-      app.innerHTML = `${reading ? ask(m.q) : ''}<h2>${esc(T('bet_pick'))}</h2><div class="targets ${m.targets.length > 4 ? 'many' : ''}">${m.targets.map(t => `<button>${pic(t.look)}${esc(t.name)}</button>`).join('')}</div><button class="main">${esc(T('bet_skip'))}</button>`;
-      app.querySelectorAll('button').forEach((b, i) => b.onclick = () => { const t = m.targets[i]; if (!t) { send({ t: 'bet' }); return done(); } ask(t); });
-    }, ask = t => {
+      app.innerHTML = `${ask(m.q)}<h2>${esc(T('bet_pick'))}</h2><div class="targets ${m.targets.length > 4 ? 'many' : ''}">${m.targets.map(t => `<button>${pic(t.look)}${esc(t.name)}</button>`).join('')}</div><button class="main">${esc(T('bet_skip'))}</button>`;
+      app.querySelectorAll('button').forEach((b, i) => b.onclick = () => { const t = m.targets[i]; if (!t) { send({ t: 'bet' }); return done(); } tip(t); });
+    }, tip = t => {
       app.innerHTML = `<div class="hero">${pic(t.look)}</div><h2 style="text-align:center">${esc(T('bet_ask', { name: t.name }))}</h2><div class="sides"><button class="a3" style="color:#fff">${esc(T('yes'))}</button><button class="a0" style="color:#fff">${esc(T('no'))}</button></div><p style="text-align:center">±${m.n}</p><button>${esc(T('back'))}</button>`;
       const [yes, no, back] = app.querySelectorAll('button'), go = v => { send({ t: 'bet', target: t.id, yes: v }); done(); };
       yes.onclick = () => go(true); no.onclick = () => go(false); back.onclick = pick;
     };
     pick();
   },
+  // Horúci zemiak: komu ho hodím
+  toss(m) {
+    buzz([30, 30, 30]);
+    app.innerHTML = `<h2>${esc(T('p_who'))}</h2><div class="targets ${m.targets.length > 4 ? 'many' : ''}">${m.targets.map(t => `<button data-sfx="toss">${pic(t.look)}${esc(t.name)}</button>`).join('')}</div>`;
+    choose([...app.querySelectorAll('button')], null, i => send({ t: 'toss', target: m.targets[i].id }));
+  },
+  // Klamár: najprv napísať klamstvo, potom nájsť pravdu
+  lie(m) {
+    const typed = m.err || !$('#lie') ? '' : $('#lie').value;
+    app.innerHTML = `${ask(m.q)}<h2>${esc(T('l_yours'))}</h2>${m.err ? `<p class="err">${esc(T(m.err))}</p>` : ''}<form style="display:grid;gap:12px"><input type="text" id="lie" maxlength="28" autocomplete="off" aria-label="${esc(T('l_yours'))}" required><button class="main">${esc(T('l_send'))}</button></form><p>${esc(T('l_tip'))}</p>`;
+    $('#lie').value = typed; if (m.err) buzz(200); $('#lie').focus();
+    $('form').onsubmit = e => { e.preventDefault(); const text = $('#lie').value.trim(); if (!text) return; send({ t: 'lie', text }); };
+  },
+  lies(m) {
+    app.innerHTML = `${ask(m.q)}<h2>${esc(T('l_find'))}</h2><div class="lies ${m.options.length > 6 ? 'many' : ''}">${m.options.map(o => `<button>${esc(o)}</button>`).join('')}</div>`; fitRead();
+    const b = [...app.querySelectorAll('button')]; choose(b, m.chosen, i => send({ t: 'answer', i })); if (m.mine >= 0) { b[m.mine].disabled = true; b[m.mine].textContent += ' (' + T('l_mine') + ')'; }
+  },
   estimate(m) {
     let n = Math.round((m.min + m.max) / 2 / m.step) * m.step;
     const fmt = x => (m.year ? String(x) : String(x).replace(/\B(?=(\d{3})+$)/g, '\u00a0')) + m.unit;
-    app.innerHTML = `<h2>${esc(m.q)}</h2><div class="fill" style="align-content:center;grid-auto-rows:auto"><div class="num"></div><input type="range" aria-label="${esc(m.q)}" min="${m.min}" max="${m.max}" step="${m.step}" value="${n}"><div class="row"><button>−</button><button>+</button></div></div><button class="main">${esc(T('send'))}</button>`;
+    app.innerHTML = `<h2>${esc(reading ? m.q : T('estimate'))}</h2><div class="fill" style="align-content:center;grid-auto-rows:auto"><div class="num"></div><input type="range" aria-label="${esc(m.q)}" min="${m.min}" max="${m.max}" step="${m.step}" value="${n}"><div class="row"><button>−</button><button>+</button></div></div><button class="main">${esc(T('send'))}</button>`;
     const out = $('.num'), range = $('input'), [minus, plus, ok] = app.querySelectorAll('button');
     const set = x => { n = Math.max(m.min, Math.min(m.max, x)); range.value = n; out.textContent = fmt(n); };
     set(n); range.oninput = () => set(Number(range.value)); minus.onclick = () => set(n - m.step); plus.onclick = () => set(n + m.step);

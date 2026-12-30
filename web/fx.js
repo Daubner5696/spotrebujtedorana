@@ -21,7 +21,7 @@ const FX = (() => {
   const LOOK = {
     ice: ['shard', ['#fff', '#aee4f7', '#6cc4e6']], ketchup: ['dot', ['#d42a1e', '#f0503f']], mould: ['dot', ['#8fb39a', '#dcebd9', '#4f7560']],
     slam: ['shard', ['#ffd21f', '#fff']], dark: ['dot', ['#22313a', '#4a5a66']], flip: ['paper', ['#7a3fa0', '#caa3e6']], foil: ['shard', ['#fff', '#c9d3d8']],
-    good: ['dot', ['#ffd21f', '#fff']], confetti: ['paper', ['#e2382d', '#ffd21f', '#3b7fd9', '#4c9a3f', '#fff']],
+    good: ['dot', ['#ffd21f', '#fff']], boom: ['dot', ['#ff7a1f', '#ffd21f', '#e2382d', '#4a3a30', '#f3d08c']], confetti: ['paper', ['#e2382d', '#ffd21f', '#3b7fd9', '#4c9a3f', '#fff']],
   };
   return {
     low: false, zoom: 1, // zoom: nastavená veľkosť obsahu, viď fit() v tv.js
@@ -76,6 +76,11 @@ const Sfx = (() => {
     crack: () => { tone(1700 + Math.random() * 900, .09, { vol: .2, type: 'sine' }); hiss(4200, .06, { vol: .3, type: 'highpass' }); }, wipe: () => hiss(900, .16, { vol: .45, type: 'bandpass' }),
     locked: () => { [0, .15].forEach((at, i) => { tone(92 - i * 14, .24, { at, to: 38, vol: .7 - i * .2, type: 'sine' }); hiss(320, .13, { at, vol: .5 - i * .15 }); }); },
     hint: () => { hiss(2400, .16, { vol: .16, type: 'bandpass' }); [784, 1175].forEach((f, i) => tone(f, .3, { at: .08 + i * .11, vol: .16, type: 'sine' })); },
+    // nové režimy: ťahanie napnutého lana, hod zemiaka, výbuch, odhalené klamstvo
+    push: () => { for (let i = 0; i < 9; i++) { hiss(420 + (i % 3) * 160, .16, { at: .5 + i * .1, vol: .38, type: 'bandpass' }); tone(150 + (i % 2) * 24 + i * 7, .13, { at: .5 + i * .1, vol: .12, type: 'sawtooth' }); } tone(95, .3, { at: 1.42, to: 42, vol: .6, type: 'sine' }); },
+    toss: () => { tone(300, .5, { to: 980, vol: .2, type: 'sine' }); hiss(3600, .5, { vol: .22, type: 'highpass' }); tone(170, .16, { at: .52, to: 70, vol: .5, type: 'sine' }); },
+    boom: () => { tone(120, .9, { to: 24, vol: .95, type: 'sine' }); hiss(650, .9, { vol: .95 }); hiss(2600, .35, { vol: .5, type: 'bandpass' }); [0, .13, .24, .4].forEach((at, i) => hiss(900 - i * 120, .14, { at: .45 + at, vol: .32, type: 'bandpass' })); },
+    lie: () => { [622, 554, 494, 370].forEach((f, i) => tone(f, .19, { at: i * .13, vol: .17, type: 'square', to: f * .94 })); tone(185, .5, { at: .54, to: 120, vol: .22, type: 'sawtooth' }); },
     pop: () => tone(420, .1, { to: 760 }), tick: () => tone(1100, .04, { vol: .12, type: 'square' }), move: () => tone(520, .05, { vol: .12 }),
     whoosh: () => hiss(1400, .35, { vol: .2, type: 'bandpass' }), thud: () => { tone(110, .3, { to: 40, vol: .6, type: 'sine' }); hiss(500, .15); },
     ice: () => [1800, 2300, 2900, 2100].forEach((f, i) => tone(f, .25, { at: i * .05, vol: .12, type: 'sine' })),
