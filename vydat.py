@@ -93,6 +93,14 @@ def problems():
         yield from names(f"Popis režimu {m['id']}", m["desc"])
         if set(m["powers"]) - POWERS or not 5 <= m["answerSeconds"] <= 120:
             yield f"Režim {m['id']}: neznámy trik alebo zlý čas."
+    hints = load("hints.json")
+    yield from names("Nápovedy", hints)
+    if len({len(rows) for rows in hints.values()}) != 1:
+        yield "Nápovedy: každý jazyk musí mať rovnaký počet otázok v rovnakom poradí"
+    for code, rows in hints.items():
+        for q in rows:
+            if len(q) != 9 or not all(isinstance(x, str) and x.strip() for x in q) or len(set(q[4:8])) != 4:
+                yield f"Nápovedy/{code}: treba otázku, 3 nápovedy, 4 rôzne odpovede a zaujímavosť: {q[0]}"
     for t in themes:
         yield from names(f"Schéma {t['id']}", t["name"])
         if not COLORS <= t["colors"].keys() or not all(
