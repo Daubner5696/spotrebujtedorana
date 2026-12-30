@@ -15,7 +15,8 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 
 let SEASONS = [], season = null;
 let LANG, PACKS, PRESETS, MODES, THEMES, ESTIMATES, SORTS, Q = {};
-let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'clay', packs: [], sound: true, ...load('cfg', {}) };
+let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'draw', packs: [], sound: true, ...load('cfg', {}) };
+if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
 let rules, theme, news = null, version = 0, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -153,11 +154,19 @@ const mood = (p, m) => { p.mood = m; };
 const MOVES = {
   drop: [[{ transform: 'translateY(-900px) scaleY(1.2)' }, { transform: 'translateY(0) scaleY(.7)', offset: .6 }, { transform: 'translateY(-50px) scaleY(1.05)', offset: .78 }, { transform: 'none' }], 750],
   hop: [[{ transform: 'none' }, { transform: 'scaleY(.85)', offset: .2 }, { transform: 'translateY(-70px) scaleY(1.08)', offset: .55 }, { transform: 'none' }], 420],
+  cheer: [[{ transform: 'none' }, { transform: 'scaleY(.88)', offset: .2 }, { transform: 'translateY(-26px) scaleY(1.02)', offset: .55 }, { transform: 'none' }], 420],
   slip: [[{ transform: 'none' }, { transform: 'translateY(-70px) rotate(-8deg)', offset: .3 }, { transform: 'translateY(-55px) rotate(14deg)', offset: .45 }, { transform: 'translateY(0) rotate(-6deg) scaleY(.8)', offset: .75 }, { transform: 'none' }], 900],
   shake: [[0, -16, 14, -11, 8, -4, 0].map(x => ({ transform: `translateX(${x}px) rotate(${x / 2}deg)` })), 520],
   throw: [[{ transform: 'none' }, { transform: 'rotate(-14deg)', offset: .4 }, { transform: 'rotate(16deg) translateY(-20px)', offset: .65 }, { transform: 'none' }], 460],
 };
-function act(p, move) { if (p.el) p.el.querySelector('.art').animate(MOVES[move][0], { duration: MOVES[move][1], easing: 'ease-out' }); }
+function act(p, move) {
+  if (move === 'hop' && mode === 'game' && !climbing() && !stage.classList.contains('gala')) move = 'cheer'; // nad hlavami je text, preto len malý výskok
+  if (p.el) p.el.querySelector('.art').animate(MOVES[move][0], { duration: MOVES[move][1], easing: 'ease-out' }); }
+// Vysoký obsah zmenší tak, aby ho postavy pod ním nezakryli ani pri výskoku
+function tight(html, room = 436) {
+  panel.innerHTML = `<div class="tight">${html}</div>`; const el = panel.firstChild;
+  for (let k = 1; k > .55 && el.getBoundingClientRect().height / stage.getBoundingClientRect().height * 1080 > room; k -= .04) el.style.zoom = k;
+}
 const quake = () => stage.animate([0, -18, 14, -8, 4, 0].map(y => ({ translate: `0 ${y}px` })), 380);
 const mini = p => `<span class="mini">${clay() ? clayFood(p.look, p.mood) : food(p.look)}</span>`;
 // 3D obrázok má každá bežná téma v spoločnom hárku, sezóna vlastný súbor clay/<id>.webp ("image": true v seasons.json)
@@ -168,7 +177,7 @@ const topicIcon = id => clay() ? has3d(id) ? thing(id) : `<span class="emo">${pa
 const HOST_POSE = { host_intro: 2, host_act0_tricks: 3, host_act1: 3, host_act2: 3, host_finale: 2 }; // 1 = pokojný, 2 = smeje sa, 3 = niečo chystá
 const hostSays = (key, title = '', ms = 0) => hostTalk(T(key), title && esc(title), ms, HOST_POSE[key] || 1);
 async function hostTalk(text, title, ms, pose) { // title je už hotové HTML
-  panel.innerHTML = `<div class="host"><div class="jar">${clay() ? `<div class="nalev" style="--pose:${pose / 3 * 100}%"></div>` : hostArt()}</div><div class="bubble">${title ? `<small>${title}</small>` : ''}${esc(text)}</div></div>`;
+  tight(`<div class="host"><div class="jar">${clay() ? `<div class="nalev" style="--pose:${pose / 3 * 100}%"></div>` : hostArt()}</div><div class="bubble">${title ? `<small>${title}</small>` : ''}${esc(text)}</div></div>`);
   panel.querySelector('.bubble').animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.03)', opacity: 1, offset: .7 }, { transform: 'none' }], 380);
   Sfx.play('pop');
   await rest(ms || 2200 + text.length * 45);
@@ -209,11 +218,20 @@ async function intro() {
   const nap = ms => new Promise(r => { if (skipped) return r(); const t = setTimeout(r, ms); skip = () => { skipped = true; clearTimeout(t); r(); }; });
   const digits = $('#intro .digits'), logo = $('#logo'), extras = [];
   dark.style.opacity = 1; $('#intro').classList.add('on');
-  await nap(1500);
-  digits.textContent = '00:00'; Sfx.play('tick'); digits.animate([{ transform: 'scale(1.25)' }, { transform: 'none' }], 260);
-  await nap(1000);
-  $('#intro').classList.remove('on');
-  for (const o of [.35, .95, .5, 1, 0]) { dark.style.opacity = o; Sfx.play(o ? 'move' : 'pop'); await nap(o ? 110 : 350); }
+  // 23:59 tiká, o polnoci gong a vlny, hodiny sa rozplynú, zabliká svetlo a chladnička sa pomaly rozsvieti
+  for (let i = 0; i < 3; i++) { Sfx.play('tick'); digits.animate([{ opacity: .45 }, { opacity: 1 }], 420); await nap(850); }
+  if (!skipped) {
+    digits.textContent = '00:00'; Sfx.play('gong');
+    digits.animate([{ transform: 'scale(1.3)' }, { transform: 'scale(.97)', offset: .25 }, { transform: 'none' }], { duration: 900, easing: 'ease-out' });
+    for (let i = 0; i < 3; i++) { const ring = document.createElement('i'); $('#intro').append(ring); ring.animate([{ transform: 'scale(.2)', opacity: 0 }, { opacity: .7, offset: .12 }, { transform: 'scale(2.6)', opacity: 0 }], { duration: 2800, delay: i * 480, easing: 'ease-out', fill: 'both' }); }
+  }
+  await nap(2500);
+  if (!skipped) digits.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(1.7)', opacity: 0 }], { duration: 1100, easing: 'ease-in', fill: 'forwards' });
+  await nap(1150);
+  $('#intro').classList.remove('on'); if (!skipped) Sfx.play('neon');
+  for (const [o, ms] of [[.7, 90], [1, 380], [.55, 110], [.95, 260], [.4, 90], [.85, 170]]) { dark.style.opacity = o; await nap(ms); }
+  if (!skipped) { dark.style.opacity = 0; dark.animate([{ opacity: .85 }, { opacity: 0 }], { duration: 1300, easing: 'ease-out' }); }
+  await nap(900);
   if (clay()) await intro3d(nap, () => skipped, extras, logo);
   else {
   for (let i = 0; i < FOOD_IDS.length && !skipped; i++) {
@@ -310,18 +328,25 @@ function home(hint = '') {
   });
   draw3(`<div class="home"><h1>${esc(words[0])}<br>${esc(words.slice(1).join(' '))}</h1>
     <div class="lead">${button('start', esc(T('start')), start, s ? '' : 'wide')}${s ? button('season', `<span><small>${esc(T('season', { x: until }))}</small>${esc(L(s.name))}<br><em>${esc(T('s_' + seasonMode()))}</em></span>${clay() && s.image ? thing(s.id) : `<i class="emoji">${s.icon}</i>`}`, () => { cfg.seasons = { ...cfg.seasons, [s.id]: after(['mix', 'only', 'off'], seasonMode()) }; saveCfg(); home(); }, 'season ' + seasonMode()) : ''}</div>
-    <div class="tiles">${tile('questions', art('svet', '🌍'), seasonMode() === 'only' ? L(s.name) : cfg.packs.length === PACKS.length ? T('all') : T('some', { n: cfg.packs.length, m: PACKS.length }), T('lvl' + cfg.level))}${tile('game', art('crown', '👑'), L(rules.name), T('len' + cfg.len))}${tile('look', art('dark', '💡'), T('_name'), `${T('gfx_' + cfg.gfx)} · ${T(cfg.sound ? 'on' : 'off')}`)}${news ? button('g_update', `${art('stars', '⬇️')}<b>${esc(T('update'))}</b><small>${esc(T('version', { n: news.version }))}</small>`, installUpdate, 'tile') : ''}</div>
-    ${!hint && hello && all().includes(hello.p) ? `<p class="hello"><b>${esc(fullName(hello.p))}</b>${esc(hello.text)}</p>` : `<p>${esc(hint || (news ? T('newversion', { n: news.version, notes: news.notes }) : all().length ? L(rules.desc) : T('samewifi')))}</p>`}
+    <div class="tiles">${tile('questions', art('svet', '🌍'), seasonMode() === 'only' ? L(s.name) : cfg.packs.length === PACKS.length ? T('all') : T('some', { n: cfg.packs.length, m: PACKS.length }), T('lvl' + cfg.level))}${tile('game', art('crown', '👑'), L(rules.name), T('len' + cfg.len))}${tile('look', art('dark', '💡'), T('_name'), `${T('gfx_' + cfg.gfx)} · ${T(cfg.sound ? 'on' : 'off')}`)}</div>
+    ${!hint && hello && all().includes(hello.p) ? `<p class="hello"><b>${esc(fullName(hello.p))}</b>${esc(hello.text)}</p>` : `<p>${esc(hint || (news ? T('newhint', { n: news.version }) : all().length ? L(rules.desc) : T('samewifi')))}</p>`}
     <div class="qr">${url ? qrSvg(url) : ''}${esc(T('scan'))}<span>${esc(url.replace('http://', ''))}</span></div><div class="slots">${slots.join('')}</div></div>`, back ? '#g_' + back : '#start');
 }
+const pick = {};
 function settings(which, hint = '') {
   mode = 'topics'; page = which;
-  const chips = (label, key, list, now, name, set) => `<b>${esc(T(label))}</b><div class="chips">${list.map(x => button(`c_${key}_${x}`, esc(name(x)), () => { set(x); saveCfg(); settings(which); }, 'toggle ' + (x === now ? 'on' : 'off'))).join('')}</div>`;
+  // Jeden riadok = jedno nastavenie: šípky vľavo a vpravo (alebo OK) menia hodnotu
+  const chips = (label, key, list, now, name, set) => {
+    const id = 'c_' + key, k = list.indexOf(now), step = d => { set(list[k < 0 ? 0 : (k + d + list.length) % list.length]); saveCfg(); settings(which); };
+    pick[id] = step;
+    return `<b>${esc(T(label))}</b>${button(id, `<i>‹</i><span>${esc(name(now))}</span><i>›</i>`, () => step(1), 'pick')}`;
+  };
+  const action = (label, key, text, fn, hot = '') => { delete pick['c_' + key]; return `<b>${esc(T(label))}</b>${button('c_' + key, `<span>${esc(text)}</span>`, fn, 'pick ' + hot)}`; };
   let rows = '', note = hint;
   if (which === 'questions') {
     const same = p => p.packs.length === cfg.packs.length && p.packs.every(x => cfg.packs.includes(x));
     rows = chips('level', 'level', [0, 1, 2, 3], cfg.level, x => T('lvl' + x), x => { cfg.level = x; })
-      + chips('presets', 'set', PRESETS.map(p => p.id), (PRESETS.find(same) || {}).id, id => L(PRESETS.find(p => p.id === id).name), id => { cfg.packs = [...PRESETS.find(p => p.id === id).packs]; })
+      + chips('presets', 'set', PRESETS.map(p => p.id), (PRESETS.find(same) || {}).id, id => id ? L(PRESETS.find(p => p.id === id).name) : T('some', { n: cfg.packs.length, m: PACKS.length }), id => { cfg.packs = [...PRESETS.find(p => p.id === id).packs]; })
       + `<b>${esc(T('topics'))}</b><div class="chips five">${PACKS.map(p => button('t_' + p.id, `${topicIcon(p.id)} ${esc(L(p.name))}`, () => {
         const next = cfg.packs.includes(p.id) ? cfg.packs.filter(x => x !== p.id) : [...cfg.packs, p.id];
         if (!next.length) return settings(which, T('needtopic'));
@@ -333,10 +358,11 @@ function settings(which, hint = '') {
       + chips('length', 'len', [5, 8, 12], cfg.len, x => `${T('len' + x)} (${x})`, x => { cfg.len = x; });
   } else {
     rows = chips('language', 'lang', Object.keys(LANG), cfg.lang, l => LANG[l]._name, l => { cfg.lang = l; applyLang(); })
-      + chips('gfx', 'gfx', ['clay', 'draw'], cfg.gfx, x => T('gfx_' + x), x => { cfg.gfx = x; loadClay(); })
+      + chips('gfx', 'gfx', ['draw', 'clay'], cfg.gfx, x => T('gfx_' + x), x => { cfg.gfx = x; loadClay(); })
       + (clay() ? '' : chips('look', 'theme', THEMES.map(x => x.id), theme.id, id => L(THEMES.find(x => x.id === id).name), id => { setTheme(THEMES.find(x => x.id === id)); lobbyChanged(); }))
       + chips('sound', 'sound', [1, 0], cfg.sound ? 1 : 0, x => T(x ? 'on' : 'off'), x => { cfg.sound = Sfx.on = !!x; })
-      + chips('screen', 'fit', [1], 0, () => T('screen_set', { n: cfg.zoom || 100 }), () => { calibrate().then(() => settings(which)); });
+      + action('screen', 'fit', T('screen_set', { n: cfg.zoom || 100 }), () => calibrate().then(() => settings(which)))
+      + action('updates', 'update', news ? T('update_to', { n: news.version }) : T('checknow'), () => { if (news) return askUpdate(); checkUpdate().then(ok => { if (mode === 'topics' && page === which) news ? askUpdate() : settings(which, T(ok ? 'uptodate' : 'checkfail')); }); }, news ? 'hot' : '');
   }
   draw3(`<div class="bar"><h2>${esc(T('m_' + which))}</h2><p>${esc(note)}</p>${button('done', esc(T('done')), () => home())}</div><div class="rows">${rows}</div>`, '#done');
 }
@@ -445,7 +471,7 @@ async function vote(i, n) {
   calm();
   for (const p of all()) p.pick = null;
   const paint = win => {
-    panel.innerHTML = `<h2>${esc(T('vote'))}</h2><div class="options">${options.map((c, k) => `<div class="option ${win == null ? '' : win === k ? 'win' : 'lose'}"><i>${topicIcon(c)}</i>${esc(L(packOf(c).name))}<div class="votes">${all().filter(p => p.pick === k).map(mini).join('')}</div></div>`).join('')}</div>`;
+    tight(`<h2>${esc(T('vote'))}</h2><div class="options">${options.map((c, k) => `<div class="option ${win == null ? '' : win === k ? 'win' : 'lose'}"><i>${topicIcon(c)}</i>${esc(L(packOf(c).name))}<div class="votes">${all().filter(p => p.pick === k).map(mini).join('')}</div></div>`).join('')}</div>`);
   };
   setClock(12000); paint();
   each(p => ({ v: 'vote', options: options.map(o => clay() && has3d(o) ? L(packOf(o).name, p.lang) : packName(o, p.lang)), icons: clay() ? options.map(o => has3d(o) ? o : null) : null }));
@@ -551,9 +577,9 @@ async function question(pack, label, ms, level, final = false) {
     p.fx = []; mood(p, ok ? 'ok' : 'bad');
   }
   const list = answers(cfg.lang), fact = q.fact(cfg.lang);
-  panel.innerHTML = `${card.replace('class="q ', 'class="q done ')}<div class="answers">${list.map((a, i) => `<div class="answer ${i === right ? 'yes' : 'no'}"><span>${esc(a)}</span><span>${all().filter(p => p.pick === i).map(mini).join('')}</span></div>`).join('')}</div>${fact ? `<p class="fact">${esc(fact)}</p>` : ''}`;
+  tight(`${card.replace('class="q ', 'class="q done ')}<div class="answers">${list.map((a, i) => `<div class="answer ${i === right ? 'yes' : 'no'}"><span>${esc(a)}</span><span>${all().filter(p => p.pick === i).map(mini).join('')}</span></div>`).join('')}</div>${fact ? `<p class="fact">${esc(fact)}</p>` : ''}`);
   drawCast(); Sfx.play(good.length ? 'good' : 'bad');
-  for (const p of all()) { act(p, p.pick === right ? 'hop' : 'shake'); if (p.pick === right) FX.burst('good', p.x, 680, 12); }
+  for (const p of all()) { act(p, p.pick === right ? 'cheer' : 'shake'); if (p.pick === right) FX.burst('good', p.x, 680, 12); }
   each(p => ({ v: 'result', ok: p.pick === right, title: p.pick === right ? 'ok' : p.pick === null ? 'late' : 'bad',
     text: p.gain > 0 ? (final ? 'climb' : 'gain') : p.gain < 0 ? 'loss' : 'correctis', vars: { n: Math.abs(p.gain), x: answers(p.lang)[right] }, fact: q.fact(p.lang) }));
   await rest((final ? 2600 : 4600) + fact.length * 40);
@@ -582,8 +608,8 @@ async function estimate() {
     p.score += p.gain; mood(p, off(p) === best && best < 1 ? 'ok' : p.gain > 400 ? 'idle' : 'bad');
   }
   const pos = n => (n - e.min) / (e.max - e.min) * 100;
-  panel.innerHTML = `${card}<div class="scale">${all().filter(p => p.pick !== null).map(p => `<div class="pin" style="left:${pos(p.pick)}%">${look(p.look, p.mood)}</div>`).join('')}<div class="pin right" style="left:${pos(e.answer)}%"><b>${esc(num(e.answer))}</b></div></div>`;
-  drawCast(); Sfx.play('good'); all().filter(p => p.mood === 'ok').forEach(p => { FX.burst('good', p.x, 680, 16); act(p, 'hop'); });
+  tight(`${card}<div class="scale">${all().filter(p => p.pick !== null).map(p => `<div class="pin" style="left:${pos(p.pick)}%">${look(p.look, p.mood)}</div>`).join('')}<div class="pin right" style="left:${pos(e.answer)}%"><b>${esc(num(e.answer))}</b></div></div>`);
+  drawCast(); Sfx.play('good'); all().filter(p => p.mood === 'ok').forEach(p => { FX.burst('good', p.x, 680, 16); act(p, 'cheer'); });
   each(p => ({ v: 'result', ok: p.gain > 400, title: 'correctis', text: 'gain', vars: { x: num(e.answer), n: p.gain } }));
   await rest(5200);
 }
@@ -607,7 +633,7 @@ async function sorting() {
     p.gain = p.hits * 100 + (p.hits === items.length && rules.speedBonus ? Math.round(p.time * 40) * 10 : 0);
     p.score += p.gain; mood(p, p.hits >= 6 ? 'ok' : 'bad');
   }
-  panel.innerHTML = piles(true); drawCast(); Sfx.play('good');
+  tight(piles(true)); drawCast(); Sfx.play('good');
   each(p => ({ v: 'result', ok: p.hits >= 6, title: '', head: `${p.hits} / ${items.length}`, text: 'gain', vars: { n: p.gain } }));
   await rest(5200);
 }
@@ -728,6 +754,7 @@ addEventListener('keydown', e => {
   const buttons = [...(paused ? menu : panel).querySelectorAll('button')], from = document.activeElement;
   if (!buttons.length) return;
   if (!buttons.includes(from)) return buttons[0].focus();
+  if (dir[0] && mode === 'topics' && !paused && pick[from.id]) { Sfx.play('move'); return pick[from.id](dir[0]); }
   const mid = el => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [fx, fy] = mid(from);
   let best = null, score = Infinity;
   for (const b of buttons) {
@@ -762,19 +789,27 @@ async function checkUpdate() {
   try {
     const r = await fetch('/update/check'), u = await r.json();
     if (r.ok && u.available && !u.needsApp) { news = u; if (mode === 'home') home(); }
-  } catch { /* bez internetu sa hrá ďalej */ }
+    return r.ok;
+  } catch { return false; /* bez internetu sa hrá ďalej */ }
+}
+// Pred aktualizáciou ukáže, čo sa zmení. Každá veta v "notes" je jeden riadok
+function askUpdate() {
+  mode = 'topics'; page = 'look';
+  const list = String(news.notes || '').replace(/([.!?])\s+/g, '$1|').split('|').map(x => x.trim()).filter(Boolean);
+  draw3(`<div class="ask"><h2>${esc(T('newtitle', { n: news.version }))}</h2>${list.length ? `<b>${esc(T('whatsnew'))}</b><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<div>${button('upyes', esc(T('update')), installUpdate)}${button('uplater', esc(T('later')), () => settings('look'))}</div></div>`, '#upyes');
 }
 async function installUpdate() {
   mode = 'update'; panel.innerHTML = `<h2>${esc(T('downloading'))}</h2><p>${esc(T('dontturnoff'))}</p>`;
   try {
     if (!(await fetch('/update/install', { method: 'POST' })).ok) throw 0;
     location.reload();
-  } catch { home(T('updatefail')); }
+  } catch { settings('look', T('updatefail')); }
 }
 function measure() { // slabšia TV: menej častíc a bez pohupovania
   let n = 0, t0; const f = t => { t0 = t0 || t; if (++n < 90) return requestAnimationFrame(f); if ((t - t0) / n > 28 && !document.hidden) { FX.low = true; stage.classList.add('low'); } };
   requestAnimationFrame(f);
 }
+setInterval(() => { if (mode === 'game' && !paused && !FX.low) measure(); }, 15000);
 async function boot() {
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   let info, packs;

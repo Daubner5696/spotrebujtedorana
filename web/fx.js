@@ -84,6 +84,9 @@ const Sfx = (() => {
     shut: () => { hiss(700, .5, { vol: .12 }); tone(85, .35, { at: .62, to: 34, vol: .8, type: 'sine' }); hiss(420, .22, { at: .62, vol: .6 }); [2300, 1850].forEach((f, i) => tone(f, .25, { at: .7 + i * .08, vol: .07, type: 'sine' })); },
     // zvončeky k vianočným otázkam (ľudová melódia Jingle Bells, 1857)
     bells: () => [[659, 0], [659, .2], [659, .4], [659, .8], [659, 1], [659, 1.2], [659, 1.6], [784, 1.8], [523, 2], [587, 2.3], [659, 2.4]].forEach(([f, at]) => { tone(f * 2, .5, { at, vol: .13, type: 'sine' }); tone(f * 5.4, .18, { at, vol: .035, type: 'sine' }); hiss(7500, .07, { at, vol: .09, type: 'highpass' }); }),
+    // polnočný gong: neladné tóny s dlhým dozvukom; neónka: bzučanie a cvakanie
+    gong: () => { [[82, 6, .34], [83.4, 6, .22], [123, 5, .2], [164, 4.4, .16], [211, 3.6, .12], [246, 3, .09], [331, 2.2, .07], [447, 1.4, .05]].forEach(([f, len, vol]) => tone(f, len, { vol, type: 'sine' })); hiss(420, .5, { vol: .45 }); hiss(2600, 1.6, { vol: .05, type: 'bandpass' }); [1.4, 2.6].forEach((at, i) => tone(82, 3, { at, vol: .1 / (i + 1), type: 'sine' })); },
+    neon: () => { [0, .47, .84].forEach(at => { hiss(3800, .07, { at, vol: .3, type: 'highpass' }); tone(100, .2, { at, vol: .1, type: 'sawtooth' }); }); tone(100, 2, { at: 1.1, vol: .06, type: 'sawtooth' }); [392, 523, 659, 784].forEach((f, i) => tone(f, 1.2, { at: 1.2 + i * .16, vol: .09, type: 'sine' })); },
     good: () => [523, 659, 784].forEach((f, i) => tone(f, .25, { at: i * .08 })), bad: () => [220, 185].forEach((f, i) => tone(f, .3, { at: i * .16, type: 'sawtooth', vol: .15 })),
     drum: () => { for (let i = 0; i < 16; i++) hiss(300, .06, { at: i * .07, vol: .1 + i * .015 }); }, win: () => [523, 523, 523, 698, 880, 784, 1047].forEach((f, i) => tone(f, .35, { at: [0, .12, .24, .36, .56, .76, .96][i], vol: .3 })),
   };
