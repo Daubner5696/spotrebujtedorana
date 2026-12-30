@@ -22,10 +22,11 @@
   #hero > div { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:20px 40px; align-items:center; width:100%; }
   h1 { margin:0 0 .22em; font-size:clamp(44px,8.4vw,118px); line-height:1.12; letter-spacing:-.02em; text-transform:uppercase; color:var(--tag); rotate:-2deg; text-shadow:0 .03em 0 #e0a800,0 .06em 0 #8a5a00; }
   #hero p { color:#fff; font-size:clamp(19px,2vw,25px); line-height:1.35; }
-  .nalev { justify-self:center; width:min(100%,380px); aspect-ratio:520/640; background:url(web/clay/nalev.webp) 66.667% 0/400% 100%; transform-origin:50% 100%; animation:talk .9s steps(5) infinite alternate; } @keyframes talk { to { transform:rotate(3deg) scale(1.01,.98); } }
+  .nalev { justify-self:center; width:min(100%,380px); aspect-ratio:520/640; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 493' preserveAspectRatio='none'%3E%3Cg text-anchor='middle' font-family='Courier New,monospace' font-weight='700' fill='%239c2f20' stroke='%239c2f20' stroke-width='1.6' opacity='.9'%3E%3Ctext x='202' y='313' textLength='86' lengthAdjust='spacingAndGlyphs' font-size='46' transform='rotate(1 202 313)'%3E1987%3C/text%3E%3Ctext x='604' y='313' textLength='86' lengthAdjust='spacingAndGlyphs' font-size='46' transform='rotate(-1 604 313)'%3E1987%3C/text%3E%3Ctext x='993' y='313' textLength='86' lengthAdjust='spacingAndGlyphs' font-size='46' transform='rotate(1 993 313)'%3E1987%3C/text%3E%3Ctext x='1401' y='325' textLength='84' lengthAdjust='spacingAndGlyphs' font-size='36' transform='rotate(-1 1401 325)'%3E1987%3C/text%3E%3C/g%3E%3C/svg%3E") 66.667% 0/400% 100%,url(web/clay/nalev.webp) 66.667% 0/400% 100%; transform-origin:50% 100%; animation:talk .9s steps(5) infinite alternate; } @keyframes talk { to { transform:rotate(3deg) scale(1.01,.98); } }
   .clay { border-radius:18px 22px 17px 24px; box-shadow:inset 0 4px 0 rgba(255,255,255,.6),inset 0 -7px 0 rgba(110,70,20,.2),0 10px 16px rgba(0,0,0,.42); }
   .get { display:inline-block; margin:10px 0 18px; background:var(--pop); color:#fff; font-weight:700; font-size:clamp(22px,2.6vw,32px); line-height:1.2; padding:18px 32px 22px; text-decoration:none; rotate:-1deg; box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 0 -7px 0 rgba(90,0,0,.3),0 10px 16px rgba(0,0,0,.42); } .get[aria-disabled] { background:#33505e; }
   #hero .note { font-size:17px; max-width:52ch; }
+  #hero { position:relative; } #hero #lang { position:absolute; top:clamp(16px,5vw,64px); right:max(7vw,18px); display:flex; gap:8px; margin:0; } #lang button { min-height:44px; padding:5px 14px 9px; }
   /* Polica s potravinami */
   #cast { max-width:none; background:#0a1820 url(web/clay/chladnicka.webp) 50% calc(100% + 10.6vw)/cover; display:flex; justify-content:center; padding:clamp(40px,7vw,110px) 3vw clamp(26px,4vw,60px); } #cast > div { width:min(12%,150px); aspect-ratio:264/299; animation:bob 1.4s steps(5) infinite alternate; } #cast > div:nth-child(even) { animation-delay:-.7s; } @keyframes bob { to { transform:translateY(-6px) scaleY(1.02); } }
   .sprite { width:100%; height:100%; background:url(web/clay/potraviny.webp) 0 0/800% 400%; }
@@ -42,50 +43,50 @@
   .tv strong { font-size:1.25em; margin-bottom:4px; } .tv span { padding:5px 12px; border-radius:8px; display:flex; justify-content:space-between; gap:10px; overflow-wrap:anywhere; } .tv .on { background:var(--tag); color:var(--ink); font-weight:700; }
   #help { background:var(--deep); } details { background:var(--paper); border-radius:16px 19px 15px 20px; margin-bottom:14px; padding:0 24px; box-shadow:inset 0 -5px 0 rgba(110,70,20,.2),0 6px 10px rgba(0,0,0,.4); } summary { cursor:pointer; font-weight:700; font-size:19px; padding:14px 0 18px; } details p { padding-bottom:16px; }
   code { font-family:Consolas,monospace; overflow-wrap:anywhere; }
-  @media (max-width:720px) { #hero { min-height:0; padding-block:64px 44px; background-size:auto 100%; } #hero > div { grid-template-columns:minmax(0,1fr); } .nalev { width:min(62%,230px); } .step { grid-template-columns:minmax(0,1fr); padding:32px 22px 32px; } .tv { font-size:15px; } #cast { flex-wrap:wrap; } #cast > div { width:24%; } }
+  @media (max-width:720px) { #hero { min-height:0; padding-block:96px 44px; background-size:auto 100%; } #hero > div { grid-template-columns:minmax(0,1fr); } .nalev { width:min(62%,230px); } .step { grid-template-columns:minmax(0,1fr); padding:32px 22px 32px; } .tv { font-size:15px; } #cast { flex-wrap:wrap; } #cast > div { width:24%; } }
   @media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
 </style>
 </head>
 <body>
-<header id="hero" class="band"><div>
+<header id="hero" class="band"><nav id="lang" aria-label="Jazyk / Language / Мова"></nav><div>
   <div>
-    <h1>Spotrebujte<br>do rána</h1>
-    <p>Kvíz pre 1 až 8 hráčov na Google TV a Android TV. Televízor je javisko, mobily sú ovládače.</p>
+    <h1 data-t>Spotrebujte<br>do rána</h1>
+    <p data-t>Kvíz pre 1 až 8 hráčov na Google TV a Android TV. Televízor je javisko, mobily sú ovládače.</p>
     <a class="get clay" id="get" aria-disabled="true">Appka sa pripravuje</a>
-    <p class="note">Toto je skúšobná beta verzia. Pred inštaláciou novej appky treba starú odinštalovať. Novinky v hre si potom stiahneš jedným kliknutím priamo na televízore, v časti Nastavenia.</p>
+    <p data-t class="note">Toto je skúšobná beta verzia. Pred inštaláciou novej appky treba starú odinštalovať. Novinky v hre si potom stiahneš jedným kliknutím priamo na televízore, v časti Nastavenia.</p>
   </div>
   <div class="nalev" role="img" aria-label="Nálev, moderátor hry"></div>
 </div></header>
 <div id="cast" aria-hidden="true"></div>
 
 <section class="band" id="about">
-  <h2>Čo v hre nájdeš</h2>
+  <h2 data-t>Čo v hre nájdeš</h2>
   <ul>
-    <li><b>8 módov</b>Divoká noc s trikmi, Posledný v chladničke, tímová Polica proti polici, Horúci zemiak, Klamár, Rýchlovka, Pohoda a Nápovedy, kde hádate vlastné otázky z indícií.</li>
-    <li><b>Vyše 600 otázok</b>Od zemepisu cez vesmír a autá až po vlajky. Vyše sto je s obrázkom (<a href="web/obrazky.html">autori obrázkov</a>). Vyberieš si krajinu Svet, Slovensko alebo Ukrajina a potom témy alebo všetko.</li>
-<li><b>3 jazyky</b>Slovenčina, angličtina a ukrajinčina.</li>
-    <li><b>Nálev nahlas</b>Moderátor z uhorkového pohára ohlasuje potraviny. Hlas aj zvuky sa dajú vypnúť.</li>
-    <li><b>2D alebo 3D</b>Aj s vianočným vzhľadom a sezónnymi otázkami.</li>
+    <li data-t><b>8 módov</b>Divoká noc s trikmi, Posledný v chladničke, tímová Polica proti polici, Horúci zemiak, Falošná etiketa, Instantná polievka, Pohoda a Tajný recept, kde hádate vlastné otázky z indícií.</li>
+    <li data-t><b>Vyše 600 otázok</b>Od zemepisu cez vesmír a autá až po vlajky. Vyše sto je s obrázkom (<a href="web/obrazky.html">autori obrázkov</a>). Vyberieš si krajinu Svet, Slovensko alebo Ukrajina a potom témy alebo všetko.</li>
+<li data-t><b>3 jazyky</b>Slovenčina, angličtina a ukrajinčina.</li>
+    <li data-t><b>Nálev nahlas</b>Moderátor z uhorkového pohára ohlasuje potraviny. Hlas aj zvuky sa dajú vypnúť.</li>
+    <li data-t><b>2D alebo 3D</b>Aj s vianočným vzhľadom a sezónnymi otázkami.</li>
   </ul>
 </section>
 
 <main class="band">
-  <h2>Nainštaluj hru do televízora</h2>
-  <p>Zaberie to asi 10 minút a robí sa to iba raz. Vyber, čo máš, a návod sa prispôsobí.</p>
+  <h2 data-t>Nainštaluj hru do televízora</h2>
+  <p data-t>Zaberie to asi 10 minút a robí sa to iba raz. Vyber, čo máš, a návod sa prispôsobí.</p>
   <div class="pick" id="pick"></div>
   <div id="steps"></div>
 </main>
 
 <section class="band" id="help">
-  <h2>Keď to nejde</h2>
+  <h2 data-t>Keď to nejde</h2>
   <div>
-    <details><summary>V nastaveniach nevidím neznáme zdroje</summary><p>Na Google TV treba najprv zapnúť režim pre vývojárov, je to krok 2. Názvy a poradie položiek sa líšia podľa značky. Hľadaj slová „neznáme zdroje“, „neznáme aplikácie“ alebo „Unknown sources“.</p></details>
-    <details><summary>Televízor píše, že aplikácia sa nenainštalovala</summary><p>Skontroluj voľné miesto v TV a stiahni súbor znova. Ak si hru už mal(a) nainštalovanú z iného zdroja, najprv ju odinštaluj.</p></details>
-    <details><summary>Mobil hru nenačíta</summary><p>Mobil hráča musí byť v rovnakej domácej Wi‑Fi sieti ako televízor. Vypni na ňom VPN a nepoužívaj sieť pre hostí, tá zariadenia od seba často oddeľuje.</p></details>
-    <details><summary>Hra na TV seká</summary><p>Zavri ostatné aplikácie a hru spusti znova. V Nastaveniach skontroluj, či je Grafika na 2D. Verzia 3D potrebuje silnejší televízor.</p></details>
-    <details><summary>Ako hru aktualizujem?</summary><p>V hre otvor Nastavenia → Aktualizácia. Hra ukáže, čo pribudlo, a po potvrdení sa sama obnoví. Novú appku treba inštalovať len výnimočne, napríklad kvôli novej ikone.</p></details>
-    <details><summary>Nepočujem Nálevov hlas</summary><p>V Nastaveniach skontroluj Zvuk a Hlas Náleva. Po slovensky hovorí nahlas všetky svoje vety, v ostatných jazykoch názvy potravín a úvod. Samotné otázky zatiaľ nečíta.</p></details>
-    <details><summary>Treba na mobil niečo inštalovať?</summary><p>Nie. Hra sa na mobile otvorí v prehliadači po naskenovaní QR kódu.</p></details>
+    <details><summary data-t>V nastaveniach nevidím neznáme zdroje</summary><p data-t>Na Google TV treba najprv zapnúť režim pre vývojárov, je to krok 2. Názvy a poradie položiek sa líšia podľa značky. Hľadaj slová „neznáme zdroje“, „neznáme aplikácie“ alebo „Unknown sources“.</p></details>
+    <details><summary data-t>Televízor píše, že aplikácia sa nenainštalovala</summary><p data-t>Skontroluj voľné miesto v TV a stiahni súbor znova. Ak si hru už mal(a) nainštalovanú z iného zdroja, najprv ju odinštaluj.</p></details>
+    <details><summary data-t>Mobil hru nenačíta</summary><p data-t>Mobil hráča musí byť v rovnakej domácej Wi‑Fi sieti ako televízor. Vypni na ňom VPN a nepoužívaj sieť pre hostí, tá zariadenia od seba často oddeľuje.</p></details>
+    <details><summary data-t>Hra na TV seká</summary><p data-t>Zavri ostatné aplikácie a hru spusti znova. V Nastaveniach skontroluj, či je Grafika na 2D. Verzia 3D potrebuje silnejší televízor.</p></details>
+    <details><summary data-t>Ako hru aktualizujem?</summary><p data-t>V hre otvor Nastavenia → Aktualizácia. Hra ukáže, čo pribudlo, a po potvrdení sa sama obnoví. Novú appku treba inštalovať len výnimočne, napríklad kvôli novej ikone.</p></details>
+    <details><summary data-t>Nepočujem Nálevov hlas</summary><p data-t>V Nastaveniach skontroluj Zvuk a Hlas Náleva. Po slovensky hovorí nahlas všetky svoje vety, v ostatných jazykoch zatiaľ názvy potravín a úvod. Samotné otázky zatiaľ nečíta.</p></details>
+    <details><summary data-t>Treba na mobil niečo inštalovať?</summary><p data-t>Nie. Hra sa na mobile otvorí v prehliadači po naskenovaní QR kódu.</p></details>
   </div>
 </section>
 
@@ -94,32 +95,120 @@
 {
   const APK = 'spotrebujte-do-rana.apk';
   const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '', repo = location.pathname.split('/')[1];
-  const page = owner ? location.host + '/' + repo : 'adresa tejto stránky', apk = `https://github.com/${owner}/${repo}/releases/latest/download/${APK}`;
+  const apk = `https://github.com/${owner}/${repo}/releases/latest/download/${APK}`;
   const $ = s => document.querySelector(s);
-  // Tlačidlo ožije samo, keď je na GitHube vydaná appka. Pri výpadku kontroly radšej ponúkne odkaz.
-  if (owner) fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`).then(r => r.status !== 404, () => true).then(ok => { if (!ok) return; const a = $('#get'); a.href = apk; a.textContent = 'Stiahnuť hru (APK)'; a.removeAttribute('aria-disabled'); });
+  // Slovenské texty sú priamo na stránke. Preklady majú poradie: nadpisy, zoznam a otázky, potom odseky.
+  const spots = [...document.querySelectorAll('[data-t]:not(p)'), ...document.querySelectorAll('p[data-t]')];
+  const TEXT = { sk: spots.map(e => e.innerHTML),
+    en: [
+      "Best Before<br>Dawn",
+      "What is in the game",
+      "<b>8 modes</b>Wild night with tricks, Last one fresh, the team battle Shelf vs shelf, Hot potato, Fake label, Instant soup, Chilled and Secret recipe, where you guess special questions from clues.",
+      "<b>Over 600 questions</b>From geography through space and cars to flags. More than a hundred have a picture (<a href=\"web/obrazky.html\">image authors</a>). Choose World, Slovakia or Ukraine, then pick topics or take everything.",
+      "<b>3 languages</b>Slovak, English and Ukrainian.",
+      "<b>Brine speaks</b>The host from the pickle jar announces the food. Voice and sounds can be turned off.",
+      "<b>2D or 3D</b>With a Christmas look and seasonal questions too.",
+      "Install the game on your TV",
+      "If something goes wrong",
+      "I cannot find unknown sources in the settings",
+      "The TV says the app was not installed",
+      "The phone does not load the game",
+      "The game stutters on the TV",
+      "How do I update the game?",
+      "I cannot hear Brine",
+      "Do phones need an app?",
+      "A quiz for 1 to 8 players on Google TV and Android TV. The TV is the stage, phones are the controllers.",
+      "This is a test beta version. Uninstall the old app before installing a new one. After that, you get new content with one click on the TV, in Settings.",
+      "It takes about 10 minutes and you only do it once. Choose what you have and the guide will adapt.",
+      "On Google TV, turn on developer mode first, that is step 2. Names and order differ between brands. Look for “unknown sources” or “unknown apps”.",
+      "Check the free space on the TV and download the file again. If you already had the game from another source, uninstall it first.",
+      "The player's phone must be on the same home Wi‑Fi network as the TV. Turn off any VPN on it and avoid the guest network, which often keeps devices apart.",
+      "Close other apps and start the game again. In Settings, check that Graphics is set to 2D. The 3D version needs a more powerful TV.",
+      "In the game, open Settings → Update. It shows what is new and refreshes itself after you confirm. A new app is needed only rarely, for example for a new icon.",
+      "In Settings, check Sound and Brine's voice. In Slovak Brine says all his lines aloud, in other languages only the food names and the intro for now. The questions themselves are not read yet.",
+      "No. The game opens in the phone's browser after scanning the QR code."],
+    uk: [
+      "Спожити<br>до ранку",
+      "Що є у грі",
+      "<b>8 режимів</b>Шалена ніч із хитрощами, Останній свіжий, командна Полиця проти полиці, Гаряча картопля, Фальшива етикетка, Суп за хвилину, Без поспіху та Таємний рецепт, де за натяками вгадують окремі запитання.",
+      "<b>Понад 600 запитань</b>Від географії через космос і авто до прапорів. Понад сто мають зображення (<a href=\"web/obrazky.html\">автори зображень</a>). Обери Світ, Словаччину або Україну, а потім теми чи все разом.",
+      "<b>3 мови</b>Словацька, англійська та українська.",
+      "<b>Розсіл говорить</b>Ведучий із банки огірків оголошує продукти. Голос і звуки можна вимкнути.",
+      "<b>2D або 3D</b>Також із різдвяним виглядом і сезонними запитаннями.",
+      "Встанови гру на телевізор",
+      "Якщо щось не виходить",
+      "Не бачу невідомих джерел у налаштуваннях",
+      "Телевізор пише, що застосунок не встановлено",
+      "Телефон не завантажує гру",
+      "Гра на телевізорі гальмує",
+      "Як оновити гру?",
+      "Не чую голосу Розсолу",
+      "Чи треба щось встановлювати на телефон?",
+      "Вікторина для 1–8 гравців на Google TV та Android TV. Телевізор — це сцена, а телефони — пульти.",
+      "Це пробна бета-версія. Перед встановленням нового застосунку старий треба видалити. Новинки гри потім завантажиш одним натисканням на телевізорі, у розділі Налаштування.",
+      "Це займе близько 10 хвилин і робиться лише раз. Обери, що маєш, і інструкція підлаштується.",
+      "На Google TV спершу ввімкни режим розробника, це крок 2. Назви та порядок пунктів залежать від марки. Шукай слова «невідомі джерела», «невідомі застосунки» або «Unknown sources».",
+      "Перевір вільне місце на телевізорі та завантаж файл знову. Якщо гру вже встановлено з іншого джерела, спершу видали її.",
+      "Телефон гравця має бути в тій самій домашній мережі Wi‑Fi, що й телевізор. Вимкни на ньому VPN і не користуйся гостьовою мережею, вона часто відокремлює пристрої.",
+      "Закрий інші застосунки та запусти гру знову. У Налаштуваннях перевір, чи Графіка стоїть на 2D. Для 3D потрібен потужніший телевізор.",
+      "У грі відкрий Налаштування → Оновлення. Гра покаже новинки й після підтвердження оновиться сама. Новий застосунок потрібен рідко, наприклад для нової іконки.",
+      "У Налаштуваннях перевір Звук і голос Розсолу. Словацькою ведучий промовляє всі свої репліки, іншими мовами поки що назви продуктів і вступ. Самі запитання поки не читає.",
+      "Ні. Гра відкриється в браузері телефону після сканування QR-коду."] };
+  const W = {
+    sk: { name: 'Slovenčina', title: 'Spotrebujte do rána – inštalácia', desc: document.querySelector('meta[name=description]').content, host: 'Nálev, moderátor hry', soon: 'Appka sa pripravuje', get: 'Stiahnuť hru (APK)', here: 'adresa tejto stránky', screen: 'Obrazovka TV', chosen: 'vybrané', browser: 'Prehliadač',
+      tv: ['Televízor', { google: 'Google TV', old: 'Staršia Android TV' }], how: ['Cez', { down: 'Downloader (odporúčam)', web: 'Prehliadač v TV' }] },
+    en: { name: 'English', title: 'Best Before Dawn – installation', desc: 'A family quiz for your TV. Phones are the controllers.', host: 'Brine, the host of the game', soon: 'The app is on its way', get: 'Download the game (APK)', here: 'address of this page', screen: 'TV screen', chosen: 'selected', browser: 'Browser',
+      tv: ['TV', { google: 'Google TV', old: 'Older Android TV' }], how: ['Using', { down: 'Downloader (recommended)', web: 'TV browser' }] },
+    uk: { name: 'Українська', title: 'Спожити до ранку – встановлення', desc: 'Сімейна вікторина для телевізора. Телефони — це пульти.', host: 'Розсіл, ведучий гри', soon: 'Застосунок готується', get: 'Завантажити гру (APK)', here: 'адреса цієї сторінки', screen: 'Екран телевізора', chosen: 'вибрано', browser: 'Браузер',
+      tv: ['Телевізор', { google: 'Google TV', old: 'Старіший Android TV' }], how: ['Через', { down: 'Downloader (раджу)', web: 'Браузер у ТВ' }] } };
+  let saved = null; try { saved = localStorage.getItem('weblang'); } catch {}
+  const wanted = [new URLSearchParams(location.search).get('lang'), saved, ...(navigator.languages || [])].map(x => String(x || '').slice(0, 2)).map(x => x === 'cs' ? 'sk' : x);
+  let lang = wanted.find(x => W[x]) || 'sk', ready = false;
+
   if (window.clayFood) $('#cast').innerHTML = FOOD_IDS.map((f, i) => `<div>${clayFood(f, i % 3 ? 'idle' : 'ok')}</div>`).join('');
-
-  const tv = (title, rows, on) => `<div class="tv" role="img" aria-label="Obrazovka TV: ${title}, vybrané ${[].concat(rows[on])[0]}"><strong>${title}</strong>${rows.map((r, i) => { const [a, b = ''] = [].concat(r); return `<span class="${i === on ? 'on' : ''}">${a}<i>${b}</i></span>`; }).join('')}</div>`;
+  const tv = (title, rows, on) => `<div class="tv" role="img" aria-label="${W[lang].screen}: ${title}, ${W[lang].chosen} ${[].concat(rows[on])[0]}"><strong>${title}</strong>${rows.map((r, i) => { const [a, b = ''] = [].concat(r); return `<span class="${i === on ? 'on' : ''}">${a}<i>${b}</i></span>`; }).join('')}</div>`;
   const pick = { tv: 'google', how: 'down' };
-  const CHOICES = { tv: ['Televízor', { google: 'Google TV', old: 'Staršia Android TV' }], how: ['Cez', { down: 'Downloader (odporúčam)', web: 'Prehliadač v TV' }] };
-
-  function draw() {
-    const g = pick.tv === 'google', d = pick.how === 'down', app = d ? 'Downloader' : 'Prehliadač';
-    const steps = [
+  const STEPS = {
+    sk: (g, d, app, page, get) => [
       d ? ['Nainštaluj Downloader', 'Na TV otvor <b>Obchod Play</b> alebo hľadanie, napíš <b>Downloader</b> a daj Inštalovať. Je to bezplatná aplikácia od AFTVnews.', tv('Hľadať', ['Downloader', 'Inštalovať'], 1)]
         : ['Otvor prehliadač v TV', 'Ak ho televízor nemá, nainštaluj si nejaký z <b>Obchodu Play</b>. V takom prípade je však jednoduchší Downloader.', tv('Aplikácie', ['Prehliadač', 'Obchod Play', 'YouTube'], 0)],
       ...(g ? [['Zapni režim pre vývojárov', 'Choď do <b>Nastavenia → Systém → Informácie</b>. Zíď na riadok so zostavou (Build) a stlač na ňom OK sedemkrát. Bez toho Google TV ďalší krok neukáže.', tv('Informácie', ['Názov zariadenia', 'Verzia systému', ['Zostava Android TV OS', '7× OK']], 2)]] : []),
       [`Povoľ inštaláciu pre ${d ? 'Downloader' : 'prehliadač'}`, `Choď do <b>Nastavenia → ${g ? 'Aplikácie' : 'Predvoľby zariadenia'} → Zabezpečenie a obmedzenia → Neznáme zdroje</b>. Zapni iba položku ${app}.`, tv('Neznáme zdroje', [[app, 'povolené'], ['Iná aplikácia', 'nepovolené']], 0)],
-      ['Stiahni hru', `V aplikácii ${app} zadaj adresu:<br><code><b>${page}</b></code><br>Na stránke vyber červené tlačidlo na stiahnutie.${d ? ' Ak Downloader požiada o prístup k súborom, povoľ ho.' : ''}`, tv(app, [page, 'Stiahnuť hru (APK)'], 1)],
+      ['Stiahni hru', `V aplikácii ${app} zadaj adresu:<br><code><b>${page}</b></code><br>Na stránke vyber červené tlačidlo na stiahnutie.${d ? ' Ak Downloader požiada o prístup k súborom, povoľ ho.' : ''}`, tv(app, [page, get], 1)],
       ['Potvrď inštaláciu', 'Po stiahnutí sa televízor spýta, či chceš aplikáciu nainštalovať. Daj <b>Inštalovať</b> a potom <b>Otvoriť</b>. Povolenie z predošlého nastavenia potom pokojne znova vypni.', tv('Nainštalovať túto aplikáciu?', ['Zrušiť', 'Inštalovať'], 1)],
       ['Pripojte mobily a hrajte', 'Pripojte mobily do <b>rovnakej domácej Wi‑Fi siete</b>, v ktorej je televízor, a naskenujte QR kód z obrazovky. Každý si zadá meno a vyberie potravinu.', tv('Spotrebujte do rána', ['Naskenuj a vlez dnu', 'Začať noc'], 1)],
-    ];
-    $('#steps').innerHTML = steps.map(([h, t, pic], i) => `<section class="step clay"><div><h3>${i + 1}. ${h}</h3><p>${t}</p></div>${pic}</section>`).join('');
-    $('#pick').innerHTML = Object.entries(CHOICES).map(([k, [name, o]]) => `<div role="group" aria-label="${name}">${name}: ${Object.entries(o).map(([v, text]) => `<button id="${k}-${v}" aria-pressed="${pick[k] === v}">${text}</button>`).join('')}</div>`).join('');
-    for (const b of document.querySelectorAll('#pick button')) b.onclick = () => { const [k, v] = b.id.split('-'); pick[k] = v; draw(); document.getElementById(b.id).focus(); };
+    ],
+    en: (g, d, app, page, get) => [
+      d ? ['Install Downloader', 'On the TV open the <b>Play Store</b> or search, type <b>Downloader</b> and choose Install. It is a free app by AFTVnews.', tv('Search', ['Downloader', 'Install'], 1)]
+        : ['Open the TV browser', 'If your TV has none, install one from the <b>Play Store</b>. In that case, though, Downloader is easier.', tv('Apps', ['Browser', 'Play Store', 'YouTube'], 0)],
+      ...(g ? [['Turn on developer mode', 'Go to <b>Settings → System → About</b>. Move down to the build row and press OK on it seven times. Without this, Google TV will not show the next step.', tv('About', ['Device name', 'System version', ['Android TV OS build', '7× OK']], 2)]] : []),
+      [`Allow installing from ${d ? 'Downloader' : 'the browser'}`, `Go to <b>Settings → ${g ? 'Apps' : 'Device Preferences'} → Security &amp; restrictions → Unknown sources</b>. Turn on only ${app}.`, tv('Unknown sources', [[app, 'allowed'], ['Another app', 'not allowed']], 0)],
+      ['Download the game', `In ${app}, enter this address:<br><code><b>${page}</b></code><br>On the page, choose the red download button.${d ? ' If Downloader asks for access to files, allow it.' : ''}`, tv(app, [page, get], 1)],
+      ['Confirm the installation', 'After the download, the TV asks whether to install the app. Choose <b>Install</b> and then <b>Open</b>. You can then turn the earlier permission off again.', tv('Install this app?', ['Cancel', 'Install'], 1)],
+      ['Connect phones and play', 'Connect the phones to the <b>same home Wi‑Fi network</b> as the TV and scan the QR code on the screen. Everyone enters a name and picks a food.', tv('Best Before Dawn', ['Scan and climb in', 'Start the night'], 1)],
+    ],
+    uk: (g, d, app, page, get) => [
+      d ? ['Встанови Downloader', 'На телевізорі відкрий <b>Play Маркет</b> або пошук, напиши <b>Downloader</b> і натисни Встановити. Це безкоштовний застосунок від AFTVnews.', tv('Пошук', ['Downloader', 'Встановити'], 1)]
+        : ['Відкрий браузер на телевізорі', 'Якщо його немає, встанови якийсь із <b>Play Маркету</b>. Але тоді простіше скористатися Downloader.', tv('Застосунки', ['Браузер', 'Play Маркет', 'YouTube'], 0)],
+      ...(g ? [['Увімкни режим розробника', 'Відкрий <b>Налаштування → Система → Про пристрій</b>. Спустися до рядка зі складанням (Build) і натисни на ньому OK сім разів. Без цього Google TV не покаже наступний крок.', tv('Про пристрій', ['Назва пристрою', 'Версія системи', ['Складання Android TV OS', '7× OK']], 2)]] : []),
+      [`Дозволь встановлення через ${d ? 'Downloader' : 'браузер'}`, `Відкрий <b>Налаштування → ${g ? 'Застосунки' : 'Параметри пристрою'} → Безпека й обмеження → Невідомі джерела</b>. Увімкни лише ${app}.`, tv('Невідомі джерела', [[app, 'дозволено'], ['Інший застосунок', 'не дозволено']], 0)],
+      ['Завантаж гру', `У застосунку ${app} введи адресу:<br><code><b>${page}</b></code><br>На сторінці обери червону кнопку завантаження.${d ? ' Якщо Downloader попросить доступ до файлів, дозволь.' : ''}`, tv(app, [page, get], 1)],
+      ['Підтверди встановлення', 'Після завантаження телевізор запитає, чи встановити застосунок. Обери <b>Встановити</b>, а потім <b>Відкрити</b>. Попередній дозвіл після цього можна знову вимкнути.', tv('Встановити цей застосунок?', ['Скасувати', 'Встановити'], 1)],
+      ['Під’єднайте телефони та грайте', 'Під’єднайте телефони до <b>тієї самої домашньої мережі Wi‑Fi</b>, що й телевізор, і відскануйте QR-код з екрана. Кожен вводить ім’я та обирає продукт.', tv('Спожити до ранку', ['Скануй і залазь', 'Почати ніч'], 1)],
+    ] };
+
+  function draw() {
+    const w = W[lang], g = pick.tv === 'google', d = pick.how === 'down', a = $('#get');
+    document.documentElement.lang = lang; document.title = w.title; $('meta[name=description]').content = w.desc; $('.nalev').setAttribute('aria-label', w.host);
+    spots.forEach((e, i) => { e.innerHTML = TEXT[lang][i]; }); a.textContent = ready ? w.get : w.soon;
+    $('#steps').innerHTML = STEPS[lang](g, d, d ? 'Downloader' : w.browser, owner ? location.host + '/' + repo : w.here, w.get).map(([h, t, pic], i) => `<section class="step clay"><div><h3>${i + 1}. ${h}</h3><p>${t}</p></div>${pic}</section>`).join('');
+    $('#pick').innerHTML = ['tv', 'how'].map(k => { const [name, o] = w[k]; return `<div role="group" aria-label="${name}">${name}: ${Object.entries(o).map(([v, text]) => `<button id="${k}-${v}" aria-pressed="${pick[k] === v}">${text}</button>`).join('')}</div>`; }).join('');
+    $('#lang').innerHTML = Object.keys(W).map(k => `<button id="lang-${k}" lang="${k}" aria-pressed="${k === lang}">${W[k].name}</button>`).join('');
+    for (const b of document.querySelectorAll('#pick button, #lang button')) b.onclick = () => { const [k, v] = b.id.split('-'); if (k === 'lang') { lang = v; try { localStorage.setItem('weblang', v); } catch {} } else pick[k] = v; draw(); document.getElementById(b.id).focus(); };
   }
   draw();
+  // Tlačidlo ožije samo, keď je na GitHube vydaná appka. Pri výpadku kontroly radšej ponúkne odkaz.
+  if (owner) fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`).then(r => r.status !== 404, () => true).then(ok => { if (!ok) return; ready = true; const a = $('#get'); a.href = apk; a.textContent = W[lang].get; a.removeAttribute('aria-disabled'); });
 }
 </script>
 </body>

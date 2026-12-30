@@ -2,6 +2,17 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 29
+
+- Pred každou hrou je krátky kreslený príbeh v 2D aj 3D. Dá sa preskočiť alebo vypnúť v Nastaveniach.
+- Nálev po slovensky nahovorí všetky svoje vety. Ukrajinský a anglický hlas doplníme v ďalšej aktualizácii.
+- Tri hry majú nové názvy: Falošná etiketa, Tajný recept a Instantná polievka.
+- Zvuk a hlas sa vypínajú samostatne.
+- Mobil pípne, keď ste na rade, a počas hry by nemal zhasínať.
+- Úvodné hodiny sú menšie a v 3D majú plastický vzhľad.
+- Domáce kategórie sa volajú podľa krajiny, napríklad Slovenské dejiny.
+- Opravené: roztiahnutá postavička v okne s tímami a useknuté konce ukrajinských a anglických viet.
+
 ## Verzia 28
 
 - Štyri nové režimy: Posledný v chladničke, Polica proti polici (ťahanie lanom), Horúci zemiak a Klamár.
