@@ -2,6 +2,14 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 33
+
+- Nová hra: kreslenie na mobile. Hádanie obrázkov, čmáranica, skladačka a tichá pošta.
+- Nová hra: spoločenská terapia pre partiu.
+- Nová hra: párová terapia, s náladou Spicy 18+, ktorú uvádza Madam Šľahačka.
+- V kvíze sú nové typy otázok: pravda či lož, zoraď to, spoj dvojice a čo sem nepatrí.
+- Nálev už aj po anglicky nahovorí doterajšie vety. Nové hry sú zatiaľ s textom, hlas doplníme.
+
 ## Verzia 32
 
 - Pri rozlúčke v 3D sú plastické oči, ktoré zažmurkajú a zaspia.

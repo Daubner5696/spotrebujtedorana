@@ -111,6 +111,40 @@ def problems():
         for q in rows:
             if len(q) != 9 or not all(isinstance(x, str) and x.strip() for x in q) or len(set(q[4:8])) != 4:
                 yield f"Nápovedy/{code}: treba otázku, 3 nápovedy, 4 rôzne odpovede a zaujímavosť: {q[0]}"
+    words = load("words.json")
+    for row in words["words"]:
+        if len(row) != 4 or row[0] not in (1, 2, 3) or not all(isinstance(x, str) and all(y.strip() for y in x.split("|")) for x in row[1:]):
+            yield f"Kreslenie: slovo má mať zložitosť 1 až 3 a text po slovensky, anglicky a ukrajinsky: {row}"
+    for row in words["themes"]:
+        if len(row) != 3 or not all(isinstance(x, str) and x.strip() for x in row):
+            yield f"Kreslenie: námet má mať text v troch jazykoch: {row}"
+    if any(sum(row[0] == n for row in words["words"]) < 3 for n in (1, 2, 3)):
+        yield "Kreslenie: každá zložitosť potrebuje aspoň tri slová."
+    soul, parts = load("therapy.json"), {"couch": 4, "rather": 2, "order": 5}
+    for kind in ("couch", "who", "rather", "yesno", "confess", "open", "meter", "order", "task"):
+        for row in soul[kind]:
+            if row[0] not in (1, 2, 3) or len(row) != (5 if kind == "open" else 4) or not all(isinstance(x, str) and len(x.split("|")) == parts.get(kind, 1) and all(y.strip() for y in x.split("|")) for x in row[1:4]):
+                yield f"Terapia/{kind}: treba náladu 1 až 3 a text v troch jazykoch s rovnakým počtom možností: {row}"
+        if {row[0] for row in soul[kind]} != {1, 2, 3}:
+            yield f"Terapia/{kind}: každá nálada potrebuje aspoň jednu otázku."
+    if any(len(row) != 3 or not all(row) for rows in soul["role"].values() for row in rows):
+        yield "Terapia: úloha k postavičke má mať text v troch jazykoch."
+    extra, need = load("extra.json"), {"order": 6, "pairs": 6, "tf": 2}
+    for pack, kinds in extra.items():
+        if pack not in ids + [s["id"] for s in seasons]:
+            yield f"extra.json: téma {pack} neexistuje"
+        for kind, rows in kinds.items():
+            for row in rows:
+                texts = row[-3:]
+                if row[0] not in (1, 2, 3) or len(row) != (5 if kind == "tf" else 4) or not all(len(x.split("|")) == need[kind] and all(y.strip() for y in x.split("|")) for x in texts) or (kind == "tf" and not isinstance(row[1], bool)) or (kind == "pairs" and any(y.count("=") != 1 for x in texts for y in x.split("|")[1:5])):
+                    yield f"extra.json {pack}/{kind}: chybný riadok {row}"
+    for book in ("duo", "spicy"):
+        for kind, rows in soul[book].items():
+            for row in rows:
+                if len(row) != (5 if kind == "open" else 4) + (book == "spicy") or (book == "spicy" and row[-1] not in (1, 2, 3)) or not all(len(x.split("|")) == parts.get(kind, 1) and all(y.strip() for y in x.split("|")) for x in row[1:4]):
+                    yield f"Terapia {book}/{kind}: chybný riadok {row}"
+            if not any(row[0] in (0, 1) for row in rows):
+                yield f"Terapia {book}/{kind}: treba aspoň jeden riadok bez obmedzenia."
     lies = load("lies.json")
     yield from names("Klamár", lies)
     if len({len(rows) for rows in lies.values()}) != 1:
