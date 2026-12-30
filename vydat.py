@@ -112,6 +112,18 @@ def problems():
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     errors = list(problems())
+    # Číslo verzie sa ukazuje v Nastaveniach, preto ho treba zapísať do tv.js ešte pred výpočtom odtlačkov
+    if not errors:
+        with open(os.path.join(WEB, "version.json"), encoding="utf-8") as f:
+            number = json.load(f)["version"] + 1
+        script = os.path.join(WEB, "tv.js")
+        with open(script, encoding="utf-8", newline="") as f:
+            code, found = re.subn(r"const VERSION = \d+;", f"const VERSION = {number};", f.read())
+        if found != 1:
+            errors.append("V tv.js chýba riadok const VERSION.")
+        else:
+            with open(script, "w", encoding="utf-8", newline="") as f:
+                f.write(code)
     files = {}
     for folder, _, names in os.walk(WEB):
         for name in names:
