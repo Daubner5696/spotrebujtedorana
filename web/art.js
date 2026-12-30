@@ -38,10 +38,13 @@ const OVERLAY = {
   crown: `<path d="M36 10 30-14l16 10L60-20 74-4l16-10-6 24z" fill="#ffd21f" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`,
 };
 
+// Vianočné čiapky: [x, y, veľkosť, natočenie] stredu bieleho lemu. Zapína ich téma "vianoce" cez food.hat
+const HATS = { avokado: [60, 25, .82, -4], syr: [80, 29, .8, -24], vajce: [60, 27, .98, -4], redkovka: [60, 42, .98, -4], mlieko: [60, 20, .92, 0], baklazan: [60, 26, .9, -4], mrkva: [60, 35, .95, -4], klobasa: [60, 25, .95, -4] };
+const santa = (x, y, k, rot) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"><path d="M-24-3C-20-30-6-46 12-46 30-46 42-32 45-14 36-24 28-27 22-25L25-3z" fill="#d3262b"/><path d="M-12-14Q-6-32 8-37" fill="none" stroke="#f0686a" stroke-width="4" stroke-linecap="round"/><rect x="-30" y="-8" width="60" height="15" rx="7.5" fill="#fff"/><circle cx="45" cy="-10" r="8.5" fill="#fff"/></g>`;
 function food(id, mood = 'idle', effects = []) {
   const f = FOODS[id] || FOODS.vajce, dark = effects.includes('dark');
   const arms = mood === 'ok' ? 'M20 84Q2 70 4 48M100 84q18-14 16-36' : mood === 'think' ? 'M20 86Q4 96 10 108M100 90q14 2 4-14' : 'M20 86Q6 96 8 112M100 86q14 10 12 26';
-  let inner = `<path d="M46 122v22h-9M74 122v22h9${arms}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${f.body}${face(mood, f.face)}`;
+  let inner = `<path d="M46 122v22h-9M74 122v22h9${arms}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${f.body}${face(mood, f.face)}${food.hat && !effects.includes('crown') ? santa(...HATS[FOODS[id] ? id : 'vajce']) : ''}`;
   if (dark) inner = `<g opacity=".16">${inner}</g><path d="M34 ${f.face}a11 11 0 0 1 22 0zM64 ${f.face}a11 11 0 0 1 22 0z" fill="#ffe98a"/>`;
   if (effects.includes('flip')) inner = `<g transform="rotate(180 60 74)">${inner}</g>`;
   return `<svg viewBox="0 0 120 150" overflow="visible" aria-hidden="true">${inner}${effects.map(e => OVERLAY[e] || '').join('')}</svg>`;
@@ -55,7 +58,7 @@ function hostArt() {
   <rect x="24" y="14" width="172" height="34" rx="8" fill="#d5452b"/><path d="M40 16v30M62 16v30M84 16v30M106 16v30M128 16v30M150 16v30M172 16v30" stroke="#a83220" stroke-width="5"/>
   <circle cx="82" cy="104" r="23" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="138" cy="104" r="23" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M105 102h10" stroke="${INK}" stroke-width="5"/><g class="pupils"><circle cx="85" cy="106" r="8" fill="${INK}"/><circle cx="135" cy="106" r="8" fill="${INK}"/></g>
   <path d="M110 134c-8-8-22-6-30 4-6 8-16 8-22 2 4 16 26 20 38 12 6-4 10-8 14-8s8 4 14 8c12 8 34 4 38-12-6 6-16 6-22-2-8-10-22-12-30-4z" fill="#f3efe4" stroke="${INK}" stroke-width="4"/>
-  <rect x="44" y="172" width="132" height="50" rx="4" fill="#fffdf6"/><text x="110" y="210" text-anchor="middle" font-family="monospace" font-weight="700" font-size="38" fill="#d5452b">1987</text><path d="M44 62v80" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/></svg>`;
+  <rect x="44" y="172" width="132" height="50" rx="4" fill="#fffdf6"/><text x="110" y="210" text-anchor="middle" font-family="monospace" font-weight="700" font-size="38" fill="#d5452b">1987</text><path d="M44 62v80" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>${food.hat ? santa(158, 14, 1.25, 8) : ''}</svg>`;
 }
 
 // Zabudnuté veci v pozadí police

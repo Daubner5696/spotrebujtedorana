@@ -9,7 +9,7 @@ const FX = (() => {
     parts = parts.filter(p => (p.life -= dt) > 0 && p.y < 1150);
     for (const p of parts) {
       p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
-      ctx.save(); ctx.globalAlpha = Math.min(1, p.life * 3); ctx.translate(p.x / 2, p.y / 2); ctx.rotate(p.r);
+      ctx.save(); ctx.globalAlpha = Math.min(1, p.life * 3); ctx.translate((960 + (p.x - 960) * FX.zoom) / 2, (880 + (p.y - 880) * FX.zoom) / 2); ctx.rotate(p.r);
       ctx.fillStyle = p.color; const s = p.size / 2;
       if (p.shape === 'shard') { ctx.beginPath(); ctx.moveTo(-s, s * .6); ctx.lineTo(0, -s); ctx.lineTo(s * .7, s * .7); ctx.fill(); }
       else if (p.shape === 'paper') ctx.fillRect(-s, -s * .5, s * 2, s);
@@ -24,7 +24,7 @@ const FX = (() => {
     good: ['dot', ['#ffd21f', '#fff']], confetti: ['paper', ['#e2382d', '#ffd21f', '#3b7fd9', '#4c9a3f', '#fff']],
   };
   return {
-    low: false,
+    low: false, zoom: 1, // zoom: nastavená veľkosť obsahu, viď fit() v tv.js
     init(canvas) { ctx = canvas.getContext('2d'); },
     burst(kind, x, y, n = 26) {
       if (this.low) n = Math.ceil(n / 4);
@@ -104,8 +104,23 @@ const Sfx = (() => {
       step++; next += beat;
     }
   }
+  // Tichý bzukot kompresora v menu: dva nízke tóny, trochu šumu a pomalé kolísanie
+  let humming = null;
+  function hum(on) {
+    if (on && !humming && ready()) {
+      const g = ac.createGain(), lfo = ac.createOscillator(), depth = ac.createGain(), f = ac.createBiquadFilter(), s = ac.createBufferSource(), sg = ac.createGain(), nodes = [lfo, s];
+      g.gain.setValueAtTime(.0001, ac.currentTime); g.gain.linearRampToValueAtTime(.05, ac.currentTime + 2.5);
+      for (const [hz, vol] of [[100, .7], [150, .25], [200, .3]]) { const o = ac.createOscillator(), v = ac.createGain(); o.type = 'sine'; o.frequency.value = hz; v.gain.value = vol; o.connect(v).connect(g); nodes.push(o); }
+      lfo.frequency.value = .23; depth.gain.value = .012; lfo.connect(depth).connect(g.gain);
+      s.buffer = noise; s.loop = true; f.type = 'lowpass'; f.frequency.value = 260; sg.gain.value = .5; s.connect(f).connect(sg).connect(g);
+      g.connect(out); nodes.forEach(n => n.start()); humming = { g, nodes };
+    } else if (!on && humming) {
+      const { g, nodes } = humming, t = ac.currentTime; humming = null;
+      g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .25); nodes.forEach(n => n.stop(t + 1.5));
+    }
+  }
   return {
-    on: true,
+    on: true, hum, get humming() { return !!humming; },
     play(name) { if (play[name]) play[name](); },
     music(on, isTense = false) { tense = isTense; clearInterval(timer); if (on) timer = setInterval(music, 150); },
   };

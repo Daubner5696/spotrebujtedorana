@@ -76,7 +76,7 @@
   /* Dvere chladničky s magnetkami */
   #door { inset:0; display:none; z-index:5; transform-origin:100% 50%; background:linear-gradient(100deg,var(--wall),var(--wall2)); box-shadow:inset 0 0 0 12px var(--shelf); } #door i { position:absolute; left:40px; top:330px; width:40px; height:420px; border-radius:20px; background:var(--shelf); box-shadow:inset -10px 0 0 rgba(20,50,65,.22), 10px 12px 0 rgba(20,50,65,.16); }
   .door #door { display:block; } .door #panel { left:0; right:0; top:0; height:1080px; padding:0 120px 0 222px; z-index:6; transform-origin:100% 50%; } .door:not(.swing) :is(#cast,#tags,#top) { visibility:hidden; }
-  .home > * { position:absolute; } .home h1 { left:222px; top:80px; font-size:120px; line-height:1.12; rotate:-2deg; white-space:nowrap; } .home p { left:222px; top:912px; width:1060px; font-size:34px; font-weight:700; }
+  .home > * { position:absolute; } .home h1 { left:222px; top:80px; font-size:120px; line-height:1.12; rotate:-2deg; white-space:nowrap; } .home p { left:222px; top:948px; width:1500px; font-size:34px; font-weight:700; }
   .home button { transition:scale .15s; } .home button:focus { scale:1.05; z-index:2; }
   .lead { left:222px; top:376px; width:1060px; display:grid; grid-template-columns:54fr 50fr; gap:44px; } .lead .wide { grid-column:span 2; } .lead #start { font-size:80px; height:196px; text-align:center; rotate:-2deg; }
   .season { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:37px; background:#ffe27a; rotate:2deg; padding:14px 26px; } .season small { font-size:24px; white-space:nowrap; } .season em { font-style:normal; font-size:31px; color:#b3201a; } .emoji { font-style:normal; font-size:104px; line-height:1; } .season.off .emoji { filter:grayscale(1); opacity:.5; }
@@ -104,7 +104,7 @@
   .host .jar svg { width:330px; height:405px; } .host .jar { transform-origin:50% 100%; animation:talk .5s ease-in-out 7 alternate; } @keyframes talk { to { transform:rotate(2.5deg) scale(1.01,.98); } }
   .bubble { background:var(--paper); color:var(--ink); border-radius:28px; padding:38px 46px; font-size:56px; line-height:1.16; font-weight:700; position:relative; text-wrap:pretty; }
   .bubble small .mini { display:inline-block; vertical-align:middle; }
-  .home p.hello { background:var(--paper); color:var(--ink); border-radius:16px; padding:10px 22px; width:auto; max-width:1060px; text-shadow:none; animation:note2 .35s ease-out; } .home p.hello b { color:var(--pop); margin-right:14px; } #panel .home p.hello, #panel .home p.hello b { text-shadow:none; } @keyframes note2 { from { transform:scale(.8); opacity:0; } }
+  .home p.hello { top:938px; background:var(--paper); color:var(--ink); border-radius:16px; padding:10px 22px; width:auto; max-width:1500px; text-shadow:none; animation:note2 .35s ease-out; } .home p.hello b { color:var(--pop); margin-right:14px; } #panel .home p.hello, #panel .home p.hello b { text-shadow:none; } @keyframes note2 { from { transform:scale(.8); opacity:0; } }
   .reveal p.say { font-size:38px; line-height:1.15; } .gala .big p.say { color:#ffd98a; font-size:44px; margin-top:6px; }
   .bubble:before { content:""; position:absolute; left:-34px; top:50%; border:20px solid transparent; border-right-color:var(--paper); border-left:0; border-right-width:36px; margin-top:-20px; }
   .bubble small { display:block; font-size:34px; color:var(--pop); margin-bottom:8px; }
@@ -136,7 +136,7 @@
   .clay .label { rotate:-.4deg; } .clay .bar #done, .clay #start { box-shadow:inset 0 5px 0 rgba(255,255,255,.35), inset 0 -8px 0 rgba(90,0,0,.35), 0 9px 0 rgba(0,0,0,.26); }
   .clay .toggle.on { box-shadow:inset 0 4px 0 rgba(255,255,255,.65), inset 0 -10px 0 #2f8f4e, 0 9px 0 rgba(0,0,0,.26); } .clay .toggle.off { opacity:.62; } .clay .toggle.off:focus { opacity:1; }
   .clay .answer.no { opacity:1; background:#2b4653; color:#d3e2e8; box-shadow:inset 0 3px 0 rgba(255,255,255,.12), inset 0 -6px 0 rgba(0,0,0,.25), 0 7px 0 rgba(0,0,0,.24); } .clay .answer.yes { box-shadow:inset 0 4px 0 rgba(255,255,255,.35), inset 0 -7px 0 rgba(0,50,20,.35), 0 9px 0 rgba(0,0,0,.26); }
-  .clay .option.lose { opacity:.55; } .clay #bar { box-shadow:inset 0 3px 0 rgba(255,255,255,.35), 0 3px 6px rgba(0,0,0,.5); height:18px; top:1014px; } .clay .scale:before { background:linear-gradient(#ffe9b8,#c98f3a); height:16px; } .clay .bubble { rotate:.5deg; }
+  .clay .option.lose { opacity:.55; } .clay #bar { box-shadow:inset 0 3px 0 rgba(255,255,255,.35), 0 3px 6px rgba(0,0,0,.5); height:18px; } .clay .scale:before { background:linear-gradient(#ffe9b8,#c98f3a); height:16px; } .clay .bubble { rotate:.5deg; }
   .clay h1 { color:#ffcf3d; text-shadow:0 1px 0 #ffe894,0 3px 0 #e9a51a,0 6px 0 #c98309,0 9px 0 #a06205,0 18px 18px rgba(0,0,0,.6); } .clay h2 { text-shadow:0 2px 8px rgba(0,0,0,.6); } .clay.morning h2, .clay #menu h2 { text-shadow:none; }
   .clay :is(#panel,#ghost) p { text-shadow:0 2px 6px rgba(0,0,0,.7); }
   .clay #door { background:#d9c79a url(clay/dvere.webp) 0 0/100% 100%; box-shadow:none; } .clay #door i { display:none; }
@@ -158,6 +158,20 @@
   .letter { display:inline-block; rotate:var(--r); animation:letter 1.5s ease-in-out var(--d) infinite alternate; } @keyframes letter { from { translate:0 5px; } to { translate:0 -9px; } }
   .clay #logo p { margin-top:22px; background:var(--paper); rotate:-2deg; border-radius:16px 20px 14px 22px; box-shadow:0 12px 18px rgba(0,0,0,.5); } .walker { position:absolute; left:757px; bottom:14px; width:406px; height:500px; scale:.86; transform-origin:50% 100%; } .walk { position:absolute; left:10px; bottom:0; width:341px; height:535px; background:url(clay/chodza.webp) 0 0/600% 100%; animation:walk .84s steps(6) infinite; } @keyframes walk { to { background-position-x:120%; } }
   #stage.low .actor .bob, #stage.paused .actor .bob, .low .letter, .low .parade .thing { animation:none; }
+  /* ---------- Veľkosť obrazu: --z zmenší obsah, pozadie ostane. Stred zmenšenia je na polici (960, 880), aby postavy ostali stáť na nej ---------- */
+  #top, #cast, #tags, #panel, #ghost, #ledges, #fly, #logo { scale:var(--z,1); }
+  #cast, #tags, #ledges, #fly { transform-origin:960px 880px; } #top { transform-origin:864px 836px; } #panel, #ghost { transform-origin:864px 752px; } #logo { transform-origin:960px 710px; } .clay #logo { transform-origin:960px 816px; }
+  #stage #bar { left:calc(960px - 864px*var(--z,1)); right:calc(960px - 864px*var(--z,1)); top:calc(880px + 136px*var(--z,1)); }
+  #good, #bin, #meter { scale:var(--z,1); transform-origin:0 0; } #good, #bin { left:calc(960px - 900px*var(--z,1)); } #good { top:calc(880px - 704px*var(--z,1)); } #bin { top:calc(880px - 240px*var(--z,1)); } #meter { left:calc(960px - 610px*var(--z,1)); top:calc(880px - 700px*var(--z,1)); }
+  .door #panel { padding:0; scale:none; } .page { position:absolute; inset:0; padding:0 120px 0 222px; display:flex; flex-direction:column; justify-content:center; gap:22px; scale:var(--z,1); }
+  #calib { scale:var(--z,1); box-shadow:0 0 0 600px #0e2029; } #stage:has(#calib.on) { overflow:hidden; }
+  /* ---------- Vianočný vzhľad (2D) ---------- */
+  #xmas { display:none; } .xmas #xmas { display:block; left:0; top:0; width:1920px; height:90px; z-index:5; pointer-events:none; } #xmas svg { display:block; width:1920px; height:90px; } #xmas .b { animation:twinkle 2.4s steps(2) infinite; } #xmas .b:nth-of-type(odd) { animation-delay:-1.2s; } @keyframes twinkle { 50% { opacity:.4; } }
+  #snow { display:none; } .xmas #snow { display:block; inset:0; z-index:1; overflow:hidden; pointer-events:none; } .xmas.door #snow { z-index:5; } .xmas:not(.door) #xmas { z-index:1; } .xmas.gala #xmas { display:none; } #snow i { position:absolute; top:-40px; border-radius:50%; background:#fff; opacity:.75; animation:snow linear infinite; } @keyframes snow { to { transform:translate(60px,1160px); } } .low #snow i, .paused #snow i { animation-play-state:paused; }
+  .xmas #shelf:before, .xmas #door:after { content:""; position:absolute; left:0; right:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 60' preserveAspectRatio='none'%3E%3Cpath d='M0 24Q60 0 120 24T240 24 360 24 480 24V60H0z' fill='white'/%3E%3C/svg%3E") 0 0/480px 100%; }
+  .xmas #shelf:before { top:-16px; height:34px; } .xmas #door:after { bottom:0; height:78px; } .xmas #rail { background:linear-gradient(#e6f1f0,#9fc1ba); }
+  .xmas #bulb { background:radial-gradient(closest-side,#fff3c4 30%,rgba(255,214,120,.5) 60%,transparent); }
+  .low #xmas .b { animation:none; }
   #menu { inset:0; z-index:10; background:rgba(8,18,24,.9); color:#fff; display:none; place-content:center; justify-items:center; gap:44px; } #menu.on { display:grid; } #menu div { display:flex; gap:24px; }
 </style>
 </head>
@@ -169,6 +183,7 @@
   <div id="cast"></div>
   <div id="door"><i></i></div>
   <div id="ghost" aria-hidden="true"></div>
+  <div id="snow" aria-hidden="true"></div><div id="xmas" aria-hidden="true"></div>
   <main id="panel" aria-live="polite"></main>
   <div id="fly"></div><div id="dark"></div>
   <div id="intro"><div class="digits">23:59:56</div></div><div id="logo"></div>

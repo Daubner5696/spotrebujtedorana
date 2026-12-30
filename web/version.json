@@ -1,9 +1,9 @@
 {
-  "version": 17,
+  "version": 18,
   "shell": 1,
-  "notes": "Jemné prechody medzi obrazovkami a plynulejší pohyb. Predvolená je 2D verzia, 3D je odľahčené. Postavičky nezakrývajú text. Aktualizácia je v Nastaveniach. Nový úvod s gongom.",
+  "notes": "Vianočný vzhľad s čiapkami pre 2D. Veľkosť obrazu mení len obsah, pozadie ostáva. Jemné prechody. Tichý bzukot chladničky v menu. Predvolená je 2D verzia, 3D je odľahčené.",
   "files": {
-    "art.js": "89fa0299542a94af6fe049a207dddb102e194d21f31acdf4a324667ae79ebd10",
+    "art.js": "62c036db53a4a5897129be4b9bf3a6b51aa35b48baf13d1025c07dd34b669b3a",
     "clay/chladnicka.webp": "1251345459d62903cfdf4d44ee9686cd6b22678cc0f8401704e30d690a719e98",
     "clay/chodza.webp": "0092cb7c472a8ed67ae2fbba8ac77cbbec8289781442dc2a26922fc4784d8a3e",
     "clay/dvere.webp": "0300869ab39c22249b87ad73c8db6f19a20c464310172169368f96a17fceac95",
@@ -29,11 +29,11 @@
     "content/quips.json": "d54bd51aee5e16f90f45300d9450b9dd92dd8982d5a2dceea20b170caf431b99",
     "content/seasons.json": "3a4b04a9aa5ea66483ba8784876a70575bd9031fe94616331ce1e385e515a4bb",
     "content/sorts.json": "de2be243687ee4c50b21727a789dae4ef2beef745569c418515c1714ebebb4de",
-    "content/themes.json": "6268c782ca64b10689a670531bf7664021a869154dd4a40091f96b1dda9153d9",
-    "fx.js": "49d703152eff79751268fbb0719be748a58d081983b1857d80f96bd33631b632",
-    "phone.html": "2605f0c37c08d8d6eb9cd3868a5f2bed5b69f51d68b866486b383be51ed18327",
+    "content/themes.json": "092d35e1cb31f9dad89e254e3bbf68880471d5c7c189e720d6ac1265f122ce6e",
+    "fx.js": "003cc9d3a8fba0065bd31b7959b641dc313392af26758332a158466b2838a7f8",
+    "phone.html": "72d5c5a992c81b7428d055a73b07b75ba77c0739aa6bb4a9a7bada93a8c0cff0",
     "qr.js": "778599f0c3b8e18e589e81aa901659dc45af8f5fa515c868c1e9714a62ebae26",
-    "tv.html": "a2e600941906140732d86b3e872f89bbbc4504845ece1e513e9fc4e3a618a395",
-    "tv.js": "b2a277a95776b6dc2d37c9e56a9546709d7798047c03a7dbe80c4dff35b35f88"
+    "tv.html": "6773637a9f25c570e6020748287023a083e3e900eb2b0dc61125b602e6238831",
+    "tv.js": "8856a6073a2a5f3be31fd59957b16c85dfc960c4fef274abcd6c866d3f0236f1"
   }
 }

@@ -39,7 +39,7 @@ function connect() {
 const raw = (id, data) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ to: id, data })); };
 function show(p, view) {
   p.view = view;
-  if (p.online) raw(p.id, { ...view, left: clock.show ? clock.left : 0, me: { name: p.name, look: p.look }, lang: p.lang, theme: colors(), gfx: clay() ? '3d' : '2d', paused });
+  if (p.online) raw(p.id, { ...view, left: clock.show ? clock.left : 0, me: { name: p.name, look: p.look }, lang: p.lang, theme: colors(), gfx: clay() ? '3d' : '2d', hat: !!food.hat, paused });
 }
 const each = fn => { for (const p of all()) show(p, fn(p)); };
 const wait = (title, text, v = {}) => ({ v: 'wait', title, text, vars: v });
@@ -139,7 +139,7 @@ function drawCast() {
     }
     p.x = slotX(i); p.y = climbing() ? levelY(p.step) : FEET;
     p.el.style.transform = `translate(${p.x - 88}px,${p.y}px)`;
-    const key = [p.look, p.mood, p.fx, clay()].join();
+    const key = [p.look, p.mood, p.fx, clay(), food.hat].join();
     if (p.drawn !== key) {
       p.drawn = key; p.el.dataset.mood = p.mood; p.el.querySelector('.art').innerHTML = look(p.look, p.mood, p.fx);
       if (clay()) p.el.querySelector('.sprite').animate([{ transform: 'scale(1.1,.86)' }, { transform: 'scale(.95,1.07)', offset: .5 }, { transform: 'none' }], 260);
@@ -168,7 +168,7 @@ function act(p, move) {
 // Vysoký obsah zmenší tak, aby ho postavy pod ním nezakryli ani pri výskoku
 function tight(html, room = 436) {
   panel.innerHTML = `<div class="tight">${html}</div>`; const el = panel.firstChild;
-  for (let k = 1; k > .55 && el.getBoundingClientRect().height / stage.getBoundingClientRect().height * 1080 > room; k -= .04) el.style.zoom = k;
+  for (let k = 1; k > .55 && el.getBoundingClientRect().height / stage.getBoundingClientRect().height * 1080 / zoomNow() > room; k -= .04) el.style.zoom = k;
 }
 // Jemné prelínanie: keď sa v hre vymení obsah obrazovky, starý sa rozplynie a nový nabehne.
 // Prekreslenie tej istej obrazovky (napr. pribudne hlas) sa neprelína, inak by blikala.
@@ -184,6 +184,7 @@ new MutationObserver(list => {
   ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220 / speed, easing: 'ease-out', fill: 'forwards' }).onfinish = () => ghost.replaceChildren();
   for (const el of panel.children) el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 340 / speed, delay: 50 / speed, easing: 'ease-out', fill: 'backwards' });
 }).observe(panel, { childList: true });
+const zoomNow = () => Math.max(80, cfg.zoom || 100) / 100;
 const quake = () => stage.animate([0, -18, 14, -8, 4, 0].map(y => ({ translate: `0 ${y}px` })), 380);
 const mini = p => `<span class="mini">${clay() ? clayFood(p.look, p.mood) : food(p.look)}</span>`;
 // 3D obrázok má každá bežná téma v spoločnom hárku, sezóna vlastný súbor clay/<id>.webp ("image": true v seasons.json)
@@ -327,7 +328,7 @@ function leaveDoor() { panel.innerHTML = ''; shutDone(); stage.classList.remove(
 function draw3(html, fallback) { // vykreslí tlačidlá do panela a zapojí ich
   stage.classList.add('door');
   keepFocus.id = document.activeElement && document.activeElement.id;
-  panel.innerHTML = html;
+  panel.innerHTML = `<div class="page">${html}</div>`;
   for (const [id, fn] of Object.entries(button.on)) { const el = document.getElementById(id); if (el) el.onclick = () => { el.focus(); Sfx.play('move'); fn(); }; }
   button.on = {}; keepFocus(fallback);
 }
@@ -385,6 +386,7 @@ function settings(which, hint = '') {
 }
 function setTheme(t) {
   theme = t; cfg.theme = t.id; saveCfg();
+  food.hat = !clay() && t.id === 'vianoce'; stage.classList.toggle('xmas', food.hat);
   for (const [k, c] of Object.entries(colors())) document.documentElement.style.setProperty('--' + k, c);
 }
 function applyLang() {
@@ -783,7 +785,8 @@ addEventListener('keydown', e => {
   if (best) { best.focus(); Sfx.play('move'); }
 });
 // innerWidth na TV zahŕňa aj to, čo prečnieva z okna, preto sa meria clientWidth
-function fit() { const d = document.documentElement; stage.style.transform = `scale(${Math.min(d.clientWidth / 1920, d.clientHeight / 1080) * (cfg.zoom || 100) / 100})`; }
+// Pozadie vždy vyplní celú obrazovku. Nastavená veľkosť (--z) zmenší len obsah: texty, kartičky a postavy
+function fit() { const d = document.documentElement; stage.style.transform = `scale(${Math.min(d.clientWidth / 1920, d.clientHeight / 1080)})`; stage.style.setProperty('--z', FX.zoom = zoomNow()); }
 addEventListener('resize', fit); addEventListener('load', fit); fit();
 // Nastavenie obrazu: pri prvom spustení a potom v nastaveniach. Niektoré TV orezávajú okraje, preto sa dá obraz zmenšiť.
 let calib = null;
@@ -791,7 +794,7 @@ function calibrate() {
   return new Promise(done => {
     const box = $('#calib'); cfg.zoom = cfg.zoom || 100;
     box.innerHTML = `<i></i><i></i><i></i><i></i><div><h2>${esc(T('fit_title'))}</h2><p>${esc(T('fit_text'))}</p><output></output><button>−</button><button>+</button><button>${esc(T('done'))} (OK)</button></div>`;
-    const set = by => { cfg.zoom = Math.max(70, Math.min(100, cfg.zoom + by)); box.querySelector('output').textContent = cfg.zoom + ' %'; fit(); };
+    const set = by => { cfg.zoom = Math.max(80, Math.min(100, cfg.zoom + by)); box.querySelector('output').textContent = cfg.zoom + ' %'; fit(); };
     const end = () => { calib = null; saveCfg(); box.classList.remove('on'); box.innerHTML = ''; done(); };
     const [less, more, ok] = box.querySelectorAll('button'); less.onclick = () => set(-1); more.onclick = () => set(1); ok.onclick = end;
     calib = e => {
@@ -829,6 +832,12 @@ function measure() { // slabšia TV: menej častíc a bez pohupovania
   requestAnimationFrame(f);
 }
 setInterval(() => { if (mode === 'game' && !paused && !FX.low) measure(); }, 15000);
+// V menu ticho bzučí chladnička, počas hry a pri vypnutom zvuku nie
+const fridge = () => Sfx.hum(Sfx.on && !document.hidden && ['home', 'topics'].includes(mode));
+setInterval(fridge, 1000); addEventListener('visibilitychange', fridge);
+// Vianočný vzhľad: girlanda so svetielkami a padajúci sneh
+$('#xmas').innerHTML = '<svg viewBox="0 0 1920 90"><path d="' + Array.from({ length: 6 }, (_, i) => `M${i * 320} 4q160 62 320 0`).join('') + '" fill="none" stroke="#0d2b22" stroke-width="6"/>' + Array.from({ length: 30 }, (_, i) => { const x = 32 + i * 64, u = (x % 320) / 320; return `<ellipse class="b" cx="${x}" cy="${20 + 124 * u * (1 - u)}" rx="10" ry="14" fill="${['#ff4d4d', '#ffd166', '#5ec8ff', '#7ddf64'][i % 4]}"/>`; }).join('') + '</svg>';
+$('#snow').innerHTML = Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 397) % 1900}px;width:${8 + i * 7 % 13}px;height:${8 + i * 7 % 13}px;animation-duration:${10 + i * 5 % 9}s;animation-delay:-${i * 3 % 17}s"></i>`).join('');
 async function boot() {
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   let info, packs;

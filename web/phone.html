@@ -95,6 +95,7 @@ function render(m) {
   if (m.v === 'hello') return joined ? join() : form();
   stopFx.forEach(f => f()); stopFx = []; clearTimeout(retry);
   if (m.gfx) setGfx(m.gfx);
+  if ('hat' in m) food.hat = m.hat;
   if (m.me) { me = m.me; $('#me').innerHTML = pic(me.look) + esc(me.name); }
   for (const [k, c] of Object.entries(m.theme || {})) document.documentElement.style.setProperty('--' + k, c);
   if (m.paused) cover('pause', 'pause2');
