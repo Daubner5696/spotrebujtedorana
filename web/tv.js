@@ -17,14 +17,14 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, Q = {};
 let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], sound: true, voice: true, ...load('cfg', {}) };
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 24; // zapisuje vydat.py
+const VERSION = 25; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
 let hurried = null; // vyhodnotenie: false = dá sa preskočiť, true = preskočené
 let mode = 'intro', input = null, clock = { left: 0, total: 1, show: false }, paused = false, aborted = false, skip = null;
 
-const L = (obj, l = cfg.lang) => obj[l] || (l === 'cs' && obj.sk) || obj.en || Object.values(obj)[0];
+const L = (obj, l = cfg.lang) => obj[l] || obj.en || Object.values(obj)[0];
 const T = (k, v = {}, l = cfg.lang) => ((LANG[l] || {})[k] || LANG.en[k] || k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
 const saveCfg = () => localStorage.setItem('cfg', JSON.stringify(cfg));
 
@@ -147,7 +147,7 @@ const slotX = i => (climbing() ? 1124 : 960) + (i - (all().length - 1) / 2) * sl
 const levelY = step => FEET - Math.min(TOP, step) * 80;
 function drawCast() {
   const list = all(); FX.zoom = climbing() ? zoomNow() : 1;
-  for (const el of [...cast.children]) if (!list.some(p => p.el === el)) el.remove();
+  for (const el of [...cast.children]) if (!list.some(p => p.el === el) && !el.classList.contains('extra')) el.remove();
   list.forEach((p, i) => {
     if (!p.el) {
       p.el = document.createElement('div'); p.el.className = 'actor';
@@ -160,7 +160,7 @@ function drawCast() {
     const key = [p.look, p.mood, p.fx, clay(), food.hat].join();
     if (p.drawn !== key) {
       p.drawn = key; p.el.dataset.mood = p.mood; p.el.querySelector('.art').innerHTML = look(p.look, p.mood, p.fx);
-      if (clay()) p.el.querySelector('.sprite').animate([{ transform: 'scale(1.1,.86)' }, { transform: 'scale(.95,1.07)', offset: .5 }, { transform: 'none' }], 260);
+      if (clay()) p.el.querySelector('.sprite').animate([{ transform: 'scale(1.06,.92)' }, { transform: 'none' }], { duration: 320, easing: OUT });
     }
     if (p.fresh) { p.fresh = false; p.el.offsetWidth; p.el.style.transition = ''; if (mode !== 'intro') act(p, 'drop'); }
   });
@@ -172,17 +172,26 @@ function drawTags() {
 }
 const fitName = (name, width, max) => { const c = fitName.c = fitName.c || document.createElement('canvas').getContext('2d'); c.font = '700 100px ' + getComputedStyle(document.body).fontFamily; return Math.min(max, Math.floor(width / c.measureText(name).width * 100)); };
 const mood = (p, m) => { p.mood = m; };
+// Každý úsek pohybu má vlastné zrýchlenie: IN = padá, OUT = dobieha, IO = plynulo tam aj späť. Bez toho by v každom bode trhlo
+const IN = 'cubic-bezier(.45,0,.9,.6)', OUT = 'cubic-bezier(.15,.6,.4,1)', IO = 'cubic-bezier(.45,0,.55,1)';
+const key = (offset, transform, easing = IO) => ({ offset, transform, easing });
+const pos = (y, x = 1, s = 1, r = 0) => `translateY(${y}px) rotate(${r}deg) scale(${x},${s})`;
 const MOVES = {
-  drop: [[{ transform: 'translateY(-900px) scaleY(1.2)' }, { transform: 'translateY(0) scaleY(.7)', offset: .6 }, { transform: 'translateY(-50px) scaleY(1.05)', offset: .78 }, { transform: 'none' }], 750],
-  hop: [[{ transform: 'none' }, { transform: 'scaleY(.85)', offset: .2 }, { transform: 'translateY(-70px) scaleY(1.08)', offset: .55 }, { transform: 'none' }], 420],
-  cheer: [[{ transform: 'none' }, { transform: 'scaleY(.88)', offset: .2 }, { transform: 'translateY(-26px) scaleY(1.02)', offset: .55 }, { transform: 'none' }], 420],
-  slip: [[{ transform: 'none' }, { transform: 'translateY(-70px) rotate(-8deg)', offset: .3 }, { transform: 'translateY(-55px) rotate(14deg)', offset: .45 }, { transform: 'translateY(0) rotate(-6deg) scaleY(.8)', offset: .75 }, { transform: 'none' }], 900],
-  shake: [[0, -16, 14, -11, 8, -4, 0].map(x => ({ transform: `translateX(${x}px) rotate(${x / 2}deg)` })), 520],
-  throw: [[{ transform: 'none' }, { transform: 'rotate(-14deg)', offset: .4 }, { transform: 'rotate(16deg) translateY(-20px)', offset: .65 }, { transform: 'none' }], 460],
+  drop: [[key(0, pos(-1300, .97, 1.06), IN), key(.5, pos(0, .97, 1.06), OUT), key(.61, pos(0, 1.1, .82), OUT), key(.77, pos(-38, .98, 1.04), IN), key(.9, pos(0, 1.03, .95), OUT), key(1, pos(0))], 1050],
+  hop: [[key(0, pos(0)), key(.22, pos(0, 1.07, .86), OUT), key(.52, pos(-70, .97, 1.05), IN), key(.8, pos(0, 1.05, .93), OUT), key(1, pos(0))], 620],
+  cheer: [[key(0, pos(0)), key(.22, pos(0, 1.05, .9), OUT), key(.52, pos(-26, .98, 1.03), IN), key(.8, pos(0, 1.03, .96), OUT), key(1, pos(0))], 560],
+  slip: [[key(0, pos(0), OUT), key(.3, pos(-70, 1, 1, -8)), key(.48, pos(-55, 1, 1, 14), IN), key(.76, pos(0, 1.06, .84, -6), OUT), key(1, pos(0))], 950],
+  shake: [[0, -14, 12, -9, 6, -3, 0].map((x, i) => key(i / 6, `translateX(${x}px) rotate(${x / 2}deg)`)), 620],
+  throw: [[key(0, pos(0)), key(.4, pos(0, 1, 1, -14), IN), key(.62, pos(-20, 1, 1, 16), OUT), key(1, pos(0))], 560],
 };
-function act(p, move) {
-  if (move === 'hop' && mode === 'game' && !climbing() && !stage.classList.contains('gala')) move = 'cheer'; // nad hlavami je text, preto len malý výskok
-  if (p.el) p.el.querySelector('.art').animate(MOVES[move][0], { duration: MOVES[move][1], easing: 'ease-out' }); }
+const move = (el, name, more = {}) => el.animate(MOVES[name][0], { duration: MOVES[name][1], ...more });
+// Príchod kartičky zhora a rozbalenie nápisu: jeden ťah, ktorý na konci len dobehne
+const arrive = (el, ms = 620) => el.animate([{ transform: 'translateY(-420px) rotate(-2deg)', opacity: 0 }, { opacity: 1, offset: .45 }, { transform: 'translateY(0) rotate(0deg)', opacity: 1 }], { duration: ms / speed, easing: OUT });
+const unfold = (el, from = .82, ms = 480) => el.animate([{ transform: `scale(${from})`, opacity: 0 }, { opacity: 1, offset: .5 }, { transform: 'scale(1)', opacity: 1 }], { duration: ms / speed, easing: OUT });
+function act(p, name) {
+  if (name === 'hop' && mode === 'game' && !climbing() && !stage.classList.contains('gala')) name = 'cheer'; // nad hlavami je text, preto len malý výskok
+  if (p.el) move(p.el.querySelector('.art'), name);
+}
 // Vysoký obsah zmenší tak, aby ho postavy pod ním nezakryli ani pri výskoku
 function tight(html, room = 436) {
   panel.innerHTML = `<div class="tight">${html}</div>`; const el = panel.firstChild;
@@ -199,12 +208,12 @@ new MutationObserver(list => {
   const ghost = $('#ghost'), old = list.flatMap(m => [...m.removedNodes]).filter(n => n.nodeType === 1 && !n.isConnected);
   ghost.getAnimations().forEach(a => a.cancel()); ghost.replaceChildren(...old);
   for (const el of ghost.querySelectorAll('[id]')) el.removeAttribute('id');
-  ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220 / speed, easing: 'ease-out', fill: 'forwards' }).onfinish = () => ghost.replaceChildren();
-  for (const el of panel.children) el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 340 / speed, delay: 50 / speed, easing: 'ease-out', fill: 'backwards' });
+  ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280 / speed, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => ghost.replaceChildren();
+  for (const el of panel.children) if (!el.getAnimations().length) el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 420 / speed, delay: 50 / speed, easing: OUT, fill: 'backwards' });
 }).observe(panel, { childList: true });
 const ZOOM_MIN = 70, ZOOM = 80; // predvolená veľkosť obrazu v percentách, kým si ju niekto nenastaví
 const zoomNow = () => Math.max(ZOOM_MIN, cfg.zoom || ZOOM) / 100;
-const quake = () => stage.animate([0, -18, 14, -8, 4, 0].map(y => ({ translate: `0 ${y}px` })), 380);
+const quake = () => stage.animate([0, -14, 11, -7, 4, 0].map(y => ({ translate: `0 ${y}px`, easing: IO })), 460);
 const mini = p => `<span class="mini">${clay() ? clayFood(p.look, p.mood) : food(p.look)}</span>`;
 // 3D obrázok má každá bežná téma v spoločnom hárku, sezóna vlastný súbor clay/<id>.webp ("image": true v seasons.json)
 const look3d = id => packOf(id).like || id, has3d = id => THINGS.includes(look3d(id)) || !!packOf(id).image;
@@ -216,7 +225,7 @@ const hostSays = (key, title = '', ms = 0) => hostTalk(T(key), title && esc(titl
 // lines = nahrávky k textu. Obrazovka počká, kým Nálev dohovorí; OK na ovládači alebo klik ho preskočí
 async function hostTalk(text, title, ms, pose, lines = []) { // title je už hotové HTML
   tight(`<div class="host"><div class="jar">${clay() ? `<div class="nalev" style="--pose:${pose / 3 * 100}%"></div>` : hostArt()}</div><div class="bubble">${title ? `<small>${title}</small>` : ''}${esc(text)}</div></div>`);
-  panel.querySelector('.bubble').animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.03)', opacity: 1, offset: .7 }, { transform: 'none' }], 380);
+  unfold(panel.querySelector('.bubble'));
   Sfx.play('pop');
   const act = $('#act'), before = act.textContent; act.textContent = T('skip'); hurried = false;
   try {
@@ -264,88 +273,86 @@ async function comment() {
 }
 
 /* ---------- Úvodná animácia ---------- */
+// Jeden súvislý pohyb: hodiny sa rozplynú do svetla, postavy a názov pristanú a dvere sa zavrú priamo pred nimi.
+// Postavy aj názov sú postavené ešte v tme, počas pohybu sa už nič nevytvára. Upratuje endIntro(), keď sú dvere zavreté.
+let afterIntro = null;
+function endIntro() { if (afterIntro) { afterIntro(); afterIntro = null; } }
 async function intro() {
   if (params.has('nointro')) return;
   let skipped = false;
   const nap = ms => new Promise(r => { if (skipped) return r(); const t = setTimeout(r, ms); skip = () => { skipped = true; clearTimeout(t); r(); }; });
-  const digits = $('#intro .digits'), logo = $('#logo'), extras = [];
-  dark.style.opacity = 1; $('#intro').classList.add('on'); $('#skip').textContent = T('skipintro'); $('#skip').classList.add('on');
-  // Hodiny v tme: pretočí sa vždy len číslica, ktorá sa mení; o polnoci všetky naraz, gong a žiara. Potom zabliká svetlo.
+  const at = (ms, fn) => setTimeout(() => { if (!skipped && mode === 'intro') fn(); }, ms); // zvuk alebo zmena tváre v presnom okamihu
+  const box = $('#intro'), digits = $('#intro .digits'), logo = $('#logo');
+  dark.style.opacity = 1; box.classList.add('on'); $('#skip').textContent = T('skipintro'); $('#skip').classList.add('on');
+  // Hodiny v tme: pretočí sa vždy len číslica, ktorá sa mení; o polnoci všetky naraz, gong a žiara
   const turn = (text, ms) => [...text].forEach((c, i) => {
     const cell = digits.children[i], old = cell.lastChild; if (old.textContent === c) return;
     const fresh = document.createElement('b'); fresh.textContent = c; cell.append(fresh);
-    const go = { duration: ms, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'both' };
+    const go = { duration: ms, easing: IO, fill: 'both' };
     old.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], go).onfinish = () => old.remove();
     fresh.animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }], go);
   });
   digits.innerHTML = [...'23:59:56'].map(c => `<span${c === ':' ? ' class="colon"' : ''}><b>${c}</b></span>`).join('');
-  digits.animate([{ opacity: 0 }, { opacity: 1 }], 700); await nap(1000);
-  for (let s = 57; s < 60 && !skipped; s++) { Sfx.play('tick'); turn('23:59:' + s, 260); await nap(1000); }
-  if (!skipped) { Sfx.play('gong'); turn('00:00:00', 620); $('#intro').classList.add('glow'); }
-  await nap(2300);
-  if (!skipped) digits.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-in', fill: 'forwards' });
-  await nap(620);
-  $('#intro').classList.remove('on', 'glow'); if (!skipped) Sfx.play('neon');
-  for (const [o, ms] of [[.7, 90], [1, 380], [.55, 110], [.95, 260], [.4, 90], [.85, 170]]) { dark.style.opacity = o; await nap(ms); }
-  if (!skipped) { dark.style.opacity = 0; dark.animate([{ opacity: .85 }, { opacity: 0 }], { duration: 1300, easing: 'ease-out' }); }
-  await nap(900);
-  if (clay()) await intro3d(nap, () => skipped, extras, logo);
-  else {
-  for (let i = 0; i < FOOD_IDS.length && !skipped; i++) {
-    const el = document.createElement('div'); el.className = 'actor'; el.innerHTML = food(FOOD_IDS[i]);
-    el.style.transform = `translate(${204 + i * 216 - 88}px,${FEET}px)`; cast.append(el); extras.push(el);
-    el.firstChild.animate(MOVES.drop[0], { duration: 750, easing: 'ease-in' });
-    setTimeout(() => Sfx.play('thud'), 440);
-    await nap(230);
-  }
-  await nap(650);
-  logo.innerHTML = `<h1>${esc(T('title'))}</h1><p>${esc(T('tagline'))}</p>`; logo.style.display = 'block';
-  logo.firstChild.animate([{ transform: 'scale(1.7)', opacity: 0 }, { transform: 'scale(.97)', opacity: 1, offset: .65 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
-  const stamp = logo.lastChild; stamp.style.opacity = .01; // takmer neviditeľná, aby ju mala TV vykreslenú vopred
-  if (!skipped) setTimeout(() => { Sfx.play('slam'); quake(); }, 330);
-  await nap(900);
-  if (!skipped) press(stamp);
-  await nap(520);
-  for (let i = 0; i < extras.length && !skipped; i++) { extras[i].innerHTML = food(FOOD_IDS[i], 'ok'); await nap(70); } // postavy po jednej, až keď nápis dosadne
-  await nap(1500);
-  }
-  $('#skip').classList.remove('on');
-  if (!skipped) { for (const el of [logo, ...extras]) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-in', fill: 'forwards' }); await nap(390); }
-  logo.getAnimations().forEach(a => a.cancel()); logo.style.display = 'none'; logo.innerHTML = ''; dark.style.opacity = 0; $('#intro').classList.remove('on');
-  extras.forEach(el => el.remove()); skip = null;
-}
-
-// Pečiatka s podtitulom: dosadne jedným ťahom, zvuk príde v okamihu dopadu
-function press(stamp) {
-  stamp.style.opacity = 1; setTimeout(() => { if (mode === 'intro' && stamp.isConnected) Sfx.play('slam'); }, 230);
-  stamp.animate([{ transform: 'scale(1.8) rotate(5deg)', opacity: 0, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: 'scale(.94)', opacity: 1, offset: .55, easing: 'ease-out' }, { transform: 'none', opacity: 1 }], 460);
-}
-// 3D úvod: potraviny naskáču na policu, spadnú písmená názvu a spredu prikráča Nálev
-async function intro3d(nap, skipped, extras, logo) {
+  digits.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: IO });
+  // Scéna v tme: postavy čakajú nad obrazom, názov je takmer neviditeľný, aby ho mala TV vykreslený vopred
+  const three = clay(), face = (i, m) => (three ? clayFood : food)(FOOD_IDS[i], m);
+  const extras = FOOD_IDS.map((id, i) => {
+    const el = document.createElement('div'); el.className = 'actor extra'; el.style.transform = `translate(${204 + i * 216 - 88}px,${FEET}px)`;
+    el.innerHTML = `<div class="bob"><div class="art" style="transform:translateY(-1300px)">${face(i)}</div></div>`; cast.append(el); return el;
+  }), arts = extras.map(el => el.querySelector('.art'));
   const words = T('title').split(' '), lines = [words[0], words.slice(1).join(' ')], size = Math.min(206, 1720 / (Math.max(...lines.map(l => l.length)) * .5));
-  const actor = (id, x) => { const el = document.createElement('div'); el.className = 'actor'; el.innerHTML = `<div class="bob"><div class="art">${clayFood(id)}</div></div>`; el.style.transform = `translate(${x - 88}px,${FEET}px)`; cast.append(el); extras.push(el); return el; };
-  const pose = (el, id, m) => { el.dataset.mood = m; el.querySelector('.art').innerHTML = clayFood(id, m); };
-  $('#claybg').animate([{ transform: 'scale(1.14)' }, { transform: 'none' }], { duration: 9000, easing: 'ease-out' });
-  for (let i = 0; i < 8 && !skipped(); i++) {
-    const k = [3, 4, 2, 5, 1, 6, 0, 7][i], el = actor(FOOD_IDS[k], 204 + k * 216);
-    el.querySelector('.art').animate(MOVES.drop[0], { duration: 750, easing: 'ease-in' });
-    setTimeout(() => { if (!skipped()) { Sfx.play('thud'); FX.burst('good', 204 + k * 216, 870, 5); } }, 440);
-    await nap(170);
+  logo.innerHTML = (three ? `<h1 aria-label="${esc(T('title'))}" style="font-size:${size}px">${lines.map(l => `<span class="line">${[...l].map((c, i) => `<span class="letter" style="--r:${[-4, 3, -2, 5, -3][i % 5]}deg;--d:${-i * .17}s">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</span>`).join('')}</h1>` : `<h1>${esc(T('title'))}</h1>`)
+    + `<p>${esc(T('tagline'))}</p>${three ? '<div class="walker"><div class="nalev" style="--pose:33.333%"></div><div class="walk"></div></div>' : ''}`;
+  logo.style.display = 'block'; logo.style.zIndex = '';
+  const title = logo.firstChild, stamp = logo.querySelector('p'), jar = logo.querySelector('.walker'); title.style.opacity = stamp.style.opacity = .004;
+  if (jar) jar.style.transform = 'translateX(-1590px)';
+  afterIntro = () => { for (const el of [logo, dark, box, digits]) el.getAnimations().forEach(a => a.cancel()); logo.style.display = 'none'; logo.innerHTML = ''; dark.style.opacity = 0; box.classList.remove('on', 'glow'); extras.forEach(el => el.remove()); stage.classList.remove('outro'); };
+
+  await nap(1100);
+  for (let s = 57; s < 60 && !skipped; s++) { Sfx.play('tick'); turn('23:59:' + s, 420); await nap(1000); }
+  if (!skipped) { Sfx.play('gong'); turn('00:00:00', 800); box.classList.add('glow'); }
+  await nap(2100);
+
+  // Svetlo sa jemne rozkmitá a rozsvieti, hodiny sa do neho rozplynú
+  if (!skipped) {
+    Sfx.play('neon'); box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1000, easing: IO, fill: 'forwards' });
+    dark.animate([[0, 1], [.2, .6], [.34, .82], [.55, .4], [.67, .52], [1, 0]].map(([offset, opacity]) => ({ offset, opacity, easing: IO })), { duration: 2100, fill: 'forwards' });
+    if (three) $('#claybg').animate([{ transform: 'scale(1.1)' }, { transform: 'none' }], { duration: 9000, easing: 'ease-out' });
   }
-  await nap(500);
-  logo.innerHTML = `<h1 aria-label="${esc(T('title'))}" style="font-size:${size}px">${lines.map(l => `<span class="line">${[...l].map((c, i) => `<span class="letter" style="--r:${[-4, 3, -2, 5, -3][i % 5]}deg;--d:${-i * .17}s">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</span>`).join('')}</h1><p>${esc(T('tagline'))}</p>`;
-  logo.style.display = 'block'; const stamp = logo.lastChild; stamp.style.opacity = .01;
-  const letters = [...logo.querySelectorAll('.letter')];
-  if (!skipped()) letters.forEach((el, i) => el.animate([{ transform: 'translateY(-900px) rotate(40deg)' }, { transform: 'translateY(0) scale(1.25,.6)', offset: .62 }, { transform: 'translateY(-46px) scale(.92,1.1)', offset: .8 }, { transform: 'none' }], { duration: 720, delay: i * 75, fill: 'backwards', easing: 'ease-in' }));
-  for (let i = 0; i < letters.length && !skipped(); i++) { setTimeout(() => { if (!skipped()) Sfx.play('thud'); }, 440); await nap(75); }
-  await nap(700);
-  // Nálev plynulo prikráča zľava
-  const jar = document.createElement('div'), step = 420; jar.className = 'walker'; jar.innerHTML = '<div class="nalev" style="--pose:33.333%"></div><div class="walk"></div>'; logo.append(jar); // stojaci je pripravený vopred, inak by na TV pri výmene na chvíľu zmizol
-  if (!skipped()) { jar.animate([{ transform: 'translateX(-1590px)' }, { transform: 'none' }], { duration: step * 6, easing: 'linear' }); extras.forEach((el, i) => pose(el, FOOD_IDS[[3, 4, 2, 5, 1, 6, 0, 7][i]], 'think')); }
-  for (let i = 0; i < 6 && !skipped(); i++) { Sfx.play('thud'); await nap(step); }
-  jar.classList.add('there'); await nap(450);
-  if (!skipped()) { press(stamp); extras.forEach((el, i) => setTimeout(() => pose(el, FOOD_IDS[[3, 4, 2, 5, 1, 6, 0, 7][i]], 'ok'), 520 + i * 70)); setTimeout(() => { if (!skipped()) FX.rain(); }, 480); jar.firstChild.style.setProperty('--pose', '66.667%'); }
-  await nap(4000);
+  await nap(1150);
+
+  // Postavy padajú zo stredu do strán; celý pád je naplánovaný naraz
+  const order = [3, 4, 2, 5, 1, 6, 0, 7];
+  if (!skipped) order.forEach((k, n) => { move(arts[k], 'drop', { delay: n * 130, fill: 'both' }); at(n * 130 + 525, () => { Sfx.play('thud'); if (three) FX.burst('good', 204 + k * 216, 870, 5); }); });
+  await nap(1500);
+
+  // Názov
+  if (!skipped) {
+    title.style.opacity = 1;
+    if (three) [...title.querySelectorAll('.letter')].forEach((el, i) => { el.animate([key(0, pos(-1150, 1, 1, 26), IN), key(.5, pos(0), OUT), key(.62, pos(0, 1.14, .8), OUT), key(.79, pos(-30, .97, 1.05), IN), key(1, pos(0))], { duration: 950, delay: i * 70, fill: 'both' }); at(i * 70 + 475, () => Sfx.play('thud')); });
+    else { title.animate([{ transform: 'scale(.84)', opacity: 0 }, { opacity: 1, offset: .5 }, { transform: 'scale(1)', opacity: 1 }], { duration: 900, easing: OUT }); at(120, () => Sfx.play('slam')); }
+  }
+  await nap(three ? words.join(' ').length * 70 + 1000 : 850);
+
+  // V 3D prikráča Nálev
+  if (three && !skipped) {
+    jar.animate([{ transform: 'translateX(-1590px)' }, { transform: 'none' }], { duration: 2160, fill: 'forwards' }); arts.forEach((el, i) => { extras[i].dataset.mood = 'think'; el.innerHTML = face(i, 'think'); });
+    for (let i = 0; i < 6; i++) at(i * 360, () => Sfx.play('thud'));
+    await nap(2160); jar.classList.add('there'); await nap(400);
+  }
+
+  // Pečiatka s podtitulom dosadne jedným ťahom, potom sa postavy jedna po druhej zasmejú a poskočia
+  if (!skipped) {
+    stamp.style.opacity = 1; at(300, () => Sfx.play('slam'));
+    stamp.animate([{ transform: 'scale(1.5) rotate(4deg)', opacity: 0, easing: IN }, { transform: 'scale(.97) rotate(0deg)', opacity: 1, offset: .55, easing: OUT }, { transform: 'scale(1) rotate(0deg)', opacity: 1 }], 620);
+    if (jar) at(400, () => { jar.firstChild.style.setProperty('--pose', '66.667%'); FX.rain(); });
+    arts.forEach((el, i) => at(620 + i * 80, () => { move(el, 'cheer'); at(110, () => { extras[i].dataset.mood = 'ok'; el.innerHTML = face(i, 'ok'); }); }));
+  }
+  await nap(three ? 4000 : 2700);
+
+  // Koniec: nič nezmizne, dvere sa zavrú pred scénou. Pri preskočení sa tma a hodiny rýchlo rozplynú
+  $('#skip').classList.remove('on'); logo.style.zIndex = 4; stage.classList.add('outro'); skip = null;
+  if (skipped) for (const el of [dark, box]) { const now = getComputedStyle(el).opacity; el.getAnimations().forEach(a => a.cancel()); el.animate([{ opacity: now }, { opacity: 0 }], { duration: 420, easing: IO, fill: 'forwards' }); }
 }
 
 /* ---------- Domov a nastavenia ---------- */
@@ -364,20 +371,21 @@ let page = '';
 const button = (id, html, fn, cls = '') => { button.on[id] = fn; return `<button id="${id}" class="${cls}">${html}</button>`; };
 // Dvere chladničky: menu je na nich ako magnetky. Dvere aj panel sa točia spolu okolo pravého okraja.
 function swing(open) {
-  const turn = a => ({ transform: `perspective(4600px) rotateY(${a}deg)` }), ms = (open ? 1500 : 1000) / speed;
+  const turn = a => ({ transform: `perspective(13000px) rotateY(${a}deg)` }), ms = (open ? 1500 : 1300) / speed;
   const frames = open ? [turn(0), turn(90)] : [turn(90), turn(0)]; // jeden plynulý ťah bez zastávok
-  clearTimeout(swing.timer); stage.classList.add('door', 'swing');
+  clearTimeout(swing.timer); if (open) endIntro(); stage.classList.add('door', 'swing');
   const both = [$('#door'), panel], go = () => {
     Sfx.play(open ? 'door' : 'shut');
-    for (const el of both) { el.getAnimations().forEach(a => a.cancel()); el.animate(frames, { duration: ms, easing: open ? 'cubic-bezier(.45,0,.7,.7)' : 'cubic-bezier(.35,.2,.45,1)', fill: 'forwards' }); }
+    for (const el of both) { el.getAnimations().forEach(a => a.cancel()); el.animate(frames, { duration: ms, easing: open ? 'cubic-bezier(.45,0,.75,.75)' : 'cubic-bezier(.3,.25,.3,1)', fill: 'forwards' }); }
     if (!open) swing.timer = setTimeout(shutDone, ms);
   };
   if (open) return go();
   // Pred zavretím sa dvere s menu najprv neviditeľne vykreslia, až potom sa pohnú. Inak na TV prvé snímky vypadnú
   for (const el of both) { el.getAnimations().forEach(a => a.cancel()); el.animate([{ opacity: .01 }, { opacity: .01 }], { duration: 1000, fill: 'forwards' }); }
-  swing.timer = setTimeout(go, 300 / speed);
+  // Dva snímky navyše: slabšia TV skladá menu aj pol sekundy, dvere sa pohnú až keď je naozaj hotové
+  swing.timer = setTimeout(() => { const mine = swing.timer, ready = () => { if (mine === swing.timer) go(); }; document.hidden ? ready() : requestAnimationFrame(() => requestAnimationFrame(ready)); }, 300 / speed);
 }
-function shutDone() { clearTimeout(swing.timer); for (const el of [$('#door'), panel]) el.getAnimations().forEach(a => a.cancel()); stage.classList.remove('swing'); }
+function shutDone() { endIntro(); clearTimeout(swing.timer); for (const el of [$('#door'), panel]) el.getAnimations().forEach(a => a.cancel()); stage.classList.remove('swing'); }
 function leaveDoor() { panel.innerHTML = ''; shutDone(); stage.classList.remove('door'); all().forEach(p => act(p, 'hop')); }
 // Prepíše len to, čo sa v menu naozaj zmenilo. Keby sa zakaždým postavilo celé odznova, na TV by trhal sneh aj QR kód
 function morph(a, b) {
@@ -502,7 +510,7 @@ function draw(pack, level) {
   if (pack === 'matika') return maths(level);
   const levels = Q[pack].levels, off = i => Math.abs(levels[i] - level);
   // skip = pre ktorú krajinu je otázka príliš ľahká; text bez prekladu sa ukáže v náhradnom jazyku
-  const fits = [...levels.keys()].filter(i => (Q[pack].skip || [])[i] !== country()), row = (l, i) => (Q[pack][l] || [])[i] || (l === 'cs' ? Q[pack].sk : Q[pack].en)[i];
+  const fits = [...levels.keys()].filter(i => (Q[pack].skip || [])[i] !== country()), row = (l, i) => (Q[pack][l] || Q[pack].en)[i];
   let ids = fits.filter(i => !used.has(`${pack}:${i}`));
   if (!ids.length) { ids = fits; ids.forEach(i => used.delete(`${pack}:${i}`)); }
   const i = shuffle(ids).sort((a, b) => off(a) - off(b))[0];
@@ -518,7 +526,7 @@ function pickSeason() {
 }
 const seasonMode = () => season ? (cfg.seasons || {})[season.id] || 'mix' : 'off';
 // Krajina určuje, ktoré témy sú v ponuke: spoločné má každý, domáce ("for") len svoja krajina. Prázdne cfg.topics = všetko.
-const country = () => cfg.country || { sk: 'sk', cs: 'sk', uk: 'ua' }[cfg.lang] || 'svet';
+const country = () => cfg.country || { sk: 'sk', uk: 'ua' }[cfg.lang] || 'svet';
 const topics = () => PACKS.filter(p => !p.for || p.for === country());
 const chosen = () => { const t = topics().map(p => p.id), c = cfg.topics.filter(x => t.includes(x)); return c.length ? c : t; };
 const allTopics = () => chosen().length === topics().length;
@@ -541,7 +549,7 @@ function start() {
     setPaused(false); Sfx.music(false); bar.style.transform = 'scaleX(0)'; $('#fly').innerHTML = ''; panel.style.opacity = 1;
     $('#dawn').style.transition = 'none'; stage.classList.remove('morning', 'gala');
     page = ''; mode = 'home'; lobbyChanged(); swing(false);
-    if (choice === 'again') setTimeout(start, 1600 / speed); // dvere sa zabuchnú a noc začne odznova
+    if (choice === 'again') setTimeout(start, 1850 / speed); // dvere sa zabuchnú a noc začne odznova
   });
 }
 function setNight(actNo, progress) {
@@ -667,7 +675,7 @@ async function question(pack, label, ms, level, final = false) {
   for (const p of all()) { p.pick = null; p.gain = 0; p.time = 0; mood(p, p.fx.some(f => POWERS[f]) ? 'hit' : 'think'); }
   const card = `<div class="label"><header><span>${topicIcon(pack)} ${esc(L(packOf(pack).name))}</span><span>${esc(T('lvl' + q.level))} · ${esc(label)}</span></header><div class="q ${text.length > 56 ? 'long' : ''}">${esc(text)}</div></div>`;
   panel.innerHTML = card; drawCast();
-  panel.firstChild.animate([{ transform: 'translateY(-560px) rotate(-3deg)' }, { transform: 'translateY(14px)', offset: .75 }, { transform: 'none' }], 480);
+  arrive(panel.firstChild);
   each(() => wait('w_read', 'w_soon')); if (packOf(pack).sound) Sfx.play(packOf(pack).sound);
   await rest(1800 + text.length * 32);
 
@@ -715,12 +723,12 @@ async function hintRound(label) {
   const card = `<div class="label"><header><span>${esc(T('hints'))}</span><span>${esc(label)}</span></header><div class="q ${text.length > 44 ? 'long' : ''}">${esc(text)}</div></div>`;
   for (const p of all()) { p.pick = null; p.gain = 0; p.time = 0; p.bet = null; p.fx = []; mood(p, 'think'); }
   panel.innerHTML = card; drawCast(); each(() => wait('w_read', 'w_soon')); Sfx.play('pop');
-  panel.firstChild.animate([{ transform: 'translateY(-560px) rotate(-3deg)' }, { transform: 'translateY(14px)', offset: .75 }, { transform: 'none' }], 480);
+  arrive(panel.firstChild);
   await rest(1200 + text.length * 32);
 
   if (all().length > 1) {
     setClock(15000); panel.innerHTML = `${card}<p>${esc(T('bet_tv', { n: bet }))}</p>`;
-    each(p => ({ v: 'bet', n: bet, targets: all().filter(x => x !== p && x.online).map(x => ({ id: x.id, name: x.name, look: x.look })) }));
+    each(p => ({ v: 'bet', q: row(p.lang)[0], n: bet, targets: all().filter(x => x !== p && x.online).map(x => ({ id: x.id, name: x.name, look: x.look })) }));
     input = (p, m) => {
       if (m.t !== 'bet' || p.bet) return;
       const target = players.get(m.target); if (m.target && (!target || target === p)) return;
@@ -735,9 +743,9 @@ async function hintRound(label) {
   const reveal = n => {
     stageNo = n;
     if (n === 0) tight(`${card.replace('class="q ', 'class="q done ')}<div class="hints">${hints.map((h, i) => `<div class="hint"><b>${i + 1}</b><span>${esc(h)}</span></div>`).join('')}</div><p class="worth"></p>`);
-    else { const el = panel.querySelectorAll('.hint')[n - 1]; el.classList.add('on'); el.animate([{ transform: 'scale(.9)', opacity: .3 }, { transform: 'scale(1.03)', opacity: 1, offset: .6 }, { transform: 'none' }], 380); Sfx.play('hint'); }
+    else { const el = panel.querySelectorAll('.hint')[n - 1]; el.classList.add('on'); el.animate([{ transform: 'scale(.92)', opacity: .3 }, { transform: 'scale(1)', opacity: 1 }], { duration: 420, easing: OUT }); Sfx.play('hint'); }
     panel.querySelector('.worth').innerHTML = `<b class="plus">+${points[n]}</b><b class="minus">−${loss(n)}</b><span>${esc(T('onphone'))}</span>`;
-    for (const p of all()) if (p.pick === null) show(p, { ...p.view, stage: n, plus: points[n], minus: loss(n) });
+    for (const p of all()) if (p.pick === null) show(p, { ...p.view, stage: n, hints: row(p.lang).slice(1, 1 + n), plus: points[n], minus: loss(n) });
   };
   setClock(seconds * points.length * 1000); drawCast();
   for (const p of all()) p.view = { v: 'hint', key, q: row(p.lang)[0], answers: answers(p.lang), total: clock.total };
@@ -876,7 +884,7 @@ async function dawn() {
   const spot = p => { for (const x of all()) x.el.classList.toggle('spot', x === p); };
   const card = (p, head, text, say = '') => {
     panel.innerHTML = `<div class="reveal" style="--c:${FOODS[p.look].color}"><div class="who">${look(p.look, p.mood)}</div><div><h2>${esc(head)}</h2><b>${esc(p.name)}</b><p>${esc(text)}</p>${say ? `<p class="say">${esc(say)}</p>` : ''}</div></div>`;
-    panel.firstChild.animate([{ transform: 'scale(.5) rotate(-6deg)', opacity: 0 }, { transform: 'scale(1.05) rotate(1deg)', opacity: 1, offset: .7 }, { transform: 'none' }], 380 / speed);
+    unfold(panel.firstChild, .7);
   };
   Sfx.music(false); panel.innerHTML = ''; setHour(360, false); Sfx.play('door'); quake();
   const light = $('#dawn'); light.style.transition = `transform ${1.6 / speed}s ease-in, clip-path ${1.6 / speed}s ease-in`; stage.classList.add('morning');
@@ -922,7 +930,7 @@ async function dawn() {
   const turn = (+(localStorage.getItem('cheer') ?? Math.floor(Math.random() * 9)) + 1) % 9; localStorage.setItem('cheer', turn);
   const praise = turn ? T('cheer' + turn) : quip(win, 'win'), praiseLine = turn ? 'cheer' + turn : quip.line;
   panel.innerHTML = `<div class="big"><h2 style="font-size:104px">${esc(T('winner', { name: win.name }))}</h2><p class="say">${esc(praise)}</p></div><div class="awards end"><button id="again">${esc(T('again'))}</button>${many ? order.slice(0, 3).map((p, i) => `<div>${mini(p)}<span>${esc(T('w_place', { n: i + 1 }))}<br>${esc(p.name)}</span></div>`).join('') : ''}<button id="tomenu">${esc(T('tomenu'))}</button></div>`;
-  panel.firstChild.animate([{ transform: 'scale(2.2)', opacity: 0 }, { transform: 'scale(.95)', opacity: 1, offset: .7 }, { transform: 'none' }], 420 / speed);
+  unfold(panel.firstChild, .7, 620);
   each(p => ({ v: 'result', ok: p === win, title: p === win ? 'youwin' : 'w_place', text: p === win ? 'youwin2' : 'whowon', vars: { name: win.name, place: order.indexOf(p) + 1 } }));
   let choice = ''; await rest(700);
   for (const id of ['again', 'tomenu']) $('#' + id).onclick = () => { Sfx.hush(); Sfx.play('pop'); choice = id; };
@@ -1001,7 +1009,7 @@ function askUpdate() {
   draw3(`<div class="ask"><h2>${esc(T('newtitle', { n: news.version }))}</h2>${list.length ? `<b>${esc(T('whatsnew'))}</b><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<div>${button('upyes', esc(T('update')), installUpdate)}${button('uplater', esc(T('later')), () => settings('look'))}</div></div>`, '#upyes');
 }
 async function installUpdate() {
-  mode = 'update'; panel.innerHTML = `<h2>${esc(T('downloading'))}</h2><p>${esc(T('dontturnoff'))}</p>`;
+  mode = 'update'; draw3.kind = ''; panel.innerHTML = `<div class="page"><div class="notice"><h2>${esc(T('downloading'))}</h2><p>${esc(T('dontturnoff'))}</p><div><i></i></div></div></div>`;
   try {
     if (!(await fetch('/update/install', { method: 'POST' })).ok) throw 0;
     location.reload();
@@ -1041,7 +1049,7 @@ async function boot() {
   await loadClay(); connect(); measure();
   if (!cfg.zoom && !params.has('nointro')) await calibrate();
   await intro();
-  mode = 'home'; lobbyChanged(); if (!params.has('nointro')) swing(false); checkUpdate();
+  mode = 'home'; lobbyChanged(); if (afterIntro) swing(false); checkUpdate();
   setInterval(() => { if (mode === 'home' && !news) checkUpdate(); }, 300000);
 }
 boot().catch(e => { console.error(e); panel.innerHTML = `<h2>${esc(LANG ? T('loadfail') : 'Hru sa nepodarilo načítať. / The game could not load.')}</h2>`; });

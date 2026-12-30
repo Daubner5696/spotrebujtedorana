@@ -83,7 +83,13 @@ const Sfx = (() => {
     slam: () => { tone(80, .5, { to: 30, vol: .8, type: 'sine' }); hiss(350, .4, { vol: .7 }); }, dark: () => tone(500, .6, { to: 60, vol: .25, type: 'sine' }),
     flip: () => tone(250, .4, { to: 900, vol: .2, type: 'sine' }), double: () => [659, 988, 1319, 988, 1319, 1976].forEach((f, i) => tone(f, .16, { at: i * .07, vol: .2, type: 'square' })), foil: () => hiss(5000, .35, { type: 'highpass', vol: .3 }),
     // chladnička: cmuknutie tesnenia, vrznutie pántu, cinknutie fliaš; zatvorenie = buchnutie a cinknutie
-    door: () => { tone(95, .16, { to: 260, vol: .55, type: 'sine' }); hiss(900, .22, { vol: .5 }); for (let i = 0; i < 7; i++) tone(210 + i * 24 + (i % 2) * 30, .11, { at: .3 + i * .09, vol: .05, type: 'sawtooth', to: 260 + i * 26 }); [2100, 2650, 1900].forEach((f, i) => tone(f, .3, { at: .62 + i * .13, vol: .07, type: 'sine' })); hiss(420, .8, { at: .35, vol: .12 }); tone(120, .9, { at: .9, vol: .06, type: 'sine' }); },
+    door: () => {
+      tone(420, .07, { to: 160, vol: .6, type: 'square' }); hiss(1800, .06, { vol: .8, type: 'bandpass' }); // cvaknutie kľučky
+      tone(130, .22, { at: .07, to: 420, vol: .8, type: 'sine' }); hiss(1300, .4, { at: .08, vol: .9, type: 'bandpass' }); // tesnenie sa odlepí
+      for (let i = 0; i < 9; i++) tone(300 + i * 26 + (i % 2) * 45, .13, { at: .34 + i * .085, vol: .13, type: 'sawtooth', to: 370 + i * 28 }); // pánt vrzne
+      [2100, 2650, 1900, 2380].forEach((f, i) => { tone(f, .4, { at: .72 + i * .14, vol: .2, type: 'sine' }); tone(f * 2.7, .12, { at: .72 + i * .14, vol: .06, type: 'sine' }); }); // fľaše
+      hiss(700, 1.1, { at: .4, vol: .2 });
+    },
     shut: () => { hiss(700, .75, { vol: .12 }); tone(85, .35, { at: .86, to: 34, vol: .8, type: 'sine' }); hiss(420, .22, { at: .86, vol: .6 }); [2300, 1850].forEach((f, i) => tone(f, .25, { at: .94 + i * .08, vol: .07, type: 'sine' })); },
     // zvončeky k vianočným otázkam (ľudová melódia Jingle Bells, 1857)
     bells: () => [[659, 0], [659, .2], [659, .4], [659, .8], [659, 1], [659, 1.2], [659, 1.6], [784, 1.8], [523, 2], [587, 2.3], [659, 2.4]].forEach(([f, at]) => { tone(f * 2, .5, { at, vol: .13, type: 'sine' }); tone(f * 5.4, .18, { at, vol: .035, type: 'sine' }); hiss(7500, .07, { at, vol: .09, type: 'highpass' }); }),

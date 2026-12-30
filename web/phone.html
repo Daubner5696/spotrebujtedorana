@@ -41,6 +41,11 @@
   .dark { --x:50%; --y:50%; border-radius:12px; background:radial-gradient(circle 84px at var(--x) var(--y),transparent 0 62px,rgba(6,12,16,.97) 84px); } .dark span { position:absolute; left:0; right:0; bottom:8px; text-align:center; color:#ffe98a; font-weight:700; }
   .num { font-size:58px; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; } input[type=range] { width:100%; height:56px; accent-color:var(--pop); }
   .item { flex:1; display:grid; place-content:center; text-align:center; background:var(--paper); color:var(--ink); border-radius:12px; font-size:42px; font-weight:700; } .sides { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .sides button { min-height:130px; font-size:24px; } .sides i { display:block; font-style:normal; font-size:40px; }
+  .switch { display:grid; grid-template-columns:1fr 62px; align-items:center; gap:2px 12px; text-align:left; font-size:20px; } .switch small { font-weight:400; font-size:16px; line-height:1.2; } .switch i { grid-column:2; grid-row:1/3; width:62px; height:36px; border-radius:18px; background:#8c9aa1; padding:4px; } .switch i:before { content:""; display:block; width:28px; height:28px; border-radius:50%; background:#fff; transition:transform .15s; } .switch[aria-checked=true] i { background:#1f7a43; } .switch[aria-checked=true] i:before { transform:translateX(26px); }
+  /* Čítam na mobile: otázka je veľká karta hore, odpovede sú pod ňou */
+  .read { background:var(--paper); color:var(--ink); border-top:8px solid var(--tag); border-radius:12px; padding:14px 16px; font-weight:700; font-size:32px; line-height:1.16; text-align:left; } .read ol { list-style:none; padding:0; margin:12px 0 0; height:var(--h); display:grid; align-content:start; gap:6px; font-size:.68em; font-weight:400; line-height:1.2; } .read li { padding-left:1.4em; position:relative; } .read li:before { content:attr(data-n); position:absolute; left:0; font-weight:700; color:var(--pop); }
+  main.reading { overflow:hidden; } .reading #answers { min-height:184px; } .reading #answers button { font-size:22px; min-height:0; padding:2px 12px; }
+  @media (max-height:640px) { .read { padding:10px 14px; } .read ol { height:7.5em; margin-top:6px; gap:2px; line-height:1.15; } .reading #answers { min-height:160px; } .reading #worth b { padding:3px; font-size:22px; } main.reading { padding:10px 14px; gap:9px; } }
   .good, .bad { color:#fff; } .good { background:#1f7a43; } .bad { background:#8f2a20; } .good p, .bad p { font-size:27px; font-weight:700; } main .hero svg { width:150px; height:188px; }
   /* 3D verzia */
   .g3 { --wall:#1d3a47; --wall2:#0a1820; --text:#fff3d6; } .g3 body { background:radial-gradient(120% 60% at 50% -10%,rgba(255,190,90,.35),transparent),linear-gradient(var(--wall),var(--wall2)); }
@@ -115,11 +120,19 @@ function render(m) {
   (views[m.v] || views.wait)(m);
 }
 
+// Čítam na mobile: pre hráča, ktorý nerozumie jazyku na TV. Dá sa zapnúť pri mene aj pri výbere postavy
+let reading = localStorage.getItem(key('reading')) === '1';
+const switchHtml = () => `<button type="button" class="switch" id="reading" role="switch" aria-checked="${reading}"><span>${esc(T('reading'))}</span><small>${esc(T('reading2'))}</small><i></i></button>`;
+const wireSwitch = () => { $('#reading').onclick = e => { reading = !reading; localStorage.setItem(key('reading'), reading ? '1' : '0'); e.currentTarget.setAttribute('aria-checked', reading); }; };
+const ask = q => reading ? `<div class="read"><div>${esc(q)}</div></div>` : `<p style="font-weight:700">${esc(q)}</p>`;
+// Písmo zmenší len toľko, aby sa otázka aj odpovede zmestili bez posúvania
+function fitRead() { const el = $('.read'); app.classList.toggle('reading', !!el); if (el) for (let n = 32; n >= 18; n -= 2) { el.style.fontSize = n + 'px'; if (app.scrollHeight <= app.clientHeight) break; } }
+
 function form() {
   app.className = 'center'; $('#me').innerHTML = '';
   const typed = $('#name') ? $('#name').value : localStorage.getItem(key('name')) || '';
-  app.innerHTML = `<h1>${esc(T('title'))}</h1><p>${esc(T('tagline'))}</p><form style="display:grid;gap:12px;margin-top:14px"><div class="row" style="display:grid;grid-template-columns:1fr 1fr">${Object.keys(LANG).map(l => `<button type="button" data-l="${l}" class="${l === lang ? 'on' : ''}">${esc(LANG[l]._name)}</button>`).join('')}</div><label for="name">${esc(T('name'))}</label><input type="text" id="name" maxlength="12" autocomplete="off" required><button class="main">${esc(T('join'))}</button></form>`;
-  $('#name').value = typed;
+  app.innerHTML = `<h1>${esc(T('title'))}</h1><p>${esc(T('tagline'))}</p><form style="display:grid;gap:12px;margin-top:14px"><div class="row" style="display:grid;grid-template-columns:repeat(3,1fr)">${Object.keys(LANG).map(l => `<button type="button" data-l="${l}" class="${l === lang ? 'on' : ''}">${esc(LANG[l]._name)}</button>`).join('')}</div><label for="name">${esc(T('name'))}</label><input type="text" id="name" maxlength="12" autocomplete="off" required>${switchHtml()}<button class="main">${esc(T('join'))}</button></form>`;
+  $('#name').value = typed; wireSwitch();
   app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { setLang(b.dataset.l); form(); });
   $('form').onsubmit = e => {
     e.preventDefault();
@@ -137,8 +150,8 @@ const views = {
     if (m.retry) retry = setTimeout(join, 4000);
   },
   lobby(m) {
-    app.innerHTML = `<h2>${esc(T('choose'))}</h2><div class="looks">${FOOD_IDS.map(f => `<button data-f="${f}" class="${f === me.look ? 'mine' : ''}" aria-label="${f}" ${m.taken.includes(f) ? 'disabled' : ''}>${pic(f)}</button>`).join('')}</div><p>${esc(T(m.host ? 'youhost' : 'waitstart'))}</p>${m.host ? `<button class="main" id="go">${esc(T('start'))}</button>` : ''}`;
-    app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => send({ t: 'look', id: b.dataset.f }));
+    app.innerHTML = `<h2>${esc(T('choose'))}</h2><div class="looks">${FOOD_IDS.map(f => `<button data-f="${f}" class="${f === me.look ? 'mine' : ''}" aria-label="${f}" ${m.taken.includes(f) ? 'disabled' : ''}>${pic(f)}</button>`).join('')}</div>${switchHtml()}<p>${esc(T(m.host ? 'youhost' : 'waitstart'))}</p>${m.host ? `<button class="main" id="go">${esc(T('start'))}</button>` : ''}`;
+    wireSwitch(); app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => send({ t: 'look', id: b.dataset.f }));
     if (m.host) $('#go').onclick = () => send({ t: 'start' });
   },
   vote(m) {
@@ -157,7 +170,8 @@ const views = {
     });
   },
   question(m) {
-    app.innerHTML = `<p style="font-weight:700">${esc(m.q)}</p><div id="answers">${m.answers.map((a, i) => `<button class="a${i}">${esc(a)}</button>`).join('')}</div>`;
+    app.innerHTML = `${ask(m.q)}<div id="answers">${m.answers.map((a, i) => `<button class="a${i}">${esc(a)}</button>`).join('')}</div>`;
+    fitRead();
     const box = $('#answers'), buttons = [...box.children], fx = m.chosen == null ? m.fx : [];
     const place = order => order.forEach((b, row) => { b.style.top = row * 25 + '%'; });
     place(buttons);
@@ -215,14 +229,17 @@ const views = {
   hint(m) {
     total = m.total || total;
     if (!$('#worth') || $('#worth').dataset.key !== m.key) {
-      app.innerHTML = `<p style="font-weight:700">${esc(m.q)}</p><div id="worth" data-key="${esc(m.key)}"><b></b><b></b></div><div id="answers">${m.answers.map((a, i) => `<button class="a${i}" style="top:${i * 25}%">${esc(a)}</button>`).join('')}</div>`;
+      app.innerHTML = `${ask(m.q)}<div id="worth" data-key="${esc(m.key)}"><b>+</b><b>−</b></div><div id="answers">${m.answers.map((a, i) => `<button class="a${i}" style="top:${i * 25}%">${esc(a)}</button>`).join('')}</div>`;
       choose([...$('#answers').children], m.chosen, i => send({ t: 'answer', i }));
+      // Miesto pre všetky tri nápovedy je vyhradené od začiatku, aby pri odhalení neposkočili tlačidlá
+      if (reading) { $('.read').insertAdjacentHTML('beforeend', '<ol style="--h:9em"></ol>'); fitRead(); }
     } else if (m.stage && m.chosen == null) { buzz(30); Sfx.play('hint'); }
+    if ($('.read ol')) { $('.read ol').innerHTML = (m.hints || []).map((h, i) => `<li data-n="${i + 1}.">${esc(h)}</li>`).join(''); app.classList.add('reading'); }
     const [plus, minus] = $('#worth').children; plus.textContent = '+' + m.plus; minus.textContent = '−' + m.minus;
   },
   bet(m) {
     const done = () => views.wait({ title: 'w_ready', text: 'w_others' }), pick = () => {
-      app.innerHTML = `<h2>${esc(T('bet_pick'))}</h2><div class="targets ${m.targets.length > 4 ? 'many' : ''}">${m.targets.map(t => `<button>${pic(t.look)}${esc(t.name)}</button>`).join('')}</div><button class="main">${esc(T('bet_skip'))}</button>`;
+      app.innerHTML = `${reading ? ask(m.q) : ''}<h2>${esc(T('bet_pick'))}</h2><div class="targets ${m.targets.length > 4 ? 'many' : ''}">${m.targets.map(t => `<button>${pic(t.look)}${esc(t.name)}</button>`).join('')}</div><button class="main">${esc(T('bet_skip'))}</button>`;
       app.querySelectorAll('button').forEach((b, i) => b.onclick = () => { const t = m.targets[i]; if (!t) { send({ t: 'bet' }); return done(); } ask(t); });
     }, ask = t => {
       app.innerHTML = `<div class="hero">${pic(t.look)}</div><h2 style="text-align:center">${esc(T('bet_ask', { name: t.name }))}</h2><div class="sides"><button class="a3" style="color:#fff">${esc(T('yes'))}</button><button class="a0" style="color:#fff">${esc(T('no'))}</button></div><p style="text-align:center">±${m.n}</p><button>${esc(T('back'))}</button>`;
@@ -271,7 +288,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !c
 
 fetch('content/lang.json').then(r => r.json()).then(l => {
   LANG = l; setSound();
-  const want = [localStorage.getItem(key('lang')), ...(navigator.languages || []).map(x => x.slice(0, 2)), 'en'];
+  const want = [localStorage.getItem(key('lang')), ...(navigator.languages || []).map(x => x.slice(0, 2)).map(x => x === 'cs' ? 'sk' : x), 'en'];
   setLang(want.find(x => LANG[x]) || Object.keys(LANG)[0]);
   form(); connect();
 });
