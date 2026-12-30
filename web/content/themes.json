@@ -3,7 +3,6 @@
     "id": "mraz",
     "name": {
       "sk": "Ľadová modrá",
-      "cs": "Ledová modrá",
       "en": "Icy blue",
       "uk": "Крижаний синій"
     },
@@ -22,7 +21,6 @@
     "id": "retro",
     "name": {
       "sk": "Krémová",
-      "cs": "Krémová",
       "en": "Cream",
       "uk": "Кремовий"
     },
@@ -41,7 +39,6 @@
     "id": "vino",
     "name": {
       "sk": "Vínová červená",
-      "cs": "Vínová červená",
       "en": "Wine red",
       "uk": "Винний червоний"
     },
@@ -60,7 +57,6 @@
     "id": "vianoce",
     "name": {
       "sk": "Vianočná",
-      "cs": "Vánoční",
       "en": "Christmas",
       "uk": "Різдвяний"
     },

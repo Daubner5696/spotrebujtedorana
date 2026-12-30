@@ -3,13 +3,11 @@
     "id": "noc",
     "name": {
       "sk": "Divoká noc",
-      "cs": "Divoká noc",
       "en": "Wild night",
       "uk": "Шалена ніч"
     },
     "desc": {
       "sk": "Triky, špeciálne kolá a boj o hornú policu.",
-      "cs": "Triky, speciální kola a boj o horní polici.",
       "en": "Tricks, special rounds and a race to the top shelf.",
       "uk": "Капості, особливі раунди й боротьба за верхню полицю."
     },
@@ -32,13 +30,11 @@
     "id": "blesk",
     "name": {
       "sk": "Rýchlovka",
-      "cs": "Rychlovka",
       "en": "Quick bite",
       "uk": "Перекус"
     },
     "desc": {
       "sk": "Bez trikov, len 8 sekúnd na odpoveď.",
-      "cs": "Bez triků, jen 8 sekund na odpověď.",
       "en": "No tricks, just 8 seconds to answer.",
       "uk": "Без капостей, лише 8 секунд на відповідь."
     },
@@ -52,13 +48,11 @@
     "id": "pohoda",
     "name": {
       "sk": "Pohoda",
-      "cs": "Pohoda",
       "en": "Chilled",
       "uk": "Без поспіху"
     },
     "desc": {
       "sk": "Bez trikov, veľa času, rýchlosť nerozhoduje.",
-      "cs": "Bez triků, spousta času, rychlost nerozhoduje.",
       "en": "No tricks, plenty of time, speed does not matter.",
       "uk": "Без капостей, багато часу, швидкість не важлива."
     },
@@ -72,13 +66,11 @@
     "id": "napovedy",
     "name": {
       "sk": "Nápovedy",
-      "cs": "Nápovědy",
       "en": "Hints",
       "uk": "Підказки"
     },
     "desc": {
       "sk": "Každých 10 sekúnd nová nápoveda. Má vlastné otázky.",
-      "cs": "Každých 10 sekund nová nápověda. Má vlastní otázky.",
       "en": "A new hint every 10 seconds. Uses its own questions.",
       "uk": "Нова підказка кожні 10 секунд. Має власні запитання."
     },
