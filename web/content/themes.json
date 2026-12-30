@@ -1,0 +1,59 @@
+[
+  {
+    "id": "mraz",
+    "name": {
+      "sk": "Ľadová modrá",
+      "cs": "Ledová modrá",
+      "en": "Icy blue",
+      "uk": "Крижаний синій"
+    },
+    "colors": {
+      "wall": "#d5e8ee",
+      "wall2": "#a9cbd8",
+      "shelf": "#f4fbfd",
+      "text": "#17303d",
+      "ink": "#17303d",
+      "paper": "#fffdf6",
+      "tag": "#ffd21f",
+      "pop": "#e2382d"
+    }
+  },
+  {
+    "id": "retro",
+    "name": {
+      "sk": "Krémová",
+      "cs": "Krémová",
+      "en": "Cream",
+      "uk": "Кремовий"
+    },
+    "colors": {
+      "wall": "#f0e2c4",
+      "wall2": "#d9b98a",
+      "shelf": "#fff6e2",
+      "text": "#3b2417",
+      "ink": "#3b2417",
+      "paper": "#fffdf6",
+      "tag": "#7fd6b4",
+      "pop": "#d5452b"
+    }
+  },
+  {
+    "id": "vino",
+    "name": {
+      "sk": "Vínová červená",
+      "cs": "Vínová červená",
+      "en": "Wine red",
+      "uk": "Винний червоний"
+    },
+    "colors": {
+      "wall": "#5a1c33",
+      "wall2": "#2f0c1b",
+      "shelf": "#9a5068",
+      "text": "#fff1e6",
+      "ink": "#33101f",
+      "paper": "#fff7ec",
+      "tag": "#ffb547",
+      "pop": "#c8324a"
+    }
+  }
+]

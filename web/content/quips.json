@@ -1,0 +1,682 @@
+{
+ "sk": {
+  "avokado": {
+   "name": "Avokádo",
+   "in": [
+    "Včera tvrdé, zajtra hnedé. Dnes máš svoju chvíľu.",
+    "Zrelé presne desať minút. Tak rýchlo!"
+   ],
+   "ok": [
+    "Pod tou šupkou je poriadne jadro.",
+    "Dnes si v tej správnej zrelosti."
+   ],
+   "bad": [
+    "Na túto otázku ešte trochu zelené.",
+    "Zase hnedneš. Stáva sa."
+   ],
+   "win": [
+    "Konečne avokádo, ktoré dozrelo v správny deň."
+   ],
+   "last": [
+    "Kým všetci čakali, kedy dozrie, bolo neskoro."
+   ]
+  },
+  "syr": {
+   "name": "Syr",
+   "in": [
+    "Dúfam, že tie diery nie sú po otázkach.",
+    "Cítiť ťa až sem. Vitaj."
+   ],
+   "ok": [
+    "Zrením sa naozaj múdrie.",
+    "Tentoraz žiadna diera vo vedomostiach."
+   ],
+   "bad": [
+    "A máme ďalšiu dieru. Vo vedomostiach.",
+    "Toto zaváňalo už od začiatku."
+   ],
+   "win": [
+    "Vyzretý výkon. Viečko dole!"
+   ],
+   "last": [
+    "Nič si z toho nerob, pleseň je vraj delikatesa."
+   ]
+  },
+  "vajce": {
+   "name": "Vajce",
+   "in": [
+    "Opatrne, prichádza krehká spoločnosť.",
+    "Natvrdo, či namäkko? Ukáže prvá otázka."
+   ],
+   "ok": [
+    "To bola odpoveď natvrdo.",
+    "V tejto škrupine to poriadne myslí."
+   ],
+   "bad": [
+    "Prasklo to. Počuli sme to všetci.",
+    "Z tejto odpovede bude praženica."
+   ],
+   "win": [
+    "Zlaté vajce večera. A to bez sliepky."
+   ],
+   "last": [
+    "Rozbité nádeje. Aspoň bude omeleta."
+   ]
+  },
+  "redkovka": {
+   "name": "Reďkovka",
+   "in": [
+    "Malá, červená a vraj štipľavá.",
+    "Takú červeň som nevidel od paradajky z roku 1994."
+   ],
+   "ok": [
+    "Štipľavo rýchle!",
+    "Malá reďkovka, veľká hlava."
+   ],
+   "bad": [
+    "Červenáš sa právom.",
+    "Ostré to bolo, presné nie."
+   ],
+   "win": [
+    "Zo záhona rovno na trón."
+   ],
+   "last": [
+    "Hlavu hore. Teda aspoň vňať."
+   ]
+  },
+  "mlieko": {
+   "name": "Mlieko",
+   "in": [
+    "Dátum radšej nečítam nahlas.",
+    "Čerstvé? To hovorili aj o jogurte vedľa."
+   ],
+   "ok": [
+    "Hladké, ako keď tečie z krabice.",
+    "Toto bola čistá smotana."
+   ],
+   "bad": [
+    "Cítim, že kysneš.",
+    "Nad rozliatym mliekom sa neplače."
+   ],
+   "win": [
+    "Smotana spoločnosti, doslova."
+   ],
+   "last": [
+    "Ešte chvíľu a je z teba tvaroh."
+   ]
+  },
+  "baklazan": {
+   "name": "Baklažán",
+   "in": [
+    "Fialová elegancia. Nikto nevie, čo s ňou variť.",
+    "Nikto si nepamätá, že by ho kúpil. A predsa je tu."
+   ],
+   "ok": [
+    "Pod tou fialovou šupkou to poriadne myslí.",
+    "Elegantne a bez jedinej kvapky oleja."
+   ],
+   "bad": [
+    "Nasaje všetko, len správnu odpoveď nie.",
+    "Fialová od hanby? Dobre to maskuješ."
+   ],
+   "win": [
+    "Kráľovská farba, kráľovský výsledok."
+   ],
+   "last": [
+    "Musaka sa podáva o šiestej."
+   ]
+  },
+  "mrkva": {
+   "name": "Mrkva",
+   "in": [
+    "Vraj dobrá na oči. Uvidíme, či aj na otázky.",
+    "Chrumkavá ako v deň nákupu. Skoro."
+   ],
+   "ok": [
+    "Vitamíny zjavne fungujú.",
+    "Tieto oči vidia odpoveď aj potme."
+   ],
+   "bad": [
+    "Na oči dobrá, na odpovede horšia.",
+    "Tentoraz len na strúhanie."
+   ],
+   "win": [
+    "Najostrejší zrak v celej chladničke."
+   ],
+   "last": [
+    "Snehuliaci vždy hľadajú nový nos."
+   ]
+  },
+  "klobasa": {
+   "name": "Klobása",
+   "in": [
+    "Údená, zbalená a pripravená na všetko.",
+    "Konečne niekto, kto vydrží dlhšie než týždeň."
+   ],
+   "ok": [
+    "To malo korenie!",
+    "Poctivý kúsok, žiadna náhrada."
+   ],
+   "bad": [
+    "Toto bolo pripálené.",
+    "Veľa korenia, málo premýšľania."
+   ],
+   "win": [
+    "Horná polica dnes vonia po údenom."
+   ],
+   "last": [
+    "Všetko má koniec, len klobása má dva."
+   ]
+  }
+ },
+ "cs": {
+  "avokado": {
+   "name": "Avokádo",
+   "in": [
+    "Včera tvrdé, zítra hnědé. Dnes máš svou chvíli.",
+    "Zralé přesně deset minut. Tak rychle!"
+   ],
+   "ok": [
+    "Pod tou slupkou je pořádné jádro.",
+    "Dnes jsi v té správné zralosti."
+   ],
+   "bad": [
+    "Na tuhle otázku ještě trochu zelené.",
+    "Zase hnědneš. Stává se."
+   ],
+   "win": [
+    "Konečně avokádo, které dozrálo ve správný den."
+   ],
+   "last": [
+    "Než všichni počkali, až dozraje, bylo pozdě."
+   ]
+  },
+  "syr": {
+   "name": "Sýr",
+   "in": [
+    "Doufám, že ty díry nejsou po otázkách.",
+    "Je tě cítit až sem. Vítej."
+   ],
+   "ok": [
+    "Zráním se opravdu moudří.",
+    "Tentokrát žádná díra ve vědomostech."
+   ],
+   "bad": [
+    "A máme další díru. Ve vědomostech.",
+    "Tohle zavánělo už od začátku."
+   ],
+   "win": [
+    "Vyzrálý výkon. Víčko dolů!"
+   ],
+   "last": [
+    "Nic si z toho nedělej, plíseň je prý delikatesa."
+   ]
+  },
+  "vajce": {
+   "name": "Vejce",
+   "in": [
+    "Opatrně, přichází křehká společnost.",
+    "Natvrdo, nebo naměkko? Ukáže první otázka."
+   ],
+   "ok": [
+    "To byla odpověď natvrdo.",
+    "V téhle skořápce to pořádně myslí."
+   ],
+   "bad": [
+    "Prasklo to. Slyšeli jsme to všichni.",
+    "Z téhle odpovědi budou míchaná vajíčka."
+   ],
+   "win": [
+    "Zlaté vejce večera. A to bez slepice."
+   ],
+   "last": [
+    "Rozbité naděje. Aspoň bude omeleta."
+   ]
+  },
+  "redkovka": {
+   "name": "Ředkvička",
+   "in": [
+    "Malá, červená a prý štiplavá.",
+    "Takovou červeň jsem neviděl od rajčete z roku 1994."
+   ],
+   "ok": [
+    "Štiplavě rychlé!",
+    "Malá ředkvička, velká hlava."
+   ],
+   "bad": [
+    "Červenáš se právem.",
+    "Ostré to bylo, přesné ne."
+   ],
+   "win": [
+    "Ze záhonu rovnou na trůn."
+   ],
+   "last": [
+    "Hlavu vzhůru. Tedy aspoň nať."
+   ]
+  },
+  "mlieko": {
+   "name": "Mléko",
+   "in": [
+    "Datum radši nečtu nahlas.",
+    "Čerstvé? To říkali i o jogurtu vedle."
+   ],
+   "ok": [
+    "Hladké, jako když teče z krabice.",
+    "Tohle byla čistá smetana."
+   ],
+   "bad": [
+    "Cítím, že kysneš.",
+    "Nad rozlitým mlékem se nepláče."
+   ],
+   "win": [
+    "Smetánka společnosti, doslova."
+   ],
+   "last": [
+    "Ještě chvíli a je z tebe tvaroh."
+   ]
+  },
+  "baklazan": {
+   "name": "Lilek",
+   "in": [
+    "Fialová elegance. Nikdo neví, co s ní vařit.",
+    "Nikdo si nepamatuje, že by ho koupil. A přece je tu."
+   ],
+   "ok": [
+    "Pod tou fialovou slupkou to pořádně myslí.",
+    "Elegantně a bez jediné kapky oleje."
+   ],
+   "bad": [
+    "Nasaje všechno, jen správnou odpověď ne.",
+    "Fialová hanbou? Dobře to maskuješ."
+   ],
+   "win": [
+    "Královská barva, královský výsledek."
+   ],
+   "last": [
+    "Musaka se podává v šest."
+   ]
+  },
+  "mrkva": {
+   "name": "Mrkev",
+   "in": [
+    "Prý dobrá na oči. Uvidíme, jestli i na otázky.",
+    "Křupavá jako v den nákupu. Skoro."
+   ],
+   "ok": [
+    "Vitamíny zjevně fungují.",
+    "Tyhle oči vidí odpověď i potmě."
+   ],
+   "bad": [
+    "Na oči dobrá, na odpovědi horší.",
+    "Tentokrát jen na strouhání."
+   ],
+   "win": [
+    "Nejostřejší zrak v celé lednici."
+   ],
+   "last": [
+    "Sněhuláci pořád hledají nový nos."
+   ]
+  },
+  "klobasa": {
+   "name": "Klobása",
+   "in": [
+    "Uzená, zabalená a připravená na všechno.",
+    "Konečně někdo, kdo vydrží déle než týden."
+   ],
+   "ok": [
+    "To mělo šťávu!",
+    "Poctivý kousek, žádná náhražka."
+   ],
+   "bad": [
+    "Tohle bylo připálené.",
+    "Hodně koření, málo přemýšlení."
+   ],
+   "win": [
+    "Horní police dnes voní po uzeném."
+   ],
+   "last": [
+    "Všechno má konec, jen klobása má dva."
+   ]
+  }
+ },
+ "en": {
+  "avokado": {
+   "name": "Avocado",
+   "in": [
+    "Hard yesterday, brown tomorrow. Today is your moment.",
+    "Ripe for exactly ten minutes. Hurry up!"
+   ],
+   "ok": [
+    "There is a solid core under that skin.",
+    "Perfectly ripe today."
+   ],
+   "bad": [
+    "Still a bit green for that question.",
+    "Going brown again. It happens."
+   ],
+   "win": [
+    "At last, an avocado that ripened on the right day."
+   ],
+   "last": [
+    "While everyone waited for it to ripen, time ran out."
+   ]
+  },
+  "syr": {
+   "name": "Cheese",
+   "in": [
+    "I hope those holes are not from past quizzes.",
+    "We could smell you coming. Welcome."
+   ],
+   "ok": [
+    "Ageing really does make you wiser.",
+    "No holes in that knowledge."
+   ],
+   "bad": [
+    "Another hole. In the knowledge this time.",
+    "That one smelled wrong from the start."
+   ],
+   "win": [
+    "A mature performance. Lids off!"
+   ],
+   "last": [
+    "Never mind, I hear mould is a delicacy."
+   ]
+  },
+  "vajce": {
+   "name": "Egg",
+   "in": [
+    "Careful, fragile company coming in.",
+    "Hard or soft? The first question will tell."
+   ],
+   "ok": [
+    "Now that was hard-boiled.",
+    "There is a good brain inside that shell."
+   ],
+   "bad": [
+    "It cracked. We all heard it.",
+    "That answer is scrambled."
+   ],
+   "win": [
+    "The golden egg of the night. No goose needed."
+   ],
+   "last": [
+    "Broken dreams. At least there will be omelette."
+   ]
+  },
+  "redkovka": {
+   "name": "Radish",
+   "in": [
+    "Small, red and supposedly hot.",
+    "I have not seen a red like that since a tomato in 1994."
+   ],
+   "ok": [
+    "Spicy fast!",
+    "Small radish, big brain."
+   ],
+   "bad": [
+    "You are right to blush.",
+    "Sharp, but not accurate."
+   ],
+   "win": [
+    "From the veg patch straight to the throne."
+   ],
+   "last": [
+    "Chin up. Or at least the leaves."
+   ]
+  },
+  "mlieko": {
+   "name": "Milk",
+   "in": [
+    "I would rather not read that date out loud.",
+    "Fresh? They said that about the yoghurt too."
+   ],
+   "ok": [
+    "Smooth, like a perfect pour.",
+    "Pure cream, that one."
+   ],
+   "bad": [
+    "I can smell you turning.",
+    "No use crying over spilt milk."
+   ],
+   "win": [
+    "The cream of the crop, literally."
+   ],
+   "last": [
+    "Give it a moment and you are cottage cheese."
+   ]
+  },
+  "baklazan": {
+   "name": "Aubergine",
+   "in": [
+    "Purple elegance. Nobody knows how to cook it.",
+    "Nobody remembers buying it, yet here it is."
+   ],
+   "ok": [
+    "There is a sharp mind under that purple skin.",
+    "Elegant, and not a drop of oil."
+   ],
+   "bad": [
+    "Soaks up everything except the right answer.",
+    "Purple with shame? You hide it well."
+   ],
+   "win": [
+    "A royal colour and a royal result."
+   ],
+   "last": [
+    "Moussaka will be served at six."
+   ]
+  },
+  "mrkva": {
+   "name": "Carrot",
+   "in": [
+    "Good for the eyes, they say. Let us see about questions.",
+    "Crunchy as the day it was bought. Almost."
+   ],
+   "ok": [
+    "The vitamins are clearly working.",
+    "Those eyes can spot an answer in the dark."
+   ],
+   "bad": [
+    "Good for the eyes, less so for answers.",
+    "Only good for grating this time."
+   ],
+   "win": [
+    "The sharpest eyes in the whole fridge."
+   ],
+   "last": [
+    "Snowmen are always looking for a new nose."
+   ]
+  },
+  "klobasa": {
+   "name": "Sausage",
+   "in": [
+    "Smoked, wrapped and ready for anything.",
+    "Finally someone who lasts longer than a week."
+   ],
+   "ok": [
+    "That one had some spice!",
+    "The real thing, no substitutes."
+   ],
+   "bad": [
+    "That was burnt.",
+    "Plenty of spice, not much thinking."
+   ],
+   "win": [
+    "The top shelf smells smoky tonight."
+   ],
+   "last": [
+    "Everything has an end, only a sausage has two."
+   ]
+  }
+ },
+ "uk": {
+  "avokado": {
+   "name": "Авокадо",
+   "in": [
+    "Учора тверде, завтра буре. Сьогодні твоя мить.",
+    "Стигле рівно десять хвилин. Тож хутчіш!"
+   ],
+   "ok": [
+    "Під цією шкіркою міцне ядро.",
+    "Сьогодні стиглість саме та."
+   ],
+   "bad": [
+    "Для цього запитання ще трохи зелене.",
+    "Знову буріє. Буває."
+   ],
+   "win": [
+    "Нарешті авокадо, що достигло вчасно."
+   ],
+   "last": [
+    "Поки всі чекали, коли достигне, стало пізно."
+   ]
+  },
+  "syr": {
+   "name": "Сир",
+   "in": [
+    "Сподіваюся, ці дірки не від запитань.",
+    "Тебе чути аж сюди. Вітаю."
+   ],
+   "ok": [
+    "З витримкою справді мудрішають.",
+    "Цього разу жодної дірки в знаннях."
+   ],
+   "bad": [
+    "Ось і ще одна дірка. У знаннях.",
+    "Це тхнуло від самого початку."
+   ],
+   "win": [
+    "Витриманий виступ. Знімаю кришку!"
+   ],
+   "last": [
+    "Не журися, кажуть, пліснява — делікатес."
+   ]
+  },
+  "vajce": {
+   "name": "Яйце",
+   "in": [
+    "Обережно, крихке товариство.",
+    "Круто чи некруто? Покаже перше запитання."
+   ],
+   "ok": [
+    "Оце було круто!",
+    "У цій шкаралупі добре думається."
+   ],
+   "bad": [
+    "Тріснуло. Чули всі.",
+    "З цієї відповіді буде яєчня."
+   ],
+   "win": [
+    "Золоте яйце вечора. І навіть без курки."
+   ],
+   "last": [
+    "Розбиті надії. Зате буде омлет."
+   ]
+  },
+  "redkovka": {
+   "name": "Редиска",
+   "in": [
+    "Маленька, червона і, кажуть, гостра.",
+    "Такої червоні я не бачив від помідора 1994 року."
+   ],
+   "ok": [
+    "Гостро й швидко!",
+    "Мала редиска, велика голова."
+   ],
+   "bad": [
+    "Червонієш недарма.",
+    "Гостро, але не влучно."
+   ],
+   "win": [
+    "З грядки просто на трон."
+   ],
+   "last": [
+    "Вище голову. Або хоча б гичку."
+   ]
+  },
+  "mlieko": {
+   "name": "Молоко",
+   "in": [
+    "Дату краще не читатиму вголос.",
+    "Свіже? Так казали й про йогурт поруч."
+   ],
+   "ok": [
+    "Гладенько, наче з пакета ллється.",
+    "Оце були чисті вершки."
+   ],
+   "bad": [
+    "Чую, що скисаєш.",
+    "Над розлитим молоком не плачуть."
+   ],
+   "win": [
+    "Вершки товариства, буквально."
+   ],
+   "last": [
+    "Ще трохи, і вийде сир."
+   ]
+  },
+  "baklazan": {
+   "name": "Баклажан",
+   "in": [
+    "Фіолетова елегантність. Ніхто не знає, як її готувати.",
+    "Ніхто не пам'ятає, як його купував. А він тут."
+   ],
+   "ok": [
+    "Під цією фіолетовою шкіркою гострий розум.",
+    "Елегантно й без краплі олії."
+   ],
+   "bad": [
+    "Вбирає все, крім правильної відповіді.",
+    "Фіолетовий від сорому? Добре маскуєшся."
+   ],
+   "win": [
+    "Королівський колір, королівський результат."
+   ],
+   "last": [
+    "Мусаку подають о шостій."
+   ]
+  },
+  "mrkva": {
+   "name": "Морква",
+   "in": [
+    "Кажуть, корисна для очей. Побачимо, як із запитаннями.",
+    "Хрумка, як у день купівлі. Майже."
+   ],
+   "ok": [
+    "Вітаміни явно діють.",
+    "Ці очі бачать відповідь навіть у темряві."
+   ],
+   "bad": [
+    "Для очей корисна, для відповідей не дуже.",
+    "Цього разу лише на тертку."
+   ],
+   "win": [
+    "Найгостріший зір у всьому холодильнику."
+   ],
+   "last": [
+    "Сніговики завжди шукають новий ніс."
+   ]
+  },
+  "klobasa": {
+   "name": "Ковбаса",
+   "in": [
+    "Копчена, загорнута й готова до всього.",
+    "Нарешті хтось, хто протримається довше за тиждень."
+   ],
+   "ok": [
+    "Оце було з перчиком!",
+    "Справжній продукт, жодних замінників."
+   ],
+   "bad": [
+    "Це підгоріло.",
+    "Багато спецій, мало роздумів."
+   ],
+   "win": [
+    "Верхня полиця сьогодні пахне копченим."
+   ],
+   "last": [
+    "Усе має кінець, лише ковбаса має два."
+   ]
+  }
+ }
+}

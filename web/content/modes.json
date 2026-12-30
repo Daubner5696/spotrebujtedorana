@@ -1,0 +1,71 @@
+[
+  {
+    "id": "noc",
+    "name": {
+      "sk": "Divoká noc",
+      "cs": "Divoká noc",
+      "en": "Wild night",
+      "uk": "Шалена ніч"
+    },
+    "desc": {
+      "sk": "Triky, špeciálne kolá a boj o hornú policu.",
+      "cs": "Triky, speciální kola a boj o horní polici.",
+      "en": "Tricks, special rounds and a race to the top shelf.",
+      "uk": "Капості, особливі раунди й боротьба за верхню полицю."
+    },
+    "powers": [
+      "ice",
+      "ketchup",
+      "mould",
+      "slam",
+      "dark",
+      "flip",
+      "foil",
+      "double"
+    ],
+    "answerSeconds": 18,
+    "speedBonus": true,
+    "specials": true,
+    "finale": true
+  },
+  {
+    "id": "blesk",
+    "name": {
+      "sk": "Rýchlovka",
+      "cs": "Rychlovka",
+      "en": "Quick bite",
+      "uk": "Перекус"
+    },
+    "desc": {
+      "sk": "Bez trikov, len 8 sekúnd na odpoveď.",
+      "cs": "Bez triků, jen 8 sekund na odpověď.",
+      "en": "No tricks, just 8 seconds to answer.",
+      "uk": "Без капостей, лише 8 секунд на відповідь."
+    },
+    "powers": [],
+    "answerSeconds": 8,
+    "speedBonus": true,
+    "specials": false,
+    "finale": true
+  },
+  {
+    "id": "pohoda",
+    "name": {
+      "sk": "Pohoda",
+      "cs": "Pohoda",
+      "en": "Chilled",
+      "uk": "Без поспіху"
+    },
+    "desc": {
+      "sk": "Bez trikov, veľa času, rýchlosť nerozhoduje.",
+      "cs": "Bez triků, spousta času, rychlost nerozhoduje.",
+      "en": "No tricks, plenty of time, speed does not matter.",
+      "uk": "Без капостей, багато часу, швидкість не важлива."
+    },
+    "powers": [],
+    "answerSeconds": 30,
+    "speedBonus": false,
+    "specials": true,
+    "finale": false
+  }
+]

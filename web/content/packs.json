@@ -1,0 +1,21 @@
+{
+  "packs": [
+    {"id": "svet", "icon": "🌍", "name": {"sk": "Svet", "cs": "Svět", "en": "World", "uk": "Світ"}},
+    {"id": "slovensko", "icon": "🏔️", "name": {"sk": "Slovensko", "cs": "Slovensko", "en": "Slovakia", "uk": "Словаччина"}},
+    {"id": "cesko", "icon": "🦁", "name": {"sk": "Česko", "cs": "Česko", "en": "Czechia", "uk": "Чехія"}},
+    {"id": "dejepis", "icon": "🏺", "name": {"sk": "Dejepis", "cs": "Dějepis", "en": "History", "uk": "Історія"}},
+    {"id": "matika", "icon": "🧮", "name": {"sk": "Matika", "cs": "Matika", "en": "Maths", "uk": "Математика"}},
+    {"id": "veda", "icon": "🧪", "name": {"sk": "Veda", "cs": "Věda", "en": "Science", "uk": "Наука"}},
+    {"id": "priroda", "icon": "🐾", "name": {"sk": "Príroda", "cs": "Příroda", "en": "Nature", "uk": "Природа"}},
+    {"id": "kultura", "icon": "🎬", "name": {"sk": "Kultúra", "cs": "Kultura", "en": "Culture", "uk": "Культура"}},
+    {"id": "sport", "icon": "⚽", "name": {"sk": "Šport", "cs": "Sport", "en": "Sport", "uk": "Спорт"}},
+    {"id": "jedlo", "icon": "🍕", "name": {"sk": "Jedlo", "cs": "Jídlo", "en": "Food", "uk": "Їжа"}}
+  ],
+  "presets": [
+    {"id": "vsetko", "name": {"sk": "Všetko", "cs": "Všechno", "en": "Everything", "uk": "Усе"}, "packs": ["svet", "slovensko", "cesko", "dejepis", "matika", "veda", "priroda", "kultura", "sport", "jedlo"]},
+    {"id": "svet", "name": {"sk": "Celý svet", "cs": "Celý svět", "en": "Whole world", "uk": "Увесь світ"}, "packs": ["svet", "priroda", "kultura", "sport", "jedlo"]},
+    {"id": "slovensko", "name": {"sk": "Len Slovensko", "cs": "Jen Slovensko", "en": "Slovakia only", "uk": "Лише Словаччина"}, "packs": ["slovensko"]},
+    {"id": "cesko", "name": {"sk": "Len Česko", "cs": "Jen Česko", "en": "Czechia only", "uk": "Лише Чехія"}, "packs": ["cesko"]},
+    {"id": "skola", "name": {"sk": "Škola", "cs": "Škola", "en": "School", "uk": "Школа"}, "packs": ["dejepis", "matika", "veda", "priroda", "svet"]}
+  ]
+}
