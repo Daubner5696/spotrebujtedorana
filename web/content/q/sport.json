@@ -24,26 +24,6 @@
     ["Koľko jamiek má bežné veľké golfové ihrisko?", "18", "9", "12", "21", "Jamka má priemer necelých 11 centimetrov."],
     ["Z ktorej krajiny pochádza džudo?", "Japonsko", "Čína", "Kórea", "Thajsko", "Názov možno preložiť ako jemná cesta."]
   ],
-  "cs": [
-    ["Kolik hráčů jednoho týmu začíná fotbalový zápas?", "11", "10", "9", "12", "Jedenáctý je brankář, jen on smí chytat míč rukama."],
-    ["Kolik kruhů je na olympijské vlajce?", "5", "4", "6", "7", "Navrhl je Pierre de Coubertin, spojené znamenají pět světadílů."],
-    ["Jak dlouhý je maraton?", "42,195 km", "40 km", "38,5 km", "50 km", "Přesná délka pochází z olympiády v Londýně 1908."],
-    ["Ve kterém sportu se proslavil Peter Sagan?", "Cyklistika", "Hokej", "Tenis", "Biatlon", "Mistrem světa byl třikrát po sobě, v letech 2015 až 2017."],
-    ["Ve kterém sportu získala olympijské zlato Petra Vlhová?", "Alpské lyžování", "Biatlon", "Plavání", "Atletika", "Vyhrála slalom na hrách v Pekingu v roce 2022."],
-    ["Na kolik třetin se dělí základní čas hokejového zápasu?", "3", "2", "4", "5", "Každá trvá 20 minut čistého času."],
-    ["Na jakém povrchu se hraje Wimbledon?", "Na trávě", "Na antuce", "Na betonu", "Na písku", "Je to nejstarší tenisový turnaj a tradičně se při něm jedí jahody."],
-    ["Kolik bodů je v basketbalu za koš zpoza velkého oblouku?", "3", "1", "2", "4", "Do NBA se trojka dostala až v roce 1979."],
-    ["Ve kterém roce Slovensko vyhrálo MS v hokeji?", "2002", "2000", "2004", "2012", "Ve finále rozhodl gólem Peter Bondra, soupeřem bylo Rusko."],
-    ["Kdo vyhrál MS ve fotbale 2022?", "Argentina", "Francie", "Brazílie", "Chorvatsko", "Ve finále zdolali Francii na penalty, Mbappé dal tři góly."],
-    ["Ve kterém městě se v roce 1896 konaly první novodobé olympijské hry?", "Atény", "Paříž", "Londýn", "Řím", "Vítězové tehdy dostávali stříbrnou medaili, ne zlatou."],
-    ["Ve které zemi se v roce 1930 hrálo první mistrovství světa ve fotbale?", "Uruguay", "Brazílie", "Itálie", "Francie", "Domácí je i vyhráli, ve finále zdolali Argentinu 4 : 2."],
-    ["Jakým časem vytvořil Usain Bolt v roce 2009 světový rekord na 100 metrů?", "9,58 s", "9,79 s", "9,86 s", "10,02 s", "Zaběhl ho na mistrovství světa v Berlíně."],
-    ["Který sportovec získal nejvíc olympijských medailí v historii?", "Michael Phelps", "Usain Bolt", "Carl Lewis", "Simone Bilesová", "Americký plavec jich má 28, z toho 23 zlatých."],
-    ["Do čeho hráči házeli míč při prvním basketbalu v roce 1891?", "Do košů na broskve", "Do sudů", "Do rybářských sítí", "Do kbelíků", "Hru vymyslel učitel James Naismith, aby měli studenti pohyb v zimě."],
-    ["Která gymnastka získala v roce 1976 jako první na olympiádě známku 10?", "Nadia Comaneciová", "Věra Čáslavská", "Larisa Latyninová", "Olga Korbutová", "Tabule ukázala 1.00, protože s desítkou nikdo nepočítal."],
-    ["Jakou barvu má dres průběžného lídra Tour de France?", "Žlutou", "Zelenou", "Bílou s puntíky", "Červenou", "Žlutý dres se na závodě objevil v roce 1919."],
-    ["Z čeho se vyrábějí kameny na curling?", "Ze žuly", "Z mramoru", "Z oceli", "Z betonu", "Vzácná žula na ně pochází ze skotského ostrůvku Ailsa Craig."]
-  ],
   "en": [
     ["How many players per team start a football match?", "11", "10", "9", "12", "One of them is the goalkeeper, the only one who may use hands."],
     ["How many rings are on the Olympic flag?", "5", "4", "6", "7", "Pierre de Coubertin designed them to stand for five continents."],

@@ -25,26 +25,6 @@
     ["Ktorá častica atómu má záporný náboj?", "Elektrón", "Protón", "Neutrón", "Fotón", "Elektróny sa pohybujú v okolí jadra."],
     ["Koľko prvkov je dnes v periodickej tabuľke?", "118", "92", "108", "126", "Názvy posledných štyroch schválili v roku 2016."]
   ],
-  "cs": [
-    ["Jaká je chemická značka zlata?", "Au", "Ag", "Fe", "Zn", "Zkratka je z latinského slova aurum."],
-    ["Která planeta Sluneční soustavy je největší?", "Jupiter", "Saturn", "Země", "Neptun", "Jeho Velká rudá skvrna je bouře větší než Země."],
-    ["Kolik kostí má obvykle dospělý člověk?", "206", "106", "156", "306", "Při narození jich máme kolem 270, část pak sroste."],
-    ["Jakou rychlostí se přibližně šíří světlo ve vakuu?", "300 000 km/s", "30 000 km/s", "3 000 km/s", "340 m/s", "Z Měsíce na Zemi mu cesta trvá jen asi 1,3 sekundy."],
-    ["Které planetě se říká Rudá?", "Mars", "Venuše", "Merkur", "Uran", "Barvu mu dává rez, tedy oxid železa."],
-    ["V jaké jednotce se měří elektrický odpor?", "Ohm", "Volt", "Watt", "Newton", "Jmenuje se po německém fyzikovi Georgu Ohmovi."],
-    ["Kdo vytvořil teorii relativity?", "Albert Einstein", "Isaac Newton", "Nikola Tesla", "Galileo Galilei", "Nobelovu cenu však dostal za jiný objev, fotoelektrický jev."],
-    ["Který přírodní minerál je na Mohsově stupnici nejtvrdší?", "Diamant", "Křemen", "Topaz", "Mastek", "Je z čistého uhlíku, stejně jako tuha v tužce."],
-    ["Který orgán tvoří inzulin?", "Slinivka", "Játra", "Srdce", "Slezina", "Objevili ho v Kanadě v roce 1921 a zachránil miliony diabetiků."],
-    ["Kterého plynu je ve vzduchu nejvíc?", "Dusíku", "Kyslíku", "Oxidu uhličitého", "Vodíku", "Tvoří asi 78 % vzduchu, kyslík jen 21 %."],
-    ["Která planeta Sluneční soustavy má nejteplejší povrch?", "Venuše", "Merkur", "Mars", "Jupiter", "Merkur je blíž Slunci, ale Venuše drží teplo v husté atmosféře."],
-    ["Který z těchto kovů je při pokojové teplotě tekutý?", "Rtuť", "Olovo", "Cín", "Zinek", "Rtuť ztuhne až při teplotě kolem −39 °C."],
-    ["Kde v lidském těle je nejmenší kost, třmínek?", "V uchu", "V nose", "V zápěstí", "V chodidle", "Měří asi tři milimetry a přenáší zvuk do vnitřního ucha."],
-    ["Jak dlouho trvá Neptunu jeden oběh kolem Slunce?", "165 let", "12 let", "29 let", "84 let", "Od objevu v roce 1846 oběhl Slunce jen jednou, dokončil to v roce 2011."],
-    ["Kdo v roce 1928 objevil penicilin díky plísni na misce?", "Alexander Fleming", "Louis Pasteur", "Robert Koch", "Edward Jenner", "Všiml si, že kolem plísně bakterie nerostou."],
-    ["Kterou krevní skupinu lze v nouzi podat téměř každému?", "0 Rh−", "AB Rh+", "A Rh+", "B Rh−", "Naopak lidé se skupinou AB Rh+ mohou přijmout červené krvinky od všech."],
-    ["Při jaké teplotě leží absolutní nula, nejnižší možná teplota?", "−273,15 °C", "−196 °C", "−100 °C", "−373,15 °C", "Je to začátek Kelvinovy stupnice, tedy 0 kelvinů."],
-    ["Který orgán lidského těla je největší?", "Kůže", "Játra", "Mozek", "Plíce", "Z vnitřních orgánů jsou největší játra."]
-  ],
   "en": [
     ["What is the chemical symbol for gold?", "Au", "Ag", "Fe", "Zn", "It comes from the Latin word aurum."],
     ["Which planet in the Solar System is the largest?", "Jupiter", "Saturn", "Earth", "Neptune", "Its Great Red Spot is a storm wider than Earth."],
