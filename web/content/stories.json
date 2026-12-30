@@ -1,0 +1,155 @@
+{
+  "sk": {
+    "labels": [
+      "MED",
+      "LEPIDLO",
+      "TORTA",
+      "TOFU",
+      "DIAMANT"
+    ],
+    "noc": [
+      "V jednej kuchyni zhaslo svetlo. Dvere chladničky sa zavreli a všetci si mysleli, že je ticho.",
+      "Lenže vzadu, za horčicou, sa niečo pohlo. Syr otvoril jedno oko. Mrkva sa ponaťahovala. Vajce sa radšej ani nehlo.",
+      "Boli to tí zabudnutí. Kúpení s láskou, odložení na zajtra. A zajtra je dnes.",
+      "Ráno o šiestej sa dvere otvoria. Kto bude na hornej polici, dostane sa na raňajky. Ostatných čaká kôš.",
+      "Ja som Nálev, ročník 1987. Videl som už veľa nocí. Túto si zapamätám."
+    ],
+    "posledny": [
+      "Na dverách visí lístok: „V piatok vyhodiť všetko staré.“ Dnes je štvrtok, tesne pred polnocou.",
+      "Každý si privoňal k susedovi a nikto nepovedal nič pekné.",
+      "Do rána tu ostane len jeden čerstvý. Ostatných odnesie kôš."
+    ],
+    "police": [
+      "Ľavá polica tvrdí, že bola v chladničke prvá. Pravá tvrdí, že je čistejšia. Hádajú sa od Veľkej noci.",
+      "Dnes niekto priniesol lano. A pod lano postavil kôš.",
+      "Jedna polica dnes vyhrá. Druhá poletí."
+    ],
+    "zemiak": [
+      "O polnoci cinkla rúra. Nikto ju nezapínal.",
+      "Dvierka sa otvorili a vykotúľal sa zemiak. Bol horúci, bol nahnevaný a tikal.",
+      "Hádžte ho ďalej. Komu vybuchne v rukách, ten má po noci."
+    ],
+    "klamar": [
+      "V noci niekto poprelepoval všetky etikety. Na horčici je napísané med. Na mede je napísané lepidlo.",
+      "Pravdu tu pozná len jeden. A ten sa práve veľmi dobre baví.",
+      "Tak klamte aj vy. Vyhrá ten, komu to ostatní zožerú."
+    ],
+    "napovedy": [
+      "Za zásuvkou sa našiel starý recept od babičky. Je celý zamastený a dá sa čítať len po kúskoch.",
+      "Kto prvý uhádne, čo sa varí, ten je šéfkuchár.",
+      "Čím menej kúskov potrebujete, tým viac bodov dostanete."
+    ],
+    "blesk": [
+      "Kanvica už píska. Žiadne krájanie, žiadne dochucovanie.",
+      "Zaliať, zamiešať a hotovo.",
+      "Máte osem sekúnd. Potom je po polievke."
+    ],
+    "pohoda": [
+      "Dnes sa nikto nikam neponáhľa. Chladnička ticho hučí, maslo mäkne a syr pekne zreje.",
+      "Dobré veci chcú čas.",
+      "Žiadne triky, žiadny zhon. Stačí vedieť."
+    ]
+  },
+  "en": {
+    "labels": [
+      "HONEY",
+      "GLUE",
+      "CAKE",
+      "TOFU",
+      "DIAMOND"
+    ],
+    "noc": [
+      "In a certain kitchen, the light went out. The fridge door closed and everyone thought all was quiet.",
+      "But at the back, behind the mustard, something moved. The cheese opened one eye. The carrot had a stretch. The egg decided not to move at all.",
+      "They were the forgotten ones. Bought with love, saved for tomorrow. And tomorrow is today.",
+      "At six in the morning the door will open. Whoever is on the top shelf makes it to breakfast. For the rest, there is the bin.",
+      "I am Brine, vintage 1987. I have seen many nights. This one I will remember."
+    ],
+    "posledny": [
+      "There is a note on the door: “Throw out everything old on Friday.” Today is Thursday, just before midnight.",
+      "Everyone sniffed their neighbour, and nobody had anything nice to say.",
+      "By morning, only one will still be fresh. The bin takes the rest."
+    ],
+    "police": [
+      "The left shelf says it was in the fridge first. The right shelf says it is cleaner. They have been arguing since Easter.",
+      "Tonight somebody brought a rope. And put a bin under it.",
+      "Tonight one shelf wins. The other one flies."
+    ],
+    "zemiak": [
+      "At midnight the oven went ding. Nobody had turned it on.",
+      "The door opened and out rolled a potato. It was hot, it was angry, and it was ticking.",
+      "Keep throwing it on. If it blows up in your hands, your night is over."
+    ],
+    "klamar": [
+      "In the night, somebody switched all the labels. The mustard says honey. The honey says glue.",
+      "Only one of us knows the truth. And he is having a wonderful time.",
+      "So go ahead and lie too. The winner is the one everybody swallows."
+    ],
+    "napovedy": [
+      "Grandma's old recipe turned up behind the drawer. It is covered in grease and can only be read bit by bit.",
+      "Whoever guesses first what is cooking is the head chef.",
+      "The fewer pieces you need, the more points you get."
+    ],
+    "blesk": [
+      "The kettle is already whistling. No chopping, no seasoning.",
+      "Pour, stir, done.",
+      "You have eight seconds. After that, the soup is off."
+    ],
+    "pohoda": [
+      "Nobody is in a hurry tonight. The fridge hums softly, the butter softens and the cheese ripens nicely.",
+      "Good things take time.",
+      "No tricks, no rush. You just have to know."
+    ]
+  },
+  "uk": {
+    "labels": [
+      "МЕД",
+      "КЛЕЙ",
+      "ТОРТ",
+      "ТОФУ",
+      "ДІАМАНТ"
+    ],
+    "noc": [
+      "В одній кухні згасло світло. Дверцята холодильника зачинилися, і всі подумали, що настала тиша.",
+      "Але в глибині, за гірчицею, щось ворухнулося. Сир розплющив одне око. Морква потягнулася. А яйце вирішило краще не рухатися.",
+      "Це були забуті. Куплені з любов’ю, відкладені на завтра. А завтра — це сьогодні.",
+      "О шостій ранку дверцята відчиняться. Хто буде на верхній полиці, потрапить на сніданок. На решту чекає смітник.",
+      "Я Розсіл, рік закрутки 1987. Я бачив багато ночей. Цю я запам’ятаю."
+    ],
+    "posledny": [
+      "На дверцятах висить записка: «У п’ятницю викинути все старе». Сьогодні четвер, майже північ.",
+      "Кожен понюхав сусіда, і ніхто не сказав нічого приємного.",
+      "До ранку свіжим лишиться тільки один. Решту забере смітник."
+    ],
+    "police": [
+      "Ліва полиця каже, що була в холодильнику першою. Права каже, що вона чистіша. Вони сперечаються ще з Великодня.",
+      "Сьогодні хтось приніс канат. А під канат поставив смітник.",
+      "Сьогодні одна полиця переможе. Друга полетить."
+    ],
+    "zemiak": [
+      "Опівночі дзенькнула духовка. Її ніхто не вмикав.",
+      "Дверцята відчинилися, і викотилася картопля. Вона була гаряча, сердита і цокала.",
+      "Кидайте її далі. У кого вибухне в руках, для того ніч скінчилася."
+    ],
+    "klamar": [
+      "Уночі хтось переклеїв усі етикетки. На гірчиці написано «мед». На меді написано «клей».",
+      "Правду знає лише один із нас. І йому зараз дуже весело.",
+      "Тож брешіть і ви. Переможе той, кому решта повірить."
+    ],
+    "napovedy": [
+      "За шухлядою знайшовся старий бабусин рецепт. Він увесь у жирних плямах, і прочитати його можна лише шматочками.",
+      "Хто перший вгадає, що вариться, той і шеф-кухар.",
+      "Що менше шматочків вам потрібно, то більше балів отримаєте."
+    ],
+    "blesk": [
+      "Чайник уже свистить. Нічого не різати, нічим не приправляти.",
+      "Залити, перемішати, готово.",
+      "У вас вісім секунд. Потім суп скінчиться."
+    ],
+    "pohoda": [
+      "Сьогодні ніхто нікуди не поспішає. Холодильник тихо гуде, масло м’якне, а сир гарно дозріває.",
+      "Добрі речі потребують часу.",
+      "Жодних капостей, жодного поспіху. Досить просто знати."
+    ]
+  }
+}

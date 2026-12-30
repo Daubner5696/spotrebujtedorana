@@ -103,9 +103,9 @@
   {
     "id": "klamar",
     "name": {
-      "sk": "Klamár",
-      "en": "Liar",
-      "uk": "Брехун"
+      "sk": "Falošná etiketa",
+      "en": "Fake label",
+      "uk": "Фальшива етикетка"
     },
     "desc": {
       "sk": "Vymysli klamstvo a nájdi pravdu. Má vlastné otázky.",
@@ -122,9 +122,9 @@
   {
     "id": "blesk",
     "name": {
-      "sk": "Rýchlovka",
-      "en": "Quick bite",
-      "uk": "Перекус"
+      "sk": "Instantná polievka",
+      "en": "Instant soup",
+      "uk": "Суп за хвилину"
     },
     "desc": {
       "sk": "Bez trikov, len 8 sekúnd na odpoveď.",
@@ -158,9 +158,9 @@
   {
     "id": "napovedy",
     "name": {
-      "sk": "Nápovedy",
-      "en": "Hints",
-      "uk": "Підказки"
+      "sk": "Tajný recept",
+      "en": "Secret recipe",
+      "uk": "Таємний рецепт"
     },
     "desc": {
       "sk": "Každých 10 sekúnd nová nápoveda. Má vlastné otázky.",
