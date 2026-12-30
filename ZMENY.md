@@ -2,6 +2,11 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 30
+
+- Nálev už aj po ukrajinsky nahovorí všetky svoje vety, vrátane príbehov pred hrou.
+- Anglický hlas doplníme v ďalšej aktualizácii.
+
 ## Verzia 29
 
 - Pred každou hrou je krátky kreslený príbeh v 2D aj 3D. Dá sa preskočiť alebo vypnúť v Nastaveniach.
