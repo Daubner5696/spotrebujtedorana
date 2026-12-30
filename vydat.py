@@ -111,6 +111,14 @@ def problems():
         for q in rows:
             if len(q) != 9 or not all(isinstance(x, str) and x.strip() for x in q) or len(set(q[4:8])) != 4:
                 yield f"Nápovedy/{code}: treba otázku, 3 nápovedy, 4 rôzne odpovede a zaujímavosť: {q[0]}"
+    lies = load("lies.json")
+    yield from names("Klamár", lies)
+    if len({len(rows) for rows in lies.values()}) != 1:
+        yield "Klamár: každý jazyk musí mať rovnaký počet otázok v rovnakom poradí"
+    for code, rows in lies.items():
+        for q in rows:
+            if len(q) != 5 or not all(isinstance(x, str) and x.strip() for x in q) or len(set(q[1:4])) != 3 or max(map(len, q[1:4])) > 28:
+                yield f"Klamár/{code}: treba otázku, pravdu, 2 klamstvá (najviac 28 znakov) a zaujímavosť: {q[0]}"
     for t in themes:
         yield from names(f"Schéma {t['id']}", t["name"])
         if not COLORS <= t["colors"].keys() or not all(

@@ -2,6 +2,16 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 28
+
+- Štyri nové režimy: Posledný v chladničke, Polica proti polici (ťahanie lanom), Horúci zemiak a Klamár.
+- Nové zvuky, grafika a Nálevove vety k novým režimom, zatiaľ len ako text.
+- Opravené: v Nápovedách už červený odpočet neprekrýva otázku.
+- Okno na vypnutie hry je v strede obrazovky.
+- Hlavné menu je ľahšie pre TV: tlačidlá sa pri presúvaní už nezväčšujú, aby netrhali vločky.
+- Na mobile sú len odpovede. Otázku, obrázok a nápovedy tam zapne Čítam na mobile.
+- Opravené: pri stávke sa už na mobile neukáže slovo undefined.
+
 ## Verzia 27
 
 - Väčšie písmo: otázky aj odpovede sa ľahšie čítajú z gauča.

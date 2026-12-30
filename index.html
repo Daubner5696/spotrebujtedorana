@@ -61,7 +61,7 @@
 <section class="band" id="about">
   <h2>Čo v hre nájdeš</h2>
   <ul>
-    <li><b>4 módy</b>Divoká noc s trikmi, Rýchlovka, Pohoda a Nápovedy, kde hádate vlastné otázky z indícií.</li>
+    <li><b>8 módov</b>Divoká noc s trikmi, Posledný v chladničke, tímová Polica proti polici, Horúci zemiak, Klamár, Rýchlovka, Pohoda a Nápovedy, kde hádate vlastné otázky z indícií.</li>
     <li><b>Vyše 600 otázok</b>Od zemepisu cez vesmír a autá až po vlajky. Vyše sto je s obrázkom (<a href="web/obrazky.html">autori obrázkov</a>). Vyberieš si krajinu Svet, Slovensko alebo Ukrajina a potom témy alebo všetko.</li>
 <li><b>3 jazyky</b>Slovenčina, angličtina a ukrajinčina.</li>
     <li><b>Nálev nahlas</b>Moderátor z uhorkového pohára ohlasuje potraviny. Hlas aj zvuky sa dajú vypnúť.</li>
@@ -81,7 +81,7 @@
   <div>
     <details><summary>V nastaveniach nevidím neznáme zdroje</summary><p>Na Google TV treba najprv zapnúť režim pre vývojárov, je to krok 2. Názvy a poradie položiek sa líšia podľa značky. Hľadaj slová „neznáme zdroje“, „neznáme aplikácie“ alebo „Unknown sources“.</p></details>
     <details><summary>Televízor píše, že aplikácia sa nenainštalovala</summary><p>Skontroluj voľné miesto v TV a stiahni súbor znova. Ak si hru už mal(a) nainštalovanú z iného zdroja, najprv ju odinštaluj.</p></details>
-    <details><summary>Mobil hru nenačíta</summary><p>Mobil musí byť na rovnakej Wi‑Fi ako televízor. Vypni na ňom VPN a nepoužívaj sieť pre hostí, tá zariadenia od seba často oddeľuje.</p></details>
+    <details><summary>Mobil hru nenačíta</summary><p>Mobil hráča musí byť v rovnakej domácej Wi‑Fi sieti ako televízor. Vypni na ňom VPN a nepoužívaj sieť pre hostí, tá zariadenia od seba často oddeľuje.</p></details>
     <details><summary>Hra na TV seká</summary><p>Zavri ostatné aplikácie a hru spusti znova. V Nastaveniach skontroluj, či je Grafika na 2D. Verzia 3D potrebuje silnejší televízor.</p></details>
     <details><summary>Ako hru aktualizujem?</summary><p>V hre otvor Nastavenia → Aktualizácia. Hra ukáže, čo pribudlo, a po potvrdení sa sama obnoví. Novú appku treba inštalovať len výnimočne, napríklad kvôli novej ikone.</p></details>
     <details><summary>Nepočujem Nálevov hlas</summary><p>V Nastaveniach skontroluj Zvuk a Hlas Náleva. Po slovensky hovorí nahlas všetky svoje vety, v ostatných jazykoch názvy potravín a úvod. Samotné otázky zatiaľ nečíta.</p></details>
@@ -113,7 +113,7 @@
       [`Povoľ inštaláciu pre ${d ? 'Downloader' : 'prehliadač'}`, `Choď do <b>Nastavenia → ${g ? 'Aplikácie' : 'Predvoľby zariadenia'} → Zabezpečenie a obmedzenia → Neznáme zdroje</b>. Zapni iba položku ${app}.`, tv('Neznáme zdroje', [[app, 'povolené'], ['Iná aplikácia', 'nepovolené']], 0)],
       ['Stiahni hru', `V aplikácii ${app} zadaj adresu:<br><code><b>${page}</b></code><br>Na stránke vyber červené tlačidlo na stiahnutie.${d ? ' Ak Downloader požiada o prístup k súborom, povoľ ho.' : ''}`, tv(app, [page, 'Stiahnuť hru (APK)'], 1)],
       ['Potvrď inštaláciu', 'Po stiahnutí sa televízor spýta, či chceš aplikáciu nainštalovať. Daj <b>Inštalovať</b> a potom <b>Otvoriť</b>. Povolenie z predošlého nastavenia potom pokojne znova vypni.', tv('Nainštalovať túto aplikáciu?', ['Zrušiť', 'Inštalovať'], 1)],
-      ['Pripojte mobily a hrajte', 'Pripojte mobily na <b>rovnakú Wi‑Fi</b> ako televízor a naskenujte QR kód z obrazovky. Každý si zadá meno a vyberie potravinu.', tv('Spotrebujte do rána', ['Naskenuj a vlez dnu', 'Začať noc'], 1)],
+      ['Pripojte mobily a hrajte', 'Pripojte mobily do <b>rovnakej domácej Wi‑Fi siete</b>, v ktorej je televízor, a naskenujte QR kód z obrazovky. Každý si zadá meno a vyberie potravinu.', tv('Spotrebujte do rána', ['Naskenuj a vlez dnu', 'Začať noc'], 1)],
     ];
     $('#steps').innerHTML = steps.map(([h, t, pic], i) => `<section class="step clay"><div><h3>${i + 1}. ${h}</h3><p>${t}</p></div>${pic}</section>`).join('');
     $('#pick').innerHTML = Object.entries(CHOICES).map(([k, [name, o]]) => `<div role="group" aria-label="${name}">${name}: ${Object.entries(o).map(([v, text]) => `<button id="${k}-${v}" aria-pressed="${pick[k] === v}">${text}</button>`).join('')}</div>`).join('');
