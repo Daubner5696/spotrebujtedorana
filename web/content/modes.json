@@ -67,5 +67,36 @@
     "speedBonus": false,
     "specials": true,
     "finale": false
+  },
+  {
+    "id": "napovedy",
+    "name": {
+      "sk": "Nápovedy",
+      "cs": "Nápovědy",
+      "en": "Hints",
+      "uk": "Підказки"
+    },
+    "desc": {
+      "sk": "Každých 10 sekúnd nová nápoveda. Má vlastné otázky.",
+      "cs": "Každých 10 sekund nová nápověda. Má vlastní otázky.",
+      "en": "A new hint every 10 seconds. Uses its own questions.",
+      "uk": "Нова підказка кожні 10 секунд. Має власні запитання."
+    },
+    "powers": [],
+    "answerSeconds": 40,
+    "speedBonus": false,
+    "specials": false,
+    "finale": false,
+    "hints": {
+      "seconds": 10,
+      "points": [
+        1000,
+        750,
+        500,
+        250
+      ],
+      "wrong": 0.5,
+      "bet": 200
+    }
   }
 ]
