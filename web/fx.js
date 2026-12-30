@@ -115,8 +115,25 @@ const Sfx = (() => {
   const BASS = [110, 0, 131, 0, 147, 0, 131, 123, 110, 0, 98, 0, 82, 0, 98, 104];
   // Melódia nad basom: a mol, dve otázky a dve odpovede; keď Nálev hovorí, hudba sa stíši
   const TUNE = [440, 0, 0, 523, 0, 494, 440, 0, 0, 392, 0, 440, 0, 0, 0, 0, 440, 0, 0, 523, 0, 587, 659, 0, 0, 587, 523, 494, 0, 415, 0, 0, 659, 0, 0, 587, 0, 523, 587, 0, 0, 494, 0, 523, 0, 0, 0, 0, 523, 0, 494, 440, 0, 415, 494, 0, 0, 440, 0, 0, 0, 0, 0, 0];
+  // Kabaret do párovej terapie: lenivý klavír, kontrabas a metličky, hojdavý rytmus
+  let cabaret = false;
+  const CHORDS = [[110, 262, 330, 440], [82, 247, 294, 415], [110, 262, 330, 440], [110, 277, 330, 392], [147, 294, 349, 440], [110, 262, 330, 440], [123, 247, 311, 440], [82, 247, 294, 415]];
+  const SONG = [0, 659, 622, 659, 0, 523, 440, 0, 0, 587, 554, 587, 0, 494, 415, 0, 0, 659, 622, 659, 880, 0, 784, 659, 0, 0, 554, 659, 784, 0, 659, 0, 0, 698, 659, 698, 0, 587, 440, 0, 0, 659, 0, 523, 0, 440, 523, 0, 622, 0, 659, 622, 0, 494, 440, 0, 415, 0, 494, 0, 587, 494, 415, 0];
+  function show2() {
+    band.gain.setTargetAtTime(ac.currentTime < talkEnd ? .35 : 1, ac.currentTime, .15);
+    if (next < ac.currentTime) next = ac.currentTime + .05;
+    while (next < ac.currentTime + .5) {
+      const at = next - ac.currentTime, c = CHORDS[(step >> 3) % 8], k = step % 8, m = SONG[step % 64], pace = tense ? .78 : 1;
+      if (k === 0 || k === 4) tone(k ? c[0] * 1.5 : c[0], .34, { at, vol: .34, bus: band });
+      if (k === 2 || k === 6) { for (const f of c.slice(1)) tone(f, .16, { at, vol: .07, bus: band }); hiss(5200, .13, { at, vol: .09, type: 'highpass' }); }
+      if (k % 2) hiss(7000, .05, { at, vol: .04, type: 'highpass' });
+      if (m) { tone(m, .34, { at, vol: .15, bus: band }); tone(m * 2, .16, { at, vol: .035, type: 'sine', bus: band }); }
+      step++; next += (step % 2 ? .27 : .16) * pace;
+    }
+  }
   function music() {
     if (!ready()) return;
+    if (cabaret) return show2();
     band.gain.setTargetAtTime(ac.currentTime < talkEnd ? .35 : 1, ac.currentTime, .15);
     const beat = tense ? .17 : .24;
     if (next < ac.currentTime) next = ac.currentTime + .05;
@@ -181,6 +198,7 @@ const Sfx = (() => {
   return {
     on: true, hum, say, hush, wake: engine, get humming() { return !!humming; },
     play(name) { if (play[name]) play[name](); },
+    tune(on) { if (cabaret !== !!on) { cabaret = !!on; step = 0; } },
     music(on, isTense = false) { tense = isTense; clearInterval(timer); if (on) timer = setInterval(music, 150); },
   };
 })();

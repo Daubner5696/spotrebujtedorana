@@ -48,6 +48,17 @@
   main.reading { overflow:hidden; } .reading #answers { min-height:184px; } .reading #answers button { font-size:22px; min-height:0; padding:2px 12px; }
   @media (max-height:640px) { .read { padding:10px 14px; } .read ol { height:7.5em; margin-top:6px; gap:2px; line-height:1.15; } .reading #answers { min-height:160px; } .reading #worth b { padding:3px; font-size:22px; } main.reading { padding:10px 14px; gap:9px; } }
   .lies { flex:1; display:grid; gap:8px; grid-auto-rows:1fr; min-height:0; } .lies button { min-height:44px; padding:5px 12px; font-size:22px; } h2:has(+ .many) { font-size:22px; } .lies.many { gap:6px; } .lies.many button { min-height:36px; padding:2px 10px; font-size:19px; } .err { color:#fff; background:#8f2a20; border-radius:10px; padding:10px 14px; font-weight:700; } #me .team { margin-left:auto; font-size:16px; color:#fff; border-radius:8px; padding:3px 10px; }
+  /* Kreslenie: papier je čo najväčší, farby a nástroje sú pod ním, na šírku vedľa neho */
+  main.drawing { overflow:hidden; gap:8px; padding-top:10px; } .topic { display:flex; align-items:center; gap:12px; } .topic div { flex:1; min-width:0; } .topic h2 { font-size:27px; } .topic h2 small { font-size:18px; font-weight:400; } .topic p { font-size:16px; line-height:1.2; } .topic .cells { flex:none; display:grid; gap:2px; } .cells u { width:22px; height:17px; border-radius:2px; background:var(--paper); opacity:.6; } .cells .on { background:var(--pop); opacity:1; }
+  .easel { flex:1; min-height:0; position:relative; } .easel > div { position:absolute; } .easel canvas { position:absolute; left:0; top:0; width:100%; height:100%; } .own { background:#fff; border-radius:4px; touch-action:none; box-shadow:0 5px 14px rgba(0,0,0,.28); z-index:1; } .strip { background:#dfe6e4; overflow:hidden; } .strip canvas { opacity:.6; }
+  .inks, .tools { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:7px; } .inks button { min-height:42px; padding:0; border-radius:10px; box-shadow:none !important; } .tools button { min-height:46px; padding:0; display:grid; place-items:center; } .tools svg { width:26px; height:26px; } .tools i { border-radius:50%; background:var(--ink); } .inks .on, .tools .on { outline:4px solid var(--text); outline-offset:-1px; } .tools .on { background:var(--tag); } .kit, .side { display:grid; gap:8px; }
+  @media (orientation:landscape) {
+    .draws #me, .draws #snd { display:none; } main.drawing { display:grid; grid-template-columns:minmax(104px,1fr) auto minmax(104px,1fr); grid-template-rows:1fr auto; gap:8px 12px; padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); }
+    .drawing .easel { grid-column:2; grid-row:1/3; width:calc((100vh - 23px)*var(--wide,1.334)); max-width:calc(100vw - 250px); } .drawing .topic { grid-column:1; grid-row:1; flex-direction:column; align-items:flex-start; align-self:start; } .drawing .topic div { flex:none; } .topic h2 { font-size:24px; } .topic h2 small { display:block; }
+    .drawing .kit { display:contents; } .drawing #done { grid-column:1; grid-row:2; } .side { grid-column:3; grid-row:1/3; display:grid; gap:8px; grid-template-rows:4fr 3fr; min-height:0; }
+    .drawing .inks, .drawing .tools { grid-auto-flow:row; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; grid-auto-columns:auto; min-height:0; } .drawing .inks button, .drawing .tools button { min-height:0; }
+  }
+  .mask { font-size:30px; font-weight:700; text-align:center; overflow-wrap:anywhere; background:var(--paper); color:var(--ink); border-radius:10px; padding:10px; } .said { min-height:28px; font-weight:700; text-align:center; } .seen { display:block; width:auto; max-width:100%; max-height:46vh; margin:0 auto; background:#fff; border-radius:12px; } .quote { font-size:22px; font-weight:700; line-height:1.2; } .pass { background:transparent; color:var(--text); border:2px solid currentColor; box-shadow:none; min-height:44px; padding:6px; font-size:18px; flex:none; } .fill.pairs { grid-template-columns:1fr 1fr; } .fill.pairs button { font-size:22px; min-height:0; padding:4px; } .fill.one { align-content:center; grid-auto-rows:minmax(90px,150px); } .hide { display:flex; align-items:center; gap:10px; min-height:44px; } .pairs2 { grid-template-columns:1fr 1fr; } .pairs2 button { display:flex; align-items:center; gap:8px; font-size:18px; line-height:1.1; min-height:0; padding:4px 8px; } .pairs2 b { width:28px; height:28px; line-height:28px; border-radius:50%; background:rgba(0,0,0,.12); flex:none; text-align:center; } .pairs2 .now { outline:4px solid var(--pop); outline-offset:-4px; } .pairs2 .p0 { background:#ffd76b; } .pairs2 .p1 { background:#a8dcb0; } .pairs2 .p2 { background:#a9d6ee; } .pairs2 .p3 { background:#f3b6c4; } .pairs2 .p0, .pairs2 .p1, .pairs2 .p2, .pairs2 .p3 { color:#17242b; } .limits { flex:1; overflow:auto; min-height:0; display:grid; align-content:start; } .limits .hide { font-size:20px; font-weight:700; } .hide input { width:26px; height:26px; flex:none; } .fib { color:var(--pop); font-weight:700; } .sorter button { display:flex; align-items:center; gap:12px; font-size:22px; min-height:0; padding:4px 14px; } .sorter b { width:38px; height:38px; line-height:38px; border-radius:50%; background:rgba(0,0,0,.12); flex:none; text-align:center; } .match { flex:1; overflow:auto; display:grid; gap:10px; align-content:start; min-height:0; } .match > div { background:var(--paper); color:var(--ink); border-radius:12px; padding:8px 10px; } .match p { font-weight:700; margin-bottom:4px; } .match .row button { min-height:44px; box-shadow:none; border:1px solid rgba(0,0,0,.25); } .rates { flex:1; display:grid; gap:8px; align-content:center; min-height:0; } .rates label { display:grid; grid-template-columns:42px 1fr 46px; gap:12px; align-items:center; background:var(--paper); color:var(--ink); border-radius:12px; padding:3px 12px; } .rates b { background:var(--tag); border-radius:50%; width:42px; height:42px; line-height:42px; text-align:center; font-size:24px; } .rates output { font-size:34px; font-weight:700; text-align:right; font-variant-numeric:tabular-nums; } .rates input { height:52px; } @media (max-height:640px) { .rates input { height:38px; } .rates b { width:34px; height:34px; line-height:34px; } }
   .good, .bad { color:#fff; } .good { background:#1f7a43; } .bad { background:#8f2a20; } .good p, .bad p { font-size:27px; font-weight:700; } main .hero svg { width:150px; height:188px; }
   /* 3D verzia */
   .g3 { --wall:#1d3a47; --wall2:#0a1820; --text:#fff3d6; } .g3 body { background:radial-gradient(120% 60% at 50% -10%,rgba(255,190,90,.35),transparent),linear-gradient(var(--wall),var(--wall2)); }
@@ -66,6 +77,7 @@
 <div id="over" role="status"><h2></h2><p></p></div>
 <script src="art.js"></script>
 <script src="fx.js"></script>
+<script src="kresba.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s), app = $('#app'), over = $('#over');
@@ -113,12 +125,13 @@ function connect() {
   };
 }
 
-const TURNS = ['question', 'hint', 'bet', 'lie', 'lies', 'estimate', 'sort', 'vote', 'power']; // toss má vlastné vibrovanie
+const TURNS = ['draw', 'guess', 'rate', 'tell', 'soul', 'limits', 'say', 'three', 'slide', 'sorter', 'pairs', 'match', 'question', 'hint', 'bet', 'lie', 'lies', 'estimate', 'sort', 'vote', 'power']; // toss má vlastné vibrovanie
 let myTurn = '';
 function render(m) {
   // Po aktualizácii hry si mobil načíta nový ovládač
   if (m.ver) { if (version && version !== m.ver) return location.reload(); version = m.ver; }
   if (m.v === 'notv') return cover('notv', 'notv2');
+  if (m.v === 'edge') { if (pad && pad.strips[m.side]) pad.strips[m.side].set(m.s); return; }
   cover();
   if (m.v === 'hello') return joined ? join() : form();
   stopFx.forEach(f => f()); stopFx = []; clearTimeout(retry);
@@ -130,14 +143,53 @@ function render(m) {
   for (const [k, c] of Object.entries(m.theme || {})) document.documentElement.style.setProperty('--' + k, c);
   if (m.paused) cover('pause', 'pause2');
   frozen = m.paused; total = m.left || 0; deadline = performance.now() + total;
-  app.className = '';
+  app.className = ''; document.body.classList.toggle('draws', m.v === 'draw');
   // Pípne a zavibruje, keď je hráč na rade. Pri tej istej otázke (nápoveda, chyba, návrat z pauzy) už nie
   if (!m.paused) {
     const turn = TURNS.includes(m.v) && m.chosen == null ? m.v + (m.q || m.key || '') : '';
     if (turn && turn !== myTurn) { Sfx.play('ready'); buzz(50); }
     if (m.chosen == null) myTurn = turn;
   }
+  if (m.v !== 'draw') { if (pad) pad.stop(); pad = null; }
   (views[m.v] || views.wait)(m);
+}
+
+/* ---------- Kreslenie ---------- */
+let pad = null, pen = { c: INKS[0], w: PENS[1] };
+const toolIcon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const BAND = 110, BOXES = { l: [890, 0, BAND, 750], r: [0, 0, BAND, 750], t: [0, 640, 1000, BAND], b: [0, 0, 1000, BAND] }; // pásik, v ktorom vidno okraj suseda
+function easel(m) {
+  const sides = m.sides || [], own = document.createElement('div'), top = document.createElement('canvas'), layers = [], strips = {}, box = $('.easel');
+  own.className = 'own'; own.setAttribute('role', 'img'); own.setAttribute('aria-label', T(m.title));
+  if (m.base) { const c = document.createElement('canvas'), b = Paper(c); b.set(m.base); own.append(c); layers.push(b); }
+  own.append(top); const paper = Paper(top); layers.push(paper);
+  for (const s of sides) { const d = document.createElement('div'), c = document.createElement('canvas'); d.className = 'strip'; d.append(c); box.append(d); strips[s] = Paper(c, BOXES[s]); strips[s].el = d; }
+  box.append(own);
+  const has = s => sides.includes(s) ? BAND : 0, W = 1000 + has('l') + has('r'), H = 750 + has('t') + has('b'); app.style.setProperty('--wide', W / H);
+  const size = () => {
+    const k = Math.min(box.clientWidth / W, box.clientHeight / H), dpr = Math.min(3, window.devicePixelRatio || 1), x0 = (box.clientWidth - W * k) / 2 + has('l') * k, y0 = (box.clientHeight - H * k) / 2 + has('t') * k; if (k <= 0) return;
+    const put = (el, x, y, w, h) => { el.style.left = x0 + x * k + 'px'; el.style.top = y0 + y * k + 'px'; el.style.width = w * k + 'px'; el.style.height = h * k + 'px'; };
+    put(own, 0, 0, 1000, 750); layers.forEach(l => l.size(1000 * k * dpr));
+    for (const s of sides) { put(strips[s].el, s === 'l' ? -BAND : s === 'r' ? 1000 : 0, s === 't' ? -BAND : s === 'b' ? 750 : 0, BOXES[s][2], BOXES[s][3]); strips[s].size(BOXES[s][2] * k * dpr); }
+  };
+  let down = null, buf = [], timer = 0;
+  const flush = () => { clearTimeout(timer); timer = 0; if (buf.length) { send({ t: 'm', p: buf }); buf = []; } };
+  const at = e => { const r = own.getBoundingClientRect(), f = (v, n) => Math.round(Math.max(0, Math.min(1, v)) * n); return [f((e.clientX - r.left) / r.width, 1000), f((e.clientY - r.top) / r.height, 750)]; };
+  own.onpointerdown = e => { if (down !== null) return; e.preventDefault(); down = e.pointerId; try { own.setPointerCapture(down); } catch (x) { /* starší prehliadač */ } const p = at(e); paper.begin(pen.c, pen.w, p); send({ t: 'b', c: pen.c, w: pen.w, p }); };
+  own.onpointermove = e => {
+    if (e.pointerId !== down || !paper.strokes.length) return;
+    const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [], add = [], s = paper.strokes[paper.strokes.length - 1].p;
+    for (const q of list.length ? list : [e]) { const p = at(q), n = add.length ? add : s; if (Math.hypot(p[0] - n[n.length - 2], p[1] - n[n.length - 1]) > 3) add.push(p[0], p[1]); }
+    if (!add.length) return;
+    paper.move(add); buf.push(...add); if (!timer) timer = setTimeout(flush, m.slow ? 150 : 33);
+  };
+  own.onpointerup = own.onpointercancel = e => { if (e.pointerId === down) { flush(); down = null; save(); } };
+  // Kresba ostane v mobile aj po obnovení stránky a po výpadku spojenia ju pošle celú znova
+  const save = () => { try { sessionStorage.setItem(key('kresba'), JSON.stringify({ k: m.key, s: paper.strokes })); } catch (x) { /* plná pamäť */ } };
+  try { const old = JSON.parse(sessionStorage.getItem(key('kresba'))); if (old && old.k === m.key) paper.set(old.s); } catch (x) { /* nič uložené */ }
+  const sync = () => { buf = []; send({ t: 'z' }); for (const s of paper.strokes) { send({ t: 'b', c: s.c, w: s.w, p: s.p.slice(0, 2) }); for (let i = 2; i < s.p.length; i += 1000) send({ t: 'm', p: s.p.slice(i, i + 1000) }); } };
+  const again = () => { size(); clearTimeout(again.t); again.t = setTimeout(size, 350); }; addEventListener('resize', again); size();
+  return { key: m.key, strips, sync, step(t) { flush(); if (t === 'u') paper.undo(); else paper.clear(); send({ t }); save(); }, end() { flush(); send({ t: 'done' }); }, stop() { clearTimeout(again.t); removeEventListener('resize', again); } };
 }
 
 // Čítam na mobile: otázka, obrázok aj nápovedy sú aj v mobile. Hodí sa hráčovi, ktorý nerozumie jazyku na TV. Dá sa zapnúť pri mene aj pri výbere postavy
@@ -168,6 +220,7 @@ function form() {
   };
 }
 
+const passButton = k => `<button type="button" class="pass">${esc(T(typeof k === 'string' ? k : 'soul_pass'))}</button>`, wirePass = () => { if ($('.pass')) $('.pass').onclick = () => send({ t: 'pass' }); };
 const views = {
   wait(m) {
     const v = { ...m.vars, ...(m.title === 'w_place' ? { n: m.vars.place } : {}) };
@@ -181,7 +234,7 @@ const views = {
     if (m.host) $('#go').onclick = () => send({ t: 'start' });
   },
   vote(m) {
-    app.innerHTML = `<h2>${esc(T('pickvote'))}</h2><div class="fill">${m.options.map((o, i) => `<button>${m.icons && g3 && m.icons[i] ? thing(m.icons[i]) : ''}${esc(o)}</button>`).join('')}</div>`;
+    app.innerHTML = `<h2>${esc(T(m.title || 'pickvote'))}</h2><div class="fill">${m.options.map((o, i) => `<button>${m.icons && g3 && m.icons[i] ? thing(m.icons[i]) : ''}${esc(o)}</button>`).join('')}</div>`;
     choose([...app.querySelectorAll('button')], m.chosen, i => send({ t: 'vote', i }));
   },
   power(m) {
@@ -280,6 +333,91 @@ const views = {
     buzz([30, 30, 30]);
     app.innerHTML = `<h2>${esc(T('p_who'))}</h2><div class="targets ${m.targets.length > 4 ? 'many' : ''}">${m.targets.map(t => `<button data-sfx="toss">${pic(t.look)}${esc(t.name)}</button>`).join('')}</div>`;
     choose([...app.querySelectorAll('button')], null, i => send({ t: 'toss', target: m.targets[i].id }));
+  },
+  draw(m) {
+    app.className = 'drawing';
+    if (!pad || pad.key !== m.key || !$('.easel')) {
+      if (pad) pad.stop();
+      app.innerHTML = `<div class="topic"><div><h2>${m.word ? `<small>${esc(T(m.title))}</small> ${esc(m.word)}` : esc(T(m.title))}</h2>${m.note ? `<p>${esc(T(m.note))}</p>` : ''}</div>${m.cell ? `<span class="cells" style="grid-template-columns:repeat(${m.cell[0]},22px)">${Array.from({ length: m.cell[0] * m.cell[1] }, (_, i) => `<u class="${i === m.cell[2] ? 'on' : ''}"></u>`).join('')}</span>` : ''}</div><div class="easel"></div><div class="kit"><div class="side"><div class="inks">${INKS.map((c, i) => `<button type="button" data-c="${c}" style="background:${c}" aria-label="${esc(T('d_ink', { n: i + 1 }))}"></button>`).join('')}</div><div class="tools">${PENS.map((w, i) => `<button type="button" data-w="${w}" aria-label="${esc(T('d_pen', { n: i + 1 }))}"><i style="width:${8 + i * 8}px;height:${8 + i * 8}px"></i></button>`).join('')}<button type="button" data-c="${RUBBER}" aria-label="${esc(T('d_rub'))}">${toolIcon('M8 20h12M5 16l9-11 6 5-8 10H8z')}</button><button type="button" data-t="u" aria-label="${esc(T('d_undo'))}">${toolIcon('M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-3')}</button><button type="button" data-t="c" aria-label="${esc(T('d_wipe'))}">${toolIcon('M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13')}</button></div></div>${m.slow ? `<button class="main" id="done" type="button">${esc(T('d_done'))}</button>` : ''}</div>`;
+      const mark = () => app.querySelectorAll('[data-c],[data-w]').forEach(b => { const on = b.dataset.c ? b.dataset.c === pen.c : +b.dataset.w === pen.w; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { pen.c = b.dataset.c; mark(); }); app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { pen.w = +b.dataset.w; mark(); });
+      if (pen.c === RUBBER) pen.c = INKS[0];
+      mark(); pad = easel(m); pad.ws = null;
+      app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => pad.step(b.dataset.t)); if (m.slow) $('#done').onclick = () => pad.end();
+    }
+    if (m.paused) pad.ws = null; else if (pad.ws !== ws) { pad.ws = ws; pad.sync(); } // po pripojení alebo pauze má TV dostať celú kresbu
+  },
+  guess(m) {
+    if (!$('#guess') || $('#guess').dataset.key !== m.key) {
+      app.innerHTML = `<h2>${esc(T('d_guess'))}</h2><div class="mask"></div><form style="display:grid;gap:12px"><input type="text" id="guess" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="${esc(T('d_guess'))}"><button class="main">${esc(T('d_send'))}</button></form><p class="said" role="status"></p>`;
+      $('#guess').dataset.key = m.key;
+      $('form').onsubmit = e => { e.preventDefault(); const text = $('#guess').value.trim(); $('#guess').value = ''; $('#guess').focus(); if (text) send({ t: 'guess', text }); };
+    }
+    $('.mask').textContent = m.mask; const line = m.msg ? `${m.said}: ${T(m.msg)}` : ''; if (line && line !== $('.said').textContent) buzz(m.msg === 'd_close' ? [30, 40, 30] : 60); $('.said').textContent = line;
+  },
+  // Pokazený telefón: pozrieť kresbu a napísať, čo na nej je
+  tell(m) {
+    if ($('#tell') && $('#tell').dataset.key === m.key) return;
+    app.innerHTML = `<h2>${esc(T('d_tell'))}</h2><canvas class="seen"></canvas><form style="display:grid;gap:12px"><input type="text" id="tell" maxlength="36" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="${esc(T('d_tell'))}"><button class="main">${esc(T('d_send3'))}</button></form>`;
+    const a = Paper($('.seen')), box = $('#tell'); a.size(800); a.set(m.s); box.dataset.key = m.key;
+    box.oninput = () => send({ t: 'tell', text: box.value, draft: 1 });
+    $('form').onsubmit = e => { e.preventDefault(); const text = box.value.trim(); if (text) send({ t: 'tell', text }); };
+  },
+  // Terapia: výber z možností, písanie, posuvník, poradie a potvrdenie zhody
+  soul(m) {
+    app.innerHTML = `<h2>${esc(m.head)}</h2>${m.q ? `<p class="quote">${esc(m.q)}</p>` : ''}<div class="fill ${m.options.length > 5 ? 'pairs' : ''} ${m.big ? 'one' : ''}">${m.options.map(o => `<button class="${m.big ? 'main' : ''}">${esc(o)}</button>`).join('')}</div>${m.pass ? passButton(m.pass) : ''}`;
+    choose([...app.querySelectorAll('.fill button')], m.chosen, i => send({ t: 'vote', i })); wirePass();
+  },
+  limits(m) {
+    if ($('.limits') && $('.limits').dataset.key === m.key) return;
+    app.innerHTML = `<h2>${esc(m.head)}</h2><p>${esc(T('lim_note'))}</p><div class="limits">${m.options.map(o => `<label class="hide"><input type="checkbox">${esc(o)}</label>`).join('')}</div><button type="button" class="main" id="sent">${esc(T('lim_go'))}</button><button type="button" class="pass">${esc(T('spicy_no'))}</button>`;
+    $('.limits').dataset.key = m.key; $('#sent').onclick = () => send({ t: 'limits', v: [...app.querySelectorAll('.limits input')].map((x, i) => x.checked ? i + 1 : 0).filter(Boolean) }); wirePass();
+  },
+  say(m) {
+    if ($('#say') && $('#say').dataset.key === m.key) return;
+    app.innerHTML = `<h2>${esc(m.head)}</h2><p class="quote">${esc(m.q)}</p><form style="display:grid;gap:12px"><input type="text" id="say" maxlength="${m.max}" autocomplete="off" enterkeyhint="send" aria-label="${esc(m.q)}">${m.hide ? `<label class="hide"><input type="checkbox" id="hide">${esc(T('soul_hide'))}</label>` : ''}<button class="main">${esc(T('soul_send'))}</button></form>${m.pass ? passButton(m.pass) : ''}`;
+    const box = $('#say'), pack = draft => ({ t: 'tell', text: box.value, hide: !!($('#hide') && $('#hide').checked), draft }); box.dataset.key = m.key; box.oninput = () => send(pack(1));
+    $('form').onsubmit = e => { e.preventDefault(); if (box.value.trim()) send(pack(0)); }; wirePass();
+  },
+  three(m) {
+    if ($('#say') && $('#say').dataset.key === m.key) return;
+    app.innerHTML = `<h2>${esc(m.head)}</h2><form style="display:grid;gap:8px">${['soul_true', 'soul_true', 'soul_false'].map((k, i) => `<label class="${i > 1 ? 'fib' : ''}">${esc(T(k))}<input type="text" ${i ? '' : 'id="say"'} class="fact3" maxlength="50" autocomplete="off"></label>`).join('')}<button class="main">${esc(T('soul_send'))}</button></form>${passButton()}`;
+    $('#say').dataset.key = m.key; const boxes = [...app.querySelectorAll('.fact3')];
+    $('form').onsubmit = e => { e.preventDefault(); const empty = boxes.find(b => !b.value.trim()); if (empty) { empty.focus(); buzz(80); return; } send({ t: 'three', v: boxes.map(b => b.value) }); }; wirePass();
+  },
+  slide(m) {
+    if ($('#num') && $('#num').dataset.key === m.key) return;
+    app.innerHTML = `<h2>${esc(m.head)}</h2><p class="quote">${esc(m.q)}</p><div class="fill" style="align-content:center;grid-auto-rows:auto"><div class="num">5</div><input type="range" id="num" min="0" max="10" step="1" value="5" aria-label="${esc(m.q)}"></div><button class="main" type="button">${esc(T('soul_send'))}</button>${m.pass ? passButton(m.pass) : ''}`;
+    const bar = $('#num'); bar.dataset.key = m.key; bar.oninput = () => { $('.num').textContent = bar.value; }; $('.main').onclick = () => send({ t: 'num', n: Number(bar.value) }); wirePass();
+  },
+  sorter(m) {
+    if ($('.sorter') && $('.sorter').dataset.key === m.key) return;
+    app.innerHTML = `<h2>${esc(m.head)}</h2><p class="quote">${esc(m.q)}</p><p>${esc(T('soul_sort'))}</p><div class="fill sorter">${m.items.map(x => `<button type="button"><b></b><span>${esc(x[1])}</span></button>`).join('')}</div><div class="row"><button type="button" id="again">${esc(T('soul_again'))}</button><button type="button" class="main" id="sent" disabled>${esc(T('soul_send'))}</button></div>${m.pass ? passButton(m.pass) : ''}`;
+    $('.sorter').dataset.key = m.key; let v = []; const cells = [...app.querySelectorAll('.sorter button')], draw = () => { cells.forEach((b, k) => { const n = v.indexOf(k); b.firstChild.textContent = n < 0 ? '' : n + 1; b.classList.toggle('chosen', n >= 0); }); $('#sent').disabled = v.length < cells.length; };
+    cells.forEach((b, k) => { b.onclick = () => { if (!v.includes(k)) v.push(k); else v = v.filter(x => x !== k); draw(); }; }); $('#again').onclick = () => { v = []; draw(); }; $('#sent').onclick = () => send({ t: 'order', v: v.map(k => m.items[k][0]) }); wirePass();
+  },
+  pairs(m) {
+    if ($('.pairs2') && $('.pairs2').dataset.key === m.key) return;
+    app.innerHTML = `<h2>${esc(m.head)}</h2><p class="quote">${esc(m.q)}</p><p>${esc(T('x_tap'))}</p><div class="fill pairs2">${m.a.map((x, i) => `<button type="button" data-a="${i}"><b></b><span>${esc(x[1])}</span></button><button type="button" data-b="${i}"><b></b><span>${esc(m.b[i][1])}</span></button>`).join('')}</div><div class="row"><button type="button" id="again">${esc(T('soul_again'))}</button><button type="button" class="main" id="sent" disabled>${esc(T('soul_send'))}</button></div>`;
+    $('.pairs2').dataset.key = m.key; let to = [null, null, null, null], at = 0; const A = [...app.querySelectorAll('[data-a]')], B = [...app.querySelectorAll('[data-b]')];
+    const draw = () => { A.forEach((b, i) => { b.firstChild.textContent = to[i] === null ? '' : i + 1; b.className = 'p' + (to[i] === null ? 'x' : i) + (i === at ? ' now' : ''); }); B.forEach((b, i) => { const k = to.indexOf(i); b.firstChild.textContent = k < 0 ? '' : k + 1; b.className = 'p' + (k < 0 ? 'x' : k); }); $('#sent').disabled = to.includes(null); };
+    A.forEach((b, i) => { b.onclick = () => { at = i; draw(); }; });
+    B.forEach((b, i) => { b.onclick = () => { if (at < 0) return; to = to.map(x => x === i ? null : x); to[at] = i; at = to.indexOf(null); draw(); }; }); // vyberie sa ďalšia voľná vľavo
+    $('#again').onclick = () => { to = [null, null, null, null]; at = 0; draw(); }; draw();
+    $('#sent').onclick = () => { const v = []; m.a.forEach((x, i) => { v[x[0]] = m.b[to[i]][0]; }); send({ t: 'pairs', v }); };
+  },
+  match(m) {
+    if ($('.match') && $('.match').dataset.key === m.key) return;
+    const v = m.tips.map(t => t.how);
+    app.innerHTML = `<h2>${esc(m.head)}</h2><p class="quote">${esc(m.q)}</p><div class="match">${m.tips.map(t => `<div><p>${esc(t.text)}</p><div class="row">${[0, 1, 2].map(k => `<button type="button">${esc(T('soul_m' + k))}</button>`).join('')}</div></div>`).join('')}</div><button class="main" type="button" id="sent">${esc(T('soul_ok2'))}</button>`;
+    $('.match').dataset.key = m.key; const rows = [...app.querySelectorAll('.match .row')], draw = () => rows.forEach((r, i) => [...r.children].forEach((b, k) => { b.classList.toggle('on', v[i] === k); b.setAttribute('aria-pressed', v[i] === k); }));
+    rows.forEach((r, i) => [...r.children].forEach((b, k) => { b.onclick = () => { v[i] = k; draw(); }; })); draw(); $('#sent').onclick = () => send({ t: 'match', v });
+  },
+  rate(m) {
+    const ids = Array.from({ length: m.n }, (_, i) => i).filter(i => i !== m.mine);
+    app.innerHTML = `<h2>${esc(T('d_rate'))}</h2><p>${esc(T('d_rate2'))}</p><div class="rates">${ids.map(i => `<label><b>${i + 1}</b><input type="range" min="0" max="10" step="1" value="5" aria-label="${i + 1}"><output>5</output></label>`).join('')}</div><button class="main" type="button">${esc(T('d_send2'))}</button>`;
+    const bars = [...app.querySelectorAll('input')]; bars.forEach(b => { b.oninput = () => { b.nextElementSibling.textContent = b.value; }; });
+    $('.main').onclick = () => { const v = Array(m.n).fill(null); ids.forEach((i, k) => { v[i] = Number(bars[k].value); }); send({ t: 'rate', v }); views.wait({ title: 'w_ready', text: 'w_others' }); };
   },
   // Klamár: najprv napísať klamstvo, potom nájsť pravdu
   lie(m) {

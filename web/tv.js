@@ -15,12 +15,15 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 
 let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
-let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], sound: true, voice: true, story: true, snow: true, ...load('cfg', {}) };
+let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 32; // zapisuje vydat.py
+const VERSION = 33; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
+// Tri hry: kvíz, kreslenie a terapia. Každá má svoje režimy a pamätá si ten posledný
+const gameOf = m => m.draw ? 'draw' : m.soul ? 'soul' : 'quiz', quizzing = () => gameOf(rules) === 'quiz', modesNow = () => MODES.filter(m => gameOf(m) === cfg.game), modeKey = () => ({ draw: 'dmode', soul: 'smode' })[cfg.game] || 'mode';
+const pickRules = () => { if (!modesNow().length) cfg.game = 'quiz'; rules = modesNow().find(m => m.id === cfg[modeKey()]) || modesNow()[0]; };
 let hurried = null; // vyhodnotenie: false = dá sa preskočiť, true = preskočené
 let mode = 'intro', input = null, clock = { left: 0, total: 1, show: false }, paused = false, aborted = false, skip = null;
 
@@ -169,6 +172,20 @@ function drawCast() {
 }
 function drawTags() {
   tags.innerHTML = all().map((p, i) => { const w = slotW(i) - 12; return `<div class="price ${p.online && !p.dead ? '' : 'off'}" style="--c:${FOODS[p.look].color};width:${w}px;left:${slotX(i) - w / 2}px"><span style="font-size:${fitName(p.name, w - 16, 36)}px">${esc(p.name)}</span><b>${p.dead ? esc(T('bin')) : p.score + (rules.last && mode === 'game' ? ' %' : '')}</b></div>`; }).join('');
+  drawRank();
+}
+// Priebežné poradie v pravom hornom rohu, len pri kreslení: miesto, meno, body. Pri zmene sa riadky plynulo vymenia
+function drawRank() {
+  const box = $('#rank'), list = ranking(), on = mode === 'game' && !!rules.draw && list.length > 1 && list.some(p => p.score > 0), W = 238;
+  box.classList.toggle('on', on); if (!on) { box.innerHTML = ''; return; }
+  for (const el of [...box.children]) if (!list.some(p => p.id === el.dataset.p)) el.remove();
+  box.style.width = Math.ceil(list.length / 2) * W + 'px';
+  list.forEach((p, i) => {
+    let el = [...box.children].find(x => x.dataset.p === p.id);
+    if (!el) { el = document.createElement('p'); el.dataset.p = p.id; el.innerHTML = `<b></b><span style="font-size:${fitName(p.name, 104, 28)}px">${esc(p.name)}</span><i></i>`; el.style.borderColor = FOODS[p.look].color; box.append(el); }
+    el.firstChild.textContent = 1 + list.filter(x => x.score > p.score).length + '.'; el.lastChild.textContent = p.score;
+    el.style.transform = `translate(${Math.floor(i / 2) * W}px,${i % 2 * 41}px)`;
+  });
 }
 const fitName = (name, width, max) => { const c = fitName.c = fitName.c || document.createElement('canvas').getContext('2d'); c.font = '700 100px ' + getComputedStyle(document.body).fontFamily; return Math.min(max, Math.floor(width / c.measureText(name).width * 100)); };
 const mood = (p, m) => { p.mood = m; };
@@ -247,12 +264,12 @@ async function react(kind, p = null, pose = 1) {
   await hostTalk(r.text, p ? `${mini(p)} ${esc(fullName(p))}` : '', 1500 + r.text.length * 40, pose, p ? [p.look, r.line] : [r.line]);
 }
 async function hostTalk(text, title, ms, pose, lines = []) { // title je už hotové HTML
-  tight(`<div class="host"><div class="jar">${clay() ? `<div class="nalev" style="--pose:${pose / 3 * 100}%"></div>` : hostArt()}</div><div class="bubble">${title ? `<small>${title}</small>` : ''}${esc(text)}</div></div>`);
+  tight(`<div class="host"><div class="jar">${spicy() && mode === 'game' ? PROP.madam() : clay() ? `<div class="nalev" style="--pose:${pose / 3 * 100}%"></div>` : hostArt()}</div><div class="bubble">${title ? `<small>${title}</small>` : ''}${esc(text)}</div></div>`);
   unfold(panel.querySelector('.bubble'));
   Sfx.play('pop');
   const act = $('#act'), before = act.textContent; act.textContent = T('skip'); act.classList.add('aside'); hurried = false;
   try {
-    const spoken = await sayLine(...lines);
+    const spoken = await sayLine(...(spicy() && mode === 'game' ? lines.filter(x => /diva|spicy/.test(x)) : lines)); // Nálevove nahrávky by z úst Madam Šľahačky nesedeli
     setClock(Math.max(ms || 2200 + text.length * 45, spoken ? spoken + 450 : 0), false); await run(() => hurried);
   } finally { hurried = null; Sfx.hush(); act.classList.remove('aside'); if (act.textContent === T('skip')) act.textContent = before; }
 }
@@ -434,7 +451,7 @@ function home(hint = '') {
   mode = 'menu'; input = null; stage.dataset.act = ''; stage.classList.remove('climb'); $('#top').classList.add('hidden');
   const art = (three, two) => clay() ? thing(three) : `<i class="emoji">${two}</i>`;
   const tile = (id, icon, a, b, fn = () => settings(id)) => button('g_' + id, `${icon}<b>${esc(T('m_' + id))}</b><small>${esc(a)}<br>${esc(b)}</small>`, fn, 'tile');
-  const s = season, until = s && new Date(2000, s.to.slice(0, 2) - 1, s.to.slice(3)).toLocaleDateString(cfg.lang, { day: 'numeric', month: 'long' });
+  const s = quizzing() ? season : null, until = s && new Date(2000, s.to.slice(0, 2) - 1, s.to.slice(3)).toLocaleDateString(cfg.lang, { day: 'numeric', month: 'long' });
   const words = T('title').split(' '), slots = Array.from({ length: MAX_PLAYERS }, (_, i) => {
     const p = all()[i]; if (!p) return '<div class="slot"></div>';
     const fresh = !p.pinned; p.pinned = true;
@@ -442,7 +459,7 @@ function home(hint = '') {
   });
   draw3(`<div class="home"><h1>${esc(words[0])}<br>${esc(words.slice(1).join(' '))}</h1>
     <div class="lead">${button('start', esc(T('start')), start, s ? '' : 'wide')}${s ? button('season', `<span><small>${esc(T('season', { x: until }))}</small>${esc(L(s.name)).replace(/ (a|and|і|та|й) /, ' $1<br>').replace(/ (?=[^<]*$)/g, '&nbsp;')}<br><em>${esc(T('s_' + seasonMode()))}</em></span>${clay() && s.image ? thing(s.id) : `<i class="emoji">${s.icon}</i>`}`, () => { cfg.seasons = { ...cfg.seasons, [s.id]: after(['mix', 'only', 'off'], seasonMode()) }; saveCfg(); home(); }, 'season ' + seasonMode()) : ''}</div>
-    <div class="tiles">${tile('questions', art('svet', '🌍'), rules.hints || rules.liar ? L(rules.name) : seasonMode() === 'only' ? L(s.name) : `${T('c_' + country())} · ${allTopics() ? T('all') : T('some', { n: chosen().length, m: topics().length })}`, rules.hints || rules.liar ? T('ownq') : T('lvl' + cfg.level))}${tile('game', art('crown', '👑'), L(rules.name), T('len' + cfg.len))}${tile('look', art('dark', '💡'), T('_name'), `${T('gfx_' + cfg.gfx)} · ${T(cfg.sound ? 'on' : 'off')}`)}</div>
+    <div class="tiles">${tile('game', art('crown', rules.draw ? '🎨' : rules.soul ? '🛋️' : '👑'), L(rules.name), T('len' + cfg.len))}${rules.soul ? tile('soul', '<i class="emoji">🌶️</i>', rules.duo ? T('pmood' + cfg.pmood) : T('mood' + cfg.smood), '') : rules.draw ? tile('words', '<i class="emoji">✏️</i>', T('d_secs', { n: cfg.dtime }), rules.draw === 'guess' ? T('lvl' + cfg.level) : '') : tile('questions', art('svet', '🌍'), rules.hints || rules.liar ? L(rules.name) : seasonMode() === 'only' ? L(s.name) : `${T('c_' + country())} · ${allTopics() ? T('all') : T('some', { n: chosen().length, m: topics().length })}`, rules.hints || rules.liar ? T('ownq') : T('lvl' + cfg.level))}${tile('look', art('dark', '💡'), T('_name'), `${T('gfx_' + cfg.gfx)} · ${T(cfg.sound ? 'on' : 'off')}`)}</div>
     ${!hint && hello && all().includes(hello.p) ? `<p class="hello"><b>${esc(fullName(hello.p))}</b>${esc(hello.text)}</p>` : `<p>${esc(hint || (news ? T('newhint', { n: news.version }) : all().length ? L(rules.desc) : T('samewifi')))}</p>`}
     <div class="qr">${url ? `<img src="${qrImage()}" alt="${esc(T('scan'))}" decoding="sync">` : ''}${esc(T('scan'))}<span>${esc(url.replace('http://', ''))}</span></div><div class="slots">${slots.join('')}</div></div>`, back && back !== 'bye' ? '#g_' + back : '#start');
 }
@@ -452,6 +469,13 @@ function askExit() {
   mode = 'topics'; page = 'bye'; Sfx.play('pop');
   const crew = (all().length ? all().map(p => p.look) : FOOD_IDS).slice(0, 5);
   draw3(`<div class="ask leave"><h2>${esc(T('bye_ask'))}</h2><p>${esc(T('bye_text'))}</p><div class="crew">${crew.map(id => `<i>${look(id, 'bad')}</i>`).join('')}</div><div>${button('stay', esc(T('bye_no')), () => home())}${button('leave', esc(T('bye_yes')), farewell)}</div></div>`, '#stay');
+}
+// Párová terapia: Spicy sa zapne až po potvrdení a s ním aj kabaretná hudba
+const spicy = () => !!(rules.duo && cfg.pmood === 2);
+function tune() { Sfx.tune(spicy()); stage.classList.toggle('spicy', spicy()); if (mode !== 'game') Sfx.music(spicy()); }
+function askSpicy() {
+  mode = 'topics'; page = 'soul'; Sfx.play('pop');
+  draw3(`<div class="ask leave"><h2>${esc(T('spicy_ask'))}</h2><p>${esc(T('spicy_text'))}</p><div class="crew"><i>${look('vajce', 'think')}</i><i>${look('vajce', 'ok')}</i><i>${PROP.cucumber()}</i><i>${look('mrkva', 'bad')}</i><i>${look('baklazan', 'think')}</i></div><div>${button('spicyno', esc(T('spicy_no')), () => settings('soul'))}${button('leave', esc(T('spicy_yes')), () => { cfg.pmood = 2; tune(); settings('soul'); })}</div></div>`, '#spicyno');
 }
 async function farewell() {
   mode = 'closed'; each(() => wait('bye_night', '')); Sfx.hush(); Sfx.play('neon'); fridge(); document.activeElement.blur();
@@ -492,8 +516,16 @@ function settings(which, hint = '') {
       }, 'toggle ' + (!every && chosen().includes(p.id) ? 'on' : 'off'))).join('')}</div>`;
   } else if (which === 'game') {
     note = L(rules.desc);
-    rows = chips('mode', 'mode', MODES.map(m => m.id), rules.id, id => L(MODES.find(m => m.id === id).name), id => { rules = MODES.find(m => m.id === id); cfg.mode = id; })
-      + chips('length', 'len', [5, 8, 12], cfg.len, x => T('len' + x) + (rules.last || rules.potato || rules.liar ? '' : ` (${x})`), x => { cfg.len = x; });
+    rows = chips('g_game', 'game', ['quiz', 'draw', 'soul'], cfg.game, x => T('game_' + x), x => { cfg.game = x; pickRules(); tune(); })
+      + (modesNow().length < 2 ? '' : chips('mode', 'mode', modesNow().map(m => m.id), rules.id, id => L(MODES.find(m => m.id === id).name), id => { cfg[modeKey()] = id; pickRules(); tune(); }))
+      + chips('length', 'len', [5, 8, 12], cfg.len, x => T('len' + x) + (rules.draw || rules.soul || rules.last || rules.potato || rules.liar ? '' : ` (${x})`), x => { cfg.len = x; });
+  } else if (which === 'soul') {
+    note = L(rules.desc);
+    rows = rules.duo ? chips('soul_mood', 'pmood', [1, 2], cfg.pmood, x => T('pmood' + x), x => { if (x === 2) setTimeout(askSpicy, 0); else { cfg.pmood = 1; tune(); } }) + (spicy() ? chips('tempo', 'tempo', [1, 2], cfg.tempo === 2 ? 2 : 1, x => T('tempo' + x), x => { cfg.tempo = x; }) : '') : chips('soul_mood', 'smood', [0, 1, 2, 3], cfg.smood, x => T('mood' + x), x => { cfg.smood = x; });
+  } else if (which === 'words') {
+    note = L(rules.desc);
+    rows = (rules.draw === 'guess' ? chips('d_level', 'level', [0, 1, 2, 3], cfg.level, x => T('lvl' + x), x => { cfg.level = x; }) : '')
+      + chips('d_time', 'dtime', [45, 70, 100], cfg.dtime, x => T('d_secs', { n: x }), x => { cfg.dtime = x; });
   } else {
     rows = chips('language', 'lang', Object.keys(LANG), cfg.lang, l => LANG[l]._name, l => { cfg.lang = l; applyLang(); })
       + chips('gfx', 'gfx', ['draw', 'clay'], cfg.gfx, x => T('gfx_' + x), x => { cfg.gfx = x; loadClay(); })
@@ -589,9 +621,10 @@ function start() {
     for (const el of [$('#door'), panel]) el.animate([0, 9, -6, 4, -2, 0].map(x => ({ transform: `translateX(${x}px)` })), 340);
     return;
   }
-  if (needTwo() && all().length < 2) { home(T('need2')); Sfx.play('locked'); return; }
+  if (rules.duo && all().length > 2) { home(T('duo_only')); Sfx.play('locked'); return; }
+  if (all().length < atLeast()) { home(T('need' + atLeast())); Sfx.play('locked'); return; }
   mode = 'game'; aborted = false; resetModes();
-  for (const p of all()) Object.assign(p, { score: 0, step: 0, place: undefined, fx: [], mood: 'idle', foiled: false, dead: false, lasted: 0, teased: 0, stats: { time: 0, right: 0, evil: 0, hit: 0 } });
+  for (const p of all()) Object.assign(p, { score: 0, step: 0, place: undefined, fx: [], mood: 'idle', foiled: false, dead: false, lasted: 0, teased: 0, stats: { art: 0, time: 0, right: 0, evil: 0, hit: 0 } });
   night().catch(e => { hurried = null; if (e.message !== 'abort') console.error(e); }).then(choice => {
     if (mode === 'closed') return;
     resetModes();
@@ -612,11 +645,14 @@ async function night() {
   each(() => wait('w_tv', '')); swing(true); sayLine('start');
   try { await rest(1500); } finally { leaveDoor(); }
   Sfx.music(true);
-  const heard = cfg.story && await story(rules.id);
+  if (spicy()) await sign18();
+  const heard = cfg.story && await story(spicy() ? 'spicy' : rules.id);
+  if (rules.draw || rules.soul) { await (rules.draw ? drawNight() : soulNight()); return dawn(); }
   if (rules.last) { await lastFresh(); return dawn(); }
   if (rules.teams) return teamsNight();
   if (rules.potato || rules.liar) { await (rules.potato ? potatoNight() : liarNight()); return dawn(); }
   if (!heard || rules.id !== 'noc') await hostSays('host_intro'); // v príbehu Divokej noci sa už Nálev predstavil
+  explained.clear();
   let act = -1, sly = -1; // sly = v ktorej časti Nálev naposledy ohlásil triky
   for (let i = 0; i < n; i++) {
     const now = Math.floor(i / n * 3);
@@ -632,8 +668,10 @@ async function night() {
     if (rules.hints) await hintRound(T('question', { a: i + 1, b: n }));
     else {
     const pack = await vote(i, n);
-    if (tricks && i > 0) { if (sly !== act) { sly = act; calm(); await react('tricks', null, 3); } await sabotage(); }
-    await question(pack, T('question', { a: i + 1, b: n }), rules.answerSeconds * 1000, cfg.level || now + 1);
+    const odd = i % 3 === 1; // každá tretia otázka je iného typu, triky sa pri nej nerozdávajú
+    if (tricks && i > 0 && !odd) { if (sly !== act) { sly = act; calm(); await react('tricks', null, 3); } await sabotage(); }
+    const label = T('question', { a: i + 1, b: n }), level = cfg.level || now + 1;
+    if (!odd || !await twist(pack, label, level)) await question(pack, label, rules.answerSeconds * 1000, level);
     }
     if (i % 2 === 1 || i === n - 1) await standings(); else await comment();
   }
@@ -943,7 +981,7 @@ async function sorting() {
 const HALF = 4;
 async function standings() {
   const list = ranking();
-  for (const p of all()) { const step = Math.max(0, Math.min(HALF, Math.floor(p.score / (cfg.len * 1000) * (HALF + 1)))); p.gain = step - p.step; p.step = step; p.fx = []; }
+  for (const p of all()) { const step = Math.max(0, Math.min(HALF, Math.floor(p.score / (rules.draw ? drawTop : rules.soul ? soulTop : cfg.len * 1000) * (HALF + 1)))); p.gain = step - p.step; p.step = step; p.fx = []; }
   list.forEach((p, i) => show(p, wait('w_place', 'w_score', { n: 0, place: i + 1, score: p.score })));
   await climb(4000, 'mid');
   await climbDown();
@@ -1022,7 +1060,7 @@ async function dawn() {
   if (many) $('#act').textContent = T('skip');
   const awards = [];
   const give = (key, value) => { const p = all().sort((a, b) => value(b) - value(a))[0]; if (many && value(p) > 0) awards.push([key, p]); };
-  give('aw_fast', p => p.stats.right ? p.stats.time / p.stats.right : 0); give('aw_evil', p => p.stats.evil); give('aw_hit', p => p.stats.hit);
+  give('aw_art', p => p.stats.art); give('aw_fast', p => p.stats.right ? p.stats.time / p.stats.right : 0); give('aw_evil', p => p.stats.evil); give('aw_hit', p => p.stats.hit);
   stage.classList.add('gala'); $('#gala').animate([{ transform: 'translateY(-150px)' }, { transform: 'none' }], { duration: 700 / speed, easing: 'ease-out' });
   if (many) { panel.innerHTML = `<div class="big"><h2 style="font-size:130px">${esc(T('final'))}</h2></div>`; Sfx.play('drum'); await nap(1800); }
   for (const [key, p] of awards) {
@@ -1155,6 +1193,7 @@ async function boot() {
   let info, packs;
   [LANG, packs, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, STORIES, info] = await Promise.all([...['lang', 'packs', 'modes', 'themes', 'estimates', 'sorts', 'hints', 'lies', 'stories'].map(f => `content/${f}.json`), '/info'].map(get));
   PACKS = packs.packs; url = info.url;
+  WORDS = await get('content/words.json'); SOUL = await get('content/therapy.json'); EXTRA = await get('content/extra.json').catch(() => ({}));
   SMALL = await get('content/img/male.json').catch(() => ({}));
   QUIPS = await get('content/quips.json').catch(() => ({})); // bez hlášok sa hrá normálne
   REMARKS = await get('content/remarks.json').catch(() => ({}));
@@ -1162,7 +1201,7 @@ async function boot() {
   if (season) try { Q[season.id] = await get(`content/q/${season.id}.json`); } catch { season = null; }
   await Promise.all(PACKS.filter(p => p.id !== 'matika').map(async p => { Q[p.id] = await get(`content/q/${p.id}.json`); }));
   if (!LANG[cfg.lang]) cfg.lang = Object.keys(LANG)[0];
-  rules = MODES.find(m => m.id === cfg.mode) || MODES[0]; Sfx.on = cfg.sound;
+  pickRules(); Sfx.on = cfg.sound;
   setTheme(THEMES.find(t => t.id === cfg.theme) || THEMES[0]); applyLang(); FX.init($('#fx'));
   $('#ledges').innerHTML = Array.from({ length: TOP }, (_, i) => `<i style="top:${880 - (i + 1) * 80}px"></i>`).join('');
   $('#props').innerHTML = PROPS;
