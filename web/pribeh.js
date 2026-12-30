@@ -119,7 +119,7 @@ const saleTag = () => clay() ? prop(230, 150, part('M58 14h146q18 0 18 18v86q0 1
 // Čo padá do koša (stred x, šírka, výška), je vidno len nad jeho predným okrajom. Nižšie je to odrezané, takže nič nevytŕča bokom ani popod dno
 const into = (x, w, h, html) => { const y = FLOOR - h * .807, rim = Array.from({ length: 13 }, (_, i) => { const a = Math.PI * i / 12; return `${(x + w * .354 * Math.cos(a)).toFixed(1)}px ${(y + h * .061 * Math.sin(a)).toFixed(1)}px`; }); return `<div class="into" style="clip-path:polygon(-900px -900px,2800px -900px,2800px ${y}px,${rim.join(',')},-900px ${y}px)">${html}</div>`; };
 const shelf = (x, w, y = FLOOR) => `<i class="ledge" style="left:${x - w / 2}px;top:${y}px;width:${w}px"></i>`;
-const tagText = (text, x, y, w, r) => `<b class="lbl" style="left:${x - w / 2}px;top:${y}px;width:${w}px;rotate:${r}deg;font-size:${fitName(text, w - 24, 44)}px">${esc(text)}</b>`;
+const tagText = (text, x, y, w, r) => `<b class="lbl" style="left:${x - w / 2}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);font-size:${fitName(text, w - 24, 44)}px">${esc(text)}</b>`;
 // Časové pásmo ako v štýloch: sekundy príbehu × dĺžka nahrávky
 const moving = (cls, at, html, more = '') => `<div class="fill ${cls}" style="--at:${at}s;${more}">${html}</div>`;
 // n obrázkov po sebe na tom istom mieste, každý vidno len chvíľu. Posledný ostane
@@ -151,7 +151,7 @@ const SCENES = {
   ],
   police: [
     // Kto práve hovorí, ten sa nakláňa a chváli, druhá polica sa mračí. Potom sa vymenia
-    () => { const side = (ids, x, d, wait, kind) => shelf(x, 660, 440) + ids.map((f, i) => figure(`<div class="proud"><div>${look(f, 'bad')}</div><div>${look(f, 'ok')}</div></div>${i === (d > 0 ? 2 : 0) ? talkBubble(f, kind, d < 0, 'speak', clay() ? 84 : 112, wait) : ''}`, x + (i - 1) * 215, 'argue', { y: 440, w: 235, wait: wait + i * .06 })).join('').replaceAll('style="--at', `style="--d:${d};--at`);
+    () => { const side = (ids, x, d, wait, kind) => shelf(x, 660, 440) + ids.map((f, i) => figure(`<div class="proud"><div>${look(f, 'bad')}</div><div>${look(f, 'ok')}</div></div>${i === (d > 0 ? 2 : 0) ? talkBubble(f, kind, d < 0, 'speak', clay() ? 84 : 112, wait) : ''}`, x + (i - 1) * 215, 'argue', { y: 440, w: 235, wait: wait + i * .06 })).join('').split('style="--at').join(`style="--d:${d};--at`);
       return ['', side(['mrkva', 'syr', 'klobasa'], 470, 1, .2, '1') + side(['mlieko', 'avokado', 'baklazan'], 1450, -1, 2.4, 'x')]; },
     // Zhora spadne lano, chytia ho a dolu pod ním pristane kôš
     () => ['', shelf(470, 660, 440) + shelf(1450, 660, 440) + [['klobasa', 350], ['mrkva', 585], ['avokado', 1335], ['baklazan', 1570]].map(([f, x], i) => figure(`<div class="fill tugger ${i > 1 ? 'right' : ''}" style="--at:1.3s">${look(f, 'ready')}</div>`, x, '', { y: 440, w: 235 })).join('') + put(`<div class="fill tug" style="--at:1.3s">${PROP.rope(1615)}</div>`, 960, 1400, 61, 'ropein', { y: clay() ? 412 : 426, z: 2, wait: .2, air: 1 }) + cue('thud', .2, { plus: .45 }) + put(PROP.bin(), 960, 270, 290, 'place', { wait: 2.4, z: 3 }) + cue('thump', 2.4, { plus: .4 })],
@@ -185,7 +185,7 @@ const SCENES = {
     // Kto uhádne, tomu padne na hlavu kuchárska čiapka
     () => ['kit', kitchen() + put(PROP.stove(), 900, 660, 460, '', { y: 1130, air: 1 }) + put('<i class="heat"></i>', 900, 560, 150, 'glow', { y: 745, air: 1 }) + put(PROP.pot(), 900, 500, 346, 'simmer', { y: 684, air: 1 }) + puffs(5, 'vapour', 900, 340, 120, { y: 365, z: 2 }) + who('syr', 'think', 330, 'lean', { w: 290 }) + who('mrkva', 'think', 1590, 'lean back', { w: 290 }) + figure(swap('vajce', 'idle', 'ok', 1.9, 0, ['bare']) + `<div class="hat" style="--at:2.5s">${PROP.hat()}</div>`, 1310, 'cheer', { w: 310, wait: 3.2, z: 3 }) + cue('pop', 2.5, { plus: .45 }) + cue('good', 2.5, { plus: .6 })],
     // Kúsky receptu sa odkrývajú po jednom a s každým klesá počet bodov
-    () => { const pts = (MODES.find(m => m.id === 'napovedy')?.hints || {}).points || [1000, 750, 500, 250], at = i => +(.5 + i * 1.15).toFixed(2), q = [[-132, 382], [138, 382], [-132, 632], [138, 632]];
+    () => { const pts = ((MODES.find(m => m.id === 'napovedy') || {}).hints || {}).points || [1000, 750, 500, 250], at = i => +(.5 + i * 1.15).toFixed(2), q = [[-132, 382], [138, 382], [-132, 632], [138, 632]];
       return ['kit', kitchen() + put(PROP.card(), 830, 600, 557, '', { y: 712, air: 1 }) + q.map(([x, y], i) => put(PROP.clue(i), 830 + x, 205, 177, '', { y, z: 2, air: 1 }) + put(PROP.grease(), 830 + x, 262, 232, 'wipe', { y: y + 24, z: 3, wait: at(i), air: 1 }) + cue('pop', at(i))).join('')
         + put(inTurn(pts.map(PROP.badge), at(0), 1.15), 1360, 330, 330, '', { y: 470, z: 2, air: 1 }) + figure(swap('vajce', 'think', 'ok', 1.2), 340, 'cheer', { w: 310, wait: 1.2 }) + who('baklazan', 'think', 1640, 'lean back', { w: 310 })]; },
   ],
@@ -207,6 +207,9 @@ const SCENES = {
   ],
 };
 
+// Tieň na zemi nemajú veci, ktoré letia, padajú alebo ležia v niečom inom, ani postavy, ktoré v tme ešte nevidno
+const noShade = page => { const what = '.nalev, .glint, .place, .fling, .rollout, .cue, .sweep, .hopin, .dragged, .stamp, .lip, .shade, .dust, .slip' + (page.classList.contains('dusk') ? ', .wake' : ''); for (const x of page.querySelectorAll('.it')) if (x.querySelector(what)) x.classList.add('noshade'); };
+
 // Vráti true, keď príbeh naozaj zaznel. Ľubovoľné tlačidlo alebo klik preskočí celý príbeh, Späť je pauza.
 async function story(id) {
   const all3 = L(STORIES) || {}, lines = all3[id], scenes = SCENES[id];
@@ -216,7 +219,7 @@ async function story(id) {
   try {
     for (let i = 0; i < lines.length; i++) {
       const [cls, html, over = ''] = scenes[i](all3), page = document.createElement('div'); page.className = 'scene ' + cls;
-      page.innerHTML = `<div class="in">${html}</div>${over}<p>${esc(lines[i])}</p>`;
+      page.innerHTML = `<div class="in">${html}</div>${over}<p>${esc(lines[i])}</p>`; noShade(page);
       await Promise.all([...page.querySelectorAll('img')].map(x => x.decode().catch(() => 0)));
       page.addEventListener('animationstart', e => { if (e.target.dataset.s && !hurried) Sfx.play(e.target.dataset.s); if (e.target.matches('.lip, .thud') && e.target.firstElementChild.matches('.lip')) Sfx.play('thump'); if (e.animationName === 'closing') setTimeout(() => { if (page.isConnected && !hurried) Sfx.play('shut'); }, 1150 / speed); });
       const old = el.lastElementChild; el.append(page); el.classList.add('on'); $('#skip').classList.add('on');

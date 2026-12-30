@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], sound: true, voice: true, story: true, snow: true, ...load('cfg', {}) };
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 30; // zapisuje vydat.py
+const VERSION = 31; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -25,7 +25,7 @@ let hurried = null; // vyhodnotenie: false = dá sa preskočiť, true = preskoč
 let mode = 'intro', input = null, clock = { left: 0, total: 1, show: false }, paused = false, aborted = false, skip = null;
 
 const L = (obj, l = cfg.lang) => obj[l] || obj.en || Object.values(obj)[0];
-const T = (k, v = {}, l = cfg.lang) => ((LANG[l] || {})[k] || LANG.en[k] || k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+const T = (k, v = {}, l = cfg.lang) => ((LANG[l] || {})[k] || LANG.en[k] || k).replace(/\{(\w+)\}/g, (_, x) => v[x] === undefined || v[x] === null ? '' : v[x]);
 const saveCfg = () => localStorage.setItem('cfg', JSON.stringify(cfg));
 
 /* ---------- Spojenie s mobilmi ---------- */
@@ -209,8 +209,9 @@ async function bigText(card, room) {
 const solved = card => card.replace('class="label', 'class="label over').replace('class="q ', 'class="q done '); // vyhodnotenie: bez hlavičky, miesto patrí odpovediam
 // Jemné prelínanie: keď sa v hre vymení obsah obrazovky, starý sa rozplynie a nový nabehne.
 // Prekreslenie tej istej obrazovky (napr. pribudne hlas) sa neprelína, inak by blikala.
-const sceneKey = () => { const x = panel.querySelector('.q, .trick, .bubble, .reveal b, h2'); return x ? x.className + x.textContent + !!panel.querySelector('.scale') + (panel.querySelector('.pic')?.src.slice(-60) || '') : ''; };
+const sceneKey = () => { const x = panel.querySelector('.q, .trick, .bubble, .reveal b, h2'); return x ? x.className + x.textContent + !!panel.querySelector('.scale') + (panel.querySelector('.pic') ? panel.querySelector('.pic').src.slice(-60) : '') : ''; };
 let lastScene = '', lastDoor = true;
+new MutationObserver(() => { panel.classList.toggle('end', !!panel.querySelector('.awards.end')); panel.classList.toggle('asks', !!panel.querySelector('.page > .ask')); }).observe(panel, { childList: true, subtree: true }); // namiesto :has(), ktoré staré televízory nepoznajú
 new MutationObserver(list => {
   const key = sceneKey(), door = stage.classList.contains('door'), soft = mode === 'game' && !door && !lastDoor && key !== lastScene;
   lastScene = key; lastDoor = door;
@@ -237,7 +238,7 @@ const hostSays = (key, title = '', ms = 0) => hostTalk(T(key), title && esc(titl
 let REMARKS = {};
 function remark(kind) {
   const list = (REMARKS[cfg.lang] || {})[kind] || []; if (!list.length) return null;
-  const i = remark[kind] = ((remark[kind] ?? Math.floor(Math.random() * list.length)) + 1) % list.length;
+  const i = remark[kind] = ((remark[kind] === undefined ? Math.floor(Math.random() * list.length) : remark[kind]) + 1) % list.length;
   return { text: list[i], line: `remark_${kind}${i}` };
 }
 async function react(kind, p = null, pose = 1) {
@@ -753,7 +754,7 @@ async function question(pack, label, ms, level, final = false) {
     const ok = p.pick === right, twice = p.fx.includes('double');
     if (ok) { p.stats.right++; p.stats.time += p.time; }
     p.hit = ok;
-    if (rules.last) { p.gain = -Math.min(p.score, !ok ? rules.last.loss : rules.last.slow && good.length > 1 && p === good.at(-1) ? 10 : 0); p.score += p.gain; }
+    if (rules.last) { p.gain = -Math.min(p.score, !ok ? rules.last.loss : rules.last.slow && good.length > 1 && p === good[good.length - 1] ? 10 : 0); p.score += p.gain; }
     else if (final) { p.gain = ok ? (p === good[0] ? 2 : 1) : 0; p.step += p.gain; }
     else {
       p.gain = ok ? (rules.speedBonus ? 500 + Math.round(p.time * 50) * 10 : 1000) * (twice ? 2 : 1) : twice ? -Math.min(300, p.score) : 0;
@@ -946,7 +947,7 @@ async function standings() {
   await climbDown();
   // Najzaujímavejšia zmena poradia: výmena na čele, veľký pád, veľký skok, tesný súboj, inak vedúci hráč
   if (list.length > 1 && list[0].score) {
-    const moved = list.map((p, i) => [p, (p.place ?? i) - i]), up = moved.reduce((a, b) => b[1] > a[1] ? b : a), down = moved.reduce((a, b) => b[1] < a[1] ? b : a);
+    const moved = list.map((p, i) => [p, (p.place === undefined || p.place === null ? i : p.place) - i]), up = moved.reduce((a, b) => b[1] > a[1] ? b : a), down = moved.reduce((a, b) => b[1] < a[1] ? b : a);
     const [kind, p, pose] = moved[0][1] > 0 ? ['lead_new', list[0], 2] : down[1] < -1 ? ['fall', down[0], 3] : up[1] > 1 ? ['rise', up[0], 2] : list[0].score - list[1].score <= 200 ? ['tight', null, 3] : ['lead_same', list[0], 1];
     await react(kind, p, pose);
   }
@@ -1048,7 +1049,7 @@ async function dawn() {
   if (many) { mood(second, second === last ? 'bad' : 'ok'); if (second === last) second.fx = ['sale']; }
   mood(win, 'ok'); win.fx = ['crown']; win.el.classList.remove('out'); win.el.classList.add('star'); drawCast(); act(win, 'hop'); quake(); FX.rain(); Sfx.play('win');
   // Oslavná veta sa pri každej hre strieda: jedna patrí potravine, osem je spoločných (cheer1 až cheer8)
-  const turn = (+(localStorage.getItem('cheer') ?? Math.floor(Math.random() * 9)) + 1) % 9; localStorage.setItem('cheer', turn);
+  const turn = (+(localStorage.getItem('cheer') || Math.floor(Math.random() * 9)) + 1) % 9; localStorage.setItem('cheer', turn);
   const praise = turn ? T('cheer' + turn) : quip(win, 'win'), praiseLine = turn ? 'cheer' + turn : quip.line;
   panel.innerHTML = finalHtml(T('winner', { name: win.name }), praise, many ? order.slice(0, 3).map((p, i) => `<div>${mini(p)}<span>${esc(T('w_place', { n: i + 1 }))}<br>${esc(p.name)}</span></div>`).join('') : '');
   unfold(panel.firstChild, .7, 620);
@@ -1164,10 +1165,10 @@ async function boot() {
   $('#ledges').innerHTML = Array.from({ length: TOP }, (_, i) => `<i style="top:${880 - (i + 1) * 80}px"></i>`).join('');
   $('#props').innerHTML = PROPS;
   $('#gala').innerHTML = Array.from({ length: 25 }, (_, i) => `<i style="left:${i * 80 - 14}px;top:${28 + Math.abs(Math.sin(i / 5 * Math.PI)) * 62}px;background:${['#ffd21f', '#e2382d', '#4fb3d9', '#7ac65a'][i % 4]};animation-delay:${-(i % 4) * .4}s"></i>`).join('');
-  await loadClay(); connect(); measure();
+  await loadClay(); connect(); measure(); tvReady();
   if (!cfg.zoom && !params.has('nointro')) await calibrate();
   await intro();
   mode = 'menu'; lobbyChanged(); if (afterIntro) swing(false); checkUpdate();
   setInterval(() => { if (mode === 'menu' && !news) checkUpdate(); }, 300000);
 }
-boot().catch(e => { console.error(e); panel.innerHTML = `<h2>${esc(LANG ? T('loadfail') : 'Hru sa nepodarilo načítať. / The game could not load.')}</h2>`; });
+HRA = 1; boot().catch(e => { console.error(e); if (HRA < 2) return tvFail(e); panel.innerHTML = `<h2>${esc(LANG ? T('loadfail') : 'Hru sa nepodarilo načítať. / The game could not load.')}</h2>`; });

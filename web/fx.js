@@ -148,10 +148,10 @@ const Sfx = (() => {
   const clips = {};
   let talking = [];
   const hush = () => { say.last = null; talkEnd = 0; for (const s of talking) try { s.stop(); } catch { /* už dohovoril */ } talking = []; };
-  const load = name => clips[name] ||= fetch(`voice/${name}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && ac.decodeAudioData(b)).catch(() => { delete clips[name]; return null; });
+  const load = name => clips[name] || (clips[name] = fetch(`voice/${name}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && ac.decodeAudioData(b)).catch(() => { delete clips[name]; return null; }));
   let packs;
   const clip = async name => {
-    packs ||= fetch('voice/index.json').then(r => r.ok ? r.json() : {}).catch(() => { packs = null; return {}; });
+    packs = packs || fetch('voice/index.json').then(r => r.ok ? r.json() : {}).catch(() => { packs = null; return {}; });
     const [file, from, long] = (await packs)[name] || [name, 0], sound = await load(file);
     return sound && { sound, from, long: long || sound.duration };
   };

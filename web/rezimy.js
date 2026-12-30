@@ -5,7 +5,7 @@ const ROUNDS = () => ({ 5: 4, 8: 6, 12: 9 })[cfg.len] || 6; // zemiak a klamár:
 const needTwo = () => rules.teams || rules.potato || rules.liar;
 function resetModes() {
   clearTug();
-  for (const p of all()) { p.fell?.cancel(); p.fell = null; p.team = undefined; p.dead = false; if (p.el) { p.el.style.removeProperty('--k'); p.el.classList.remove('spot'); } }
+  for (const p of all()) { if (p.fell) p.fell.cancel(); p.fell = null; p.team = undefined; p.dead = false; if (p.el) { p.el.style.removeProperty('--k'); p.el.classList.remove('spot'); } }
 }
 const noteOn = (p, text, cls = 'up') => { const n = document.createElement('div'); n.className = 'note ' + cls; n.textContent = text; p.el.append(n); setTimeout(() => n.remove(), 2400 / speed); };
 
@@ -25,7 +25,7 @@ function drawTug() {
   const w = tugW(), left = GAP + w * teamOf(0).length, right = GAP + w * teamOf(1).length;
   if (!$('#tug').firstChild) {
     $('#tug').innerHTML = `<i class="zone" style="background:${TEAMS[0].c}"></i><i class="zone" style="background:${TEAMS[1].c}"></i><div class="can">${clay() ? PROP.bin() : BIN}</div>`;
-    $('#rope').innerHTML = `<i style="left:${-left}px;width:${left + right}px">${clay() ? PROP.rope(Math.round((left + right) * 1.75)) : ''}</i><b></b>`;
+    $('#rope').innerHTML = `<i class="${clay() ? 'img' : ''}" style="left:${-left}px;width:${left + right}px">${clay() ? PROP.rope(Math.round((left + right) * 1.75)) : ''}</i><b></b>`;
     $('#duo').innerHTML = TEAMS.map((t, k) => `<b style="--c:${t.c}"><span>${esc(teamName(k))}</span><em></em></b>`).join('');
   }
   $('#rope').style.transform = `translateX(${middle()}px)`;
@@ -86,7 +86,7 @@ async function shove(limit) {
 async function teamDawn(win) {
   const score = tug.score, order = all().sort((a, b) => (b.team === win) - (a.team === win) || b.score - a.score), best = order.filter(p => p.team === win), teams = all().map(p => [p, p.team]);
   await sunrise(); clearTug(); $('#act').textContent = T('act3');
-  for (const [p] of teams) { p.dead = false; p.fx = []; p.fell?.cancel(); p.fell = null; p.el.style.removeProperty('--k'); mood(p, 'think'); } drawCast();
+  for (const [p] of teams) { p.dead = false; p.fx = []; if (p.fell) p.fell.cancel(); p.fell = null; p.el.style.removeProperty('--k'); mood(p, 'think'); } drawCast();
   stage.classList.add('gala');
   panel.innerHTML = `<div class="push"><h2>${esc(T('t_who'))}</h2><div class="sides">${TEAMS.map((t, k) => `<div class="side" style="--c:${t.c}"><small>${esc(teamName(k))}</small><b>${score[k]}</b></div>`).join('')}</div></div>`;
   for (let k = 0; k < 3; k++) { Sfx.play('drum'); for (const p of all()) act(p, 'shake'); await rest(1000); }
