@@ -34,6 +34,7 @@
   #answers button { position:absolute; left:0; width:100%; height:calc(25% - 9px); transition:top .22s; color:#fff; font-size:25px; padding:6px 14px; }
   #worth { display:flex; gap:10px; } #worth b { flex:1; text-align:center; color:#fff; border-radius:10px; padding:6px; font-size:26px; background:#1f7a43; } #worth b + b { background:#8f2a20; }
   .a0 { background:#b93227; } .a1 { background:#2457b8; } .a2 { background:#8a5a00; } .a3 { background:#1f7a43; } #answers .chosen { background:var(--tag); color:var(--ink); }
+  .pic { display:block; align-self:center; justify-self:center; margin:0 auto; max-width:100%; height:24vh; min-height:0; object-fit:contain; } @media (max-height:640px) { .pic { height:17vh; } }
   #answers.flip { transform:rotate(180deg); }
   .cover { position:absolute; inset:-6px; z-index:3; touch-action:none; }
   .ice { display:grid; place-content:center; text-align:center; border-radius:12px; background:linear-gradient(135deg,#dff5fd,#9fd6ec 60%,#c9eefb); color:#17303d; font-size:28px; font-weight:700; overflow:hidden; } .ice b { display:block; font-size:92px; line-height:1; } .ice svg { position:absolute; inset:0; width:100%; height:100%; } #answers.flip .ice div, #answers.flip .dark span { transform:rotate(180deg); }
@@ -124,6 +125,12 @@ function render(m) {
 let reading = localStorage.getItem(key('reading')) === '1';
 const switchHtml = () => `<button type="button" class="switch" id="reading" role="switch" aria-checked="${reading}"><span>${esc(T('reading'))}</span><small>${esc(T('reading2'))}</small><i></i></button>`;
 const wireSwitch = () => { $('#reading').onclick = e => { reading = !reading; localStorage.setItem(key('reading'), reading ? '1' : '0'); e.currentTarget.setAttribute('aria-checked', reading); }; };
+// Obrázok k otázke. Vlajky a logá sú spolu v jednom súbore, fotky zvlášť
+let small = null;
+async function picture(el, img) {
+  small = small || fetch('content/img/male.json').then(r => r.json()).catch(() => ({}));
+  el.onerror = () => el.remove(); el.src = (await small)[img] || `content/img/${img}.webp`;
+}
 const ask = q => reading ? `<div class="read"><div>${esc(q)}</div></div>` : `<p style="font-weight:700">${esc(q)}</p>`;
 // Písmo zmenší len toľko, aby sa otázka aj odpovede zmestili bez posúvania
 function fitRead() { const el = $('.read'); app.classList.toggle('reading', !!el); if (el) for (let n = 32; n >= 18; n -= 2) { el.style.fontSize = n + 'px'; if (app.scrollHeight <= app.clientHeight) break; } }
@@ -170,8 +177,9 @@ const views = {
     });
   },
   question(m) {
-    app.innerHTML = `${ask(m.q)}<div id="answers">${m.answers.map((a, i) => `<button class="a${i}">${esc(a)}</button>`).join('')}</div>`;
+    app.innerHTML = `${ask(m.q)}${m.img ? `<img class="pic" alt="">` : ''}<div id="answers">${m.answers.map((a, i) => `<button class="a${i}">${esc(a)}</button>`).join('')}</div>`;
     fitRead();
+    if (m.img) picture($('.pic'), m.img);
     const box = $('#answers'), buttons = [...box.children], fx = m.chosen == null ? m.fx : [];
     const place = order => order.forEach((b, row) => { b.style.top = row * 25 + '%'; });
     place(buttons);

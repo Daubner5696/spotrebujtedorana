@@ -45,12 +45,12 @@ const FX = (() => {
 
 /* ---------- Zvuky: všetko sa vytvára za behu, súbory má len hlas Náleva ---------- */
 const Sfx = (() => {
-  let ac, out, noise, timer, step = 0, next = 0, tense = false;
+  let ac, out, band, noise, timer, step = 0, next = 0, tense = false, talkEnd = 0;
   function ready() {
     if (!Sfx.on) return false;
     try {
       if (!ac) {
-        ac = new AudioContext(); out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination);
+        ac = new AudioContext(); out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination); band = ac.createGain(); band.connect(out);
         noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
         const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       }
@@ -58,12 +58,12 @@ const Sfx = (() => {
       return true;
     } catch { return false; }
   }
-  function tone(f, len = .15, { at = 0, vol = .25, type = 'triangle', to } = {}) {
+  function tone(f, len = .15, { at = 0, vol = .25, type = 'triangle', to, bus = out } = {}) {
     if (!ready()) return;
     const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
     o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
-    o.connect(g).connect(out); o.start(t); o.stop(t + len);
+    o.connect(g).connect(bus || out); o.start(t); o.stop(t + len);
   }
   function hiss(freq, len, { at = 0, vol = .4, type = 'lowpass' } = {}) {
     if (!ready()) return;
@@ -101,15 +101,19 @@ const Sfx = (() => {
   };
   // Zakrádavá nočná hudba: basa po špičkách a sem-tam kvapka
   const BASS = [110, 0, 131, 0, 147, 0, 131, 123, 110, 0, 98, 0, 82, 0, 98, 104];
+  // Melódia nad basom: a mol, dve otázky a dve odpovede; keď Nálev hovorí, hudba sa stíši
+  const TUNE = [440, 0, 0, 523, 0, 494, 440, 0, 0, 392, 0, 440, 0, 0, 0, 0, 440, 0, 0, 523, 0, 587, 659, 0, 0, 587, 523, 494, 0, 415, 0, 0, 659, 0, 0, 587, 0, 523, 587, 0, 0, 494, 0, 523, 0, 0, 0, 0, 523, 0, 494, 440, 0, 415, 494, 0, 0, 440, 0, 0, 0, 0, 0, 0];
   function music() {
     if (!ready()) return;
+    band.gain.setTargetAtTime(ac.currentTime < talkEnd ? .35 : 1, ac.currentTime, .15);
     const beat = tense ? .17 : .24;
     if (next < ac.currentTime) next = ac.currentTime + .05;
     while (next < ac.currentTime + .4) {
       const at = next - ac.currentTime, f = BASS[step % 16];
-      if (f) tone(f, .2, { at, vol: .2 });
-      if (step % 4 === 2) hiss(6000, .04, { at, vol: .05, type: 'highpass' });
-      if (step % 16 === 13) tone(1320, .12, { at, vol: .04, type: 'sine', to: 1760 });
+      if (f) tone(f, .24, { at, vol: .34, bus: band });
+      const m = TUNE[step % 64]; if (m) { tone(m, .5, { at, vol: .15, bus: band }); tone(m * 2, .3, { at, vol: .04, type: 'sine', bus: band }); }
+      if (step % 4 === 2) hiss(6000, .04, { at, vol: .08, type: 'highpass' });
+      if (step % 16 === 13) tone(1320, .12, { at, vol: .05, type: 'sine', to: 1760, bus: band });
       step++; next += beat;
     }
   }
@@ -131,7 +135,7 @@ const Sfx = (() => {
   // Hlas Náleva: krátke nahrávky z voice/, každá sa načíta raz; ak chýba, ostane ticho
   const clips = {};
   let talking = [];
-  const hush = () => { say.last = null; for (const s of talking) try { s.stop(); } catch { /* už dohovoril */ } talking = []; };
+  const hush = () => { say.last = null; talkEnd = 0; for (const s of talking) try { s.stop(); } catch { /* už dohovoril */ } talking = []; };
   const clip = name => clips[name] ||= fetch(`voice/${name}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && ac.decodeAudioData(b)).catch(() => { delete clips[name]; return null; });
   // Prehrá nahrávky za sebou (názov potraviny a potom hlášku). Vráti celkovú dĺžku v sekundách, 0 = nehrá nič
   async function say(...names) {
@@ -144,7 +148,7 @@ const Sfx = (() => {
       const g = ac.createGain(), s = ac.createBufferSource(); s.buffer = c; g.gain.value = 1.7;
       s.connect(g).connect(out); s.start(ac.currentTime + at); talking.push(s); at += c.duration + .1;
     }
-    return at - .1;
+    talkEnd = ac.currentTime + at; return at - .1;
   }
   return {
     on: true, hum, say, hush, wake: ready, get humming() { return !!humming; },
