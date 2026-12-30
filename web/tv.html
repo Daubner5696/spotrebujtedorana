@@ -20,12 +20,12 @@
   #calib i { position:absolute; width:150px; height:150px; border:0 solid var(--pop); } #calib i:nth-of-type(1) { left:22px; top:22px; border-width:26px 0 0 26px; } #calib i:nth-of-type(2) { right:22px; top:22px; border-width:26px 26px 0 0; } #calib i:nth-of-type(3) { left:22px; bottom:22px; border-width:0 0 26px 26px; } #calib i:nth-of-type(4) { right:22px; bottom:22px; border-width:0 26px 26px 0; }
   #calib div { width:1240px; text-align:center; } #calib h2 { font-size:84px; line-height:1.1; color:var(--tag); margin-bottom:26px; } #calib p { font-size:44px; line-height:1.35; } #calib output { display:block; font-weight:700; font-size:72px; margin:26px 0; }
   #calib button { font:700 44px var(--cond); color:var(--ink); background:#d3e4e0; border:0; border-radius:16px; padding:18px 40px; margin:0 12px; } #calib button:last-child { background:var(--tag); outline:8px solid #fff; }
-  #wall { inset:0; background:repeating-linear-gradient(90deg,transparent 0 236px,rgba(255,255,255,.22) 236px 240px); transition:background-color 1.2s; }
+  #wall { inset:0; background:repeating-linear-gradient(90deg,transparent 0 236px,rgba(255,255,255,.22) 236px 240px); transition:background-color 1s steps(6); }
   #stage[data-act="0"] #wall { background-color:rgba(130,190,90,.22); } #stage[data-act="2"] #wall { background-color:rgba(70,140,230,.24); } #stage[data-act="3"] #wall { background-color:rgba(255,190,70,.3); }
   #bulb { left:800px; top:-150px; width:320px; height:210px; border-radius:50%; background:radial-gradient(closest-side,#fffbe0 35%,rgba(255,250,215,.55) 60%,transparent); }
   #top { left:96px; right:96px; top:44px; display:flex; justify-content:space-between; align-items:center; z-index:4; }
   .sticker { background:var(--tag); color:var(--ink); font-weight:700; padding:8px 24px; border-radius:6px; font-size:36px; }
-  #clock { font-family:var(--stamp); font-weight:700; font-size:42px; color:#8ff0c2; background:#10252b; padding:4px 22px; border-radius:8px; letter-spacing:.04em; }
+  #clock { font-family:var(--stamp); font-weight:700; font-size:42px; color:#8ff0c2; background:#10252b; padding:4px 22px; border-radius:8px; letter-spacing:.04em; min-width:178px; text-align:center; } #clock.count { background:var(--pop); color:#fff; font-size:54px; line-height:1; padding:7px 22px; } #clock.hurry { background:#b3201a; animation:hurry 1s infinite; } @keyframes hurry { 30% { scale:1.12; } }
   #props { left:0; top:560px; width:1920px; height:322px; color:var(--text); opacity:.13; transition:opacity .5s; } #stage.climb #props { opacity:.05; }
   .hidden { visibility:hidden; }
   #ledges { inset:0; opacity:0; transition:opacity .5s; } #ledges i { position:absolute; left:400px; right:96px; height:9px; background:var(--shelf); border-bottom:3px solid rgba(20,50,65,.3); }
@@ -125,15 +125,16 @@
   #fly { left:0; top:0; z-index:6; } #fly div { position:absolute; width:120px; height:120px; } #fly svg { width:120px; height:120px; }
   #fx { inset:0; width:1920px; height:1080px; z-index:7; pointer-events:none; }
   #dawn { top:0; bottom:0; right:0; width:1920px; z-index:1; transform-origin:right; transform:scaleX(0); background:linear-gradient(90deg,rgba(255,240,190,.55),#fff6d8); } .morning #dawn { transform:none; }
+  #skip { right:calc(960px - 864px*var(--z,1)); top:calc(880px + 84px*var(--z,1)); z-index:10; padding:8px 22px; border-radius:10px; font-size:38px; font-weight:700; color:#fff; background:rgba(7,13,17,.55); opacity:0; transition:opacity .4s; pointer-events:none; } #skip.on { opacity:.9; transition-delay:.8s; }
   #dark { inset:0; z-index:8; background:#070d11; opacity:0; pointer-events:none; }
   #intro { inset:0; z-index:9; display:none; place-content:center; } #intro.on { display:grid; }
-  #intro .digits { font-family:var(--stamp); font-size:300px; font-weight:700; color:#8ff0c2; }
-  #intro .digits { position:relative; z-index:1; } #intro i { position:absolute; left:50%; top:50%; width:700px; height:700px; margin:-350px; border:10px solid #8ff0c2; border-radius:50%; }
-  #logo { left:0; right:0; top:170px; text-align:center; z-index:9; display:none; } #logo h1 { font-size:190px; } #logo p { display:inline-block; margin-top:34px; font-family:var(--stamp); font-weight:700; font-size:46px; color:var(--pop); border:7px solid var(--pop); border-radius:10px; padding:10px 30px; }
+  #intro .digits { position:relative; display:flex; font-family:var(--stamp); font-size:250px; font-weight:700; line-height:1.15; color:#8ff0c2; } #intro span { position:relative; width:.62em; height:1.15em; overflow:hidden; } #intro .colon { width:.4em; } #intro b { position:absolute; inset:0; text-align:center; }
+  #intro:before { content:""; position:absolute; left:160px; top:140px; width:1600px; height:800px; background:radial-gradient(closest-side,rgba(143,240,194,.3),transparent); opacity:.25; transition:opacity .9s ease-out; } #intro.glow:before { opacity:1; }
+  #logo { left:0; right:0; top:170px; text-align:center; z-index:9; display:none; } #logo h1 { font-size:190px; } #logo :is(h1,p) { will-change:transform,opacity; } #logo p { rotate:-3deg; } #logo p { display:inline-block; margin-top:34px; font-family:var(--stamp); font-weight:700; font-size:46px; color:var(--pop); border:7px solid var(--pop); border-radius:10px; padding:10px 30px; }
   /* ---------- 3D verzia ---------- */
   #claybg { inset:0; opacity:0; background:#0a1a22 url(clay/chladnicka.webp) 50% 0/2247px 1264px no-repeat; transform-origin:50% 70%; } #stage:not(.clay) #claybg { display:none; } .clay #claybg { opacity:1; }
   #claybg i { position:absolute; left:360px; top:-420px; width:1200px; height:1200px; border-radius:50%; background:radial-gradient(closest-side,rgba(255,190,90,.42),rgba(255,180,80,.13) 55%,transparent); }
-  #claybg:after { content:""; position:absolute; inset:0; transition:background-color 1.2s; } [data-act="0"] #claybg:after { background-color:rgba(120,190,80,.08); } [data-act="2"] #claybg:after { background-color:rgba(60,140,255,.17); } [data-act="3"] #claybg:after { background-color:rgba(255,160,50,.16); }
+  #claybg:after { content:""; position:absolute; inset:0; transition:background-color 1s steps(6); } [data-act="0"] #claybg:after { background-color:rgba(120,190,80,.08); } [data-act="2"] #claybg:after { background-color:rgba(60,140,255,.17); } [data-act="3"] #claybg:after { background-color:rgba(255,160,50,.16); }
   .clay #shelf, .clay #rail, .clay #props, .clay #bulb, .clay #wall { visibility:hidden; }
   .clay #dawn { transform:none; clip-path:inset(0 0 0 100%); background:url(clay/rano.webp) 50% 0/2247px 1264px no-repeat; } .clay.morning #dawn { clip-path:inset(0); }
   .clay #ledges i { height:15px; border:0; border-radius:8px; background:linear-gradient(#e9fbff,#7fb4c6 45%,#2c5a6b); box-shadow:0 7px 0 rgba(0,0,0,.25); opacity:.8; }
@@ -147,7 +148,7 @@
   .clay h1 { color:#ffcf3d; text-shadow:0 1px 0 #ffe894,0 3px 0 #e9a51a,0 6px 0 #c98309,0 9px 0 #a06205,0 18px 18px rgba(0,0,0,.6); } .clay h2 { text-shadow:0 2px 8px rgba(0,0,0,.6); } .clay.morning h2, .clay #menu h2 { text-shadow:none; }
   .clay :is(#panel,#ghost) p { text-shadow:0 2px 6px rgba(0,0,0,.7); }
   /* Stena okolo dvierok je samostatný obrázok a pri otváraní stojí, točia sa len dvierka */
-  #frame { inset:0; z-index:5; opacity:0; pointer-events:none; transition:opacity .35s; } .clay #frame { background:url(clay/ram.webp) 0 0/100% 100%; } .clay.door #frame { opacity:1; transition:none; }
+  #frame { inset:0; z-index:5; opacity:0; pointer-events:none; transition:opacity .35s; } .clay #frame { background:url(clay/ram.webp) 0 0/100% 100%; } .clay.door #frame { opacity:1; }
   .clay #door { background:url(clay/dvere.webp) 0 0/100% 100%; box-shadow:none; } .clay.door :is(#door,#panel) { transform-origin:1898px 50%; } .clay #door i { display:none; }
   .clay .season .thing { width:146px; height:146px; flex:none; margin:0; } .clay .season.off .thing { filter:grayscale(1); opacity:.5; } .clay .option .emo { font-size:130px; line-height:190px; }
   .clay .slot.on { border-radius:18px 22px 16px 20px; box-shadow:0 8px 0 rgba(0,0,0,.24); } .clay .season { box-shadow:inset 0 -7px 0 rgba(150,100,0,.25), 0 9px 0 rgba(0,0,0,.26); }
@@ -199,7 +200,7 @@
   <div id="veil"></div><div id="snow" aria-hidden="true"></div><div id="xmas" aria-hidden="true"></div>
   <main id="panel" aria-live="polite"></main>
   <div id="fly"></div><div id="dark"></div>
-  <div id="intro"><div class="digits">23:59:56</div></div><div id="logo"></div>
+  <div id="intro"><div class="digits"></div></div><div id="logo"></div><div id="skip"></div>
   <canvas id="fx" width="960" height="540"></canvas>
   <div id="menu"><h2 id="m1"></h2><div><button id="resume"></button><button id="quit"></button></div></div>
 </div>
