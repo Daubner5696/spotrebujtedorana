@@ -1,5 +1,5 @@
 {
-  "version": 18,
+  "version": 19,
   "shell": 1,
   "notes": "Vianočný vzhľad s čiapkami pre 2D. Veľkosť obrazu mení len obsah, pozadie ostáva. Jemné prechody. Tichý bzukot chladničky v menu. Predvolená je 2D verzia, 3D je odľahčené.",
   "files": {
@@ -33,7 +33,7 @@
     "fx.js": "003cc9d3a8fba0065bd31b7959b641dc313392af26758332a158466b2838a7f8",
     "phone.html": "72d5c5a992c81b7428d055a73b07b75ba77c0739aa6bb4a9a7bada93a8c0cff0",
     "qr.js": "778599f0c3b8e18e589e81aa901659dc45af8f5fa515c868c1e9714a62ebae26",
-    "tv.html": "6773637a9f25c570e6020748287023a083e3e900eb2b0dc61125b602e6238831",
+    "tv.html": "8118f5191888706a97de64721195dcc10783f4e61bf6dbe21d89dfd8567505db",
     "tv.js": "8856a6073a2a5f3be31fd59957b16c85dfc960c4fef274abcd6c866d3f0236f1"
   }
 }
