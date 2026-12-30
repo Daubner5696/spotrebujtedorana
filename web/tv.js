@@ -17,7 +17,8 @@ let SEASONS = [], season = null;
 let LANG, PACKS, PRESETS, MODES, THEMES, ESTIMATES, SORTS, Q = {};
 let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'draw', packs: [], sound: true, ...load('cfg', {}) };
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-let rules, theme, news = null, version = 0, url = '', ws;
+const VERSION = 20; // zapisuje vydat.py
+let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
 let hurried = null; // vyhodnotenie: false = dá sa preskočiť, true = preskočené
@@ -382,7 +383,7 @@ function settings(which, hint = '') {
       + action('screen', 'fit', T('screen_set', { n: cfg.zoom || 100 }), () => calibrate().then(() => settings(which)))
       + action('updates', 'update', news ? T('update_to', { n: news.version }) : T('checknow'), () => { if (news) return askUpdate(); checkUpdate().then(ok => { if (mode === 'topics' && page === which) news ? askUpdate() : settings(which, T(ok ? 'uptodate' : 'checkfail')); }); }, news ? 'hot' : '');
   }
-  draw3(`<div class="bar"><h2>${esc(T('m_' + which))}</h2><p>${esc(note)}</p>${button('done', esc(T('done')), () => home())}</div><div class="rows">${rows}</div>`, '#done');
+  draw3(`<div class="bar"><h2>${esc(T('m_' + which))}</h2><p>${esc(note)}</p>${button('done', esc(T('done')), () => home())}</div><div class="rows">${rows}</div>${which === 'look' ? `<small class="ver">${esc(T('version', { n: VERSION }))}</small>` : ''}`, '#done');
 }
 function setTheme(t) {
   theme = t; cfg.theme = t.id; saveCfg();

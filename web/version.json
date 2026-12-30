@@ -1,7 +1,7 @@
 {
-  "version": 19,
+  "version": 20,
   "shell": 1,
-  "notes": "Vianočný vzhľad s čiapkami pre 2D. Veľkosť obrazu mení len obsah, pozadie ostáva. Jemné prechody. Tichý bzukot chladničky v menu. Predvolená je 2D verzia, 3D je odľahčené.",
+  "notes": "Vianočný vzhľad s čiapkami pre 2D. Veľkosť obrazu mení len obsah, pozadie ostáva. Jemné prechody. Tichý bzukot chladničky v menu. Číslo verzie je v Nastaveniach.",
   "files": {
     "art.js": "62c036db53a4a5897129be4b9bf3a6b51aa35b48baf13d1025c07dd34b669b3a",
     "clay/chladnicka.webp": "1251345459d62903cfdf4d44ee9686cd6b22678cc0f8401704e30d690a719e98",
@@ -13,7 +13,7 @@
     "clay/veci.webp": "b559fde5d2098bcfc8e03bf794734b3028a7c6bc34ae585627e6f67a54333206",
     "clay/vianoce.webp": "92a698cc0a51a29273cf8b2c3d75309f10e25e18de4f815ad6168066b3b98344",
     "content/estimates.json": "9cb6d0cfe35730799012238cee66c94d39caf0723e1ab6c39a4984d56af37d10",
-    "content/lang.json": "f385dd38f1b822f22447004b9534d80c2b898a203c7cc2ee70f23b6e3d5786d8",
+    "content/lang.json": "4b85d9c82da45dff707594565c7807558a1d4e01c6a3f860509d9f2e88e7df8b",
     "content/modes.json": "c5ee160d5540ed68e50fcda71a1ea54859c827237722961746c7569137196cbd",
     "content/packs.json": "ab108cb4b3665e6228264bc1538baca75726a97c7127b0d3d206679742564b17",
     "content/q/cesko.json": "6e7b710952f4a8a02c81433ae51a5591e8125202af53e106c2d57ae51927d025",
@@ -33,7 +33,7 @@
     "fx.js": "003cc9d3a8fba0065bd31b7959b641dc313392af26758332a158466b2838a7f8",
     "phone.html": "72d5c5a992c81b7428d055a73b07b75ba77c0739aa6bb4a9a7bada93a8c0cff0",
     "qr.js": "778599f0c3b8e18e589e81aa901659dc45af8f5fa515c868c1e9714a62ebae26",
-    "tv.html": "8118f5191888706a97de64721195dcc10783f4e61bf6dbe21d89dfd8567505db",
-    "tv.js": "8856a6073a2a5f3be31fd59957b16c85dfc960c4fef274abcd6c866d3f0236f1"
+    "tv.html": "2b77035739067a4d5fac68c43041eb3d8dcd13e20e6a99e5de98dbe276dba4a5",
+    "tv.js": "4b956992cc294ac72eb0ac0161170d6fdaf1bacb4c4b5a54446b0b95fa8dac43"
   }
 }
