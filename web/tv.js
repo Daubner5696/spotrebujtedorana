@@ -335,7 +335,8 @@ function settings(which, hint = '') {
     rows = chips('language', 'lang', Object.keys(LANG), cfg.lang, l => LANG[l]._name, l => { cfg.lang = l; applyLang(); })
       + chips('gfx', 'gfx', ['clay', 'draw'], cfg.gfx, x => T('gfx_' + x), x => { cfg.gfx = x; loadClay(); })
       + (clay() ? '' : chips('look', 'theme', THEMES.map(x => x.id), theme.id, id => L(THEMES.find(x => x.id === id).name), id => { setTheme(THEMES.find(x => x.id === id)); lobbyChanged(); }))
-      + chips('sound', 'sound', [1, 0], cfg.sound ? 1 : 0, x => T(x ? 'on' : 'off'), x => { cfg.sound = Sfx.on = !!x; });
+      + chips('sound', 'sound', [1, 0], cfg.sound ? 1 : 0, x => T(x ? 'on' : 'off'), x => { cfg.sound = Sfx.on = !!x; })
+      + chips('screen', 'fit', [1], 0, () => T('screen_set', { n: cfg.zoom || 100 }), () => { calibrate().then(() => settings(which)); });
   }
   draw3(`<div class="bar"><h2>${esc(T('m_' + which))}</h2><p>${esc(note)}</p>${button('done', esc(T('done')), () => home())}</div><div class="rows">${rows}</div>`, '#done');
 }
@@ -717,6 +718,7 @@ $('#resume').onclick = () => setPaused(false);
 $('#quit').onclick = () => { aborted = true; };
 addEventListener('pointerdown', () => { if (skip) skip(); else if (hurried === false && !paused) hurried = true; });
 addEventListener('keydown', e => {
+  if (calib) return calib(e);
   if (skip) { e.preventDefault(); return skip(); }
   if (hurried === false && !paused && ['Enter', ' '].includes(e.key)) { e.preventDefault(); hurried = true; return; }
   if (['Escape', 'Backspace', 'GoBack'].includes(e.key)) { e.preventDefault(); if (mode === 'topics') home(); else setPaused(!paused); return; }
@@ -734,8 +736,26 @@ addEventListener('keydown', e => {
   }
   if (best) { best.focus(); Sfx.play('move'); }
 });
-function fit() { stage.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; }
-addEventListener('resize', fit); fit();
+// innerWidth na TV zahŕňa aj to, čo prečnieva z okna, preto sa meria clientWidth
+function fit() { const d = document.documentElement; stage.style.transform = `scale(${Math.min(d.clientWidth / 1920, d.clientHeight / 1080) * (cfg.zoom || 100) / 100})`; }
+addEventListener('resize', fit); addEventListener('load', fit); fit();
+// Nastavenie obrazu: pri prvom spustení a potom v nastaveniach. Niektoré TV orezávajú okraje, preto sa dá obraz zmenšiť.
+let calib = null;
+function calibrate() {
+  return new Promise(done => {
+    const box = $('#calib'); cfg.zoom = cfg.zoom || 100;
+    box.innerHTML = `<i></i><i></i><i></i><i></i><div><h2>${esc(T('fit_title'))}</h2><p>${esc(T('fit_text'))}</p><output></output><button>−</button><button>+</button><button>${esc(T('done'))} (OK)</button></div>`;
+    const set = by => { cfg.zoom = Math.max(70, Math.min(100, cfg.zoom + by)); box.querySelector('output').textContent = cfg.zoom + ' %'; fit(); };
+    const end = () => { calib = null; saveCfg(); box.classList.remove('on'); box.innerHTML = ''; done(); };
+    const [less, more, ok] = box.querySelectorAll('button'); less.onclick = () => set(-1); more.onclick = () => set(1); ok.onclick = end;
+    calib = e => {
+      e.preventDefault();
+      if (['ArrowDown', 'ArrowLeft'].includes(e.key)) set(-1); else if (['ArrowUp', 'ArrowRight'].includes(e.key)) set(1);
+      else if (!e.repeat && ['Enter', ' ', 'Escape', 'Backspace', 'GoBack'].includes(e.key)) end();
+    };
+    box.classList.add('on'); set(0);
+  });
+}
 
 /* ---------- Aktualizácie a štart ---------- */
 async function checkUpdate() {
@@ -772,7 +792,9 @@ async function boot() {
   $('#props').innerHTML = PROPS;
   $('#gala').innerHTML = Array.from({ length: 25 }, (_, i) => `<i style="left:${i * 80 - 14}px;top:${28 + Math.abs(Math.sin(i / 5 * Math.PI)) * 62}px;background:${['#ffd21f', '#e2382d', '#4fb3d9', '#7ac65a'][i % 4]};animation-delay:${-(i % 4) * .4}s"></i>`).join('');
   await loadClay(); connect(); measure();
+  if (!cfg.zoom && !params.has('nointro')) await calibrate();
   await intro();
   home(); lobbyChanged(); if (!params.has('nointro')) swing(false); checkUpdate();
+  setInterval(() => { if (mode === 'home' && !news) checkUpdate(); }, 300000);
 }
 boot().catch(e => { console.error(e); panel.innerHTML = `<h2>${esc(LANG ? T('loadfail') : 'Hru sa nepodarilo načítať. / The game could not load.')}</h2>`; });

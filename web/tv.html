@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
 <title>Spotrebujte do rána – TV</title>
 <link rel="icon" href="data:,">
 <style>
@@ -11,9 +11,15 @@
     --cond:"Roboto Condensed","sans-serif-condensed",Bahnschrift,"Arial Narrow",Arial,sans-serif; --stamp:"Droid Sans Mono","Cutive Mono",Consolas,monospace; }
   * { box-sizing:border-box; margin:0; }
   html, body { height:100%; overflow:hidden; background:#0b1318; }
+  body { position:fixed; inset:0; overflow:clip; } /* scéna 1920 px nesmie roztiahnuť okno TV prehliadača */
   body { font-family:var(--cond); font-stretch:condensed; color:var(--text); }
   #stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; margin:-540px 0 0 -960px; overflow:hidden; background:linear-gradient(var(--wall),var(--wall2)); font-size:34px; line-height:1.25; }
   #stage > * { position:absolute; }
+  /* Nastavenie veľkosti obrazu: rám ide presne po okraji scény */
+  #calib { inset:0; z-index:20; display:none; place-items:center; background:#17303d; color:#fff; border:14px solid var(--tag); } #calib.on { display:grid; }
+  #calib i { position:absolute; width:150px; height:150px; border:0 solid var(--pop); } #calib i:nth-of-type(1) { left:22px; top:22px; border-width:26px 0 0 26px; } #calib i:nth-of-type(2) { right:22px; top:22px; border-width:26px 26px 0 0; } #calib i:nth-of-type(3) { left:22px; bottom:22px; border-width:0 0 26px 26px; } #calib i:nth-of-type(4) { right:22px; bottom:22px; border-width:0 26px 26px 0; }
+  #calib div { width:1240px; text-align:center; } #calib h2 { font-size:84px; line-height:1.1; color:var(--tag); margin-bottom:26px; } #calib p { font-size:44px; line-height:1.35; } #calib output { display:block; font-weight:700; font-size:72px; margin:26px 0; }
+  #calib button { font:700 44px var(--cond); color:var(--ink); background:#d3e4e0; border:0; border-radius:16px; padding:18px 40px; margin:0 12px; } #calib button:last-child { background:var(--tag); outline:8px solid #fff; }
   #wall { inset:0; background:repeating-linear-gradient(90deg,transparent 0 236px,rgba(255,255,255,.22) 236px 240px); transition:background-color 1.2s; }
   #stage[data-act="0"] #wall { background-color:rgba(130,190,90,.22); } #stage[data-act="2"] #wall { background-color:rgba(70,140,230,.24); } #stage[data-act="3"] #wall { background-color:rgba(255,190,70,.3); }
   #bulb { left:800px; top:-150px; width:320px; height:210px; border-radius:50%; background:radial-gradient(closest-side,#fffbe0 35%,rgba(255,250,215,.55) 60%,transparent); }
@@ -148,7 +154,7 @@
 </head>
 <body>
 <div id="stage">
-  <div id="wall"></div><div id="bulb"></div><svg id="props" viewBox="0 0 1920 322" aria-hidden="true"></svg><div id="claybg"><i></i></div><div id="dawn"></div><div id="gala"></div><div id="ledges"></div><div id="good"></div><div id="bin"><i>🗑️</i><b></b></div><div id="meter"></div>
+  <div id="calib"></div><div id="wall"></div><div id="bulb"></div><svg id="props" viewBox="0 0 1920 322" aria-hidden="true"></svg><div id="claybg"><i></i></div><div id="dawn"></div><div id="gala"></div><div id="ledges"></div><div id="good"></div><div id="bin"><i>🗑️</i><b></b></div><div id="meter"></div>
   <div id="top" class="hidden"><span class="sticker" id="act"></span><span id="clock">00:00</span></div>
   <div id="shelf"></div><div id="rail"></div><div id="bar"></div><div id="tags"></div>
   <div id="cast"></div>

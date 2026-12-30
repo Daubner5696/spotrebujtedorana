@@ -1,7 +1,7 @@
 {
-  "version": 11,
+  "version": 12,
   "shell": 1,
-  "notes": "Nálev komentuje suroviny a mená hráčov",
+  "notes": "Obraz sa správne prispôsobí televízoru a jeho veľkosť sa dá nastaviť.",
   "files": {
     "art.js": "89fa0299542a94af6fe049a207dddb102e194d21f31acdf4a324667ae79ebd10",
     "clay/chladnicka.webp": "0d558cd8412b5be191bc452a068ad5e84b3b42ea3e9c6ca23ae3f9fc85e35904",
@@ -13,7 +13,7 @@
     "clay/veci.webp": "8b5e26b5bb8c65f7a7d7b7779acd4a682b4b2dd5ff9672bd787038455daa4821",
     "clay/vianoce.webp": "92a698cc0a51a29273cf8b2c3d75309f10e25e18de4f815ad6168066b3b98344",
     "content/estimates.json": "9cb6d0cfe35730799012238cee66c94d39caf0723e1ab6c39a4984d56af37d10",
-    "content/lang.json": "6f3b55cccf5c756506fadee7c6ef6fa4ee9d172bbdc6e6b3a51cd023f6b3427c",
+    "content/lang.json": "4f68305db9b4448c15912dc7e718dba13be2190ba895f3928885f2993311f334",
     "content/modes.json": "c5ee160d5540ed68e50fcda71a1ea54859c827237722961746c7569137196cbd",
     "content/packs.json": "ab108cb4b3665e6228264bc1538baca75726a97c7127b0d3d206679742564b17",
     "content/q/cesko.json": "6e7b710952f4a8a02c81433ae51a5591e8125202af53e106c2d57ae51927d025",
@@ -33,7 +33,7 @@
     "fx.js": "463ba403cca75d4beba38f4c60b8114564d8f6e10febcf0d6785e6f942d1af87",
     "phone.html": "2605f0c37c08d8d6eb9cd3868a5f2bed5b69f51d68b866486b383be51ed18327",
     "qr.js": "778599f0c3b8e18e589e81aa901659dc45af8f5fa515c868c1e9714a62ebae26",
-    "tv.html": "054e72bd1244da884351018c21ffdd0b55be970b131f1260da07eb0a8caf9cdb",
-    "tv.js": "3d471a523e002c39e1d1749f9c4b462a12e8f4ae5f4a3bb094f1fb926c129e62"
+    "tv.html": "7e6f280124173de162556c2fbdaf6a794de0c4c1ecaa764415f6b1483ffe83b5",
+    "tv.js": "17e9fc1ce135acb3963dde193937d427b0c421a9606a75487484ed859e515ae4"
   }
 }
