@@ -48,6 +48,38 @@
       "Dnes sa nikto nikam neponáhľa. Chladnička ticho hučí, maslo mäkne a syr pekne zreje.",
       "Dobré veci chcú čas.",
       "Žiadne triky, žiadny zhon. Stačí vedieť."
+    ],
+    "hadaj": [
+      "V zásuvke sa našla stará pastelka. Než sa stihol niekto opýtať, čia je, reďkovka už kreslila.",
+      "Mal to byť kôň. Syr v tom videl stôl a vajce gauč. Dnes kreslíte vy, tak uvidíme, kto spozná koňa."
+    ],
+    "cmaranica": [
+      "O polnoci niečo zaškrípalo na dverách. Keď sa rozsvietilo, bola tam jedna čudná čiara.",
+      "Mrkva v nej videla raketu. Syr v nej videl myš. Odvtedy syr nespí."
+    ],
+    "skladacka": [
+      "Na chladničke visel pekný obrázok. V noci povolil magnet a obrázok sa roztrhol na kúsky.",
+      "Každý si ho pamätal inak. Mlieko dom, vajce mačku. Tak to zlepili dokopy."
+    ],
+    "telefon": [
+      "Mlieko nakreslilo rybu a poslalo papier ďalej. Klobása na ňom videla banán.",
+      "Baklažán nakreslil banán. Mrkva na ňom videla mesiac. A rybu odvtedy nikto nenašiel."
+    ],
+    "terapia": [
+      "Maslo tvrdilo, že je úplne v pohode. Potom sa rozplakalo a roztieklo.",
+      "Do rána sa vysypalo všetko. Syr priznal vek, vajce strach z panvice a mlieko, že kysne.",
+      "Odvtedy tu ordinuje Nálev. Má zápisník, diplom z roku 1987 a pohovku z toho masla."
+    ],
+    "parova": [
+      "Dve vajcia bývali v jednom kartóne. Všetci vedeli, že sú pár, len ony nie.",
+      "Hádali sa, kto komu berie miesto. A pritom sa ani raz neodsunuli.",
+      "Uhorka sa tvárila, že nič nevidí. Mrkva sa červenala. A Nálev si otvoril zápisník."
+    ],
+    "spicy": [
+      "O polnoci svetlo zhaslo. Niekto zapálil sviečku a zadná polička sa zmenila na kabaret.",
+      "Opona sa rozhrnula a na pódium vyšla uhorka. Bez pohára. Mrkva zabudla dýchať.",
+      "Vajcia v kartóne sa tvárili, že tam nie sú. Nálev povedal: Toto ja komentovať nebudem. A zaklapol viečko.",
+      "Mikrofón si vzala Madam Šľahačka. Napravila si linky a zašepkala: Teraz som na rade ja, zlatko."
     ]
   },
   "en": {
@@ -99,6 +131,38 @@
       "Nobody is in a hurry tonight. The fridge hums softly, the butter softens and the cheese ripens nicely.",
       "Good things take time.",
       "No tricks, no rush. You just have to know."
+    ],
+    "hadaj": [
+      "An old crayon turned up in the drawer. Before anyone could ask whose it was, the radish was already drawing.",
+      "It was meant to be a horse. The cheese saw a table and the egg saw a sofa. Tonight you draw, so let's see who knows a horse."
+    ],
+    "cmaranica": [
+      "At midnight something squeaked on the door. When the light came on, there was one strange line.",
+      "The carrot saw a rocket in it. The cheese saw a mouse. The cheese has not slept since."
+    ],
+    "skladacka": [
+      "A lovely picture used to hang on the fridge. One night the magnet gave up and the picture tore to pieces.",
+      "Everyone remembered it differently. The milk remembered a house, the egg a cat. So they stuck it together."
+    ],
+    "telefon": [
+      "The milk drew a fish and passed the paper on. The sausage saw a banana.",
+      "The aubergine drew a banana. The carrot saw the moon. And nobody has found the fish since."
+    ],
+    "terapia": [
+      "The butter said it was perfectly fine. Then it burst into tears and melted.",
+      "By morning it had all come out. The cheese gave its age, the egg feared the pan, and the milk was going sour.",
+      "Now the pickle jar sees patients here. It has a notebook, a diploma from 1987, and a couch made of that butter."
+    ],
+    "parova": [
+      "Two eggs shared one carton. Everybody knew they were a pair, except for them.",
+      "They argued about who was taking up whose space. Yet neither ever moved away.",
+      "The cucumber pretended to see nothing. The carrot turned red. And the pickle jar opened its notebook."
+    ],
+    "spicy": [
+      "At midnight the light went out. Someone lit a candle, and the back shelf became a cabaret.",
+      "The curtain opened and out came the cucumber. Without its jar. The carrot forgot to breathe.",
+      "The eggs in the carton pretended not to be there. The pickle jar said: I will not comment on this. And it snapped its lid shut.",
+      "Madam Whipped Cream took the microphone. She fixed her eyeliner and whispered: My turn now, darling."
     ]
   },
   "uk": {
@@ -150,6 +214,38 @@
       "Сьогодні ніхто нікуди не поспішає. Холодильник тихо гуде, масло м’якне, а сир гарно дозріває.",
       "Добрі речі потребують часу.",
       "Жодних капостей, жодного поспіху. Досить просто знати."
+    ],
+    "hadaj": [
+      "У шухляді знайшлася стара крейда. Ніхто не встиг спитати, чия вона, а редиска вже малювала.",
+      "Це мав бути кінь. Сир побачив у ньому стіл, а яйце диван. Сьогодні малюєте ви, тож побачимо, хто впізнає коня."
+    ],
+    "cmaranica": [
+      "Опівночі щось заскрипіло на дверцятах. Коли ввімкнулося світло, там була одна дивна лінія.",
+      "Морква побачила в ній ракету. Сир побачив мишу. Відтоді сир не спить."
+    ],
+    "skladacka": [
+      "На холодильнику висів гарний малюнок. Уночі магніт не втримався, і малюнок розірвався на шматки.",
+      "Кожен пам’ятав його інакше. Молоко пам’ятало будинок, яйце кота. Тож вони склеїли все докупи."
+    ],
+    "telefon": [
+      "Молоко намалювало рибу й передало аркуш далі. Ковбаса побачила на ньому банан.",
+      "Баклажан намалював банан. Морква побачила на ньому місяць. А риби відтоді ніхто не бачив."
+    ],
+    "terapia": [
+      "Масло казало, що в нього все чудово. А потім розплакалося й розтануло.",
+      "До ранку всі зізналися в усьому. Сир назвав свій вік, яйце боїться сковорідки, а молоко скисає.",
+      "Відтоді тут приймає Розсіл. У нього є записник, диплом 1987 року й кушетка з того самого масла."
+    ],
+    "parova": [
+      "Двоє яєць жили в одному лотку. Усі знали, що вони пара, крім них самих.",
+      "Вони сперечалися, хто в кого краде місце. І жодного разу не відсунулися.",
+      "Огірок удавав, що нічого не бачить. Морква червоніла. А Розсіл розгорнув записник."
+    ],
+    "spicy": [
+      "Опівночі світло згасло. Хтось запалив свічку, і задня поличка стала кабаре.",
+      "Завіса розійшлася, і на сцену вийшов огірок. Без банки. Морква забула, як дихати.",
+      "Яйця в лотку вдавали, що їх там немає. Розсіл сказав: я цього коментувати не буду. І захряснув кришку.",
+      "Мікрофон узяла Мадам Вершки. Поправила стрілки й прошепотіла: тепер моя черга, золотко."
     ]
   }
 }

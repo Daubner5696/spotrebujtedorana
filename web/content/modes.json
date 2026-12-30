@@ -183,5 +183,126 @@
       "wrong": 0.5,
       "bet": 200
     }
+  },
+  {
+    "id": "hadaj",
+    "name": {
+      "sk": "Hádaj, čo kreslím",
+      "en": "Guess my drawing",
+      "uk": "Вгадай, що малюю"
+    },
+    "desc": {
+      "sk": "Jeden kreslí na mobile, ostatní hádajú z TV. Od 2 hráčov.",
+      "en": "One draws on the phone, the others guess from the TV. 2+ players.",
+      "uk": "Один малює на телефоні, решта вгадує з телевізора. Від 2 гравців."
+    },
+    "powers": [],
+    "answerSeconds": 60,
+    "speedBonus": false,
+    "specials": false,
+    "finale": false,
+    "draw": "guess",
+    "min": 2
+  },
+  {
+    "id": "cmaranica",
+    "name": {
+      "sk": "Dokonči čmáranicu",
+      "en": "Finish the scribble",
+      "uk": "Домалюй карлючку"
+    },
+    "desc": {
+      "sk": "Všetci dokreslia tú istú čiaru a kresby sa hodnotia. Od 3 hráčov.",
+      "en": "Everyone finishes the same line, then you rate them. 3+ players.",
+      "uk": "Усі домальовують ту саму лінію, потім оцінюють. Від 3 гравців."
+    },
+    "powers": [],
+    "answerSeconds": 60,
+    "speedBonus": false,
+    "specials": false,
+    "finale": false,
+    "draw": "finish",
+    "min": 3
+  },
+  {
+    "id": "skladacka",
+    "name": {
+      "sk": "Skladačka",
+      "en": "Jigsaw",
+      "uk": "Складанка"
+    },
+    "desc": {
+      "sk": "Každý kreslí svoju časť a na TV sa spoja. Od 3 hráčov.",
+      "en": "Everyone draws one part and the TV joins them. 3+ players.",
+      "uk": "Кожен малює свою частину, а телевізор їх складе. Від 3 гравців."
+    },
+    "powers": [],
+    "answerSeconds": 60,
+    "speedBonus": false,
+    "specials": false,
+    "finale": false,
+    "draw": "puzzle",
+    "min": 3
+  },
+  {
+    "id": "telefon",
+    "name": {
+      "sk": "Pokazený telefón",
+      "en": "Broken telephone",
+      "uk": "Зіпсований телефон"
+    },
+    "desc": {
+      "sk": "Jeden kreslí, ďalší píše, čo vidí, a TV ukáže, ako sa to pokazilo. Od 3 hráčov.",
+      "en": "One draws, the next writes what they see, and the TV shows how it went wrong. 3+ players.",
+      "uk": "Один малює, наступний пише, що бачить, а телевізор покаже, як усе зіпсувалося. Від 3 гравців."
+    },
+    "powers": [],
+    "answerSeconds": 60,
+    "speedBonus": false,
+    "specials": false,
+    "finale": false,
+    "draw": "phone",
+    "min": 3
+  },
+  {
+    "id": "terapia",
+    "name": {
+      "sk": "Spoločenská terapia",
+      "en": "Group therapy",
+      "uk": "Терапія для компанії"
+    },
+    "desc": {
+      "sk": "Otázky o vás, tipovanie a veselé úlohy. Bez náhlenia. 3 až 8 hráčov.",
+      "en": "Questions about you, guessing and silly tasks. No rush. 3 to 8 players.",
+      "uk": "Питання про вас, здогадки й веселі завдання. Без поспіху. Від 3 до 8 гравців."
+    },
+    "powers": [],
+    "answerSeconds": 60,
+    "speedBonus": false,
+    "specials": false,
+    "finale": false,
+    "soul": true,
+    "min": 3
+  },
+  {
+    "id": "parova",
+    "name": {
+      "sk": "Párová terapia",
+      "en": "Couples therapy",
+      "uk": "Парна терапія"
+    },
+    "desc": {
+      "sk": "Ako dobre sa poznáte? Jeden odpovie, druhý háda. Presne 2 hráči.",
+      "en": "How well do you know each other? One answers, one guesses. Exactly 2 players.",
+      "uk": "Чи добре ви знаєте одне одного? Одне відповідає, друге вгадує. Рівно 2 гравці."
+    },
+    "powers": [],
+    "answerSeconds": 60,
+    "speedBonus": false,
+    "specials": false,
+    "finale": false,
+    "soul": true,
+    "duo": true,
+    "min": 2
   }
 ]

@@ -122,6 +122,132 @@
   "liar_all": [
    "Pravda ležala na stole a nikto ju nechcel.",
    "Ani jeden správne! Klamári tu majú raj."
+  ],
+  "draw_none": [
+   "Nikto neuhádol. Možno to bolo moderné umenie.",
+   "Toto by nespoznal ani ten, kto to kreslil.",
+   "Zaujímavé. Ja som v tom videl zaváraninu.",
+   "Kreslené zrejme v rukaviciach do mrazničky.",
+   "Aj plesňový syr má jasnejšie tvary."
+  ],
+  "draw_all": [
+   "Uhádli všetci! Túto kresbu si nechám na dverách.",
+   "Jasné ako sklo môjho pohára. Výborne.",
+   "Tu niekto vie kresliť! A v chladničke to doteraz tajil.",
+   "Taká presná ruka by vedela krájať aj šunku."
+  ],
+  "draw_ok": [
+   "Niekto to videl, niekto nie. Tak to v umení chodí.",
+   "Ruka sa trochu triasla, ale to bude tým chladom.",
+   "Nie je to krásne, ale trvanlivosť to má.",
+   "Etiketu by som si od teba nakresliť nedal. Ale snaha bola.",
+   "Už som videl horšie. Napríklad vlani, na jogurte."
+  ],
+  "draw_best": [
+   "Máme majstra! Magnet, prosím, a rovno do stredu dverí.",
+   "Toto by viselo aj v galérii. Hneď vedľa bufetu.",
+   "Krásne. Skoro mi od dojatia vyskočilo viečko.",
+   "Talent čerstvý ako ranné rožky.",
+   "Toto na dvere nestačí. Toto patrí rovno na hornú policu."
+  ],
+  "draw_blank": [
+   "Prázdny papier. Aj to je názor.",
+   "Nikto nič? Tak tu nechám visieť nákupný zoznam."
+  ],
+  "draw_bad": [
+   "Toto kreslila uhorka? Ja sa pýtam, lebo uhorky ruky nemajú.",
+   "Kresliť nevieš, ale odvahu máš. Aj to sa cení.",
+   "Túto kresbu dáme dozadu, za horčicu.",
+   "Picasso by sa potešil. Alebo by zavolal hygienu.",
+   "Od tejto kresby skyslo mlieko."
+  ],
+  "draw_chain": [
+   "Tak takto vznikajú klebety v chladničke.",
+   "Nikto neklamal, a predsa nič nie je pravda. Krásne.",
+   "Rovnako dopadol aj môj recept na uhorky.",
+   "Pokazilo sa to rýchlejšie ako smotana v júli."
+  ],
+  "soul_all": [
+   "Poznáte sa viac, než je zdravé.",
+   "Čítate sa ako etiketu na mlieku.",
+   "Bez prekvapenia. Ako jogurt po záruke.",
+   "Tu nikto nič neutají. Ani ja nie, som zo skla."
+  ],
+  "soul_none": [
+   "Poznáte sa roky a neviete nič. Krásne.",
+   "Nikto to netušil. Zapisujem si to červeným.",
+   "Toto bude na dlhší rozhovor.",
+   "Zaujímavé. Ticho ako v mrazničke."
+  ],
+  "soul_ok": [
+   "Niekto pozorne počúval. Ostatní jedli.",
+   "Aha. A čo na to vaša mama?",
+   "Povedzte mi o tom viac. Teda, ak to maslo vydrží.",
+   "Zapisujem si: podozrivé, ale úprimné."
+  ],
+  "soul_who": [
+   "Chladnička prehovorila.",
+   "Magnety neklamú. Občas len padajú.",
+   "Kto sa cíti dotknutý, má pravdepodobne dôvod.",
+   "Odvolanie sa podáva v spodnej zásuvke."
+  ],
+  "soul_secret": [
+   "Toto som v náleve ešte nemal.",
+   "Také kyslé priznanie, až mi zmäkli uhorky.",
+   "Neboj sa, nikomu to nepoviem. Teda okrem horčice.",
+   "V každej chladničke sa nájde niečo, čo nikto nechce otvoriť."
+  ],
+  "soul_task": [
+   "Recept splnený. Vedľajšie účinky ešte uvidíme.",
+   "Lekárnik by plakal. Ja tiež, ale od smiechu.",
+   "Toto predpisujem každý večer.",
+   "Pokrok vidno. Hanbu nie."
+  ],
+  "soul_sleep": [
+   "Ticho. Aj to je odpoveď.",
+   "Niekto nám na pohovke zaspal. Maslo za to môže."
+  ],
+  "soul_talk": [
+   "Dokecané? Maslo sa nám topí.",
+   "Zavrieme túto tému, alebo ju necháme ešte odležať?",
+   "Ak je všetko vyvetrané, ideme ďalej.",
+   "Môžeme ísť ďalej, alebo sa to ešte varí?",
+   "Prebraté? Lebo mne už tečie viečko.",
+   "Máme to strávené, alebo treba ešte chvíľu?",
+   "Ďalší pacient čaká v zásuvke na zeleninu. Môže?",
+   "Ak už nikto nekričí, otočíme stranu v zápisníku."
+  ],
+  "soul_yes2": [
+   "Tak to si zapisujem veľkými písmenami.",
+   "Pozrime sa. Zhoda ako soľ a uhorka."
+  ],
+  "diva_all": [
+   "Uhorka sa tvári, že nič nepočula. Klame.",
+   "Vajcia sa červenajú. A to sú biele.",
+   "Baklažán odmieta vypovedať bez právnika.",
+   "Teplota v chladničke stúpla o dva stupne.",
+   "Zlatko, z tohto by zmäklo aj mrazené maslo.",
+   "Ja som pod tlakom stále. Vy ste len začali.",
+   "Pokojne pomaly. Dobrá šľahačka sa neponáhľa.",
+   "Počuli ste ten buchot? To Nálev klope na viečko.",
+   "Toto si zapíšem rúžom.",
+   "Mňa treba pred použitím potrasť. A vás?"
+  ],
+  "diva_yes": [
+   "Obaja? Zlatíčka, ja vám zhasnem aj sama.",
+   "Zhoda ako jahody a ja."
+  ],
+  "diva_talk": [
+   "Dokecané, zlatíčka? Alebo mám ešte prišľahať?",
+   "Môžeme ďalej, alebo sa na seba budete ešte chvíľu takto pozerať?",
+   "Ak ste sa dočervenali, ideme na ďalšie číslo.",
+   "Prebraté? Opona čaká a ja tiež.",
+   "Ešte slovko, alebo už radšej skutky?",
+   "Hotovo? Nerada nechávam publikum vychladnúť."
+  ],
+  "diva_sleep": [
+   "Ticho? Zlatko, aj to mi niečo hovorí.",
+   "Niekto mi tu vychladol. To sa v kabarete nestáva."
   ]
  },
  "en": {
@@ -247,6 +373,132 @@
   "liar_all": [
    "The truth was on the table and nobody wanted it.",
    "Not one correct! This is a paradise for liars."
+  ],
+  "draw_none": [
+   "Nobody guessed it. Perhaps it was modern art.",
+   "Not even the artist would recognise that.",
+   "Interesting. I saw a jar of preserves in it.",
+   "Drawn in freezer gloves, I suppose.",
+   "Even blue cheese has clearer shapes."
+  ],
+  "draw_all": [
+   "Everybody got it! That one stays on the door.",
+   "Clear as the glass of my jar. Excellent.",
+   "Somebody here can draw! And kept it a secret from the whole fridge.",
+   "A hand that steady could slice ham."
+  ],
+  "draw_ok": [
+   "Some saw it, some did not. That is art for you.",
+   "The hand shook a little, but that must be the cold.",
+   "Not pretty, but it has a long shelf life.",
+   "I would not let you draw my label. But you did try.",
+   "I have seen worse. Last year, on a yoghurt."
+  ],
+  "draw_best": [
+   "We have a master! A magnet, please, right in the middle of the door.",
+   "This could hang in a gallery. Right next to the snack bar.",
+   "Beautiful. My lid nearly popped with emotion.",
+   "Talent as fresh as morning rolls.",
+   "The door is not good enough for this. It belongs on the top shelf."
+  ],
+  "draw_blank": [
+   "A blank page. That is an opinion too.",
+   "Nothing at all? Then I will leave the shopping list up."
+  ],
+  "draw_bad": [
+   "Did a gherkin draw this? I ask because gherkins have no hands.",
+   "You cannot draw, but you are brave. That counts too.",
+   "This one goes to the back, behind the mustard.",
+   "Picasso would be delighted. Or he would call the health inspector.",
+   "This drawing has turned the milk sour."
+  ],
+  "draw_chain": [
+   "So this is how fridge gossip starts.",
+   "Nobody lied, and still nothing is true. Beautiful.",
+   "The same thing happened to my gherkin recipe.",
+   "That went off faster than cream in July."
+  ],
+  "soul_all": [
+   "You know each other more than is healthy.",
+   "You read each other like a milk label.",
+   "No surprise there. Like yoghurt past its date.",
+   "No secrets here. Not even mine, I am made of glass."
+  ],
+  "soul_none": [
+   "You have known each other for years and know nothing. Lovely.",
+   "Nobody saw that coming. I am writing it down in red.",
+   "This will need a longer talk.",
+   "Interesting. It is as quiet as the freezer."
+  ],
+  "soul_ok": [
+   "Somebody was listening. The rest were eating.",
+   "I see. And what does your mother say?",
+   "Tell me more. If the butter can take it.",
+   "Noted: suspicious, but honest."
+  ],
+  "soul_who": [
+   "The fridge has spoken.",
+   "Magnets never lie. They just fall off sometimes.",
+   "If you feel offended, there is probably a reason.",
+   "Appeals are accepted in the bottom drawer."
+  ],
+  "soul_secret": [
+   "I have never had that in my brine before.",
+   "A confession so sour it softened my gherkins.",
+   "Do not worry, I will tell nobody. Except the mustard.",
+   "Every fridge has something nobody wants to open."
+  ],
+  "soul_task": [
+   "Prescription filled. Side effects to follow.",
+   "The chemist would cry. So did I, laughing.",
+   "I prescribe this every evening.",
+   "I see progress. I see no shame."
+  ],
+  "soul_sleep": [
+   "Silence. That is an answer too.",
+   "Somebody fell asleep on the couch. I blame the butter."
+  ],
+  "soul_talk": [
+   "All talked out? The butter is melting.",
+   "Shall we close this topic or let it mature a little?",
+   "If everything has been aired, we move on.",
+   "Can we move on, or is this still cooking?",
+   "Settled? My lid is starting to leak.",
+   "Have we digested it, or do you need a minute?",
+   "The next patient is waiting in the vegetable drawer. May they come in?",
+   "If nobody is shouting any more, I will turn the page."
+  ],
+  "soul_yes2": [
+   "I am writing that down in capitals.",
+   "Well, well. A match like salt and gherkin."
+  ],
+  "diva_all": [
+   "The cucumber pretends it heard nothing. It is lying.",
+   "The eggs are blushing. And they are the white kind.",
+   "The aubergine will not testify without a lawyer.",
+   "The fridge just got two degrees warmer.",
+   "Darling, that would soften frozen butter.",
+   "I am always under pressure. You have only just started.",
+   "Take it slow. Good cream never hurries.",
+   "Hear that thumping? That is the pickle jar knocking on its lid.",
+   "I am writing that down in lipstick.",
+   "I need a good shake before use. What about you?"
+  ],
+  "diva_yes": [
+   "Both of you? Darlings, I will get the light myself.",
+   "You two match like strawberries and me."
+  ],
+  "diva_talk": [
+   "All talked out, darlings? Or shall I whip up some more?",
+   "Shall we go on, or will you keep looking at each other like that?",
+   "If you are done blushing, on to the next number.",
+   "All settled? The curtain is waiting, and so am I.",
+   "One more word, or shall we move on to deeds?",
+   "Done? I hate to let an audience cool down."
+  ],
+  "diva_sleep": [
+   "Silence? Darling, that tells me something too.",
+   "Somebody went cold on me. That never happens in a cabaret."
   ]
  },
  "uk": {
@@ -372,6 +624,132 @@
   "liar_all": [
    "Правда лежала на столі, і ніхто її не взяв.",
    "Жодної правильної! Тут рай для брехунів."
+  ],
+  "draw_none": [
+   "Ніхто не вгадав. Можливо, це сучасне мистецтво.",
+   "Це не впізнав би й сам художник.",
+   "Цікаво. Я побачив у цьому консервацію.",
+   "Мабуть, малювали в рукавицях для морозилки.",
+   "Навіть у сиру з пліснявою чіткіші форми."
+  ],
+  "draw_all": [
+   "Вгадали всі! Цей малюнок лишу на дверцятах.",
+   "Ясно, як скло моєї банки. Чудово.",
+   "Тут хтось уміє малювати! І досі це приховував від холодильника.",
+   "Такою точною рукою можна й шинку нарізати."
+  ],
+  "draw_ok": [
+   "Хтось побачив, хтось ні. Так воно в мистецтві й буває.",
+   "Рука трохи тремтіла, але це, мабуть, від холоду.",
+   "Не дуже гарно, зате довго зберігається.",
+   "Етикетку я б тобі не довірив. Але старання було.",
+   "Бачив і гірше. Торік, на йогурті."
+  ],
+  "draw_best": [
+   "Маємо майстра! Магніт, будь ласка, і просто посередині дверцят.",
+   "Це могло б висіти в галереї. Одразу біля буфету.",
+   "Гарно. У мене мало кришка не злетіла від зворушення.",
+   "Талант свіжий, як ранкові булочки.",
+   "Дверцят для цього замало. Йому місце на верхній полиці."
+  ],
+  "draw_blank": [
+   "Порожній аркуш. Це теж думка.",
+   "Зовсім нічого? Тоді лишу тут список покупок."
+  ],
+  "draw_bad": [
+   "Це малював огірок? Питаю, бо в огірків немає рук.",
+   "Малювати не вмієш, зате сміливість є. Це теж цінно.",
+   "Цей малюнок поставимо подалі, за гірчицю.",
+   "Пікассо зрадів би. Або викликав би санстанцію.",
+   "Від цього малюнка скисло молоко."
+  ],
+  "draw_chain": [
+   "Ось так і народжуються плітки в холодильнику.",
+   "Ніхто не брехав, а правди все одно немає. Чудово.",
+   "Те саме сталося з моїм рецептом огірків.",
+   "Зіпсувалося швидше, ніж вершки в липні."
+  ],
+  "soul_all": [
+   "Ви знаєте одне одного більше, ніж корисно.",
+   "Ви читаєте одне одного, як етикетку на молоці.",
+   "Без несподіванок. Як прострочений йогурт.",
+   "Тут нічого не приховаєш. Навіть я зі скла."
+  ],
+  "soul_none": [
+   "Знаєтеся роками і не знаєте нічого. Чудово.",
+   "Ніхто не здогадався. Записую червоним.",
+   "Тут потрібна довша розмова.",
+   "Цікаво. Тихо, як у морозилці."
+  ],
+  "soul_ok": [
+   "Хтось уважно слухав. Решта їла.",
+   "Ага. А що на це ваша мама?",
+   "Розкажіть більше. Якщо масло витримає.",
+   "Записую: підозріло, але щиро."
+  ],
+  "soul_who": [
+   "Холодильник сказав своє слово.",
+   "Магніти не брешуть. Лише часом падають.",
+   "Хто образився, той, мабуть, має причину.",
+   "Апеляції приймають у нижній шухляді."
+  ],
+  "soul_secret": [
+   "Такого в моєму розсолі ще не було.",
+   "Таке кисле зізнання, що мої огірки розм’якли.",
+   "Не бійся, нікому не скажу. Хіба що гірчиці.",
+   "У кожному холодильнику є те, чого ніхто не хоче відкривати."
+  ],
+  "soul_task": [
+   "Рецепт виконано. Побічні дії ще побачимо.",
+   "Аптекар плакав би. Я теж, але від сміху.",
+   "Призначаю це щовечора.",
+   "Прогрес видно. Сорому ні."
+  ],
+  "soul_sleep": [
+   "Тиша. Це теж відповідь.",
+   "Хтось заснув на кушетці. Винне масло."
+  ],
+  "soul_talk": [
+   "Наговорилися? Масло тане.",
+   "Закриваємо тему чи хай ще настоїться?",
+   "Якщо все провітрено, ідемо далі.",
+   "Ідемо далі чи воно ще вариться?",
+   "Обговорили? Бо в мене вже кришка протікає.",
+   "Перетравили чи треба ще хвилинку?",
+   "Наступний пацієнт чекає в шухляді для овочів. Можна?",
+   "Якщо вже ніхто не кричить, перегорну сторінку."
+  ],
+  "soul_yes2": [
+   "Це я записую великими літерами.",
+   "Ти ба. Пасуєте, як сіль і огірок."
+  ],
+  "diva_all": [
+   "Огірок удає, що нічого не чув. Бреше.",
+   "Яйця червоніють. А вони ж білі.",
+   "Баклажан відмовляється свідчити без адвоката.",
+   "У холодильнику потепліло на два градуси.",
+   "Золотко, від такого розм’якне й заморожене масло.",
+   "Я завжди під тиском. А ви лише почали.",
+   "Не поспішайте. Добрі вершки не квапляться.",
+   "Чуєте стукіт? Це Розсіл гатить у кришку.",
+   "Це я запишу помадою.",
+   "Мене перед вживанням треба струсити. А вас?"
+  ],
+  "diva_yes": [
+   "Обоє? Золотка, я й світло вам сама вимкну.",
+   "Пасуєте одне одному, як полуниця й я."
+  ],
+  "diva_talk": [
+   "Наговорилися, золотка? Чи ще підзбити?",
+   "Ідемо далі, чи ще трохи отак дивитиметеся одне на одного?",
+   "Якщо вже дочервонілися, переходимо до наступного номера.",
+   "Обговорили? Завіса чекає, і я теж.",
+   "Ще слівце, чи вже краще діло?",
+   "Готово? Не люблю, коли публіка вистигає."
+  ],
+  "diva_sleep": [
+   "Тиша? Золотко, вона теж про щось каже.",
+   "Хтось мені тут вистиг. У кабаре такого не буває."
   ]
  }
 }
