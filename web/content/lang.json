@@ -153,7 +153,11 @@
     "bin": "Kôš",
     "slip": "Šmyk!",
     "binned": "letí do koša",
-    "finalhint": "Správne = o policu vyššie. Najrýchlejší skočí o dve."
+    "finalhint": "Správne = o policu vyššie. Najrýchlejší skočí o dve.",
+    "screen": "Veľkosť obrazu",
+    "screen_set": "Upraviť ({n} %)",
+    "fit_title": "Vidíš všetky 4 červené rohy?",
+    "fit_text": "Ak áno, stlač OK. Ak niektorý chýba, stláčaj na ovládači šípku dole, kým ich neuvidíš všetky."
   },
   "cs": {
     "_name": "Čeština",
@@ -309,7 +313,11 @@
     "bin": "Koš",
     "slip": "Šmyk!",
     "binned": "letí do koše",
-    "finalhint": "Správně = o polici výš. Nejrychlejší skočí o dvě."
+    "finalhint": "Správně = o polici výš. Nejrychlejší skočí o dvě.",
+    "screen": "Velikost obrazu",
+    "screen_set": "Upravit ({n} %)",
+    "fit_title": "Vidíš všechny 4 červené rohy?",
+    "fit_text": "Pokud ano, stiskni OK. Pokud některý chybí, tiskni na ovladači šipku dolů, dokud je neuvidíš všechny."
   },
   "en": {
     "_name": "English",
@@ -465,7 +473,11 @@
     "bin": "Bin",
     "slip": "Slip!",
     "binned": "off to the bin",
-    "finalhint": "Right = one shelf up. The fastest jumps two."
+    "finalhint": "Right = one shelf up. The fastest jumps two.",
+    "screen": "Screen size",
+    "screen_set": "Adjust ({n}%)",
+    "fit_title": "Can you see all 4 red corners?",
+    "fit_text": "If yes, press OK. If one is missing, keep pressing the down arrow on the remote until you see them all."
   },
   "uk": {
     "_name": "Українська",
@@ -621,6 +633,10 @@
     "bin": "Смітник",
     "slip": "Ой!",
     "binned": "летить у смітник",
-    "finalhint": "Правильно = на полицю вище. Найшвидший стрибає на дві."
+    "finalhint": "Правильно = на полицю вище. Найшвидший стрибає на дві.",
+    "screen": "Розмір зображення",
+    "screen_set": "Змінити ({n} %)",
+    "fit_title": "Видно всі 4 червоні кути?",
+    "fit_text": "Якщо так, натисни OK. Якщо якогось немає, натискай на пульті стрілку вниз, доки не побачиш усі."
   }
 }
