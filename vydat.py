@@ -39,7 +39,7 @@ def problems():
     ids = [p["id"] for p in packs["packs"]]
     if len(ids) != len(set(ids)):
         yield "Dve témy majú rovnaké id."
-    seasons = load("seasons.json")
+    seasons, small = load("seasons.json"), load("img/male.json")
     for s in seasons:
         if s["id"] in ids or not all(re.fullmatch(r"(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", s[k]) for k in ("from", "to")):
             yield f"Sezóna {s['id']}: id už má iná téma alebo je zlý dátum (má byť MM-DD)."
@@ -56,6 +56,9 @@ def problems():
         questions = load(f"q/{p['id']}.json")
         yield from names(f"Otázky {p['id']}", questions)
         levels, skip = questions.pop("levels", []), questions.pop("skip", None)
+        pictures = questions.pop("img", None) or [""] * len(levels)
+        if len(pictures) != len(levels) or any(x and x not in small and not os.path.exists(os.path.join(WEB, "content", "img", x + ".webp")) for x in pictures):
+            yield f"Otázky {p['id']}: img musí mať pre každú otázku názov existujúceho obrázka alebo \"\""
         if skip is not None and (len(skip) != len(levels) or set(skip) - {"", "sk", "ua"}):
             yield f"Otázky {p['id']}: skip musí mať pre každú otázku \"\", \"sk\" alebo \"ua\""
         full = questions
@@ -65,19 +68,24 @@ def problems():
             yield f"Otázky {p['id']}: každý jazyk musí mať rovnaký počet otázok v rovnakom poradí"
         for code, rows in questions.items():
             seen = set()
-            for q in rows:
+            for q, picture in zip(rows, pictures):
                 if len(q) not in (5, 6) or not all(isinstance(x, str) and x.strip() for x in q):
                     yield f"{p['id']}/{code}: otázka musí mať text, 4 odpovede a prípadne zaujímavosť: {q}"
                 elif len(set(q[1:5])) != 4:
                     yield f"{p['id']}/{code}: odpovede sa opakujú: {q[0]}"
-                elif q[0] in seen:
+                elif (q[0], picture) in seen:
                     yield f"{p['id']}/{code}: otázka je tam dvakrát: {q[0]}"
                 else:
-                    seen.add(q[0])
+                    seen.add((q[0], picture))
     for p in packs["packs"]:
         if p.get("for", "sk") not in ("sk", "ua"):
             yield f"Téma {p['id']}: for môže byť \"sk\" alebo \"ua\""
 
+    remarks = load("remarks.json")
+    yield from names("Komentáre", remarks)
+    for code, rows in remarks.items():
+        for kind, lines in remarks["sk"].items():
+            if len(rows.get(kind, [])) != len(lines) or not all(rows[kind]): yield f"remarks.json: {code} / {kind} nemá rovnaký počet viet"
     quips, art = load("quips.json"), open(os.path.join(WEB, "art.js"), encoding="utf-8").read()
     foods = set(re.findall(r"^  (\w+): \{ color:", art, re.M))
     yield from names("Hlášky", quips)

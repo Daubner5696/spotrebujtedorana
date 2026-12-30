@@ -2,6 +2,14 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 26
+
+- Obrázkové otázky: 112 nových, z toho nová téma Vlajky, logá áut, stavby, zvieratá a obrazy. Obrázok je aj v mobile.
+- Nová téma Autá. Hra sa dá ukončiť z menu, svetlo pri tom zhasne.
+- Nálev komentuje hlasovanie, triky aj poradie. Hudba je výraznejšia.
+- Opravené: postavičky počas hry nezmiznú. Vločky padajú pokojnejšie a dajú sa vypnúť.
+- Čas v úvode je ako na digitálnych hodinkách.
+
 ## Verzia 25
 
 - Plynulejší úvod aj pohyby postáv. Otvárajú sa len dvere a je ich dobre počuť.
