@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+// Pri výrobe na GitHube sa repozitár doplní sám, appka odtiaľ berie nový obsah.
+def repo = System.getenv('GITHUB_REPOSITORY') ?: ''
+def branch = System.getenv('GITHUB_REF_NAME') ?: 'main'
+def number = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+// Obsah hry (priečinok web) sa pribalí do appky, aby prvé spustenie nepotrebovalo internet.
+def webAssets = layout.buildDirectory.dir('webassets')
+def copyWeb = tasks.register('copyWeb', Sync) {
+    from(rootProject.file('../web'))
+    into(webAssets.map { it.dir('web') })
+}
+
+android {
+    namespace 'sk.spotrebujte.tv'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'sk.spotrebujte.tv'
+        minSdk 26
+        targetSdk 34
+        versionCode number
+        versionName "0.${number}-beta"
+        buildConfigField 'String', 'REPO', "\"${repo}\""
+        buildConfigField 'String', 'BRANCH', "\"${branch}\""
+    }
+    buildFeatures { buildConfig true }
+    sourceSets { main { assets.srcDir webAssets } }
+    // Beta je podpísaná skúšobným kľúčom. Pred verejným vydaním treba vlastný.
+    buildTypes { release { signingConfig signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
+    lint { checkReleaseBuilds false }
+}
+
+tasks.named('preBuild') { dependsOn copyWeb }
