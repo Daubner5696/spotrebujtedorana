@@ -111,13 +111,16 @@ function applyGfx() {
   stage.classList.toggle('clay', on); setTheme(theme);
   if (mode === 'home' || mode === 'topics') { lobbyChanged(); if (page) settings(page); }
 }
+// keep: obrázky ostávajú načítané v pamäti, aby pri zmene postoja nepreblikli
 async function loadClay() {
   if (!clayReady && cfg.gfx === 'clay') {
-    try { await Promise.all(['potraviny', 'chladnicka', 'veci', 'nalev', 'rano', 'chodza', 'dvere'].map(n => { const i = new Image(); i.src = `clay/${n}.webp`; return i.decode(); })); clayReady = true; for (const n of ['gala', 'kos']) { const i = new Image(); i.onload = () => stage.classList.add('has-' + n); i.src = `clay/${n}.webp`; } if (season && season.image) { const i = new Image(); i.src = `clay/${season.id}.webp`; await i.decode().catch(() => { season.image = false; }); } }
+    try { await Promise.all(['potraviny', 'chladnicka', 'veci', 'nalev', 'rano', 'chodza', 'dvere'].map(n => { const i = new Image(); i.src = `clay/${n}.webp`; loadClay.keep.push(i); return i.decode(); })); clayReady = true; for (const n of ['gala', 'kos']) { const i = new Image(); i.onload = () => stage.classList.add('has-' + n); i.src = `clay/${n}.webp`; } if (season && season.image) { const i = new Image(); i.src = `clay/${season.id}.webp`; await i.decode().catch(() => { season.image = false; }); } }
     catch { cfg.gfx = 'draw'; /* obrázky chýbajú: hrá sa v 2D */ }
   }
   applyGfx();
 }
+
+loadClay.keep = [];
 
 /* ---------- Postavy na polici ---------- */
 // Pri lezení je vľavo miesto na nápis Čerstvé a kôš, preto sú postavy bližšie pri sebe a viac vpravo
@@ -275,11 +278,11 @@ async function intro3d(nap, skipped, extras, logo) {
   for (let i = 0; i < letters.length && !skipped(); i++) { setTimeout(() => { if (!skipped()) Sfx.play('thud'); }, 440); await nap(75); }
   await nap(700);
   // Nálev prikráča zľava: posun ide po rovnakých krokoch ako obrázky chôdze, aby sa nohy nešmýkali
-  const jar = document.createElement('div'), step = 420; jar.className = 'walker'; jar.innerHTML = '<div class="walk"></div>'; logo.append(jar);
+  const jar = document.createElement('div'), step = 420; jar.className = 'walker'; jar.innerHTML = '<div class="nalev" style="--pose:33.333%"></div><div class="walk"></div>'; logo.append(jar); // stojaci je pripravený vopred, inak by na TV pri výmene na chvíľu zmizol
   if (!skipped()) { jar.animate([{ transform: 'translateX(-1590px)' }, { transform: 'none' }], { duration: step * 6, easing: 'steps(18)' }); extras.forEach((el, i) => pose(el, FOOD_IDS[[3, 4, 2, 5, 1, 6, 0, 7][i]], 'think')); }
   for (let i = 0; i < 6 && !skipped(); i++) { Sfx.play('thud'); await nap(step); }
-  jar.innerHTML = '<div class="nalev" style="--pose:33.333%"></div>'; await nap(450);
-  if (!skipped()) { stamp.style.opacity = 1; stamp.animate([{ transform: 'scale(2.4) rotate(8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 220); Sfx.play('slam'); quake(); extras.forEach((el, i) => setTimeout(() => pose(el, FOOD_IDS[[3, 4, 2, 5, 1, 6, 0, 7][i]], 'ok'), i * 60)); FX.rain(); jar.innerHTML = '<div class="nalev" style="--pose:66.667%"></div>'; }
+  jar.classList.add('there'); await nap(450);
+  if (!skipped()) { stamp.style.opacity = 1; stamp.animate([{ transform: 'scale(2.4) rotate(8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 220); Sfx.play('slam'); quake(); extras.forEach((el, i) => setTimeout(() => pose(el, FOOD_IDS[[3, 4, 2, 5, 1, 6, 0, 7][i]], 'ok'), i * 60)); FX.rain(); jar.firstChild.style.setProperty('--pose', '66.667%'); }
   await nap(4000);
 }
 
