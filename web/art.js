@@ -44,7 +44,7 @@ const santa = (x, y, k, rot) => `<g transform="translate(${x} ${y}) rotate(${rot
 function food(id, mood = 'idle', effects = []) {
   const f = FOODS[id] || FOODS.vajce, dark = effects.includes('dark');
   const arms = mood === 'ok' ? 'M20 84Q2 70 4 48M100 84q18-14 16-36' : mood === 'think' ? 'M20 86Q4 96 10 108M100 90q14 2 4-14' : 'M20 86Q6 96 8 112M100 86q14 10 12 26';
-  let inner = `<path d="M46 122v22h-9M74 122v22h9${arms}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${f.body}${face(mood, f.face)}${food.hat && !effects.includes('crown') ? santa(...HATS[FOODS[id] ? id : 'vajce']) : ''}`;
+  let inner = `<path d="M46 122v22h-9M74 122v22h9${arms}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${f.body}${face(mood, f.face)}${food.hat && !effects.includes('crown') && !effects.includes('bare') ? santa(...HATS[FOODS[id] ? id : 'vajce']) : ''}`;
   if (dark) inner = `<g opacity=".16">${inner}</g><path d="M34 ${f.face}a11 11 0 0 1 22 0zM64 ${f.face}a11 11 0 0 1 22 0z" fill="#ffe98a"/>`;
   if (effects.includes('flip')) inner = `<g transform="rotate(180 60 74)">${inner}</g>`;
   return `<svg viewBox="0 0 120 150" overflow="visible" aria-hidden="true">${inner}${effects.map(e => OVERLAY[e] || '').join('')}</svg>`;

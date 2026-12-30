@@ -15,9 +15,9 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 
 let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
-let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], sound: true, voice: true, snow: true, ...load('cfg', {}) };
+let cfg = { lang: 'sk', mode: '', theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], sound: true, voice: true, story: true, snow: true, ...load('cfg', {}) };
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 28; // zapisuje vydat.py
+const VERSION = 29; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -307,11 +307,13 @@ async function intro() {
   const box = $('#intro'), digits = $('#intro .digits'), logo = $('#logo');
   dark.style.opacity = 1; box.classList.add('on'); $('#skip').textContent = T('skipintro'); $('#skip').classList.add('on');
   // Hodiny v tme: číslice zo siedmich dielikov ako na digitálnych hodinkách, zhasnuté dieliky slabo presvitajú
-  const bar = (x, y) => `<path d="M${x} ${y}l10-10h56l10 10l-10 10h-56z"/>`, post = (x, y) => `<path d="M${x} ${y}l10 10v56l-10 10l-10-10v-56z"/>`;
+  // V 3D má každý dielik bok, prednú stenu s prechodom a odlesk, v 2D je plochý
+  const solid = clay(), seg = (d, shine) => solid ? `<g class="s"><path class="edge" d="${d}" transform="translate(5 7)"/><path class="front" d="${d}"/><path class="shine" d="${shine}"/></g>` : `<path class="s" d="${d}"/>`;
+  const bar = (x, y) => seg(`M${x} ${y}l10-10h56l10 10l-10 10h-56z`, `M${x + 13} ${y - 5}h50`), post = (x, y) => seg(`M${x} ${y}l10 10v56l-10 10l-10-10v-56z`, `M${x - 5} ${y + 13}v50`);
   const segments = `<svg viewBox="-16 0 132 184"><g transform="translate(16) skewX(-7)">${bar(12, 12)}${post(90, 14)}${post(90, 94)}${bar(12, 172)}${post(10, 94)}${post(10, 14)}${bar(12, 92)}</g></svg>`;
   const LIT = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
-  const turn = text => [...text].forEach((c, i) => { if (c !== ':') digits.children[i].querySelectorAll('path').forEach((el, k) => el.classList.toggle('lit', LIT[c].includes('abcdefg'[k]))); });
-  digits.innerHTML = [...'23:59:56'].map(c => c === ':' ? '<svg class="colon" viewBox="0 0 50 184"><path class="lit" d="M17 50h20v20h-20zM10 114h20v20h-20z"/></svg>' : segments).join(''); turn('23:59:56');
+  const turn = text => [...text].forEach((c, i) => { if (c !== ':') digits.querySelectorAll('svg[viewBox]')[i].querySelectorAll('.s').forEach((el, k) => el.classList.toggle('lit', LIT[c].includes('abcdefg'[k]))); });
+  digits.classList.toggle('solid', solid); digits.innerHTML = (solid ? '<svg width="0" height="0" style="position:absolute;height:0"><linearGradient id="mint" x1="0" y1="0" x2="0" y2="184" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c9ffe4"/><stop offset=".5" stop-color="#8ff0c2"/><stop offset="1" stop-color="#4fbf90"/></linearGradient></svg>' : '') + [...'23:59:56'].map(c => c === ':' ? '<svg class="colon" viewBox="0 0 50 184">' + seg('M17 50h20v20h-20zM10 114h20v20h-20z', 'M20 55h13M13 119h13').replace('class="s"', 'class="s lit"') + '</svg>' : segments).join(''); turn('23:59:56');
   digits.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: IO });
   // Scéna v tme: postavy čakajú nad obrazom, názov je takmer neviditeľný, aby ho mala TV vykreslený vopred
   const three = clay(), face = (i, m) => (three ? clayFood : food)(FOOD_IDS[i], m);
@@ -474,6 +476,7 @@ function settings(which, hint = '') {
     return `<b>${esc(T(label))}</b>${button(id, `<i>‹</i><span>${esc(name(now))}</span><i>›</i>`, () => step(1), 'pick')}`;
   };
   const action = (label, key, text, fn, hot = '') => { delete pick['c_' + key]; return `<b>${esc(T(label))}</b>${button('c_' + key, `<span>${esc(text)}</span>`, fn, 'pick ' + hot)}`; };
+  const check = (key, then) => button('k_' + key, `<i></i>${esc(T(key))}`, () => { cfg[key] = !cfg[key]; if (then) then(cfg[key]); saveCfg(); settings(which); }, 'toggle check ' + (cfg[key] ? 'on' : 'off'));
   let rows = '', note = hint;
   if (which === 'questions') {
     if ((rules.hints || rules.liar) && !hint) note = T('ownq_note');
@@ -492,9 +495,7 @@ function settings(which, hint = '') {
     rows = chips('language', 'lang', Object.keys(LANG), cfg.lang, l => LANG[l]._name, l => { cfg.lang = l; applyLang(); })
       + chips('gfx', 'gfx', ['draw', 'clay'], cfg.gfx, x => T('gfx_' + x), x => { cfg.gfx = x; loadClay(); })
       + (clay() ? '' : chips('look', 'theme', THEMES.map(x => x.id), theme.id, id => L(THEMES.find(x => x.id === id).name), id => changeTheme(THEMES.find(x => x.id === id))))
-      + (food.hat ? chips('snow', 'snow', [1, 0], cfg.snow ? 1 : 0, x => T(x ? 'on' : 'off'), x => { cfg.snow = !!x; stage.classList.toggle('nosnow', !x); }) : '')
-      + chips('sound', 'sound', [1, 0], cfg.sound ? 1 : 0, x => T(x ? 'on' : 'off'), x => { cfg.sound = Sfx.on = !!x; })
-      + chips('voice', 'voice', [1, 0], cfg.voice ? 1 : 0, x => T(x ? 'on' : 'off'), x => { cfg.voice = !!x; })
+      + `<b>${esc(T('switches'))}</b><div class="chips">${check('sound', on => { Sfx.on = on; })}${check('voice', on => { if (!on) Sfx.hush(); })}${check('story')}${food.hat ? check('snow', on => stage.classList.toggle('nosnow', !on)) : ''}</div>`
       + action('screen', 'fit', T('screen_set', { n: cfg.zoom || ZOOM }), () => calibrate().then(() => settings(which)))
       + action('updates', 'update', news ? T('update_to', { n: news.version }) : T('checknow'), () => { if (news) return askUpdate(); checkUpdate().then(ok => { if (mode === 'topics' && page === which) news ? askUpdate() : settings(which, T(ok ? 'uptodate' : 'checkfail')); }); }, news ? 'hot' : '');
   }
@@ -608,10 +609,11 @@ async function night() {
   each(() => wait('w_tv', '')); swing(true); sayLine('start');
   try { await rest(1500); } finally { leaveDoor(); }
   Sfx.music(true);
+  const heard = cfg.story && await story(rules.id);
   if (rules.last) { await lastFresh(); return dawn(); }
   if (rules.teams) return teamsNight();
   if (rules.potato || rules.liar) { await (rules.potato ? potatoNight() : liarNight()); return dawn(); }
-  await hostSays('host_intro');
+  if (!heard || rules.id !== 'noc') await hostSays('host_intro'); // v príbehu Divokej noci sa už Nálev predstavil
   let act = -1, sly = -1; // sly = v ktorej časti Nálev naposledy ohlásil triky
   for (let i = 0; i < n; i++) {
     const now = Math.floor(i / n * 3);
@@ -812,7 +814,7 @@ async function hintRound(label) {
   const k = shuffle(free)[0]; used.add('h:' + k); localStorage.setItem('used2', JSON.stringify([...used]));
   const row = l => L(HINTS, l)[k], order = shuffle([0, 1, 2, 3]), right = order.indexOf(0), answers = l => order.map(i => row(l)[4 + i]);
   const [text, ...rest3] = row(cfg.lang), hints = rest3.slice(0, 3), loss = n => Math.round(points[n] * wrong), key = 'h' + Math.random();
-  let card = `<div class="label"><header><span>${esc(T('hints'))}</span><span>${esc(label)}</span></header><div class="q ${text.length > 44 ? 'long' : ''}">${esc(text)}</div></div>`;
+  let card = `<div class="label"><header><span>${esc(L(rules.name))}</span><span>${esc(label)}</span></header><div class="q ${text.length > 44 ? 'long' : ''}">${esc(text)}</div></div>`;
   for (const p of all()) { p.pick = null; p.gain = 0; p.time = 0; p.bet = null; p.fx = []; mood(p, 'think'); }
   card = await bigText(card, 335); panel.innerHTML = card; drawCast(); each(() => wait('w_read', 'w_soon')); Sfx.play('pop');
   arrive(panel.firstChild);
@@ -1148,7 +1150,7 @@ $('#snow').innerHTML = Array.from({ length: 12 }, (_, i) => { const d = 22 + i *
 async function boot() {
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   let info, packs;
-  [LANG, packs, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, info] = await Promise.all([...['lang', 'packs', 'modes', 'themes', 'estimates', 'sorts', 'hints', 'lies'].map(f => `content/${f}.json`), '/info'].map(get));
+  [LANG, packs, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, STORIES, info] = await Promise.all([...['lang', 'packs', 'modes', 'themes', 'estimates', 'sorts', 'hints', 'lies', 'stories'].map(f => `content/${f}.json`), '/info'].map(get));
   PACKS = packs.packs; url = info.url;
   SMALL = await get('content/img/male.json').catch(() => ({}));
   QUIPS = await get('content/quips.json').catch(() => ({})); // bez hlášok sa hrá normálne

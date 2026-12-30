@@ -57,7 +57,8 @@
   .thing { display:inline-block; width:66px; height:66px; background:url(clay/veci.webp) 0 0/800% 400%; } .power .thing { grid-row:span 2; } .g3 .power { grid-template-columns:66px 1fr; } .g3 .fill .thing { width:86px; height:86px; vertical-align:middle; margin-right:12px; }
   .g3 .ketchup i { background:radial-gradient(circle at 35% 28%,#ff7466,#d42a1e 35%,#9c1509); box-shadow:0 6px 8px rgba(0,0,0,.35); } .g3 .ice { background:radial-gradient(circle at 30% 20%,#fff,#bfe8f7 35%,#6fb6d6); }
   @media (prefers-reduced-motion:reduce) { .hero .sprite { animation:none; } }
-  #over { position:fixed; inset:0; background:var(--wall); display:none; place-content:center; text-align:center; padding:24px; gap:8px; z-index:9; } #over.on { display:grid; }
+  #awake { position:fixed; inset:0; width:100%; height:100%; object-fit:fill; opacity:.01; z-index:-1; pointer-events:none; }
+#over { position:fixed; inset:0; background:var(--wall); display:none; place-content:center; text-align:center; padding:24px; gap:8px; z-index:9; } #over.on { display:grid; }
 </style>
 </head>
 <body>
@@ -85,7 +86,15 @@ const buzz = p => { if (navigator.vibrate) navigator.vibrate(p); };
 let mySound = localStorage.getItem('sound') !== '0', tvSound = true;
 const setSound = () => { Sfx.on = mySound && tvSound; $('#snd').classList.toggle('off', !mySound); $('#snd').setAttribute('aria-pressed', mySound); };
 $('#snd').onclick = () => { mySound = !mySound; localStorage.setItem('sound', mySound ? '1' : '0'); setSound(); Sfx.play('pop'); };
-for (const e of ['pointerdown', 'pointerup', 'click']) addEventListener(e, () => Sfx.wake(), true);
+for (const e of ['pointerdown', 'pointerup', 'click']) addEventListener(e, () => { Sfx.wake(); stayAwake(); }, true);
+// Aby mobil počas hry nezhasol: oficiálny zámok obrazovky funguje len cez https, preto na pozadí beží aj neviditeľné 2-sekundové video bez zvuku
+const AWAKE = 'data:video/mp4;base64,AAAAJGZ0eXBpc29tAAACAGlzb21pc282aXNvMmF2YzFtcDQxAAACyW1vb3YAAAB4bXZoZAEAAAAAAAAA51sBoQAAAADnWwGhAAAD6AAAAAAAAAb+AAEAAAEAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAIhdHJhawAAAGh0a2hkAQAAAwAAAADnWwGhAAAAAOdbAaEAAAABAAAAAAAAAAAAAAb+AAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAQAAAAAAQAAAAEAAAAAABsW1kaWEAAAAsbWRoZAEAAAAAAAAA51sBoQAAAADnWwGhAAB1MAAAAAAAAAb+VcQAAAAAAC1oZGxyAAAAAAAAAAB2aWRlAAAAAAAAAAAAAAAAVmlkZW9IYW5kbGVyAAAAAVBtaW5mAAAAFHZtaGQAAAABAAAAAAAAAAAAAAAlZGluZgAAAB1kcmVmAAAAAAAAAAEAAAANdXJsIAAAAAEAAAABD3N0YmwAAAAQc3RzYwAAAAAAAAAAAAAAEHN0dHMAAAAAAAAAAAAAABRzdHN6AAAAAAAAAAAAAAAAAAAAEHN0Y28AAAAAAAAAAAAAAMNzdHNkAAAAAAAAAAEAAACzYXZjMQAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAQABAASAAAAEgAAAAAAAAAAQtBVkMxIENvZGluZwAAAAAAAAAAAAAAAAAAAAAAAAAAABj//wAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAAAAAAAAAAAAACZhdmNDAULACv/hAA9nQsAKjGnJuAhoCDwiEagBAARozjyAAAAAE2NvbHJuY2x4AAEADQABgAAAAChtdmV4AAAAIHRyZXgAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAACgbW9vZgAAABBtZmhkAAAAAAAAAAEAAACIdHJhZgAAABR0ZmhkAAIAIAAAAAEBAQAAAAAAFHRmZHQBAAAAAAAAAAAAAAAAAABYdHJ1bgEAAwUAAAAIAAAAqAIAAAAAAB14AAAAEQAAHU0AAAALAAAdhAAAAAsAAB1SAAAACwAAHYEAAAALAAAdZwAAAAsAAB1tAAAACwAAA+cAAAALAAAAZm1kYXQAAAANZbgABAQ///4eigAH/gAAAAdh4AB+QEOoAAAAB2HgAL5Aa6gAAAAHYeAA/kAg6gAAAAdh4AE+QCDqAAAAB2HgAX5AIOoAAAAHYeABvkAg6gAAAAdh4AH+QCDqAAAATG1mcmEAAAA0dGZyYQEAAAAAAAABAAAAPwAAAAEAAAAAAAAAAAAAAAAAAALtAAAAAQAAAAEAAAABAAAAEG1mcm8AAAAAAAAATA==';
+let film, lock;
+function stayAwake() {
+  if (navigator.wakeLock && !lock) { lock = true; navigator.wakeLock.request('screen').then(l => { l.onrelease = () => { lock = null; }; }).catch(() => { lock = null; }); }
+  if (!film) { film = document.createElement('video'); film.id = 'awake'; film.muted = film.loop = true; film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true'); film.src = AWAKE; document.body.prepend(film); }
+  if (film.paused) film.play().catch(() => {});
+}
 app.addEventListener('click', e => { const b = e.target.closest('button'); if (b) Sfx.play(b.dataset.sfx || 'pop'); }, true);
 
 function cover(a, b) { over.classList.toggle('on', !!a); if (a) { over.children[0].textContent = T(a); over.children[1].textContent = T(b); } }
@@ -104,6 +113,8 @@ function connect() {
   };
 }
 
+const TURNS = ['question', 'hint', 'bet', 'lie', 'lies', 'estimate', 'sort', 'vote', 'power']; // toss má vlastné vibrovanie
+let myTurn = '';
 function render(m) {
   // Po aktualizácii hry si mobil načíta nový ovládač
   if (m.ver) { if (version && version !== m.ver) return location.reload(); version = m.ver; }
@@ -120,6 +131,12 @@ function render(m) {
   if (m.paused) cover('pause', 'pause2');
   frozen = m.paused; total = m.left || 0; deadline = performance.now() + total;
   app.className = '';
+  // Pípne a zavibruje, keď je hráč na rade. Pri tej istej otázke (nápoveda, chyba, návrat z pauzy) už nie
+  if (!m.paused) {
+    const turn = TURNS.includes(m.v) && m.chosen == null ? m.v + (m.q || m.key || '') : '';
+    if (turn && turn !== myTurn) { Sfx.play('ready'); buzz(50); }
+    if (m.chosen == null) myTurn = turn;
+  }
   (views[m.v] || views.wait)(m);
 }
 
@@ -311,7 +328,7 @@ function choose(buttons, chosen, onpick) {
   requestAnimationFrame(tick);
 })();
 // Po odomknutí mobilu sa hneď pripojí späť
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !closed && ws && ws.readyState === 3) connect(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && film) stayAwake(); if (!document.hidden && !closed && ws && ws.readyState === 3) connect(); });
 
 fetch('content/lang.json').then(r => r.json()).then(l => {
   LANG = l; setSound();

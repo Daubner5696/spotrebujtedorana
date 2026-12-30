@@ -46,8 +46,8 @@ const FX = (() => {
 /* ---------- Zvuky: všetko sa vytvára za behu, súbory má len hlas Náleva ---------- */
 const Sfx = (() => {
   let ac, out, band, noise, timer, step = 0, next = 0, tense = false, talkEnd = 0;
-  function ready() {
-    if (!Sfx.on) return false;
+  const ready = () => Sfx.on && engine(); // efekty, hudba a bzukot; hlas Náleva má vlastný prepínač, preto ide priamo cez engine()
+  function engine() {
     try {
       if (!ac) {
         ac = new AudioContext(); out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination); band = ac.createGain(); band.connect(out);
@@ -81,12 +81,19 @@ const Sfx = (() => {
     toss: () => { tone(300, .5, { to: 980, vol: .2, type: 'sine' }); hiss(3600, .5, { vol: .22, type: 'highpass' }); tone(170, .16, { at: .52, to: 70, vol: .5, type: 'sine' }); },
     boom: () => { tone(120, .9, { to: 24, vol: .95, type: 'sine' }); hiss(650, .9, { vol: .95 }); hiss(2600, .35, { vol: .5, type: 'bandpass' }); [0, .13, .24, .4].forEach((at, i) => hiss(900 - i * 120, .14, { at: .45 + at, vol: .32, type: 'bandpass' })); },
     lie: () => { [622, 554, 494, 370].forEach((f, i) => tone(f, .19, { at: i * .13, vol: .17, type: 'square', to: f * .94 })); tone(185, .5, { at: .54, to: 120, vol: .22, type: 'sawtooth' }); },
-    pop: () => tone(420, .1, { to: 760 }), tick: () => tone(1100, .04, { vol: .12, type: 'square' }), move: () => tone(520, .05, { vol: .12 }),
+    pop: () => tone(420, .1, { to: 760 }), ready: () => [660, 990].forEach((f, i) => tone(f, .16, { at: i * .12, vol: .22, type: 'sine' })), tick: () => tone(1100, .04, { vol: .12, type: 'square' }), move: () => tone(520, .05, { vol: .12 }),
     whoosh: () => hiss(1400, .35, { vol: .2, type: 'bandpass' }), thud: () => { tone(110, .3, { to: 40, vol: .6, type: 'sine' }); hiss(500, .15); },
     ice: () => [1800, 2300, 2900, 2100].forEach((f, i) => tone(f, .25, { at: i * .05, vol: .12, type: 'sine' })),
     ketchup: () => { hiss(700, .4, { vol: .5 }); tone(190, .3, { to: 70, vol: .3 }); }, mould: () => [160, 150, 170, 140].forEach((f, i) => tone(f, .12, { at: i * .08, type: 'sawtooth', vol: .15 })),
     slam: () => { tone(80, .5, { to: 30, vol: .8, type: 'sine' }); hiss(350, .4, { vol: .7 }); }, dark: () => tone(500, .6, { to: 60, vol: .25, type: 'sine' }),
     flip: () => tone(250, .4, { to: 900, vol: .2, type: 'sine' }), double: () => [659, 988, 1319, 988, 1319, 1976].forEach((f, i) => tone(f, .16, { at: i * .07, vol: .2, type: 'square' })), foil: () => hiss(5000, .35, { type: 'highpass', vol: .3 }),
+    // príbehy: cinknutie rúry, pískanie kanvice, nalievanie, lyžička o pohár, výskok zemiaka
+    bell: () => { [2093, 4186, 5640].forEach((f, i) => tone(f, 1.5 - i * .45, { vol: .3 / (i + 1), type: 'sine' })); },
+    whistle: () => { tone(1500, 2.6, { to: 2350, vol: .09, type: 'sine' }); tone(1530, 2.6, { at: .1, to: 2400, vol: .06, type: 'sine' }); hiss(3200, 2.6, { vol: .12, type: 'highpass' }); },
+    water: () => { hiss(1100, 1.1, { vol: .4, type: 'bandpass' }); tone(300, 1.1, { to: 720, vol: .1, type: 'sine' }); }, clink: () => { tone(2500, .16, { vol: .11, type: 'sine' }); tone(3900, .1, { at: .02, vol: .05, type: 'sine' }); },
+    boing: () => { tone(190, .4, { to: 560, vol: .3, type: 'sine' }); tone(110, .2, { at: .72, to: 55, vol: .5, type: 'sine' }); tone(110, .16, { at: 1.15, to: 60, vol: .3, type: 'sine' }); },
+    // dopad do plechového koša: tupý úder, zadunenie plechu a dozvuk
+    thump: () => { tone(105, .32, { to: 38, vol: .8, type: 'sine' }); hiss(520, .16, { vol: .6 }); [312, 468, 731, 1090].forEach((f, i) => tone(f, .55 - i * .09, { at: .015, to: f * .96, vol: .13 - i * .022 })); hiss(1500, .12, { at: .22, vol: .16, type: 'bandpass' }); tone(290, .22, { at: .24, vol: .06 }); },
     // chladnička: cmuknutie tesnenia, vrznutie pántu, cinknutie fliaš; zatvorenie = buchnutie a cinknutie
     door: () => {
       tone(420, .07, { to: 160, vol: .6, type: 'square' }); hiss(1800, .06, { vol: .8, type: 'bandpass' }); // cvaknutie kľučky
@@ -137,26 +144,34 @@ const Sfx = (() => {
       g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .25); nodes.forEach(n => n.stop(t + 1.5));
     }
   }
-  // Hlas Náleva: krátke nahrávky z voice/, každá sa načíta raz; ak chýba, ostane ticho
+  // Hlas Náleva: nahrávky z voice/, každá sa načíta raz; ak chýba, ostane ticho. index.json hovorí, v ktorom spoločnom súbore a kde veta je
   const clips = {};
   let talking = [];
   const hush = () => { say.last = null; talkEnd = 0; for (const s of talking) try { s.stop(); } catch { /* už dohovoril */ } talking = []; };
-  const clip = name => clips[name] ||= fetch(`voice/${name}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && ac.decodeAudioData(b)).catch(() => { delete clips[name]; return null; });
+  const load = name => clips[name] ||= fetch(`voice/${name}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => b && ac.decodeAudioData(b)).catch(() => { delete clips[name]; return null; });
+  let packs;
+  const clip = async name => {
+    packs ||= fetch('voice/index.json').then(r => r.ok ? r.json() : {}).catch(() => { packs = null; return {}; });
+    const [file, from, long] = (await packs)[name] || [name, 0], sound = await load(file);
+    return sound && { sound, from, long: long || sound.duration };
+  };
   // Prehrá nahrávky za sebou (názov potraviny a potom hlášku). Vráti celkovú dĺžku v sekundách, 0 = nehrá nič
   async function say(...names) {
-    if (!ready()) return 0;
+    if (!engine()) return 0;
     const wanted = say.last = {}, list = (await Promise.all(names.map(clip))).filter(Boolean);
-    if (!list.length || say.last !== wanted || !ready()) return 0;
+    if (!list.length || say.last !== wanted || !engine()) return 0;
+    // Predošlú vetu nechá dohovoriť; dlhú (nad 3 s) utne, tú už hra preskočila. Keď medzitým príde novšia veta alebo ticho, táto sa nepovie
+    const left = talkEnd - ac.currentTime; if (left > 0 && left < 3) { await new Promise(r => setTimeout(r, left * 1000 + 60)); if (say.last !== wanted) return 0; }
     hush(); say.last = wanted;
     let at = 0;
     for (const c of list) {
-      const g = ac.createGain(), s = ac.createBufferSource(); s.buffer = c; g.gain.value = 1.7;
-      s.connect(g).connect(out); s.start(ac.currentTime + at); talking.push(s); at += c.duration + .1;
+      const g = ac.createGain(), s = ac.createBufferSource(); s.buffer = c.sound; g.gain.value = 1.7;
+      s.connect(g).connect(out); s.start(ac.currentTime + at, c.from, c.long); talking.push(s); at += c.long + .1;
     }
     talkEnd = ac.currentTime + at; return at - .1;
   }
   return {
-    on: true, hum, say, hush, wake: ready, get humming() { return !!humming; },
+    on: true, hum, say, hush, wake: engine, get humming() { return !!humming; },
     play(name) { if (play[name]) play[name](); },
     music(on, isTense = false) { tense = isTense; clearInterval(timer); if (on) timer = setInterval(music, 150); },
   };

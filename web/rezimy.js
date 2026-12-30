@@ -24,8 +24,8 @@ function tugSlot(i) {
 function drawTug() {
   const w = tugW(), left = GAP + w * teamOf(0).length, right = GAP + w * teamOf(1).length;
   if (!$('#tug').firstChild) {
-    $('#tug').innerHTML = `<i class="zone" style="background:${TEAMS[0].c}"></i><i class="zone" style="background:${TEAMS[1].c}"></i><div class="can">${BIN}</div>`;
-    $('#rope').innerHTML = `<i style="left:${-left}px;width:${left + right}px"></i><b></b>`;
+    $('#tug').innerHTML = `<i class="zone" style="background:${TEAMS[0].c}"></i><i class="zone" style="background:${TEAMS[1].c}"></i><div class="can">${clay() ? PROP.bin() : BIN}</div>`;
+    $('#rope').innerHTML = `<i style="left:${-left}px;width:${left + right}px">${clay() ? PROP.rope(Math.round((left + right) * 1.75)) : ''}</i><b></b>`;
     $('#duo').innerHTML = TEAMS.map((t, k) => `<b style="--c:${t.c}"><span>${esc(teamName(k))}</span><em></em></b>`).join('');
   }
   $('#rope').style.transform = `translateX(${middle()}px)`;
@@ -39,7 +39,7 @@ async function teamsNight() {
   tug = { at: 0, score: [0, 0] }; stage.classList.add('tug'); drawCast(); drawTug();
   await hostSays('host_teams', L(rules.name));
   calm();
-  panel.innerHTML = `<div class="sides">${TEAMS.map((t, k) => `<div class="side" style="--c:${t.c}"><h2>${esc(teamName(k))}</h2>${teamOf(k).map(p => `<p>${mini(p)} ${esc(p.name)}</p>`).join('')}</div>`).join('')}</div>`;
+  panel.innerHTML = `<div class="sides">${TEAMS.map((t, k) => `<div class="side" style="--c:${t.c}"><h2>${esc(teamName(k))}</h2>${teamOf(k).map(p => `<div class="mate">${mini(p)} ${esc(p.name)}</div>`).join('')}</div>`).join('')}</div>`;
   each(p => wait('t_you', 'w_tv', { x: teamName(p.team, p.lang) })); Sfx.play('slam'); await rest(4200);
   let sly = false;
   for (let i = 0; i < n + 5; i++) {
@@ -57,7 +57,7 @@ async function teamsNight() {
       const to = (x, y, k, r, o = 1) => ({ transform: `translate(${x - 88}px,${y}px) scale(${k}) rotate(${r}deg)`, opacity: o });
       p.fell = p.el.animate([to(p.x, p.y, 1, 0), to((p.x + 960) / 2, p.y - 190, .8, 120), to(960, p.y + 10, .4, 300), to(960, p.y + 70, .3, 330, 0)], { duration: 760 / speed, easing: 'ease-in', fill: 'forwards' });
       Sfx.play('toss'); await rest(620); Sfx.play('thud'); FX.burst('mould', 960, 740, 12);
-      $('#tug .can svg').animate([0, -7, 6, -3, 0].map(a => ({ transform: `rotate(${a}deg)`, transformOrigin: '50% 100%' })), 420 / speed);
+      $('#tug .can > *').animate([0, -7, 6, -3, 0].map(a => ({ transform: `rotate(${a}deg)`, transformOrigin: '50% 100%' })), 420 / speed);
     }
     for (const p of teamOf(1 - win)) p.dead = true;
     calm(); quake(); await react('team_ko', null, 2);
@@ -86,7 +86,7 @@ async function shove(limit) {
 async function teamDawn(win) {
   const score = tug.score, order = all().sort((a, b) => (b.team === win) - (a.team === win) || b.score - a.score), best = order.filter(p => p.team === win), teams = all().map(p => [p, p.team]);
   await sunrise(); clearTug(); $('#act').textContent = T('act3');
-  for (const [p] of teams) { p.dead = false; p.fell?.cancel(); p.fell = null; p.el.style.removeProperty('--k'); mood(p, 'think'); } drawCast();
+  for (const [p] of teams) { p.dead = false; p.fx = []; p.fell?.cancel(); p.fell = null; p.el.style.removeProperty('--k'); mood(p, 'think'); } drawCast();
   stage.classList.add('gala');
   panel.innerHTML = `<div class="push"><h2>${esc(T('t_who'))}</h2><div class="sides">${TEAMS.map((t, k) => `<div class="side" style="--c:${t.c}"><small>${esc(teamName(k))}</small><b>${score[k]}</b></div>`).join('')}</div></div>`;
   for (let k = 0; k < 3; k++) { Sfx.play('drum'); for (const p of all()) act(p, 'shake'); await rest(1000); }
@@ -126,7 +126,7 @@ async function potatoRound(skipped, label, level) {
   const free = p => p.online, others = p => { const o = all().filter(x => x !== p); return o.some(free) ? o.filter(free) : o; };
   let holder = shuffle(others(skipped))[0];
   calm(); for (const p of all()) p.gain = 0;
-  const pot = document.createElement('div'); pot.id = 'potato'; pot.innerHTML = POTATO; $('#fly').append(pot);
+  const pot = document.createElement('div'); pot.id = 'potato'; pot.innerHTML = clay() ? PROP.potato() : POTATO; $('#fly').append(pot);
   const at = p => `translate(${p.x - 80}px,${p.y + 74}px)`, spot = () => { for (const p of all()) mood(p, p === holder ? 'think' : 'idle'); drawCast(); };
   pot.style.transform = at(holder);
   // Hodiny výbuchu bežia len tu. Vráti false, keď zemiak vybuchol
