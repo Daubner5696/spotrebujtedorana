@@ -2,6 +2,12 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 32
+
+- Pri rozlúčke v 3D sú plastické oči, ktoré zažmurkajú a zaspia.
+- Hučanie chladničky v menu je tichšie.
+- Hlas Náleva potrebuje menej pamäte, aby na slabších televízoroch nestíchol.
+
 ## Verzia 31
 
 - Hra funguje aj na starších televízoroch.
