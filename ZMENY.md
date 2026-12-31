@@ -2,6 +2,14 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 50
+
+- 3D chladnička je celá nanovo z plastelíny, v noci aj ráno. Všetko v nej ostalo na svojom mieste.
+- Postavičky v 3D dýchajú, prenášajú váhu a občas pozrú na otázku alebo na suseda. Odrážajú sa v skle police a svieti na ne žiarovka.
+- Keď televízor nestíha, hra na chvíľu uberie pohyb a potom ho sama vráti. Predtým ostal vypnutý.
+- Korunka víťaza sedí v 3D presne na hlave každej postavičky.
+- Na počítači sa okienka v menu označujú už pohybom kurzora. Webová verzia neponúka aktualizácie, lebo je vždy najnovšia.
+
 ## Verzia 49
 
 - Nový režim kvízu pre jedného hráča Sám v chladničke: šestnásť otázok, tri vrstvy alobalu, tri pasce a nočný jedlík s vidličkou. Má vlastný príbeh a po slovensky ho hovorí Nálev.
