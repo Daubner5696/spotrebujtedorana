@@ -16,7 +16,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'clay', country: '', topics: [], barena: 'mix', bots: 0, sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
-const VERSION = 51; // zapisuje vydat.py
+const VERSION = 52; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -168,7 +168,7 @@ function applyGfx() {
 // keep: obrázky ostávajú načítané v pamäti, aby pri zmene postoja nepreblikli
 async function loadClay() {
   if (!clayReady && cfg.gfx === 'clay') {
-    try { await Promise.all(['potraviny', 'chladnicka', 'veci', 'nalev', 'rano', 'chodza', 'dvere', 'ram', 'ikony', 'oci', 'castice', 'magnety', 'kolo'].map(n => { const i = new Image(); i.src = `clay/${n}.webp`; loadClay.keep.push(i); return i.decode(); })); clayReady = true; for (const n of ['gala', 'kos']) { const i = new Image(); i.onload = () => stage.classList.add('has-' + n); i.src = `clay/${n}.webp`; } if (season && season.image) { const i = new Image(); i.src = `clay/${season.id}.webp`; await i.decode().catch(() => { season.image = false; }); } }
+    try { await Promise.all(['potraviny', 'chladnicka', 'veci', 'nalev', 'rano', 'chodza', 'dvere', 'ram', 'ikony', 'oci', 'castice', 'magnety', 'kolo', 'gala'].map(n => { const i = new Image(); i.src = `clay/${n}.webp`; loadClay.keep.push(i); return i.decode(); })); clayReady = true; stage.classList.add('has-gala'); for (const n of ['kos']) { const i = new Image(); i.onload = () => stage.classList.add('has-' + n); i.src = `clay/${n}.webp`; } if (season && season.image) { const i = new Image(); i.src = `clay/${season.id}.webp`; await i.decode().catch(() => { season.image = false; }); } }
     catch { cfg.gfx = 'draw'; /* obrázky chýbajú: hrá sa v 2D */ }
   }
   applyGfx(); await redress();
@@ -326,15 +326,29 @@ async function react(kind, p = null, pose = 1) {
   each(() => wait('w_tv', '')); if (p) act(p, 'hop');
   await hostTalk(r.text, p ? `${mini(p)} ${esc(fullName(p))}` : '', 1000 + r.text.length * 34, pose, p ? [p.look, r.line] : [r.line]);
 }
+// Nálev na scénu vyskočí, dopadne a usadí sa
+function hopIn(jar) {
+  if (jar && clay()) jar.animate([{ transform: 'translateY(70px) scale(1.06,.84)', opacity: 0, easing: OUT }, { transform: 'translateY(-34px) scale(.96,1.06)', opacity: 1, offset: .4, easing: IN }, { transform: 'scale(1.06,.91)', offset: .66, easing: OUT }, { transform: 'translateY(-5px) scale(.99,1.015)', offset: .84, easing: IN }, { transform: 'none', opacity: 1 }], 640 / speed);
+}
+// Pri dlhšej reči strieda gestá: zdvihne prst a vráti sa k pôvodnému postoju. Výmenu obrázka schová malé prikrčenie
+function gestures(el, pose, ms) {
+  if (!el || ms < 3600) return; const jar = el.parentNode, list = pose === 1 ? [0, 1] : [0, pose], step = Math.max(1700, ms / 3);
+  list.forEach((p, i) => setTimeout(() => {
+    if (!el.isConnected) return;
+    jar.animate([{ transform: 'none', easing: OUT }, { transform: 'scale(1.045,.92)', offset: .34, easing: IN }, { transform: 'translateY(-14px) scale(.98,1.035)', offset: .62, easing: IO }, { transform: 'none' }], 430 / speed);
+    setTimeout(() => el.setAttribute('style', `--pose:${p / 3 * 100}%`), 146 / speed);
+  }, step * (i + 1) / speed));
+}
 async function hostTalk(text, title, ms, pose, lines = []) { // title je už hotové HTML
   tight(`<div class="host"><div class="jar">${spicy() && mode === 'game' ? PROP.madam() : clay() ? `<div class="nalev" style="--pose:${pose / 3 * 100}%"><i></i></div>` : hostArt()}</div><div class="bubble">${title ? `<small>${title}</small>` : ''}${esc(text)}</div></div>`);
   unfold(panel.querySelector('.bubble'));
-  Sfx.play('pop');
+  Sfx.play('pop'); hopIn(panel.querySelector('.jar'));
   const act = $('#act'), before = act.textContent; act.textContent = T('skip'); act.classList.add('aside'); hurried = false;
   try {
     const spoken = await sayLine(...(spicy() && mode === 'game' ? lines.filter(x => /diva|spicy/.test(x)) : lines)); // Nálevove nahrávky by z úst Madam Šľahačky nesedeli
     const lips = panel.querySelector('.m3'); if (lips) { lips.classList.add('lipsync'); setTimeout(() => lips.classList.remove('lipsync'), (spoken || Math.min(4500, text.length * 60)) / speed); }
-    setClock(spoken ? Math.max(1500, spoken + 250) : ms || 1700 + text.length * 43, false); await run(() => hurried);
+    const long = spoken ? Math.max(1500, spoken + 250) : ms || 1700 + text.length * 43; gestures(panel.querySelector('.nalev'), pose, long);
+    setClock(long, false); await run(() => hurried);
   } finally { hurried = null; Sfx.hush(); act.classList.remove('aside'); if (act.textContent === T('skip')) act.textContent = before; }
 }
 
@@ -382,7 +396,7 @@ async function comment() {
 let afterIntro = null;
 // Chôdza Náleva v úvode. Chodidlo na zemi ide dozadu presne tak rýchlo, ako ide telo dopredu; koleno sa dopočíta z dĺžky nohy
 const WALK = { way: 1330, steps: 12, ms: 3000 };
-const WALKER = '<div class="walk"><i class="ruka"></i><i class="palec"></i>' + [143, 184].map(x => `<b class="noha" style="left:${x}px;top:391px"><b style="left:3px;top:49px"><i class="bota"></i></b></b>`).join('') + '<div class="telo"><i class="trup"></i><i class="vieko"></i></div></div>';
+const WALKER = '<div class="walk"><i class="ruka"></i><i class="palec"></i>' + [143, 184].map((x, k) => `<b class="noha${k ? '' : ' daleka'}" style="left:${x}px;top:391px"><b style="left:3px;top:49px"><i class="bota"></i></b></b>`).join('') + '<div class="telo"><i class="trup"></i><i class="vieko"></i></div></div>';
 function stride(jar) {
   const L = 49, half = WALK.way / WALK.steps / 2, cycle = WALK.ms / WALK.steps * 2, N = 32, deg = 180 / Math.PI, run = { duration: cycle, iterations: WALK.steps / 2 + 1 }, wave = Math.PI * 2;
   const drop = f => 7 + 8 * Math.cos(f * wave * 2 ); // telo je najnižšie, keď sú nohy najďalej od seba
@@ -396,11 +410,27 @@ function stride(jar) {
     roll(leg, f => { const q = pose(f); return `translateY(${q.y.toFixed(2)}px) rotate(${q.a.toFixed(2)}deg)`; });
     roll(leg.firstChild, f => `rotate(${pose(f).b.toFixed(2)}deg)`); roll(leg.querySelector('.bota'), f => `rotate(${pose(f).foot.toFixed(2)}deg)`);
   });
-  const sway = f => `translateY(${drop(f).toFixed(2)}px) rotate(${(1.6 * Math.sin(f * wave)).toFixed(2)}deg)`;
-  const body = jar.querySelector('.telo'); body.style.transformOrigin = '171px 391px'; body.style.position = 'absolute'; roll(body, sway);
-  roll(jar.querySelector('.ruka'), f => `translateY(${drop(f).toFixed(2)}px) rotate(${(13 * Math.cos(f * wave)).toFixed(2)}deg)`); roll(jar.querySelector('.palec'), f => `translateY(${drop(f).toFixed(2)}px) rotate(${(-9 * Math.cos(f * wave)).toFixed(2)}deg)`);
+  // Telo sa pri dopade stlačí, pri odraze natiahne a kolíše sa nad nohou, ktorá stojí. Ruky idú proti nohám a držia sa pliec, aj keď sa telo nakloní
+  const lean = f => 3.2 + 3.4 * Math.sin(f * wave) , flat = f => 1 - .032 * Math.cos(f * wave * 2 - .5);
+  const at = (f, x, y) => { const a = lean(f) / deg, sy = flat(f), dx = (x - 171) * (2 - sy), dy = (y - 391) * sy; return [171 + dx * Math.cos(a) - dy * Math.sin(a) - x, 391 + dx * Math.sin(a) + dy * Math.cos(a) - y + drop(f)]; };
+  const arm = (x, y, fn) => f => { const [dx, dy] = at(f, x, y); return `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) rotate(${(lean(f) + fn(f)).toFixed(2)}deg)`; };
+  const body = jar.querySelector('.telo'); body.style.transformOrigin = '171px 391px'; body.style.position = 'absolute';
+  roll(body, f => `translateY(${drop(f).toFixed(2)}px) rotate(${lean(f).toFixed(2)}deg) scale(${(2 - flat(f)).toFixed(4)},${flat(f).toFixed(4)})`);
+  roll(jar.querySelector('.ruka'), arm(89, 231, f => 4 - 27 * Math.cos(f * wave - .35))); roll(jar.querySelector('.palec'), arm(262, 279, f => 19 * Math.cos(f * wave - .35) - 6));
 }
 function endIntro() { if (afterIntro) { afterIntro(); afterIntro = null; } }
+function clockFace(digits, text) {
+  // Hodiny: číslice zo siedmich dielikov ako na digitálnych hodinkách, zhasnuté dieliky slabo presvitajú
+  // V 3D má každý dielik bok, prednú stenu s prechodom a odlesk, v 2D je plochý
+  const solid = clay(), seg = (d, shine) => solid ? `<g class="s"><path class="edge" d="${d}" transform="translate(5 7)"/><path class="front" d="${d}"/><path class="shine" d="${shine}"/></g>` : `<path class="s" d="${d}"/>`;
+  const bar = (x, y) => seg(`M${x} ${y}l10-10h56l10 10l-10 10h-56z`, `M${x + 13} ${y - 5}h50`), post = (x, y) => seg(`M${x} ${y}l10 10v56l-10 10l-10-10v-56z`, `M${x - 5} ${y + 13}v50`);
+  const segments = `<svg viewBox="-16 0 132 184"><g transform="translate(16) skewX(-7)">${bar(12, 12)}${post(90, 14)}${post(90, 94)}${bar(12, 172)}${post(10, 94)}${post(10, 14)}${bar(12, 92)}</g></svg>`;
+  const LIT = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
+  const turn = now => [...now].forEach((c, i) => { if (c !== ':') digits.querySelectorAll('svg[viewBox]')[i].querySelectorAll('.s').forEach((el, k) => el.classList.toggle('lit', LIT[c].includes('abcdefg'[k]))); });
+  digits.classList.add('digits'); digits.classList.toggle('solid', solid); digits.innerHTML = (solid ? '<svg width="0" height="0" style="position:absolute;height:0"><linearGradient id="mint" x1="0" y1="0" x2="0" y2="184" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c9ffe4"/><stop offset=".5" stop-color="#8ff0c2"/><stop offset="1" stop-color="#4fbf90"/></linearGradient></svg>' : '') + [...text].map(c => c === ':' ? '<svg class="colon" viewBox="0 0 50 184">' + seg('M17 50h20v20h-20zM10 114h20v20h-20z', 'M20 55h13M13 119h13').replace('class="s"', 'class="s lit"') + '</svg>' : segments).join(''); turn(text); return turn;
+}
+// Zvonenie: celý budík sa rozkmitá okolo nožičiek a doznie
+const ring3 = (el, ms = 1100) => el.animate([0, -2.6, 2.6, -2.4, 2.2, -1.9, 1.6, -1.2, .8, -.4, 0].map((a, i) => ({ transform: `translateY(${i % 2 ? -9 * (1 - i / 10) : 0}px) rotate(${a}deg)` })), { duration: ms / speed });
 async function intro() {
   if (params.has('nointro')) return;
   let skipped = false;
@@ -408,14 +438,8 @@ async function intro() {
   const at = (ms, fn) => setTimeout(() => { if (!skipped && mode === 'intro') fn(); }, ms); // zvuk alebo zmena tváre v presnom okamihu
   const box = $('#intro'), digits = $('#intro .digits'), logo = $('#logo');
   dark.style.opacity = 1; box.classList.add('on'); $('#skip').textContent = T('skipintro'); $('#skip').classList.add('on');
-  // Hodiny v tme: číslice zo siedmich dielikov ako na digitálnych hodinkách, zhasnuté dieliky slabo presvitajú
-  // V 3D má každý dielik bok, prednú stenu s prechodom a odlesk, v 2D je plochý
-  const solid = clay(), seg = (d, shine) => solid ? `<g class="s"><path class="edge" d="${d}" transform="translate(5 7)"/><path class="front" d="${d}"/><path class="shine" d="${shine}"/></g>` : `<path class="s" d="${d}"/>`;
-  const bar = (x, y) => seg(`M${x} ${y}l10-10h56l10 10l-10 10h-56z`, `M${x + 13} ${y - 5}h50`), post = (x, y) => seg(`M${x} ${y}l10 10v56l-10 10l-10-10v-56z`, `M${x - 5} ${y + 13}v50`);
-  const segments = `<svg viewBox="-16 0 132 184"><g transform="translate(16) skewX(-7)">${bar(12, 12)}${post(90, 14)}${post(90, 94)}${bar(12, 172)}${post(10, 94)}${post(10, 14)}${bar(12, 92)}</g></svg>`;
-  const LIT = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
-  const turn = text => [...text].forEach((c, i) => { if (c !== ':') digits.querySelectorAll('svg[viewBox]')[i].querySelectorAll('.s').forEach((el, k) => el.classList.toggle('lit', LIT[c].includes('abcdefg'[k]))); });
-  digits.classList.toggle('solid', solid); digits.innerHTML = (solid ? '<svg width="0" height="0" style="position:absolute;height:0"><linearGradient id="mint" x1="0" y1="0" x2="0" y2="184" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c9ffe4"/><stop offset=".5" stop-color="#8ff0c2"/><stop offset="1" stop-color="#4fbf90"/></linearGradient></svg>' : '') + [...'23:59:56'].map(c => c === ':' ? '<svg class="colon" viewBox="0 0 50 184">' + seg('M17 50h20v20h-20zM10 114h20v20h-20z', 'M20 55h13M13 119h13').replace('class="s"', 'class="s lit"') + '</svg>' : segments).join(''); turn('23:59:56');
+  // Hodiny v tme. V 3D sú to číslice v plastelínovom budíku (clay/gala.webp), ten istý budík odbije ráno pri vypnutí hry
+  const turn = clockFace(digits, '23:59:56');
   digits.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: IO });
   // Scéna v tme: postavy čakajú nad obrazom, názov je takmer neviditeľný, aby ho mala TV vykreslený vopred
   const three = clay(), face = (i, m) => (three ? clayFood : food)(FOOD_IDS[i], m);
@@ -438,8 +462,8 @@ async function intro() {
   afterIntro = () => { for (const el of [logo, dark, box, digits]) el.getAnimations().forEach(a => a.cancel()); logo.style.display = 'none'; logo.innerHTML = ''; dark.style.opacity = 0; box.classList.remove('on', 'glow'); extras.forEach(el => el.remove()); stage.classList.remove('outro', 'roh'); };
 
   await nap(1100);
-  for (let s = 57; s < 60 && !skipped; s++) { Sfx.play('tick'); turn('23:59:' + s); await nap(1000); }
-  if (!skipped) { Sfx.play('gong'); turn('00:00:00'); box.classList.add('glow'); }
+  for (let s = 57; s < 60 && !skipped; s++) { Sfx.play('tick'); turn('23:59:' + s); if (clay()) digits.animate([{ transform: 'none' }, { transform: `scale(${1.012 + (s - 56) * .008})`, offset: .12, easing: IO }, { transform: 'none', offset: .5 }, { transform: 'none' }], 1000); await nap(1000); }
+  if (!skipped) { Sfx.play('gong'); turn('00:00:00'); box.classList.add('glow'); if (clay()) ring3(digits); }
   await nap(2100);
 
   // Svetlo sa jemne rozkmitá a rozsvieti, hodiny sa do neho rozplynú
@@ -476,14 +500,20 @@ async function intro() {
     // Postavičky ostanú, ako sú; každá len mierne nadskočí, keď okolo nej Nálev prejde
     arts.forEach((el, i) => { const t = (204 + i * 216 - 960 + 1150) / 1150 * WALK.ms; if (t > 0 && t < WALK.ms) at(t, () => move(el, 'crowned')); });
     for (let i = 1; i <= WALK.steps; i += 2) at(i * WALK.ms / WALK.steps, () => Sfx.play('thud'));
-    await nap(WALK.ms); jar.classList.add('there'); await nap(400);
+    await nap(WALK.ms); jar.classList.add('there');
+    // Zabrzdí: telo ešte dobehne dopredu, vráti sa a usadí
+    if (!skipped) jar.animate([{ transform: 'rotate(4deg) scale(1.02,.98)' }, { transform: 'rotate(9deg) scale(.98,1.02)', offset: .22, easing: IO }, { transform: 'rotate(-5deg) scale(1.03,.96)', offset: .52, easing: IO }, { transform: 'rotate(2deg) scale(.995,1.01)', offset: .78, easing: IO }, { transform: 'none' }], 760);
+    await nap(700);
   }
 
   // Pečiatka s podtitulom dosadne jedným ťahom, potom sa postavy jedna po druhej zasmejú a poskočia
   if (!skipped) {
     stamp.style.opacity = 1; at(300, () => Sfx.play('slam'));
     stamp.animate([{ transform: 'scale(1.5) rotate(4deg)', opacity: 0, easing: IN }, { transform: 'scale(.97) rotate(0deg)', opacity: 1, offset: .55, easing: OUT }, { transform: 'scale(1) rotate(0deg)', opacity: 1 }], 620);
-    if (jar) at(400, () => { jar.firstChild.style.setProperty('--pose', '66.667%'); });
+    if (jar) { // prikrčí sa, vyskočí a hore rozhodí ruky
+      jar.animate([{ transform: 'none', easing: OUT }, { transform: 'scale(1.07,.88)', offset: .2, easing: OUT }, { transform: 'translateY(-74px) scale(.96,1.06)', offset: .48, easing: IN }, { transform: 'scale(1.08,.88)', offset: .72, easing: OUT }, { transform: 'translateY(-10px) scale(.99,1.02)', offset: .87, easing: IN }, { transform: 'none' }], { duration: 900, delay: 180 });
+      at(390, () => { jar.firstChild.style.setProperty('--pose', '66.667%'); }); at(828, () => Sfx.play('thud'));
+    }
     arts.forEach((el, i) => at(620 + i * 80, () => { move(el, 'cheer'); at(110, () => { extras[i].dataset.mood = 'ok'; el.innerHTML = face(i, 'ok'); }); }));
   }
   await nap(three ? 4000 : 2700);
@@ -588,13 +618,13 @@ function askSpicy() {
   draw3(`<div class="ask leave"><h2>${esc(T('spicy_ask'))}</h2><p>${esc(T('spicy_text'))}</p><div class="crew"><i>${look('vajce', 'think')}</i><i>${look('vajce', 'ok')}</i><i>${PROP.cucumber()}</i><i>${look('mrkva', 'bad')}</i><i>${look('baklazan', 'think')}</i></div><div>${button('spicyno', esc(T('spicy_no')), () => settings('soul'))}${button('leave', esc(T('spicy_yes')), () => { cfg.pmood = 2; tune(); settings('soul'); })}</div></div>`, '#spicyno');
 }
 async function farewell() {
-  if (canClose()) setTimeout(closeWindow, 8000); // poistka: hra sa vypne, aj keby sa animácia zasekla
+  if (canClose()) setTimeout(closeWindow, 11000); // poistka: hra sa vypne, aj keby sa animácia zasekla
   mode = 'closed'; each(() => wait('bye_night', '')); Sfx.hush(); Sfx.play('neon'); fridge(); document.activeElement.blur();
   const box = $('#intro'), go = (el, frames, ms, more = {}) => el.animate(frames, { duration: ms / speed, easing: IO, fill: 'forwards', ...more }).finished;
   await go(dark, [[0, 0], [.12, .7], [.2, .15], [.42, .3], [.5, .85], [.58, .4], [.75, .55], [1, 1]].map(([offset, opacity]) => ({ offset, opacity })), 1700);
   panel.innerHTML = ''; Sfx.play('shut');
   // Dva spiace obrysy očí v tme a rozlúčka
-  box.innerHTML = `<div class="night"><div class="eyes">${(clay() ? '<i><u></u><b></b></i>' : '<i></i>').repeat(4)}</div><h2>${esc(T('bye_night'))}</h2><p>${esc(T(canClose() ? 'bye_off' : oldApp() ? 'bye_old' : 'bye_keys'))}</p></div><div class="dawn"></div>`; box.classList.add('on');
+  box.innerHTML = `<div class="night"><div class="eyes">${(clay() ? '<i><u></u><b></b></i>' : '<i></i>').repeat(4)}</div><h2>${esc(T('bye_night'))}</h2><p>${esc(T(canClose() ? 'bye_off' : oldApp() ? 'bye_old' : 'bye_keys'))}</p></div><div class="dawn"></div>${clay() ? '<div class="sun"></div><div class="alarm"><div></div></div>' : ''}`; box.classList.add('on');
   const [eyes, title, keys] = box.firstChild.children; title.style.opacity = keys.style.opacity = 0;
   await go(box, [{ opacity: 0 }, { opacity: 1 }], 500);
   // V 3D klesne na oko biele viečko s čiarkou (farbu z oci.webp uberá filter), v 2D sa kreslené oko zúži
@@ -602,8 +632,16 @@ async function farewell() {
   for (const [i, el] of [...eyes.children].entries()) if (clay()) go(el.lastChild, shut, 1900, { delay: (i > 1 ? 260 : 0) / speed }); else go(el, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.08)', offset: .2 }, { transform: 'scaleY(1)', offset: .4 }, { transform: 'scaleY(1)', offset: .75 }, { transform: 'scaleY(.08)' }], 1500, { delay: i * 220 / speed });
   // Zavreté oči v tme úplne zmiznú, čiarky po nich neostanú
   for (const [i, el] of [...eyes.children].entries()) go(el, [{ opacity: 1 }, { opacity: 0 }], 260, { delay: (clay() ? 1900 + (i > 1 ? 260 : 0) : 1500 + i * 220) / speed });
-  await new Promise(r => setTimeout(r, 1700 / speed));
-  go(box.lastChild, [{ opacity: 0, transform: 'translateY(260px)' }, { opacity: 1, transform: 'none' }], 1700); // noc sa končí, zdola svitá
+  const later = ms => new Promise(r => setTimeout(r, ms / speed));
+  await later(clay() ? 2350 : 1700);
+  if (clay()) {
+    // Ten istý budík ako v úvode odbije šesť ráno a spoza okraja vyjde slnko
+    const alarm = box.querySelector('.alarm'), tick = clockFace(alarm.firstChild, '05:59:59');
+    go(alarm, [{ opacity: 0 }, { opacity: 1 }], 350); await later(1000);
+    tick('06:00:00'); Sfx.play('gong'); ring3(alarm.firstChild);
+    go(box.querySelector('.sun'), [{ transform: 'translateY(430px) rotate(-14deg)' }, { transform: 'translateY(-16px) rotate(2deg)', offset: .8 }, { transform: 'none' }], 1900);
+  }
+  go(box.querySelector('.dawn'), [{ opacity: 0, transform: 'translateY(260px)' }, { opacity: 1, transform: 'none' }], 1700); // noc sa končí, zdola svitá
   go(title, [{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], 900); await go(keys, [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: .75 }], 800);
   asleep = true; // až teraz, inak by podržané OK hru hneď znova otvorilo
   if (canClose()) setTimeout(closeWindow, 900);
@@ -1265,7 +1303,7 @@ async function dawn() {
   const awards = [];
   const give = (key, value) => { const p = all().sort((a, b) => value(b) - value(a))[0]; if (many && value(p) > 0) awards.push([key, p]); };
   give('aw_art', p => p.stats.art); give('aw_fast', p => p.stats.right ? p.stats.time / p.stats.right : 0); give('aw_evil', p => p.stats.evil); give('aw_hit', p => p.stats.hit);
-  stage.classList.add('gala'); $('#gala').animate([{ transform: 'translateY(-150px)' }, { transform: 'none' }], { duration: 700 / speed, easing: 'ease-out' });
+  stage.classList.add('gala'); $('#gala').animate(clay() ? [{ opacity: 0, transform: 'scale(1.08)' }, { opacity: 1, transform: 'none' }] : [{ transform: 'translateY(-150px)' }, { transform: 'none' }], { duration: 700 / speed, easing: 'ease-out' });
   if (many) { panel.innerHTML = `<div class="big"><h2 style="font-size:130px">${esc(T('final'))}</h2></div>`; Sfx.play('drum'); await nap(1800); }
   for (const [key, p] of awards) {
     if (hurried) break;
