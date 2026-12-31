@@ -2,6 +2,12 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 55
+
+- Aktualizácia si pred sťahovaním vždy zistí najnovšiu verziu a výsledok kontroly ukáže priamo na tlačidle.
+- Ikonky na mobile sú pri 3D verzii z plastelíny: zvuk, X, guma, krok späť aj kôš.
+- Tlačidlá a farbičky na mobile majú rovnaký povrch ako karty na televízore.
+
 ## Verzia 54
 
 - Karty a tlačidlá v 3D vyzerajú ako z plastelíny: majú mäkké hrany a jemné odtlačky prstov.
