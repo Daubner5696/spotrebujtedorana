@@ -2,6 +2,11 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 39
+
+- Dabing je kompletný vo všetkých troch jazykoch: Nálev aj Madam Šľahačka hovoria po slovensky, anglicky aj ukrajinsky vo všetkých hrách.
+- Hra si stráži, koľko pamäte zaberá hlas, aby stačila aj starším televízorom.
+
 ## Verzia 38
 
 - Slovenský dabing je kompletný: Nálev aj Madam Šľahačka komentujú koleso šťastia a Madam má hlas aj v pokojnom režime pre hanblivých.
