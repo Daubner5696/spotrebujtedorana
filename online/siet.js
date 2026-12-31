@@ -100,9 +100,9 @@
 
   // Čo inak odpovedá domáci server. Aktualizovať netreba, web je vždy najnovší
   const TEXTS = {
-    sk: { notv: 'Čaká sa na hru', notv2: 'Miestnosť {k} neodpovedá. Skontroluj kód a či je hra na počítači otvorená.', wifi: 'Hráči môžu byť na akejkoľvek sieti, stačí im internet. Túto stránku nechaj otvorenú.', scan: 'Naskenuj alebo zadaj kód' },
-    en: { notv: 'Waiting for the game', notv2: 'Room {k} is not answering. Check the code and that the game is open on the computer.', wifi: 'Players can be on any network, they only need internet. Keep this page open.', scan: 'Scan or enter the code' },
-    uk: { notv: 'Чекаємо на гру', notv2: 'Кімната {k} не відповідає. Перевір код і чи відкрита гра на комп’ютері.', wifi: 'Гравці можуть бути в будь-якій мережі, потрібен лише інтернет. Не закривай цю сторінку.', scan: 'Скануй або введи код' },
+    sk: { notv: 'Čaká sa na hru', notv2: 'Miestnosť {k} neodpovedá. Skontroluj kód a či je hra na počítači otvorená.', wifi: 'Hráči môžu byť na akejkoľvek sieti, stačí im internet. Túto stránku nechaj otvorenú.', scan: 'Naskenuj alebo zadaj kód', lim_go: 'Súhlasím', ask: 'Zadaj heslo', go: 'Pokračovať', bad: 'Nesprávne heslo. Skús to znova.' },
+    en: { notv: 'Waiting for the game', notv2: 'Room {k} is not answering. Check the code and that the game is open on the computer.', wifi: 'Players can be on any network, they only need internet. Keep this page open.', scan: 'Scan or enter the code', lim_go: 'I agree', ask: 'Enter the password', go: 'Continue', bad: 'Wrong password. Try again.' },
+    uk: { notv: 'Чекаємо на гру', notv2: 'Кімната {k} не відповідає. Перевір код і чи відкрита гра на комп’ютері.', wifi: 'Гравці можуть бути в будь-якій мережі, потрібен лише інтернет. Не закривай цю сторінку.', scan: 'Скануй або введи код', lim_go: 'Погоджуюся', ask: 'Введи пароль', go: 'Далі', bad: 'Неправильний пароль. Спробуй ще раз.' },
   };
   const json = o => new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json' } });
   window.fetch = async (u, o) => {
@@ -110,12 +110,36 @@
     if (u === '/update/check') return json({ available: false });
     if (u === '/zavri') { sessionStorage.removeItem('miestnost'); location.href = home; return json({}); }
     const r = await nativeFetch(u, o); if (u !== 'content/lang.json' || !r.ok) return r;
-    const l = await r.json(); for (const k in TEXTS) if (l[k]) { l[k].notv = TEXTS[k].notv; l[k].notv2 = TEXTS[k].notv2.replace('{k}', code); l[k].samewifi = l[k].samewifi_pc = TEXTS[k].wifi; l[k].scan = TEXTS[k].scan; }
+    const l = await r.json(); for (const k in TEXTS) if (l[k]) { l[k].notv = TEXTS[k].notv; l[k].notv2 = TEXTS[k].notv2.replace('{k}', code); l[k].samewifi = l[k].samewifi_pc = TEXTS[k].wifi; l[k].scan = TEXTS[k].scan; l[k].lim_go = TEXTS[k].lim_go; }
     return json(l);
   };
 
   // Na lístku s QR kódom je namiesto dlhej adresy veľký kód miestnosti
   if (role === 'hra') { const s = document.createElement('style'); s.textContent = `.qr span { font-size:0 !important; } .qr span:after { content:"${code}"; font-size:52px; letter-spacing:.12em; }`; addEventListener('DOMContentLoaded', () => document.head.append(s)); }
+
+  // Pikantné: namiesto otázky na vek sa pýta heslo. V súbore je len jeho odtlačok, na veľkosti písmen nezáleží
+  const SALT = '248887b716ce00d54844d95d57219436', PRINT = '2c55d7c48661f48d44a87ea2fcb8a6a2360d0317121c1131fecb21e9f2d6b63f';
+  async function matches(word) {
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(word.trim().toLowerCase()), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: 300000, salt: new Uint8Array(SALT.match(/../g).map(x => parseInt(x, 16))) }, key, 256);
+    return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('') === PRINT;
+  }
+  if (role === 'hra') addEventListener('DOMContentLoaded', () => {
+    const s = document.createElement('style'); s.textContent = '.ask #heslo { display:block; width:620px; height:104px; margin:34px auto 0; border:5px solid #17242b; border-radius:16px; background:#fff; color:#17242b; font:700 52px/1 inherit; font-family:inherit; text-align:center; } .ask #heslo:focus { outline:8px solid #ffd21f; } .ask #zle { min-height:52px; margin-top:12px; color:#a01c12; font-size:38px; font-weight:700; text-align:center; }'; document.head.append(s);
+    window.askSpicy = () => {
+      const X = TEXTS[cfg.lang] || TEXTS.en; let busy = false; mode = 'topics'; page = 'soul'; Sfx.play('pop');
+      const enter = async () => {
+        const field = document.querySelector('#heslo'); if (busy || !field) return; if (!field.value.trim()) return field.focus();
+        busy = true; const ok = await matches(field.value).catch(() => false); busy = false; if (!field.isConnected) return;
+        if (ok) { cfg.pmood = 2; tune(); return settings('soul'); }
+        document.querySelector('#zle').textContent = X.bad; field.value = ''; field.focus();
+      };
+      draw3(`<div class="ask leave"><h2>${esc(X.ask)}</h2><p>${esc(T('spicy_text'))}</p><input id="heslo" type="password" maxlength="60" autocomplete="off" aria-label="${esc(X.ask)}" aria-describedby="zle"><p id="zle" role="alert"></p><div>${button('spicyno', esc(T('spicy_no')), () => settings('soul'))}${button('leave', esc(X.go), enter)}</div></div>`, '#spicyno');
+      const field = document.querySelector('#heslo'); field.focus();
+      // Písanie nesmie ovládať menu, hore a dole sa ide na tlačidlá a Esc vráti späť
+      field.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) enter(); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); settings('soul'); } else if (!['ArrowDown', 'ArrowUp'].includes(e.key)) e.stopPropagation(); };
+    };
+  });
 
   // Celá obrazovka: piktogram v rohu, skryje sa spolu s kurzorom. Kde to prehliadač nevie (iPhone), nie je ani tlačidlo
   if (role === 'hra' && document.fullscreenEnabled) addEventListener('DOMContentLoaded', () => {
