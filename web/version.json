@@ -1,7 +1,7 @@
 {
-  "version": 50,
+  "version": 51,
   "shell": 1,
-  "notes": "3D chladnička je celá nanovo z plastelíny, v noci aj ráno. Všetko v nej ostalo na svojom mieste. Postavičky v 3D dýchajú, prenášajú váhu a občas pozrú na otázku alebo na suseda. Odrážajú sa v skle police a svieti na ne žiarovka. Keď televízor nestíha, hra na chvíľu uberie pohyb a potom ho sama vráti. Predtým ostal vypnutý. Korunka víťaza sedí v 3D presne na hlave každej postavičky. Na počítači sa okienka v menu označujú už pohybom kurzora. Webová verzia neponúka aktualizácie, lebo je vždy najnovšia.",
+  "notes": "Mobil počas hry nezhasne. Na Androide drží displej zapnutý hneď po pripojení, aj keď sa stránka obnoví, a na iPhone od prvého ťuknutia. Keď mobil držanie displeja sám preruší, hra ho do pár sekúnd obnoví. Po odchode z hry mobil zhasína ako zvyčajne.",
   "files": {
     "art.js": "89ca45c975411e25e2757f83ef809a9804b21d73b09d8b20f3f9604994f6f0d7",
     "bitka.html": "ffa292a991eb5bd707e7fdce8e3b06adccc22da80814ead28da0cdbf9c1eaa33",
@@ -165,7 +165,7 @@
     "kreslenie.js": "929e4fb24b761534821bc3753f35241d18ef2cd9d6df09e830b814046d3d039d",
     "obrazky.html": "a227dcb770ead807f05b78bc888ab8781cf330b1c3bb5efe4dfbceed5723dd77",
     "ovladac.html": "6ff371885024a4d981925d4a7ba0c5470fbf251112f275d5e73bf31d7e89f0b4",
-    "phone.html": "0cb2ff3cd6f3f005bec2d8965f1f40f7aaa6b7d721e33dfd4ea5e634817b5096",
+    "phone.html": "c7fdbabe0dea96e233f72f3e84f26ec07e256a04ae1391b0e9002ca6e44717bf",
     "pribeh.js": "a9a6e71ef571f72494f19c417e00f4a7ac090c2c25094442a5617a2799ae2e81",
     "qr.js": "778599f0c3b8e18e589e81aa901659dc45af8f5fa515c868c1e9714a62ebae26",
     "rezimy.js": "96366c391c7adc2dc46cda5f1ae948aa3032c62a842942926f1b3fefe3d2cb6e",
@@ -173,7 +173,7 @@
     "stare.js": "6578d2b318d9dc6ba8f819e9ff0ac8f707a70c045cdbe73cb5f82795fc70e755",
     "terapia.js": "b69667bcc26e738c04f4a2e90c8312be2284622941b74ad05fdd2d3ace9a59f4",
     "tv.html": "d15a45e1d6475d7c319a8f717b850471b70f6f67e9cf6cb2aec57973cf8d35ab",
-    "tv.js": "8ea035a70d1d6f77df699a080ffd1a0b2b6532ee24cc2a820bd9e2ba5b7d9cfc",
+    "tv.js": "57effaaf4a66963f9c503a53b385e869da044d7a4654e295446fca748eb8f2a6",
     "typy.js": "c651b36a2a10cf1a98c413a6d25625cb45b69b5b262700bdf46cf559f71c3d17",
     "voice/bitka.mp3": "2f7dd15614809786015af5339a9558209299fc418e6fac7c6e038b711c4d0068",
     "voice/en-avokado-vety.mp3": "f35c7dc564db38eafc38481aff07f289c48cbdee5e20753495c6646d981e2fbf",
