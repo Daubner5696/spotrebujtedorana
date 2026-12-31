@@ -6,7 +6,7 @@
 <title>Spotrebujte do rána – inštalácia</title>
 <link rel="icon" type="image/png" href="ikona.png">
 <link rel="apple-touch-icon" href="ikona.png">
-<meta name="description" content="Rodinný kvíz na televízor. Mobily sú ovládače.">
+<meta name="description" content="Spoločenská hra na televízor. Mobily sú ovládače.">
 <meta name="theme-color" content="#2f8a82">
 <style>
   :root { color-scheme:light; --ink:#17303d; --paper:#fffdf6; --tag:#ffd21f; --pop:#e2382d; --teal:#2f8a82; --deep:#10252b; }
@@ -14,36 +14,46 @@
   body { margin:0; background:var(--deep); color:var(--ink); font:18px/1.5 "Roboto Condensed",Bahnschrift,"Arial Narrow",Arial,sans-serif; overflow-x:clip; }
   .band { padding:clamp(34px,6vw,76px) max(5vw,18px); } .band > * { max-width:1100px; margin-inline:auto; }
   h1, h2 { text-wrap:balance; font-weight:700; } p { margin:0 0 10px; max-width:62ch; }
-  h2 { font-size:clamp(30px,4.4vw,50px); line-height:1.1; margin:0 auto 14px; color:var(--tag); }
-  h3 { font-size:26px; line-height:1.2; margin:0 0 10px; }
-  h2, h3, summary { font-family:Verdana,"DejaVu Sans",Roboto,Arial,sans-serif; letter-spacing:-.01em; }
+  h2 { font-size:clamp(34px,4.8vw,58px); line-height:1.1; margin:0 auto 18px; color:var(--tag); }
+  h3 { font-size:29px; line-height:1.2; margin:0 0 10px; }
+  h2, h3, summary { letter-spacing:-.005em; } h2 { text-shadow:0 .045em 0 #8a5a00; }
   /* Dvere chladničky */
-  #hero { background:var(--teal) url(web/clay/ram.webp) 50% 50%/cover; background-image:url(web/clay/ram.webp),url(web/clay/dvere.webp); min-height:min(100vh,56vw); display:grid; align-items:center; padding-inline:max(11vw,26px) max(7vw,26px); }
+  #hero { background:var(--teal) url(stranka/dvere.webp) 50% 50%/100% 100%; min-height:min(100vh,56vw); display:grid; align-items:center; padding-inline:max(14vw,26px) max(9vw,26px); }
   #hero > div { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:20px 40px; align-items:center; width:100%; }
-  h1 { margin:0 0 .22em; font-size:clamp(44px,8.4vw,118px); line-height:1.12; letter-spacing:-.02em; text-transform:uppercase; color:var(--tag); rotate:-2deg; text-shadow:0 .03em 0 #e0a800,0 .06em 0 #8a5a00; }
+  h1 { margin:0 0 .22em; font-size:clamp(44px,7.6vw,150px); line-height:1.12; letter-spacing:-.02em; text-transform:uppercase; color:var(--tag); rotate:-2deg; text-shadow:0 .03em 0 #e0a800,0 .06em 0 #8a5a00; }
   #hero p { color:#fff; font-size:clamp(19px,2vw,25px); line-height:1.35; }
-  .nalev { justify-self:center; width:min(100%,380px); aspect-ratio:520/640; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 493' preserveAspectRatio='none'%3E%3Cg text-anchor='middle' font-family='Courier New,monospace' font-weight='700' fill='%239c2f20' stroke='%239c2f20' stroke-width='1.6' opacity='.9'%3E%3Ctext x='202' y='313' textLength='86' lengthAdjust='spacingAndGlyphs' font-size='46' transform='rotate(1 202 313)'%3E1987%3C/text%3E%3Ctext x='604' y='313' textLength='86' lengthAdjust='spacingAndGlyphs' font-size='46' transform='rotate(-1 604 313)'%3E1987%3C/text%3E%3Ctext x='993' y='313' textLength='86' lengthAdjust='spacingAndGlyphs' font-size='46' transform='rotate(1 993 313)'%3E1987%3C/text%3E%3Ctext x='1401' y='325' textLength='84' lengthAdjust='spacingAndGlyphs' font-size='36' transform='rotate(-1 1401 325)'%3E1987%3C/text%3E%3C/g%3E%3C/svg%3E") 66.667% 0/400% 100%,url(web/clay/nalev.webp) 66.667% 0/400% 100%; transform-origin:50% 100%; animation:talk .9s steps(5) infinite alternate; } @keyframes talk { to { transform:rotate(3deg) scale(1.01,.98); } }
+  .nalev { justify-self:center; width:min(100%,380px); aspect-ratio:400/493; background:url(stranka/nalev.webp) 50% 100%/contain no-repeat; filter:drop-shadow(14px 16px 9px rgba(0,30,28,.45)); transform-origin:50% 100%; animation:talk 2.6s ease-in-out infinite alternate; } @keyframes talk { from { transform:rotate(-1.6deg); } 50% { transform:translateY(-6px) scale(.995,1.01); } to { transform:rotate(1.8deg); } }
+  /* Nálev má na obrázku oči privreté smiechom: otvorené oči sú navrchu a pri žmurknutí na chvíľu zmiznú */
+  .nalev svg { display:block; width:100%; height:100%; animation:klip 4.6s step-end infinite; } @keyframes klip { 0%,97% { opacity:1; } 93% { opacity:0; } }
+  .lids { position:absolute; left:0; top:0; width:100%; height:100%; } .pol { animation:pol 5s step-end var(--z,0s) infinite; } .cel { animation:cel 5s step-end var(--z,0s) infinite; }
+  @keyframes pol { 0%,95.2%,98.4% { opacity:0; } 94%,97.2% { opacity:1; } } @keyframes cel { 0%,97.2% { opacity:0; } 95.2% { opacity:1; } }
   .clay { border-radius:18px 22px 17px 24px; box-shadow:inset 0 4px 0 rgba(255,255,255,.6),inset 0 -7px 0 rgba(110,70,20,.2),0 10px 16px rgba(0,0,0,.42); }
   .get { display:inline-block; margin:10px 0 18px; background:var(--pop); color:#fff; font-weight:700; font-size:clamp(22px,2.6vw,32px); line-height:1.2; padding:18px 32px 22px; text-decoration:none; rotate:-1deg; box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 0 -7px 0 rgba(90,0,0,.3),0 10px 16px rgba(0,0,0,.42); } .get[aria-disabled] { background:#33505e; }
   #hero .note { font-size:17px; max-width:52ch; }
-  #hero { position:relative; } #hero #lang { position:absolute; top:clamp(16px,5vw,64px); right:max(7vw,18px); display:flex; gap:8px; margin:0; } #lang button { min-height:44px; padding:5px 14px 9px; }
+  #hero { position:relative; } #hero #lang { position:absolute; top:clamp(16px,7.4vw,140px); right:max(9.5vw,18px); display:flex; gap:8px; margin:0; } #lang button { min-height:44px; padding:5px 14px 9px; }
   /* Polica s potravinami */
-  #cast { max-width:none; background:#0a1820 url(web/clay/chladnicka.webp) 50% calc(100% + 10.6vw)/cover; display:flex; justify-content:center; padding:clamp(40px,7vw,110px) 3vw clamp(26px,4vw,60px); } #cast > div { width:min(12%,150px); aspect-ratio:264/299; animation:bob 1.4s steps(5) infinite alternate; } #cast > div:nth-child(even) { animation-delay:-.7s; } @keyframes bob { to { transform:translateY(-6px) scaleY(1.02); } }
-  .sprite { width:100%; height:100%; background:url(web/clay/potraviny.webp) 0 0/800% 400%; }
+  #cast { max-width:none; background:#0a1820 url(stranka/polica.webp) 50% 100%/cover; display:flex; justify-content:center; aspect-ratio:4/1; align-items:flex-end; padding:0 3vw 3.1vw; } #cast > div { width:11.4%; aspect-ratio:264/299; animation:bob 1.7s ease-in-out infinite alternate; } #cast > div:nth-child(even) { animation-delay:-.7s; } @keyframes bob { to { transform:translateY(-6px) scaleY(1.02); } }
+  .sprite { position:relative; width:100%; height:100%; background:url(web/clay/potraviny.webp) 0 0/800% 400%; }
   main { background:linear-gradient(#2f8a82,#246d69); color:#fff; }
   .pick { display:flex; flex-wrap:wrap; gap:14px 32px; margin:22px auto 30px; } .pick div { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-weight:700; }
   button { font:inherit; font-weight:700; min-height:50px; padding:8px 20px 12px; border:0; border-radius:14px 17px 13px 18px; background:#d3e4e0; color:var(--ink); cursor:pointer; box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 5px 8px rgba(0,0,0,.3); } button[aria-pressed=true] { background:var(--tag); }
   :focus-visible { outline:4px solid #fff; outline-offset:3px; }
-  #about { background:var(--deep); color:#fff; } #about ul { list-style:none; margin:0 auto; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px 34px; } #about li { line-height:1.45; } #about b { display:block; font-size:22px; color:var(--tag); }
+  #about { background:var(--deep); color:#fff; } #about ul { list-style:none; margin:0 auto; padding:0; display:grid; } #about a { color:var(--tag); } #about li { line-height:1.45; }
+  #hero p, #about li, main p, details p { text-align:justify; hyphens:auto; -webkit-hyphens:auto; } details p { max-width:none; } main > p { max-width:none; } .step p { font-size:clamp(19px,1.75vw,23px); line-height:1.5; margin:0; } .step h3 { font-size:clamp(27px,2.6vw,35px); } .facts li { font-size:19px; }
+  /* Hry sú magnetky z výberu hier, pod nimi vlastnosti hry */
+  .games { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:26px 30px; } .games img { display:block; width:100%; max-width:340px; height:auto; margin:0 auto 4px; } .games li:nth-child(odd) img { transform:rotate(-2deg); } .games li:nth-child(even) img { transform:rotate(1.5deg); }
+  #about div > b, #about li > b { display:block; font-size:25px; line-height:1.2; margin-bottom:5px; color:var(--tag); } #about b i { display:inline-block; margin-left:10px; padding:2px 10px 3px; border-radius:7px; background:var(--tag); color:var(--ink); font-size:17px; font-style:normal; rotate:3deg; vertical-align:3px; }
+  #about .facts { grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin-top:44px; } .facts li { padding:22px 26px 24px; border-radius:18px 22px 17px 24px; background:#1c3a42; box-shadow:inset 0 3px 0 rgba(255,255,255,.08),inset 0 -5px 0 rgba(0,0,0,.22); }
   /* Kroky sú magnetky */
   .step { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:20px 44px; align-items:center; margin:0 0 34px; padding:34px 38px 40px; background:var(--paper); color:var(--ink); rotate:-.5deg; } .step:nth-child(even) { rotate:.5deg; }
   .step:before { content:""; position:absolute; left:50%; top:-15px; width:34px; height:34px; margin-left:-17px; border-radius:50%; background:var(--pop); box-shadow:inset 0 5px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(90,0,0,.3),0 5px 7px rgba(0,0,0,.4); } .step:nth-child(3n+2):before { background:var(--tag); } .step:nth-child(3n):before { background:#4fb3d9; }
   .step b { background:var(--tag); padding:0 6px; border-radius:5px; }
   .tv { background:var(--deep); border:11px solid #0b1318; border-radius:16px; aspect-ratio:16/9; padding:4.5% 6%; color:#e9f4f7; display:flex; flex-direction:column; justify-content:center; gap:5px; font-size:clamp(13px,1.7vw,18px); line-height:1.25; box-shadow:inset 0 0 0 2px #2c4650,0 8px 12px rgba(0,0,0,.35); }
   .tv strong { font-size:1.25em; margin-bottom:4px; } .tv span { padding:5px 12px; border-radius:8px; display:flex; justify-content:space-between; gap:10px; overflow-wrap:anywhere; } .tv .on { background:var(--tag); color:var(--ink); font-weight:700; }
-  #help { background:var(--deep); } details { background:var(--paper); border-radius:16px 19px 15px 20px; margin-bottom:14px; padding:0 24px; box-shadow:inset 0 -5px 0 rgba(110,70,20,.2),0 6px 10px rgba(0,0,0,.4); } summary { cursor:pointer; font-weight:700; font-size:19px; padding:14px 0 18px; } details p { padding-bottom:16px; }
+  #help { background:var(--deep); } details { background:var(--paper); border-radius:16px 19px 15px 20px; margin-bottom:14px; padding:0 24px; box-shadow:inset 0 -5px 0 rgba(110,70,20,.2),0 6px 10px rgba(0,0,0,.4); } summary { cursor:pointer; font-weight:700; font-size:21px; padding:14px 0 18px; } details p { padding-bottom:16px; }
   code { font-family:Consolas,monospace; overflow-wrap:anywhere; }
-  @media (max-width:720px) { #hero { min-height:0; padding-block:96px 44px; background-size:auto 100%; } #hero > div { grid-template-columns:minmax(0,1fr); } .nalev { width:min(62%,230px); } .step { grid-template-columns:minmax(0,1fr); padding:32px 22px 32px; } .tv { font-size:15px; } #cast { flex-wrap:wrap; } #cast > div { width:24%; } }
+  @media (max-width:720px) { #hero { min-height:0; padding:116px 11vw 70px; background-image:url(stranka/dvere-mobil.webp); background-size:110% 102%; } #hero > div { grid-template-columns:minmax(0,1fr); } .nalev { width:min(62%,230px); } .step { grid-template-columns:minmax(0,1fr); padding:32px 22px 32px; } .tv { font-size:15px; } #hero #lang { top:56px; left:11vw; right:11vw; gap:6px; } #hero #lang button { padding:5px 9px 9px; font-size:15px; } h1 { font-size:11.6vw; } .get { padding-inline:24px; } #cast { aspect-ratio:2.4/1; padding-bottom:5.4vw; } #cast > div { width:22%; } #cast > div:nth-child(n+6) { display:none; } #about .facts li { padding:18px 20px 20px; } }
+  @media (max-width:720px) { html:lang(uk) *, html:lang(en) * { text-align:left !important; } }
   @media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
 </style>
 </head>
@@ -51,22 +61,29 @@
 <header id="hero" class="band"><nav id="lang" aria-label="Jazyk / Language / Мова"></nav><div>
   <div>
     <h1 data-t>Spotrebujte<br>do rána</h1>
-    <p data-t>Kvíz pre 1 až 8 hráčov na Google TV a Android TV. Televízor je javisko, mobily sú ovládače.</p>
+    <p data-t>Kvíz, kreslenie a terapia pre 1 až 8 hráčov na Google TV a Android TV. Televízor je javisko, mobily sú ovládače.</p>
     <a class="get clay" id="get" aria-disabled="true">Appka sa pripravuje</a>
-    <p data-t class="note">Toto je skúšobná beta verzia. Pred inštaláciou novej appky treba starú odinštalovať. Novinky v hre si potom stiahneš jedným kliknutím priamo na televízore, v časti Nastavenia.</p>
+    <p data-t class="note">Toto je skúšobná verzia (beta). Pred inštaláciou novej appky treba starú odinštalovať. Novinky v hre si potom stiahneš jedným kliknutím priamo na televízore v časti Nastavenia.</p>
   </div>
-  <div class="nalev" role="img" aria-label="Nálev, moderátor hry"></div>
+  <div class="nalev" role="img" aria-label="Nálev, moderátor hry"><svg viewBox="0 0 100 123.25" aria-hidden="true"><defs><radialGradient id="oko" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#e6dccd"/><stop offset=".7" stop-color="#d8ccbb"/><stop offset="1" stop-color="#c9bba8"/></radialGradient></defs><g transform="rotate(0 41 31.7)"><ellipse cx="41" cy="31.7" rx="4.7" ry="4.9" fill="url(#oko)"/><circle cx="41.6" cy="32.0" r="2.5" fill="#15100e"/><circle cx="40.8" cy="31.0" r=".75" fill="#fff"/></g><g transform="rotate(0 57 33.3)"><ellipse cx="57" cy="33.3" rx="4.7" ry="4.9" fill="url(#oko)"/><circle cx="57.6" cy="33.599999999999994" r="2.5" fill="#15100e"/><circle cx="56.8" cy="32.599999999999994" r=".75" fill="#fff"/></g></svg></div>
 </div></header>
 <div id="cast" aria-hidden="true"></div>
 
 <section class="band" id="about">
   <h2 data-t>Čo v hre nájdeš</h2>
-  <ul>
-    <li data-t><b>8 módov</b>Divoká noc s trikmi, Posledný v chladničke, tímová Polica proti polici, Horúci zemiak, Falošná etiketa, Instantná polievka, Pohoda a Tajný recept, kde hádate vlastné otázky z indícií.</li>
-    <li data-t><b>Vyše 600 otázok</b>Od zemepisu cez vesmír a autá až po vlajky. Vyše sto je s obrázkom (<a href="web/obrazky.html">autori obrázkov</a>). Vyberieš si krajinu Svet, Slovensko alebo Ukrajina a potom témy alebo všetko.</li>
-<li data-t><b>3 jazyky</b>Slovenčina, angličtina a ukrajinčina.</li>
-    <li data-t><b>Nálev nahlas</b>Moderátor z uhorkového pohára ohlasuje potraviny. Hlas aj zvuky sa dajú vypnúť.</li>
-    <li data-t><b>2D alebo 3D</b>Aj s vianočným vzhľadom a sezónnymi otázkami.</li>
+  <ul class="games">
+    <li><img src="stranka/hra-quiz.webp" width="764" height="612" alt=""><div data-t><b>Kvíz</b>Osem režimov od Divokej noci s trikmi cez Horúci zemiak a súboj políc až po Tajný recept, kde hádate vlastné otázky z indícií.</div></li>
+    <li><img src="stranka/hra-draw.webp" width="764" height="612" alt=""><div data-t><b>Kreslenie</b>Hádaj, čo kreslím, Dokonči čmáranicu, Skladačka a Pokazený telefón. Kreslí sa prstom na mobile a obrázok vidia všetci na televízore.</div></li>
+    <li><img src="stranka/hra-soul.webp" width="764" height="612" alt=""><div data-t><b>Terapia</b>Nálev vás posadí na maslovú pohovku, pýta sa, háda a rozdáva úlohy. Spoločenská je pre 3 až 8 hráčov, párová pre dvoch.</div></li>
+    <li><img src="stranka/hra-band.webp" width="764" height="612" alt=""><div data-t><b>Kapela <i>Čoskoro</i></b>Hudobnú hru ešte len ladíme. Každý bude mať svoj nástroj a hrať sa bude na hrncoch, varechách a mobiloch.</div></li>
+  </ul>
+  <ul class="facts">
+    <li data-t><b>Vyše 1000 otázok</b>Výber zo štyroch možností, Pravda či lož, Zoraď to aj Spoj dvojice. Zvolíte si témy a krajinu: Svet, Slovensko alebo Ukrajina. Vyše sto otázok má obrázok (<a href="web/obrazky.html">autori obrázkov</a>).</li>
+    <li data-t><b>Klasická hudba</b>Televízor zahrá slávnu melódiu na poháre, fľaše a hrnce a vy hádate, čo to je. Pribudli aj otázky o skladateľoch, nástrojoch a operách. Melódie znejú priamo z hry, internet netreba. Témy, pri ktorých treba zvuk, majú v menu značku s reproduktorom a hra vás naň na začiatku upozorní.</li>
+    <li data-t><b>Pikantné 18+</b>Párová terapia len pre dospelých. Každý si súkromne označí, čo je preňho v poriadku, a hra použije iba to, na čom sa zhodnete. O treste na konci rozhodne koleso šťastia.</li>
+    <li data-t><b>Pre hanblivých</b>Pokojnejšie tempo Pikantného bez bodov a trestov. Začína sa zľahka, rozhovorom a dotykom ruky, a pritvrdí sa, len keď chcete obaja. Kto čo odmietol, sa na televízore neukáže.</li>
+    <li data-t><b>Nálev nahlas</b>Moderátor z pohára s uhorkami hru uvádza, komentuje a občas si rypne. Hrá sa po slovensky, anglicky alebo ukrajinsky. Hlas aj zvuky sa dajú vypnúť každý zvlášť.</li>
+    <li data-t><b>2D alebo 3D</b>Kreslená grafika pre každý televízor alebo plastelínová pre silnejšie modely. Na Vianoce a na Veľkú noc sa hra sama vyzdobí a pridá sezónne otázky.</li>
   </ul>
 </section>
 
@@ -81,12 +98,12 @@
   <h2 data-t>Keď to nejde</h2>
   <div>
     <details><summary data-t>V nastaveniach nevidím neznáme zdroje</summary><p data-t>Na Google TV treba najprv zapnúť režim pre vývojárov, je to krok 2. Názvy a poradie položiek sa líšia podľa značky. Hľadaj slová „neznáme zdroje“, „neznáme aplikácie“ alebo „Unknown sources“.</p></details>
-    <details><summary data-t>Televízor píše, že aplikácia sa nenainštalovala</summary><p data-t>Skontroluj voľné miesto v TV a stiahni súbor znova. Ak si hru už mal(a) nainštalovanú z iného zdroja, najprv ju odinštaluj.</p></details>
+    <details><summary data-t>Televízor píše, že aplikácia sa nenainštalovala</summary><p data-t>Skontroluj voľné miesto v televízore a stiahni súbor znova. Ak si hru už mal(a) nainštalovanú z iného zdroja, najprv ju odinštaluj.</p></details>
     <details><summary data-t>Mobil hru nenačíta</summary><p data-t>Mobil hráča musí byť v rovnakej domácej Wi‑Fi sieti ako televízor. Vypni na ňom VPN a nepoužívaj sieť pre hostí, tá zariadenia od seba často oddeľuje.</p></details>
-    <details><summary data-t>Hra ukazuje čiernu obrazovku</summary><p data-t>Na staršom televízore býva stará súčasť Android System WebView, ktorá hru zobrazuje. Otvor na TV Obchod Play, vyhľadaj „Android System WebView“ a daj Aktualizovať. Ak tam táto možnosť nie je, aktualizuj Google Chrome alebo systém televízora. Potom TV vypni a zapni. Ak máš starú appku, odinštaluj ju a nainštaluj odtiaľto novú, tá vie povedať, čo jej chýba.</p></details>
+    <details><summary data-t>Hra ukazuje čiernu obrazovku</summary><p data-t>Na staršom televízore býva stará súčasť Android System WebView, ktorá hru zobrazuje. Na televízore otvor Obchod Play, vyhľadaj „Android System WebView“ a daj Aktualizovať. Ak tam táto možnosť nie je, aktualizuj Google Chrome alebo systém televízora. Potom TV vypni a zapni. Ak máš starú appku, odinštaluj ju a nainštaluj odtiaľto novú, tá vie povedať, čo jej chýba.</p></details>
     <details><summary data-t>Hra na TV seká</summary><p data-t>Zavri ostatné aplikácie a hru spusti znova. V Nastaveniach skontroluj, či je Grafika na 2D. Verzia 3D potrebuje silnejší televízor.</p></details>
     <details><summary data-t>Ako hru aktualizujem?</summary><p data-t>V hre otvor Nastavenia → Aktualizácia. Hra ukáže, čo pribudlo, a po potvrdení sa sama obnoví. Novú appku treba inštalovať len výnimočne, napríklad kvôli novej ikone.</p></details>
-    <details><summary data-t>Nepočujem Nálevov hlas</summary><p data-t>V Nastaveniach skontroluj Zvuk a Hlas Náleva. Po slovensky a ukrajinsky hovorí nahlas všetky svoje vety, po anglicky zatiaľ názvy potravín a úvod. Samotné otázky zatiaľ nečíta.</p></details>
+    <details><summary data-t>Nepočujem Nálevov hlas</summary><p data-t>V Nastaveniach skontroluj Zvuk a Hlas Náleva. Kvíz uvádza po slovensky, anglicky aj ukrajinsky. V novších hrách zatiaľ niektoré vety len píše, hlas k nim doplníme. Samotné otázky nečíta.</p></details>
     <details><summary data-t>Treba na mobil niečo inštalovať?</summary><p data-t>Nie. Hra sa na mobile otvorí v prehliadači po naskenovaní QR kódu.</p></details>
   </div>
 </section>
@@ -104,11 +121,16 @@
     en: [
       "Best Before<br>Dawn",
       "What is in the game",
-      "<b>8 modes</b>Wild night with tricks, Last one fresh, the team battle Shelf vs shelf, Hot potato, Fake label, Instant soup, Chilled and Secret recipe, where you guess special questions from clues.",
-      "<b>Over 600 questions</b>From geography through space and cars to flags. More than a hundred have a picture (<a href=\"web/obrazky.html\">image authors</a>). Choose World, Slovakia or Ukraine, then pick topics or take everything.",
-      "<b>3 languages</b>Slovak, English and Ukrainian.",
-      "<b>Brine speaks</b>The host from the pickle jar announces the food. Voice and sounds can be turned off.",
-      "<b>2D or 3D</b>With a Christmas look and seasonal questions too.",
+      "<b>Quiz</b>Eight modes, from Wild night with tricks through Hot potato and the battle of the shelves to Secret recipe, where you guess special questions from clues.",
+      "<b>Drawing</b>Guess my drawing, Finish the scribble, Jigsaw and Broken telephone. You draw with a finger on the phone and everyone sees it on the TV.",
+      "<b>Therapy</b>Brine puts you on the butter couch, asks, guesses and hands out tasks. Group therapy is for 3 to 8 players, couples therapy for two.",
+      "<b>Band <i>Coming soon</i></b>The music game is still tuning up. Everyone will have their own instrument: pots, wooden spoons and phones.",
+      "<b>Over 1000 questions</b>Four options, True or false, Put it in order and Match the pairs. Choose your topics and a country: World, Slovakia or Ukraine. More than a hundred questions have a picture (<a href=\"web/obrazky.html\">image authors</a>).",
+      "<b>Classical music</b>The TV plays a famous tune on glasses, bottles and pots, and you guess what it is. There are also questions about composers, instruments and operas. The tunes come from the game itself, no internet needed. Topics that need sound carry a small speaker badge in the menu, and the game reminds you at the start.",
+      "<b>Spicy 18+</b>Couples therapy for adults only. Each of you privately ticks what you are happy with, and the game uses only what you agree on. A wheel of fortune decides the penalty at the end.",
+      "<b>For shy couples</b>A calmer Spicy pace with no points and no penalties. It starts gently, with a chat and holding hands, and goes further only when you both want to. The TV never shows who said no to what.",
+      "<b>Brine speaks</b>The host from the pickle jar introduces the game, comments and teases you now and then. Play in Slovak, English or Ukrainian. Voice and sounds can be turned off separately.",
+      "<b>2D or 3D</b>Drawn graphics for any TV, or clay graphics for more powerful ones. At Christmas and Easter the game decorates itself and adds seasonal questions.",
       "Install the game on your TV",
       "If something goes wrong",
       "I cannot find unknown sources in the settings",
@@ -119,8 +141,8 @@
       "How do I update the game?",
       "I cannot hear Brine",
       "Do phones need an app?",
-      "A quiz for 1 to 8 players on Google TV and Android TV. The TV is the stage, phones are the controllers.",
-      "This is a test beta version. Uninstall the old app before installing a new one. After that, you get new content with one click on the TV, in Settings.",
+      "Quiz, drawing and therapy for 1 to 8 players on Google TV and Android TV. The TV is the stage, phones are the controllers.",
+      "This is a beta version. Uninstall the old app before installing a new one. After that, you get new content with one click on the TV, in Settings.",
       "It takes about 10 minutes and you only do it once. Choose what you have and the guide will adapt.",
       "On Google TV, turn on developer mode first, that is step 2. Names and order differ between brands. Look for “unknown sources” or “unknown apps”.",
       "Check the free space on the TV and download the file again. If you already had the game from another source, uninstall it first.",
@@ -128,16 +150,21 @@
       "Older TVs often have an old Android System WebView, the part that displays the game. Open the Play Store on the TV, search for “Android System WebView” and choose Update. If there is no such button, update Google Chrome or the TV system. Then turn the TV off and on. If you have an old version of the app, uninstall it and install the new one from here, it can tell you what is missing.",
       "Close other apps and start the game again. In Settings, check that Graphics is set to 2D. The 3D version needs a more powerful TV.",
       "In the game, open Settings → Update. It shows what is new and refreshes itself after you confirm. A new app is needed only rarely, for example for a new icon.",
-      "In Settings, check Sound and Brine's voice. In Slovak and Ukrainian Brine says all his lines aloud, in English only the food names and the intro for now. The questions themselves are not read yet.",
+      "In Settings, check Sound and Brine's voice. Brine hosts the quiz in Slovak, English and Ukrainian. In the newer games some lines are text only for now, the voice is coming. The questions themselves are not read out.",
       "No. The game opens in the phone's browser after scanning the QR code."],
     uk: [
       "Спожити<br>до ранку",
       "Що є у грі",
-      "<b>8 режимів</b>Шалена ніч із хитрощами, Останній свіжий, командна Полиця проти полиці, Гаряча картопля, Фальшива етикетка, Суп за хвилину, Без поспіху та Таємний рецепт, де за натяками вгадують окремі запитання.",
-      "<b>Понад 600 запитань</b>Від географії через космос і авто до прапорів. Понад сто мають зображення (<a href=\"web/obrazky.html\">автори зображень</a>). Обери Світ, Словаччину або Україну, а потім теми чи все разом.",
-      "<b>3 мови</b>Словацька, англійська та українська.",
-      "<b>Розсіл говорить</b>Ведучий із банки огірків оголошує продукти. Голос і звуки можна вимкнути.",
-      "<b>2D або 3D</b>Також із різдвяним виглядом і сезонними запитаннями.",
+      "<b>Вікторина</b>Вісім режимів: від Шаленої ночі з хитрощами через Гарячу картоплю та битву полиць до Таємного рецепта, де за підказками вгадують особливі запитання.",
+      "<b>Малювання</b>Вгадай, що малюю, Домалюй карлючку, Складанка та Зіпсований телефон. Малюєш пальцем на телефоні, а бачать усі на телевізорі.",
+      "<b>Терапія</b>Розсіл садить вас на масляну кушетку, розпитує, вгадує та роздає завдання. Терапія для компанії — на 3–8 гравців, парна — для двох.",
+      "<b>Гурт <i>Незабаром</i></b>Музична гра ще налаштовується. Кожен матиме свій інструмент: каструлі, дерев’яні ложки й телефони.",
+      "<b>Понад 1000 запитань</b>Чотири варіанти, Правда чи брехня, Розстав по порядку та З’єднай пари. Оберіть теми й країну: Світ, Словаччина або Україна. Понад сто запитань мають зображення (<a href=\"web/obrazky.html\">автори зображень</a>).",
+      "<b>Класична музика</b>Телевізор грає відому мелодію на склянках, пляшках і каструлях, а ви вгадуєте, що це. Є й запитання про композиторів, інструменти та опери. Мелодії звучать із самої гри, інтернет не потрібен. Теми, для яких потрібен звук, мають у меню значок із динаміком, а на початку гра про це нагадає.",
+      "<b>З перчиком 18+</b>Парна терапія лише для дорослих. Кожен таємно позначає, що для нього прийнятно, а гра використовує тільки те, на що згодні обоє. Покарання наприкінці обирає колесо фортуни.",
+      "<b>Для сором’язливих</b>Спокійніший темп без балів і покарань. Починається легенько, з розмови й дотику руки, і йде далі, лише коли хочете обоє. Хто від чого відмовився, телевізор не покаже.",
+      "<b>Розсіл говорить</b>Ведучий із банки з огірками представляє гру, коментує й часом кепкує. Грати можна словацькою, англійською або українською. Голос і звуки вимикаються окремо.",
+      "<b>2D або 3D</b>Мальована графіка для будь-якого телевізора або пластилінова для потужніших. На Різдво та Великдень гра сама прикрашається й додає сезонні запитання.",
       "Встанови гру на телевізор",
       "Якщо щось не виходить",
       "Не бачу невідомих джерел у налаштуваннях",
@@ -148,29 +175,29 @@
       "Як оновити гру?",
       "Не чую голосу Розсолу",
       "Чи треба щось встановлювати на телефон?",
-      "Вікторина для 1–8 гравців на Google TV та Android TV. Телевізор — це сцена, а телефони — пульти.",
-      "Це пробна бета-версія. Перед встановленням нового застосунку старий треба видалити. Новинки гри потім завантажиш одним натисканням на телевізорі, у розділі Налаштування.",
+      "Вікторина, малювання й терапія для 1–8 гравців на Google TV та Android TV. Телевізор — це сцена, а телефони — пульти.",
+      "Це бета-версія. Перед встановленням нового застосунку старий треба видалити. Новинки гри потім завантажиш одним натисканням на телевізорі, у розділі Налаштування.",
       "Це займе близько 10 хвилин і робиться лише раз. Обери, що маєш, і інструкція підлаштується.",
       "На Google TV спершу ввімкни режим розробника, це крок 2. Назви та порядок пунктів залежать від марки. Шукай слова «невідомі джерела», «невідомі застосунки» або «Unknown sources».",
       "Перевір вільне місце на телевізорі та завантаж файл знову. Якщо гру вже встановлено з іншого джерела, спершу видали її.",
       "Телефон гравця має бути в тій самій домашній мережі Wi‑Fi, що й телевізор. Вимкни на ньому VPN і не користуйся гостьовою мережею, вона часто відокремлює пристрої.",
-      "На старіших телевізорах часто стоїть старий Android System WebView, який показує гру. Відкрий на телевізорі Google Play, знайди «Android System WebView» і вибери «Оновити». Якщо такої кнопки немає, онови Google Chrome або систему телевізора. Потім вимкни й увімкни телевізор. Якщо маєш стару версію застосунку, видали її та встанови нову звідси, вона підкаже, чого бракує.",
+      "На старіших телевізорах часто стоїть старий Android System WebView, який показує гру. Відкрий на телевізорі Play Маркет, знайди «Android System WebView» і вибери «Оновити». Якщо такої кнопки немає, онови Google Chrome або систему телевізора. Потім вимкни й увімкни телевізор. Якщо маєш стару версію застосунку, видали її та встанови нову звідси, вона підкаже, чого бракує.",
       "Закрий інші застосунки та запусти гру знову. У Налаштуваннях перевір, чи Графіка стоїть на 2D. Для 3D потрібен потужніший телевізор.",
       "У грі відкрий Налаштування → Оновлення. Гра покаже новинки й після підтвердження оновиться сама. Новий застосунок потрібен рідко, наприклад для нової іконки.",
-      "У Налаштуваннях перевір Звук і голос Розсолу. Словацькою та українською ведучий промовляє всі свої репліки, англійською поки що назви продуктів і вступ. Самі запитання поки не читає.",
+      "У Налаштуваннях перевір Звук і голос Розсолу. Вікторину ведучий веде словацькою, англійською та українською. У новіших іграх деякі репліки поки лише текстом, голос додамо. Самі запитання він не читає.",
       "Ні. Гра відкриється в браузері телефону після сканування QR-коду."] };
   const W = {
     sk: { name: 'Slovenčina', title: 'Spotrebujte do rána – inštalácia', desc: document.querySelector('meta[name=description]').content, host: 'Nálev, moderátor hry', soon: 'Appka sa pripravuje', get: 'Stiahnuť hru (APK)', here: 'adresa tejto stránky', screen: 'Obrazovka TV', chosen: 'vybrané', browser: 'Prehliadač',
       tv: ['Televízor', { google: 'Google TV', old: 'Staršia Android TV' }], how: ['Cez', { down: 'Downloader (odporúčam)', web: 'Prehliadač v TV' }] },
-    en: { name: 'English', title: 'Best Before Dawn – installation', desc: 'A family quiz for your TV. Phones are the controllers.', host: 'Brine, the host of the game', soon: 'The app is on its way', get: 'Download the game (APK)', here: 'address of this page', screen: 'TV screen', chosen: 'selected', browser: 'Browser',
+    en: { name: 'English', title: 'Best Before Dawn – installation', desc: 'A party game for your TV. Phones are the controllers.', host: 'Brine, the host of the game', soon: 'The app is on its way', get: 'Download the game (APK)', here: 'address of this page', screen: 'TV screen', chosen: 'selected', browser: 'Browser',
       tv: ['TV', { google: 'Google TV', old: 'Older Android TV' }], how: ['Using', { down: 'Downloader (recommended)', web: 'TV browser' }] },
-    uk: { name: 'Українська', title: 'Спожити до ранку – встановлення', desc: 'Сімейна вікторина для телевізора. Телефони — це пульти.', host: 'Розсіл, ведучий гри', soon: 'Застосунок готується', get: 'Завантажити гру (APK)', here: 'адреса цієї сторінки', screen: 'Екран телевізора', chosen: 'вибрано', browser: 'Браузер',
+    uk: { name: 'Українська', title: 'Спожити до ранку – встановлення', desc: 'Гра для компанії на телевізорі. Телефони — це пульти.', host: 'Розсіл, ведучий гри', soon: 'Застосунок готується', get: 'Завантажити гру (APK)', here: 'адреса цієї сторінки', screen: 'Екран телевізора', chosen: 'вибрано', browser: 'Браузер',
       tv: ['Телевізор', { google: 'Google TV', old: 'Старіший Android TV' }], how: ['Через', { down: 'Downloader (раджу)', web: 'Браузер у ТВ' }] } };
   let saved = null; try { saved = localStorage.getItem('weblang'); } catch {}
   const wanted = [new URLSearchParams(location.search).get('lang'), saved, ...(navigator.languages || [])].map(x => String(x || '').slice(0, 2)).map(x => x === 'cs' ? 'sk' : x);
   let lang = wanted.find(x => W[x]) || 'sk', ready = false;
 
-  if (window.clayFood) $('#cast').innerHTML = FOOD_IDS.map((f, i) => `<div>${clayFood(f, i % 3 ? 'idle' : 'ok')}</div>`).join('');
+  if (window.clayFood) $('#cast').innerHTML = FOOD_IDS.map((f, i) => `<div>${clayFood(f, i % 4 === 2 ? 'think' : 'idle')}</div>`).join('');
   const tv = (title, rows, on) => `<div class="tv" role="img" aria-label="${W[lang].screen}: ${title}, ${W[lang].chosen} ${[].concat(rows[on])[0]}"><strong>${title}</strong>${rows.map((r, i) => { const [a, b = ''] = [].concat(r); return `<span class="${i === on ? 'on' : ''}">${a}<i>${b}</i></span>`; }).join('')}</div>`;
   const pick = { tv: 'google', how: 'down' };
   const STEPS = {
@@ -202,6 +229,11 @@
       ['Під’єднайте телефони та грайте', 'Під’єднайте телефони до <b>тієї самої домашньої мережі Wi‑Fi</b>, що й телевізор, і відскануйте QR-код з екрана. Кожен вводить ім’я та обирає продукт.', tv('Спожити до ранку', ['Скануй і залазь', 'Почати ніч'], 1)],
     ] };
 
+  // Slovenské delenie slov, prehliadače ho nemajú. Delí len istotu: sa-mo-hlás-ka
+  const V = 'aáäeéiíoóôuúyý', C = 'bcčdďfghjklĺľmnňpqrŕsštťvwxzž', CUT = new RegExp(`([${V}])(?=(?:ch|dz|dž|[${C}])[${V}])|([${V}][${C}])(?=(?:ch|dz|dž|[${C}])[${V}])`, 'gi');
+  const hyphens = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), list = []; while (w.nextNode()) if (!w.currentNode.parentNode.closest('code')) list.push(w.currentNode);
+    for (const n of list) n.data = n.data.replace(/[a-záäčďéíĺľňóôŕšťúýž]{6,}/gi, x => x.replace(CUT, (m, a, b, at) => { const end = at + m.length; return m.toLowerCase() === 'ch' || end < 2 || x.length - end < 2 || /c$/i.test(m) && /^h/i.test(x.slice(end)) || /d$/i.test(m) && /^[zž]/i.test(x.slice(end)) ? m : m + '\u00ad'; })); };
+
   function draw() {
     const w = W[lang], g = pick.tv === 'google', d = pick.how === 'down', a = $('#get');
     document.documentElement.lang = lang; document.title = w.title; $('meta[name=description]').content = w.desc; $('.nalev').setAttribute('aria-label', w.host);
@@ -209,6 +241,7 @@
     $('#steps').innerHTML = STEPS[lang](g, d, d ? 'Downloader' : w.browser, owner ? location.host + '/' + repo : w.here, w.get).map(([h, t, pic], i) => `<section class="step clay"><div><h3>${i + 1}. ${h}</h3><p>${t}</p></div>${pic}</section>`).join('');
     $('#pick').innerHTML = ['tv', 'how'].map(k => { const [name, o] = w[k]; return `<div role="group" aria-label="${name}">${name}: ${Object.entries(o).map(([v, text]) => `<button id="${k}-${v}" aria-pressed="${pick[k] === v}">${text}</button>`).join('')}</div>`; }).join('');
     $('#lang').innerHTML = Object.keys(W).map(k => `<button id="lang-${k}" lang="${k}" aria-pressed="${k === lang}">${W[k].name}</button>`).join('');
+    if (lang === 'sk') document.querySelectorAll('#hero p, #about li, .step p, details p').forEach(hyphens);
     for (const b of document.querySelectorAll('#pick button, #lang button')) b.onclick = () => { const [k, v] = b.id.split('-'); if (k === 'lang') { lang = v; try { localStorage.setItem('weblang', v); } catch {} } else pick[k] = v; draw(); document.getElementById(b.id).focus(); };
   }
   draw();

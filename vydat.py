@@ -41,7 +41,10 @@ def problems():
         yield "Dve témy majú rovnaké id."
     seasons, small = load("seasons.json"), load("img/male.json")
     for s in seasons:
-        if s["id"] in ids or not all(re.fullmatch(r"(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", s[k]) for k in ("from", "to")):
+        moving = s.get("easter")
+        if moving is not None and not (isinstance(moving, list) and len(moving) == 2 and all(isinstance(x, int) for x in moving) and moving[0] <= moving[1]):
+            yield f"Sezóna {s['id']}: easter má byť [koľko dní pred nedeľou začína, koľko dní po nej končí], napríklad [-14, 1]."
+        if s["id"] in ids or moving is None and not all(re.fullmatch(r"(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", s[k]) for k in ("from", "to")):
             yield f"Sezóna {s['id']}: id už má iná téma alebo je zlý dátum (má byť MM-DD)."
         if s.get("on", "auto") not in (True, False, "auto"):
             yield f"Sezóna {s['id']}: on môže byť true, false alebo \"auto\"."
@@ -56,6 +59,9 @@ def problems():
         questions = load(f"q/{p['id']}.json")
         yield from names(f"Otázky {p['id']}", questions)
         levels, skip = questions.pop("levels", []), questions.pop("skip", None)
+        tunes, songs = questions.pop("tune", None) or [""] * len(levels), load("melodies.json")
+        if len(tunes) != len(levels) or any(x and x not in songs for x in tunes):
+            yield f"Otázky {p['id']}: tune musí mať pre každú otázku názov melódie z melodies.json alebo \"\""
         pictures = questions.pop("img", None) or [""] * len(levels)
         if len(pictures) != len(levels) or any(x and x not in small and not os.path.exists(os.path.join(WEB, "content", "img", x + ".webp")) for x in pictures):
             yield f"Otázky {p['id']}: img musí mať pre každú otázku názov existujúceho obrázka alebo \"\""
@@ -68,7 +74,7 @@ def problems():
             yield f"Otázky {p['id']}: každý jazyk musí mať rovnaký počet otázok v rovnakom poradí"
         for code, rows in questions.items():
             seen = set()
-            for q, picture in zip(rows, pictures):
+            for q, picture in zip(rows, [a or b for a, b in zip(pictures, tunes)]):
                 if len(q) not in (5, 6) or not all(isinstance(x, str) and x.strip() for x in q):
                     yield f"{p['id']}/{code}: otázka musí mať text, 4 odpovede a prípadne zaujímavosť: {q}"
                 elif len(set(q[1:5])) != 4:
@@ -145,6 +151,13 @@ def problems():
                     yield f"Terapia {book}/{kind}: chybný riadok {row}"
             if not any(row[0] in (0, 1) for row in rows):
                 yield f"Terapia {book}/{kind}: treba aspoň jeden riadok bez obmedzenia."
+    need = {"ends": 5, "couch": 4, "spot": 6}
+    for kind, rows in soul["shy"].items():
+        for row in rows:
+            if row[0] not in (1, 2, 3) or len(row) != 4 + (kind == "do") or not all(len(x.split("|")) == need.get(kind, 1) and all(y.strip() for y in x.split("|")) for x in row[1:4]):
+                yield f"Pre hanblivých/{kind}: chybný riadok {row}"
+    if any(sum(r[0] == n for r in soul["shy"]["warm"]) < 6 for n in (1, 2, 3)):
+        yield "Pre hanblivých: každý stupeň potrebuje aspoň šesť vecí v kole Teplo, teplejšie."
     lies = load("lies.json")
     yield from names("Klamár", lies)
     if len({len(rows) for rows in lies.values()}) != 1:

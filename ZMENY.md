@@ -2,6 +2,25 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 34
+
+- Veľká noc: vlastný vzhľad so zajačími ušami a 24 nových otázok. Vianoce aj Veľká noc sa zapnú a vypnú samy podľa dátumu.
+- Šípky na ovládači už nepreskakujú široké okná v menu ani v nastaveniach.
+- Ku koncu času tikanie zrýchľuje a keď čas vyprší, zaznie gong.
+- Pikantné 18+ má vlastný kabaretný vzhľad, nálepku na ikone, novú hlášku so syčaním a pri zmene hry sa samo vypne.
+- Pikantné má nový stupeň Pre hanblivých: bez bodov a trestu, tri stupne od zoznámenia po odvahu a ďalej sa ide, len keď chcú obaja.
+- Nové kolo Tajná zhoda: každý si súkromne označí, čo by skúsil, a ukáže sa len to, čo označili obaja.
+- Odvážne otázky v Pikantnom prídu do losovania, len keď ich okruh súkromne odkliknú obaja. Pribudol okruh Fantázie.
+- Pikantné je už aj v 3D: javisko s oponou, pohyblivá Madam Šľahačka a predmety, ktoré žmurkajú.
+- V 3D sú z plastelíny už aj ikonky, konfety, vianočná a veľkonočná výzdoba a oči na dobrú noc.
+- Opravené: pri kreslení v 3D sa postavičky nenaťahujú a víťazovi už text nezakrýva korunku.
+- Nový výber hry: kvíz, kreslenie a terapia sú magnetky z dovolenky, v 2D aj v 3D. Štvrtá, Kapela, príde čoskoro.
+- V párovej terapii sa po vyhlásení víťaza roztočí koleso šťastia a rozhodne o treste alebo poukážke. Točí sa, cvaká a zastane na poslednú chvíľu.
+- Postavičky žmurkajú, každá vo svojom rytme. Nálev sa pri reči hýbe plynulejšie. Obrázky v 3D sú ostrejšie na veľkých televízoroch.
+- Nová téma Klasická hudba: 53 otázok, pri polovici zahrá TV slávnu melódiu na poháre, fľaše a hrnce. Témy so zvukom majú značku s reproduktorom a hra vopred upozorní, aby ste si zapli zvuk.
+- Z úvodnej zvučky zmizli oslavné konfety, ostali len pri víťazovi.
+- Mobil sa prispôsobí veľkosti displeja: na malých telefónoch sa zmestia aj dlhé texty a na tablete je všetko väčšie.
+
 ## Verzia 33
 
 - Nová hra: kreslenie na mobile. Hádanie obrázkov, čmáranica, skladačka a tichá pošta.

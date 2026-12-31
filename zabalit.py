@@ -4,7 +4,7 @@ import shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "na-github")
-ITEMS = ("web", "android", ".github", "index.html", "ikona.png", "README.md", "ZMENY.md", ".gitignore", ".nojekyll", "config.json",
+ITEMS = ("web", "android", ".github", "index.html", "stranka", "ikona.png", "README.md", "ZMENY.md", ".gitignore", ".nojekyll", "config.json",
          "server.py", "updater.py", "vydat.py", "zabalit.py", "spustit.bat")
 
 if os.path.isdir(OUT):
