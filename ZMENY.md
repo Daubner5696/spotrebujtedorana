@@ -2,6 +2,14 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 46
+
+- Hra menej zaťažuje televízor. Žmurkanie postavičiek, preťahovanie lanom aj ranné svitanie sa počítajú úspornejšie.
+- Pozadia nových 3D chladničiek sú vykreslené nanovo pre Full HD, najviac to vidno na starej mrazničke.
+- Na silnejších zariadeniach sú konfety a striekance v plnom Full HD.
+- Mobil hráča šetrí batériu, oči postavičky už nebežia ako stála animácia.
+- Webová stránka s návodom sedí aj na iPhone a iných mobiloch.
+
 ## Verzia 45
 
 - Po zapnutí hry už nevidno, ako sa jednotlivé vzhľady striedajú. Do úvodu je pokojná tma.
