@@ -55,7 +55,8 @@
   @media (min-width:721px) and (max-width:1240px) { #hero { padding-top:clamp(124px,13.5vw,150px); padding-bottom:64px; } }
   @media (max-width:720px) { #hero { min-height:0; padding:116px 11vw 70px; background-image:url(stranka/dvere-mobil.webp); background-size:110% 102%; } #hero > div { grid-template-columns:minmax(0,1fr); } .nalev { width:min(62%,230px); } .step { grid-template-columns:minmax(0,1fr); padding:32px 22px 32px; } .tv { font-size:15px; } #hero #lang { top:56px; left:11vw; right:11vw; gap:6px; } #hero #lang button { padding:5px 9px 9px; font-size:15px; } h1 { font-size:11.6vw; } .get { padding-inline:24px; } #cast { aspect-ratio:2.4/1; padding-bottom:5.4vw; } #cast > div { width:22%; } #cast > div:nth-child(n+6) { display:none; } #about .facts li { padding:18px 20px 20px; } }
   @media (max-width:720px) { html:lang(uk) *, html:lang(en) * { text-align:left !important; } }
-  @media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
+  /* Kto má v systéme vypnuté animácie, nemá na stránke kývanie. Žmurknutie je drobné, to ostáva */
+  @media (prefers-reduced-motion:reduce) { *:not(.pol):not(.cel):not(.klip) { animation:none !important; } }
 </style>
 </head>
 <body>
@@ -66,7 +67,7 @@
     <a class="get clay" id="get" aria-disabled="true">Appka sa pripravuje</a>
     <p data-t class="note">Toto je skúšobná verzia (beta). Pred inštaláciou novej appky treba starú odinštalovať. Novinky v hre si potom stiahneš jedným kliknutím priamo na televízore v časti Nastavenia.</p>
   </div>
-  <div class="nalev" role="img" aria-label="Nálev, moderátor hry"><svg viewBox="0 0 100 123.25" aria-hidden="true"><defs><radialGradient id="oko" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#e6dccd"/><stop offset=".7" stop-color="#d8ccbb"/><stop offset="1" stop-color="#c9bba8"/></radialGradient></defs><g transform="rotate(0 41 31.7)"><ellipse cx="41" cy="31.7" rx="4.7" ry="4.9" fill="url(#oko)"/><circle cx="41.6" cy="32.0" r="2.5" fill="#15100e"/><circle cx="40.8" cy="31.0" r=".75" fill="#fff"/></g><g transform="rotate(0 57 33.3)"><ellipse cx="57" cy="33.3" rx="4.7" ry="4.9" fill="url(#oko)"/><circle cx="57.6" cy="33.599999999999994" r="2.5" fill="#15100e"/><circle cx="56.8" cy="32.599999999999994" r=".75" fill="#fff"/></g></svg></div>
+  <div class="nalev" role="img" aria-label="Nálev, moderátor hry"><svg class="klip" viewBox="0 0 100 123.25" aria-hidden="true"><defs><radialGradient id="oko" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#e6dccd"/><stop offset=".7" stop-color="#d8ccbb"/><stop offset="1" stop-color="#c9bba8"/></radialGradient></defs><g transform="rotate(0 41 31.7)"><ellipse cx="41" cy="31.7" rx="4.7" ry="4.9" fill="url(#oko)"/><circle cx="41.6" cy="32.0" r="2.5" fill="#15100e"/><circle cx="40.8" cy="31.0" r=".75" fill="#fff"/></g><g transform="rotate(0 57 33.3)"><ellipse cx="57" cy="33.3" rx="4.7" ry="4.9" fill="url(#oko)"/><circle cx="57.6" cy="33.599999999999994" r="2.5" fill="#15100e"/><circle cx="56.8" cy="32.599999999999994" r=".75" fill="#fff"/></g></svg></div>
 </div></header>
 <div id="cast" aria-hidden="true"></div>
 
