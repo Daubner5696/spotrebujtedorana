@@ -61,6 +61,9 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
   main.drawing { overflow:hidden; gap:8px; padding-top:10px; } .topic { display:flex; align-items:center; gap:12px; } .topic div { flex:1; min-width:0; } .topic h2 { font-size:27px; } .topic h2 small { font-size:18px; font-weight:400; } .topic p { font-size:16px; line-height:1.2; } .topic .cells { flex:none; display:grid; gap:2px; } .cells u { width:22px; height:17px; border-radius:2px; background:var(--paper); opacity:.6; } .cells .on { background:var(--pop); opacity:1; }
   .easel { flex:1; min-height:0; position:relative; } .easel > div { position:absolute; } .easel canvas { position:absolute; left:0; top:0; width:100%; height:100%; } .own { background:#fff; border-radius:4px; touch-action:none; box-shadow:0 5px 14px rgba(0,0,0,.28); z-index:1; } .strip { background:#dfe6e4; overflow:hidden; } .strip canvas { opacity:.6; }
   .inks, .tools { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:7px; } .inks button { min-height:42px; padding:0; border-radius:10px; box-shadow:none !important; } .tools button { min-height:calc(46px*var(--k,1)); padding:0; display:grid; place-items:center; } .tools svg { width:calc(26px*var(--k,1)); height:calc(26px*var(--k,1)); } .tools i { border-radius:50%; background:var(--ink); } .inks .on, .tools .on { outline:4px solid var(--text); outline-offset:-1px; } .tools .on { background:var(--tag); } .kit, .side { display:grid; gap:calc(8px*var(--k,1)); }
+  /* Kreslí sa len na šírku: na výšku kresbu zakryje výzva, plátno pod ňou ostáva */
+  #turn { position:fixed; top:0; right:0; bottom:0; left:0; z-index:7; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; background:linear-gradient(var(--wall),var(--wall2)); font-weight:700; font-size:34px; line-height:1.15; } #turn svg { width:190px; height:190px; margin-bottom:22px; } #turn small { font-size:20px; font-weight:400; margin-top:14px; line-height:1.3; }
+  @media (orientation:portrait) { .draws #turn { display:flex; } }
   @media (orientation:landscape) {
     .draws #me, .draws #snd { display:none; } main.drawing { display:grid; grid-template-columns:minmax(104px,1fr) auto minmax(104px,1fr); grid-template-rows:1fr auto; gap:8px 12px; padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); }
     .drawing .easel { grid-column:2; grid-row:1/3; width:calc((100vh - 23px)*var(--wide,1.334)); max-width:calc(100vw - 250px); } .drawing .topic { grid-column:1; grid-row:1; flex-direction:column; align-items:flex-start; align-self:start; } .drawing .topic div { flex:none; } .topic h2 { font-size:24px; } .topic h2 small { display:block; }
@@ -89,6 +92,7 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
 </head>
 <body>
 <header id="me"></header><button id="snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor" stroke-linejoin="round"/><path class="w" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><div id="time"></div><main id="app"></main>
+<div id="turn" role="status"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="42" height="74" rx="8" fill="#fffdf6"/><rect x="34" y="66" width="74" height="42" rx="8" fill="#ffd21f"/><path d="M70 22q26 2 28 28M88 41l10 10 9-11"/></svg><span></span><small></small></div>
 <div id="over" role="status"><h2></h2><p></p></div>
 <script src="art.js"></script>
 <script src="fx.js"></script>
@@ -160,6 +164,14 @@ function pult(m) {
 
 const TURNS = ['draw', 'guess', 'rate', 'tell', 'soul', 'limits', 'say', 'three', 'slide', 'sorter', 'pairs', 'match', 'question', 'hint', 'bet', 'lie', 'lies', 'estimate', 'sort', 'vote', 'power']; // toss má vlastné vibrovanie
 let myTurn = '';
+// Kreslí sa len na šírku. Android vie na ťuknutie otočiť obrazovku aj pri zamknutom otáčaní, iPhone nie. Po kreslení sa mobil zase otáča voľne
+const lockWide = async () => { try { await screen.orientation.lock('landscape'); } catch (e) { /* mobil to nedovolí, treba ho otočiť */ } };
+$('#turn').onclick = async () => { try { await document.documentElement.requestFullscreen(); } catch (e) { /* bez celej obrazovky */ } if (document.body.classList.contains('draws')) lockWide(); };
+function sideways(on) {
+  const was = document.body.classList.contains('draws'); document.body.classList.toggle('draws', on);
+  if (on) { $('#turn span').textContent = T('b_turn'); $('#turn small').textContent = T('b_turn2'); if (!was && document.fullscreenElement) lockWide(); }
+  else if (was) try { screen.orientation.unlock(); } catch (e) { /* nebolo zamknuté */ }
+}
 function render(m) {
   // Po aktualizácii hry si mobil načíta nový ovládač
   if (m.ver) { if (version && version !== m.ver) return location.reload(); version = m.ver; }
@@ -176,7 +188,7 @@ function render(m) {
   for (const [k, c] of Object.entries(m.theme || {})) document.documentElement.style.setProperty('--' + k, c);
   if (m.paused) cover('pause', 'pause2');
   frozen = m.paused; total = m.left || 0; deadline = performance.now() + total;
-  app.className = ''; document.body.classList.toggle('draws', m.v === 'draw');
+  app.className = ''; sideways(m.v === 'draw');
   // Pípne a zavibruje, keď je hráč na rade. Pri tej istej otázke (nápoveda, chyba, návrat z pauzy) už nie
   if (!m.paused) {
     const turn = TURNS.includes(m.v) && m.chosen == null ? m.v + (m.q || m.key || '') : '';
