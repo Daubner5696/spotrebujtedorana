@@ -16,7 +16,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'clay', country: '', topics: [], barena: 'mix', bots: 0, sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
-const VERSION = 54; // zapisuje vydat.py
+const VERSION = 55; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -698,7 +698,7 @@ function settings(which, hint = '') {
       + (clay() || spicy() ? '' : chips('look', 'theme', [...plainThemes(), ...(festive ? [festive] : [])].map(x => x.id), theme.id, id => L(THEMES.find(x => x.id === id).name), id => changeTheme(THEMES.find(x => x.id === id))))
       + `<b>${esc(T('switches'))}</b><div class="chips">${check('sound', on => { Sfx.on = on; })}${check('voice', on => { if (!on) Sfx.hush(); })}${button('k_story', `<i></i>${esc(T('story'))}`, () => { setHelped(!helped()); settings(which); }, 'toggle check ' + (helped() ? 'off' : 'on'))}${food.hat ? check('snow', on => stage.classList.toggle('nosnow', !on), food.hat === 'usi' ? 'petals' : 'snow') : ''}</div>`
       + action('screen', 'fit', T('screen_set', { n: cfg.zoom || ZOOM }), () => calibrate().then(() => settings(which)))
-      + (window.ONLINE ? '' : action('updates', 'update', news ? T('update_to', { n: news.version }) : T('checknow'), () => { if (news) return askUpdate(); checkUpdate().then(ok => { if (mode === 'topics' && page === which) news ? askUpdate() : settings(which, T(ok ? 'uptodate' : 'checkfail')); }); }, news ? 'hot' : ''));
+      + (window.ONLINE ? '' : action('updates', 'update', ['uptodate', 'checkfail', 'updatefail'].some(k => T(k) === hint) ? hint : news ? T('update_to', { n: news.version }) : T('checknow'), () => { const b = document.getElementById('c_update'); if (b) b.style.opacity = .5; checkUpdate().then(ok => { if (mode !== 'topics' || page !== which) return; if (news) return askUpdate(); settings(which, T(ok ? 'uptodate' : 'checkfail')); const c = document.getElementById('c_update'); if (c) c.focus(); }); }, news ? 'hot' : ''));
   }
   draw3(`<div class="bar"><h2>${esc(T('m_' + which))}</h2>${which === 'look' ? `<small class="ver">${esc(T('version', { n: VERSION }))}</small>` : ''}<p>${esc(note)}</p>${button('done', esc(T('done')), () => home())}</div>${shelf}<div class="rows">${rows}</div>`, shelf ? '#w_' + cfg.game : '#done');
 }
@@ -1419,7 +1419,7 @@ function calibrate() {
 async function checkUpdate() {
   try {
     const r = await fetch('/update/check'), u = await r.json();
-    if (r.ok && u.available && !u.needsApp) { news = u; if (mode === 'menu') home(); }
+    if (r.ok && u.available && !u.needsApp) { const same = news && news.version === u.version; news = u; if (mode === 'menu' && !same) home(); }
     return r.ok;
   } catch { return false; /* bez internetu sa hrá ďalej */ }
 }
@@ -1509,6 +1509,6 @@ async function boot() {
   if (!cfg.zoom && !params.has('nointro')) { const c = calibrate(); uncover(); await c; }
   const show = intro(); if (!params.has('nointro')) uncover(); await show; // úvod má hneď vlastnú tmu
   mode = 'menu'; lobbyChanged(); uncover(); if (afterIntro) swing(false); checkUpdate();
-  setInterval(() => { if (mode === 'menu' && !news) checkUpdate(); }, 300000);
+  setInterval(() => { if (mode === 'menu') checkUpdate(); }, 300000);
 }
 HRA = 1; boot().catch(e => { console.error(e); uncover(); if (HRA < 2) return tvFail(e); panel.innerHTML = `<h2>${esc(LANG ? T('loadfail') : 'Hru sa nepodarilo načítať. / The game could not load.')}</h2>`; });
