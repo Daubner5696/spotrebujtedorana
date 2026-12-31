@@ -1,3 +1,4 @@
 [
-  {"id": "vianoce", "icon": "🎄", "from": "12-01", "to": "01-06", "on": "auto", "image": true, "sound": "bells", "name": {"sk": "Vianoce a Nový rok", "en": "Christmas and New Year", "uk": "Різдво і Новий рік"}}
+  {"id": "vianoce", "icon": "🎄", "from": "12-01", "to": "01-06", "on": "auto", "image": true, "sound": "bells", "name": {"sk": "Vianoce a Nový rok", "en": "Christmas and New Year", "uk": "Різдво і Новий рік"}},
+  {"id": "velkanoc", "icon": "🐣", "easter": [-14, 1], "on": "auto", "image": true, "sound": "birds", "name": {"sk": "Veľká noc", "en": "Easter", "uk": "Великдень"}}
 ]

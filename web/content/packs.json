@@ -22,6 +22,7 @@
     {"id": "technika", "icon": "💻", "name": {"sk": "Technika", "en": "Technology", "uk": "Техніка"}},
     {"id": "auta", "icon": "🚗", "name": {"sk": "Autá", "en": "Cars", "uk": "Автомобілі"}},
     {"id": "kultura", "icon": "🎬", "name": {"sk": "Kultúra", "en": "Culture", "uk": "Культура"}},
+    {"id": "klasika", "icon": "🎼", "name": {"sk": "Klasická hudba", "en": "Classical music", "uk": "Класична музика"}},
     {"id": "slova", "icon": "💬", "name": {"sk": "Slová", "en": "Words", "uk": "Слова"}},
     {"id": "hry", "icon": "🎲", "name": {"sk": "Hry", "en": "Games", "uk": "Ігри"}},
     {"id": "sport", "icon": "⚽", "name": {"sk": "Šport", "en": "Sport", "uk": "Спорт"}},

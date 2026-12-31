@@ -70,5 +70,23 @@
       "tag": "#ffd166",
       "pop": "#d3262b"
     }
+  },
+  {
+    "id": "velkanoc",
+    "name": {
+      "sk": "Veľkonočná",
+      "en": "Easter",
+      "uk": "Великодня"
+    },
+    "colors": {
+      "wall": "#d3ebb6",
+      "wall2": "#a3d2a0",
+      "shelf": "#fffbe8",
+      "text": "#24402a",
+      "ink": "#24402a",
+      "paper": "#fffdf6",
+      "tag": "#ffd84d",
+      "pop": "#c9305e"
+    }
   }
 ]

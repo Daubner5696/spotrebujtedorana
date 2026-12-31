@@ -1,5 +1,13 @@
 {
  "sk": {
+    "diva_wheel_spin": ["Dámy a páni, koleso! Roztáčam ho ja, vy sa len tvárte nevinne.", "Držte sa, zlatíčka. Toto sa točí rýchlejšie ako ja v mixéri.", "Šťastie je ako šľahačka. Stačí to poriadne roztočiť."],
+    "diva_wheel_slow": ["Pomaličky... Tu sa už nikto nenadychuje.", "Spomaľuje. Napínať viem aj ja, zlatíčka.", "Ešte kúsok. Alebo ešte dva?"],
+    "diva_wheel_yes": ["Dohodnuté! Svedkom je celá chladnička.", "Obaja súhlasia. Ja sa taktne otočím k jogurtom.", "Výborne. A nezabudnite, sľúbené sa nekazí."],
+    "diva_wheel_again": ["Nie? Tak nie, zlatíčka. Točíme znova.", "Toto vám nesadlo. Koleso má aj iné nápady."],
+    "wheel_spin": ["Koleso šťastia! Kedysi to bolo viečko od uhoriek.", "Točím. Reklamácie prijímam zajtra po záruke.", "Teraz rozhodne náhoda. Tá má u mňa najlepší dátum spotreby."],
+    "wheel_slow": ["Spomaľuje... Aj môj nálev prestal bublinkovať.", "Ešte chvíľu. Nefúkajte doň.", "Tesne, tesne... Ani uhorka sa nepohne."],
+    "wheel_yes": ["Dohodnuté. Zapisujem to na etiketu.", "Obaja súhlasia. To treba zavariť na pamiatku.", "Platí! Celá polica to počula."],
+    "wheel_again": ["Nechutí? Točíme znova.", "Dobre, toto vraciame do regálu. Ešte raz."],
   "vote": [
    "Rozhodnuté. Podávam na stôl.",
    "Dobrá voľba. Aspoň niekto tu má vkus."
@@ -231,13 +239,14 @@
    "Pokojne pomaly. Dobrá šľahačka sa neponáhľa.",
    "Počuli ste ten buchot? To Nálev klope na viečko.",
    "Toto si zapíšem rúžom.",
-   "Mňa treba pred použitím potrasť. A vás?"
+   "Mňa treba pred použitím potrasť. A vás?",
+   "~Zlatíčka, netraste ma toľko, lebo sa vysyčím!"
   ],
   "diva_yes": [
    "Obaja? Zlatíčka, ja vám zhasnem aj sama.",
    "Zhoda ako jahody a ja."
   ],
-  "diva_talk": [
+  "diva_shy": ["Vidíte? Nebolelo to.", "Toto si zapamätajte.", "Presne takto sa začína, zlatíčka.", "Červenať sa je dovolené."], "diva_shytalk": ["Chcete sa pri tom chvíľu zdržať? Pokojne.", "Povedzte si k tomu, čo chcete. Alebo nič.", "Ideme ďalej, až keď budete obaja chcieť."], "diva_talk": [
    "Dokecané, zlatíčka? Alebo mám ešte prišľahať?",
    "Môžeme ďalej, alebo sa na seba budete ešte chvíľu takto pozerať?",
    "Ak ste sa dočervenali, ideme na ďalšie číslo.",
@@ -251,6 +260,14 @@
   ]
  },
  "en": {
+    "diva_wheel_spin": ["Ladies and gentlemen, the wheel! I spin it, you just look innocent.", "Hold on, darlings. This spins faster than me in a mixer.", "Luck is like whipped cream. You just have to whip it up."],
+    "diva_wheel_slow": ["Slowly now... Nobody here is breathing.", "It is slowing down. I know how to tease too, darlings.", "Just a little more. Or two?"],
+    "diva_wheel_yes": ["Deal! The whole fridge is your witness.", "You both agree. I will politely turn to face the yoghurts.", "Lovely. And remember, a promise never goes off."],
+    "diva_wheel_again": ["No? Then no, darlings. We spin again.", "Not your taste. The wheel has other ideas."],
+    "wheel_spin": ["The wheel of fortune! It used to be a pickle jar lid.", "Spinning. Complaints are accepted tomorrow, after the warranty ends.", "Now chance decides. It has the best use-by date of us all."],
+    "wheel_slow": ["It is slowing down... Even my brine stopped bubbling.", "Just a moment. No blowing on it.", "Close, so close... Not a pickle moves."],
+    "wheel_yes": ["Deal. I am writing it on the label.", "You both agree. This should be pickled as a souvenir.", "Done! The whole shelf heard it."],
+    "wheel_again": ["Not to your taste? We spin again.", "Fine, this goes back on the shelf. Once more."],
   "vote": [
    "Settled. Dinner is served.",
    "Good choice. At least someone here has taste."
@@ -482,13 +499,14 @@
    "Take it slow. Good cream never hurries.",
    "Hear that thumping? That is the pickle jar knocking on its lid.",
    "I am writing that down in lipstick.",
-   "I need a good shake before use. What about you?"
+   "I need a good shake before use. What about you?",
+   "~Darlings, stop shaking me, or I will go off with a hiss!"
   ],
   "diva_yes": [
    "Both of you? Darlings, I will get the light myself.",
    "You two match like strawberries and me."
   ],
-  "diva_talk": [
+  "diva_shy": ["See? That did not hurt.", "Remember this one.", "This is exactly how it starts, darlings.", "Blushing is allowed."], "diva_shytalk": ["Want to stay with this for a while? Go ahead.", "Say as much about it as you like. Or nothing.", "We move on when you are both ready."], "diva_talk": [
    "All talked out, darlings? Or shall I whip up some more?",
    "Shall we go on, or will you keep looking at each other like that?",
    "If you are done blushing, on to the next number.",
@@ -502,6 +520,14 @@
   ]
  },
  "uk": {
+    "diva_wheel_spin": ["Пані та панове, колесо! Кручу я, а ви лише вдавайте невинних.", "Тримайтеся, золотка. Воно крутиться швидше, ніж я в міксері.", "Удача — як збиті вершки. Її треба добре розкрутити."],
+    "diva_wheel_slow": ["Повільно... Тут уже ніхто не дихає.", "Сповільнюється. Я теж умію тримати інтригу, золотка.", "Ще трішечки. Чи ще два?"],
+    "diva_wheel_yes": ["Домовилися! Свідок — увесь холодильник.", "Обоє згодні. Я тактовно відвернуся до йогуртів.", "Чудово. І пам’ятайте: обіцянки не псуються."],
+    "diva_wheel_again": ["Ні? То й ні, золотка. Крутимо ще раз.", "Це не для вас. Колесо має й інші ідеї."],
+    "wheel_spin": ["Колесо фортуни! Колись воно було кришкою від огірків.", "Кручу. Скарги приймаю завтра, після завершення гарантії.", "Тепер вирішує випадок. У нього найкращий термін придатності."],
+    "wheel_slow": ["Сповільнюється... Навіть мій розсіл перестав булькати.", "Ще мить. Не дмухайте на нього.", "Майже, майже... Жоден огірок не ворухнеться."],
+    "wheel_yes": ["Домовилися. Записую на етикетку.", "Обоє згодні. Це варто законсервувати на згадку.", "Є! Уся полиця це чула."],
+    "wheel_again": ["Не до смаку? Крутимо ще раз.", "Гаразд, повертаємо це на полицю. Ще раз."],
   "vote": [
    "Вирішено. Подаю на стіл.",
    "Добрий вибір. Хоч хтось тут має смак."
@@ -733,13 +759,14 @@
    "Не поспішайте. Добрі вершки не квапляться.",
    "Чуєте стукіт? Це Розсіл гатить у кришку.",
    "Це я запишу помадою.",
-   "Мене перед вживанням треба струсити. А вас?"
+   "Мене перед вживанням треба струсити. А вас?",
+   "~Золотка, не трясіть мене так, бо зашиплю!"
   ],
   "diva_yes": [
    "Обоє? Золотка, я й світло вам сама вимкну.",
    "Пасуєте одне одному, як полуниця й я."
   ],
-  "diva_talk": [
+  "diva_shy": ["Бачите? Зовсім не боляче.", "Запам’ятайте це.", "Саме так усе й починається, золотка.", "Червоніти дозволено."], "diva_shytalk": ["Хочете ще трохи про це поговорити? Будь ласка.", "Скажіть про це, скільки хочете. Або нічого.", "Підемо далі, коли обоє будете готові."], "diva_talk": [
    "Наговорилися, золотка? Чи ще підзбити?",
    "Ідемо далі, чи ще трохи отак дивитиметеся одне на одного?",
    "Якщо вже дочервонілися, переходимо до наступного номера.",
