@@ -2,6 +2,12 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 54
+
+- Karty a tlačidlá v 3D vyzerajú ako z plastelíny: majú mäkké hrany a jemné odtlačky prstov.
+- Magnetky v menu sú väčšie a guľatejšie.
+- Ikonky hier sú ostrejšie a výraznejšie. Oči majú viečka, bublina je tyrkysová a srdcia sú pekne nafúknuté.
+
 ## Verzia 53
 
 - Chladnička v 3D je teraz len jedna, retro. Ostatné dizajny sme zrušili a poskladáme ich nanovo. Kto mal zapnutý iný, uvidí retro.
