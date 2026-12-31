@@ -82,7 +82,7 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
   @keyframes pol { 0%,95.2%,98.4% { opacity:0; } 94%,97.2% { opacity:1; } } @keyframes cel { 0%,97.2% { opacity:0; } 95.2% { opacity:1; } } @keyframes oko { 0%,98.4% { transform:none; opacity:1; } 94%,97.2% { transform:scaleY(.5); opacity:1; } 95.2% { transform:none; opacity:0; } }
 @media (prefers-reduced-motion:reduce) { .hero .sprite { animation:none; } }
   #awake { position:fixed; top:0; right:0; bottom:0; left:0; width:100%; height:100%; object-fit:fill; opacity:.01; z-index:-1; pointer-events:none; }
-#over { position:fixed; top:0; right:0; bottom:0; left:0; background:var(--wall); display:none; place-content:center; text-align:center; padding:24px; gap:calc(8px*var(--k,1)); z-index:9; } #over.on { display:grid; }
+#over { position:fixed; top:0; right:0; bottom:0; left:0; background:var(--wall); display:none; place-content:center; text-align:center; padding:24px; gap:calc(8px*var(--k,1)); z-index:9; } #over.on { display:grid; } #deck { position:fixed; top:0; left:0; width:100%; height:100%; border:0; z-index:8; }
   .match > div { padding:calc(8px*var(--k,1)) 10px; } .match { gap:calc(9px*var(--k,1)); } .match p { margin-bottom:calc(4px*var(--k,1)); line-height:1.15; font-size:calc(19px*var(--k,1)); } .match .row button { font-size:calc(17px*var(--k,1)); padding:2px 4px; } .targets { grid-template-columns:repeat(2,minmax(0,1fr)); } .targets.many { grid-template-columns:repeat(3,minmax(0,1fr)); } .targets .sprite { max-width:100%; } .targets.many .sprite { width:calc(80px*var(--k,1)); }
   /* Na šírku je málo výšky: možnosti idú vedľa seba */
   @media (orientation:landscape) and (max-height:480px) { main:not(.drawing) { padding-top:8px; padding-bottom:8px; gap:8px; } #me { min-height:40px; padding-top:0; padding-bottom:0; } #me svg { height:34px; } #snd { top:0; min-height:40px; padding:6px; } .fill:not(.one):not([style]), .limits, .match { grid-template-columns:1fr 1fr; } .looks { grid-template-columns:repeat(8,1fr); } .targets, .targets.many { grid-template-columns:repeat(4,minmax(0,1fr)); } .targets svg, .targets .sprite, .targets.many .sprite { width:auto; height:calc(56px*var(--k,1)); } .rates { grid-template-columns:1fr 1fr; } #answers, .reading #answers { min-height:130px; } .hero .sprite { width:calc(130px*var(--k,1)); } .lies { grid-template-columns:1fr 1fr; } form { gap:6px !important; } main.center { padding-top:4px; } }
@@ -119,7 +119,7 @@ for (const e of ['pointerdown', 'pointerup', 'click']) addEventListener(e, () =>
 const AWAKE = 'data:video/mp4;base64,AAAAJGZ0eXBpc29tAAACAGlzb21pc282aXNvMmF2YzFtcDQxAAACyW1vb3YAAAB4bXZoZAEAAAAAAAAA51sBoQAAAADnWwGhAAAD6AAAAAAAAAb+AAEAAAEAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAIhdHJhawAAAGh0a2hkAQAAAwAAAADnWwGhAAAAAOdbAaEAAAABAAAAAAAAAAAAAAb+AAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAQAAAAAAQAAAAEAAAAAABsW1kaWEAAAAsbWRoZAEAAAAAAAAA51sBoQAAAADnWwGhAAB1MAAAAAAAAAb+VcQAAAAAAC1oZGxyAAAAAAAAAAB2aWRlAAAAAAAAAAAAAAAAVmlkZW9IYW5kbGVyAAAAAVBtaW5mAAAAFHZtaGQAAAABAAAAAAAAAAAAAAAlZGluZgAAAB1kcmVmAAAAAAAAAAEAAAANdXJsIAAAAAEAAAABD3N0YmwAAAAQc3RzYwAAAAAAAAAAAAAAEHN0dHMAAAAAAAAAAAAAABRzdHN6AAAAAAAAAAAAAAAAAAAAEHN0Y28AAAAAAAAAAAAAAMNzdHNkAAAAAAAAAAEAAACzYXZjMQAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAQABAASAAAAEgAAAAAAAAAAQtBVkMxIENvZGluZwAAAAAAAAAAAAAAAAAAAAAAAAAAABj//wAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAAAAAAAAAAAAACZhdmNDAULACv/hAA9nQsAKjGnJuAhoCDwiEagBAARozjyAAAAAE2NvbHJuY2x4AAEADQABgAAAAChtdmV4AAAAIHRyZXgAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAACgbW9vZgAAABBtZmhkAAAAAAAAAAEAAACIdHJhZgAAABR0ZmhkAAIAIAAAAAEBAQAAAAAAFHRmZHQBAAAAAAAAAAAAAAAAAABYdHJ1bgEAAwUAAAAIAAAAqAIAAAAAAB14AAAAEQAAHU0AAAALAAAdhAAAAAsAAB1SAAAACwAAHYEAAAALAAAdZwAAAAsAAB1tAAAACwAAA+cAAAALAAAAZm1kYXQAAAANZbgABAQ///4eigAH/gAAAAdh4AB+QEOoAAAAB2HgAL5Aa6gAAAAHYeAA/kAg6gAAAAdh4AE+QCDqAAAAB2HgAX5AIOoAAAAHYeABvkAg6gAAAAdh4AH+QCDqAAAATG1mcmEAAAA0dGZyYQEAAAAAAAABAAAAPwAAAAEAAAAAAAAAAAAAAAAAAALtAAAAAQAAAAEAAAABAAAAEG1mcm8AAAAAAAAATA==';
 let film, lock;
 function stayAwake() {
-  if (navigator.wakeLock && !lock) { lock = true; navigator.wakeLock.request('screen').then(l => { l.onrelease = () => { lock = null; }; }).catch(() => { lock = null; }); }
+  if (navigator.wakeLock && !lock) { lock = true; navigator.wakeLock.request('screen').then(l => { lock = l; l.onrelease = () => { lock = null; }; }).catch(() => { lock = null; }); }
   if (!film) { film = document.createElement('video'); film.id = 'awake'; film.muted = film.loop = true; film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true'); film.src = AWAKE; document.body.prepend(film); }
   if (film.paused) film.play().catch(() => {});
 }
@@ -130,6 +130,14 @@ const send = m => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); }
 const join = () => send({ t: 'join', name: localStorage.getItem(key('name')) || '', lang });
 function setLang(l) { lang = l; localStorage.setItem(key('lang'), l); document.documentElement.lang = l; document.title = T('title'); $('#snd').setAttribute('aria-label', T('sound')); }
 
+// Hra sa vypla: mobil sa odpojí, prestane držať obrazovku zapnutú a skúsi zavrieť kartu. Prehliadač to často nedovolí, vtedy ostane rozlúčka a ťuknutie pripojí späť
+function goodnight() {
+  if (closed) return; closed = true; clearTimeout(reconnect); ws.onclose = null; const old = ws;
+  setTimeout(() => {
+    old.close(); if (film) film.pause(); if (lock && lock.release) lock.release().catch(() => {});
+    cover('bye_night', 'bye_tap'); over.onclick = () => { over.onclick = null; closed = false; connect(); }; window.close();
+  }, 2500);
+}
 function connect() {
   clearTimeout(reconnect);
   ws = new WebSocket(`ws://${location.host}/ws?id=${id}`);
@@ -141,6 +149,16 @@ function connect() {
   };
 }
 
+// Kuchynská bitka má vlastný ovládač na šírku. Beží v ráme cez celú obrazovku a správy idú tým istým spojením
+let deck = null, deckIn = null, deckOld = [];
+function pult(m) {
+  if (!m) { if (deck) { deck.remove(); deck = deckIn = null; deckOld = []; } return; }
+  if (m.gfx && (m.gfx !== '2d') !== g3) { pult(null); setGfx(m.gfx); } if ('snd' in m) tvSound = m.snd;
+  if (deckIn) return deckIn(m.b); deckOld.push(m.b); if (deck) return;
+  window.PULT = { T, gfx: g3, awake: stayAwake, send: b => send({ t: 'bk', b }), ready: fn => { deckIn = fn; deckOld.forEach(fn); deckOld = []; } };
+  deck = document.createElement('iframe'); deck.id = 'deck'; deck.src = 'ovladac.html'; document.body.append(deck);
+}
+
 const TURNS = ['draw', 'guess', 'rate', 'tell', 'soul', 'limits', 'say', 'three', 'slide', 'sorter', 'pairs', 'match', 'question', 'hint', 'bet', 'lie', 'lies', 'estimate', 'sort', 'vote', 'power']; // toss má vlastné vibrovanie
 let myTurn = '';
 function render(m) {
@@ -148,7 +166,7 @@ function render(m) {
   if (m.ver) { if (version && version !== m.ver) return location.reload(); version = m.ver; }
   if (m.v === 'notv') return cover('notv', 'notv2');
   if (m.v === 'edge') { if (pad && pad.strips[m.side]) pad.strips[m.side].set(m.s); return; }
-  cover();
+  cover(); if (m.v === 'bk') return pult(m); pult(null);
   if (m.v === 'hello') return joined ? join() : form();
   stopFx.forEach(f => f()); stopFx = []; clearTimeout(retry);
   if (m.gfx) setGfx(m.gfx);
@@ -168,6 +186,7 @@ function render(m) {
   }
   if (m.v !== 'draw') { if (pad) pad.stop(); pad = null; }
   app.style.setProperty('--k', 1); (views[m.v] || views.wait)(m); fitView();
+  if (m.title === 'bye_night') goodnight();
 }
 
 /* ---------- Kreslenie ---------- */

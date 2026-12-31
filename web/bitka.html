@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuchynská bitka</title>
+<style>
+  .nomouse, .nomouse * { cursor:none !important; }
+  :root { --ink:#17303d; --paper:#fffdf6; --tag:#ffd21f; --pop:#e2382d; --cond:"Roboto Condensed","sans-serif-condensed",Bahnschrift,"Arial Narrow",Arial,sans-serif; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { height:100%; overflow:hidden; background:transparent; }
+  #stage { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; overflow:hidden; color:var(--ink); font-family:var(--cond); }
+  #bg, #field, #bg svg { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+  #plate, #ring, #frost { position:absolute; left:0; top:360px; width:1920px; height:560px; z-index:500; transform-origin:960px 285px; will-change:transform; } #ring, #frost { display:none; } #ring { z-index:502; } #frost { z-index:501; } #plate svg, #ring svg, #frost svg { display:block; width:1920px; height:560px; overflow:visible; }
+  #base, #front { position:absolute; left:0; width:1920px; } #base { top:840px; height:140px; z-index:200; } #front { top:920px; height:160px; z-index:2600; transform-origin:960px -380px; } #base svg, #front svg { display:block; width:1920px; overflow:visible; }
+  #fx { position:absolute; left:0; top:0; width:1920px; height:1080px; z-index:2700; pointer-events:none; } .honey { position:absolute; left:0; top:0; width:300px; height:110px; z-index:503; will-change:transform; }
+  .fire { position:absolute; left:0; top:0; width:1920px; height:140px; transform-origin:50% 100px; will-change:transform; }
+  #name { position:absolute; left:70px; top:44px; z-index:3000; background:var(--tag); font-weight:700; font-size:42px; padding:8px 26px; border-radius:6px; }
+  #clock { position:absolute; right:70px; top:44px; z-index:3000; background:#10252b; color:#8ff0c2; font:700 46px "Droid Sans Mono",Consolas,monospace; padding:4px 24px; border-radius:8px; } #clock.hot { background:var(--pop); color:#fff; }
+  #shelf { position:absolute; left:0; top:0; width:1920px; height:1080px; } #shelf i { position:absolute; left:1588px; top:386px; width:150px; height:18px; border-radius:50%; background:rgba(11,34,48,.25); }
+  #host { position:absolute; left:1575px; top:184px; width:175px; transform-origin:50% 98%; will-change:transform; } #host svg { display:block; width:175px; height:215px; }
+  #big { position:absolute; left:0; right:0; top:330px; z-index:4000; text-align:center; font-size:150px; line-height:1; font-weight:700; color:#fff; text-shadow:0 0 0 #17303d,6px 0 0 #17303d,-6px 0 0 #17303d,0 6px 0 #17303d,0 -6px 0 #17303d,4px 4px 0 #17303d,-4px 4px 0 #17303d,4px -4px 0 #17303d,-4px -4px 0 #17303d,0 14px 0 rgba(10,30,40,.4); }
+  #big.top { top:250px; font-size:112px; }
+  .p { position:absolute; left:0; top:0; width:0; height:0; will-change:transform; display:none; }
+  .p canvas { position:absolute; left:-100px; top:-242px; width:200px; height:256px; transform-origin:50% 72%; will-change:transform; }
+  .p .sh { position:absolute; left:-62px; top:-23px; width:124px; height:46px; border-radius:50%; background:rgba(10,30,40,.38); border:6px solid; }
+  .p .has { position:absolute; left:42px; top:-96px; width:64px; height:64px; } .p .has svg { display:block; width:64px; height:64px; }
+  .disc { width:100%; height:100%; border-radius:50%; border:5px solid var(--ink); padding:8px; } .item .disc svg, .p .has .disc svg { width:100%; height:100%; }
+  .p .cube { display:none; position:absolute; left:-78px; top:-172px; width:156px; height:190px; border-radius:20px; border:6px solid #fff; background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(150,215,245,.45) 40%,rgba(90,175,225,.6)); }
+  .p .aim { position:absolute; left:0; top:0; width:60px; height:50px; transform-origin:50% 50%; will-change:transform; } .p .aim svg { display:block; width:60px; height:50px; }
+  .p .nm { position:absolute; left:-250px; width:500px; top:-262px; white-space:nowrap; text-align:center; font-size:34px; font-weight:700; color:#fff; text-shadow:0 0 6px #17303d,2px 2px 0 #17303d,-2px 2px 0 #17303d,2px -2px 0 #17303d,-2px -2px 0 #17303d; }
+  .ko { position:absolute; left:0; top:0; width:270px; height:116px; z-index:2800; display:flex; align-items:center; justify-content:center; background:var(--paper); border:5px solid var(--ink); border-radius:16px; will-change:transform; } .ko svg { display:block; width:76px; height:95px; } .ko svg:nth-child(2) { width:54px; height:54px; margin:0 8px; }
+  .p .pow { display:none; position:absolute; left:-56px; top:28px; width:112px; height:20px; border-radius:10px; background:var(--ink); padding:4px; } .p .pow i { display:block; height:12px; border-radius:6px; transform-origin:0 50%; }
+  .item { position:absolute; left:0; top:0; width:104px; height:104px; transform-origin:50% 50%; will-change:transform; } .item svg { display:block; width:104px; height:104px; }
+  .itemsh { position:absolute; left:0; top:0; width:120px; height:36px; z-index:504; border-radius:50%; background:rgba(8,20,28,.45); will-change:transform; }
+  #tags { position:absolute; left:61px; right:61px; bottom:22px; z-index:3000; display:flex; justify-content:center; }
+  .tag { flex:1; min-width:0; overflow:hidden; max-width:330px; margin:0 9px; background:var(--paper); border-top:10px solid; border-radius:6px; font-weight:700; font-size:34px; line-height:1.1; padding:6px 4px 8px; display:flex; justify-content:center; align-items:center; white-space:nowrap; }
+  .mini { margin-right:10px; } .mini svg { display:block; width:60px; height:75px; } .tag i { display:inline-block; width:22px; height:22px; margin:5px 3px 0; border-radius:50%; border:3px solid var(--ink); } .tag i.on { background:var(--tag); } .tag.off { opacity:.5; }
+  .tag.many { font-size:26px; margin:0 5px; } .tag.many .mini svg { width:44px; height:55px; } .tag.many .mini { margin-right:5px; } .tag.many i { width:17px; height:17px; }
+  button { font:700 34px var(--cond); color:var(--ink); background:#d3e4e0; border:0; border-radius:12px; padding:12px 24px; margin:0 8px 12px 0; cursor:pointer; } button.on { background:var(--tag); } button:focus { outline:6px solid var(--ink); }
+  #help { display:none; position:absolute; left:80px; top:40px; width:1760px; height:860px; z-index:4500; background:var(--paper); border-radius:20px; padding:40px 50px; } #help h2 { font-size:60px; line-height:1; } #help .txt { display:flex; font-size:32px; line-height:1.25; margin:18px 0 24px; } #help .txt p { flex:1; margin-right:50px; }
+  #cols { display:flex; margin-right:-16px; } .col { flex:1; margin-right:16px; } .col h3 { font-size:32px; color:#fff; border-radius:8px; padding:6px 16px; margin-bottom:14px; } .row { display:flex; align-items:center; margin-bottom:14px; } .row .disc { flex:none; width:96px; height:96px; padding:10px; margin-right:14px; } .row .disc svg { display:block; width:100%; height:100%; } .row p { font-size:27px; line-height:1.15; } .row b { display:block; font-size:31px; }
+  #close { position:absolute; right:50px; top:34px; margin:0; background:var(--pop); color:#fff; }
+  #again { display:none; position:absolute; left:0; right:0; top:862px; z-index:4000; justify-content:center; } #again button { width:360px; margin:0 12px; font-size:46px; } #more, #goon { background:var(--pop); color:#fff; }
+  #pause { box-shadow:0 0 0 2000px rgba(12,28,38,.6); display:none; position:absolute; left:610px; top:300px; width:700px; z-index:4600; background:var(--paper); border-radius:20px; padding:40px 50px; flex-direction:column; } #pause b { font-size:72px; line-height:1; margin-bottom:28px; } #ptext { display:none; font-size:34px; line-height:1.25; margin-bottom:28px; } #pause button { font-size:46px; margin:0 0 16px; }
+  #host .pas, #host .cip { position:absolute; } #host .pas { left:14px; top:13px; width:152px; height:24px; } #host .cip { left:153px; top:14px; width:52px; height:22px; transform-origin:2px 11px; will-change:transform; } #host .pas svg, #host .cip svg { position:static; display:block; width:100%; height:100%; }
+  .d3 #host .pas { left:51px; top:12px; width:115px; height:19px; background:var(--b-pas) 0 0/100% 100%; } .d3 #host .cip { left:151px; top:10px; width:54px; height:23px; transform-origin:4px 10px; background:var(--b-cip) 0 0/100% 100%; }
+  /* Samotný návod „?“ nad menu: hra sa neukazuje */ .info > *:not(#help) { display:none; } .info { background:rgba(12,28,38,.72); } .info #help { top:85px; height:910px; }
+  /* 3D vzhľad */
+  .d3c { width:100%; height:100%; background:var(--b-power) 0 0/1400% 100%; } .row .d3c { flex:none; width:96px; height:96px; margin-right:14px; } .sip { width:60px; height:50px; background:var(--b-sipka) 0 0/900% 100%; } .s3 { background:url(clay/potraviny.webp) 0 0/800% 400%; } .mini .s3 { width:66px; height:75px; } .tag.many .mini .s3 { width:49px; height:55px; } .ko .s3 { width:88px; height:100px; } .ko .sip { margin:0 2px; }
+  .d3 .p canvas { top:-282px; height:296px; transform-origin:50% 75.7%; } .d3 .p .sh { background:radial-gradient(closest-side,rgba(6,16,24,.7),rgba(6,16,24,.25)); border-width:5px; } .d3 .itemsh, .d3 #shelf i { background:radial-gradient(closest-side,rgba(5,14,20,.7),rgba(5,14,20,0)); }
+  .d3 .p .cube { border:0; border-radius:0; background:var(--b-kocka) 0 0/100% 100%; left:-88px; top:-194px; width:176px; height:214px; }
+  .n0, .n1, .nu { position:absolute; left:0; top:0; width:212px; height:261px; background:url(clay/nalev.webp) 0 0/400% 100%; } .n0 { opacity:0; } .n1, .nu { background-position:33.333% 0; } .nu { opacity:0; -webkit-clip-path:ellipse(8% 4.4% at 50.2% 41.6%); clip-path:ellipse(8% 4.4% at 50.2% 41.6%); } .d3 #host { left:1556px; top:140px; width:212px; height:261px; } .d3 #host:before { content:""; position:absolute; left:-70px; top:-50px; width:352px; height:350px; background:radial-gradient(closest-side,rgba(255,226,160,.42),rgba(255,226,160,0)); } .d3 #host > svg { position:absolute; left:0; top:0; width:212px; height:261px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="shelf"><i></i><div id="host"></div></div>
+  <div id="name"></div><div id="clock">0:30</div>
+  <div id="field"><div id="base"></div><div id="plate"></div><div id="frost"></div><div id="ring"></div></div>
+  <div id="front"></div><canvas id="fx" width="960" height="540"></canvas><div id="big"></div><div id="again"><button id="more" data-t="b_again"></button><button id="home" data-t="b_menu"></button></div>
+  <div id="pause"><b></b><p id="ptext" data-t="lonely2"></p><button id="goon" data-t="resume"></button><button id="quit" data-t="b_menu"></button></div>
+  <div id="help"><h2 data-t="b_how"></h2><button id="close" data-t="b_close"></button><div class="txt"><p data-t="b_how1"></p><p data-t="b_how2"></p></div><div id="cols"></div></div>
+  <div id="tags"></div>
+</div>
+<script src="art.js"></script><script src="bitka.js"></script>
+</body>
+</html>
