@@ -2,6 +2,10 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 47
+
+- Kreslí sa už len s mobilom otočeným na šírku. Na výšku sa namiesto plátna ukáže výzva na otočenie.
+
 ## Verzia 46
 
 - Hra menej zaťažuje televízor. Žmurkanie postavičiek, preťahovanie lanom aj ranné svitanie sa počítajú úspornejšie.
