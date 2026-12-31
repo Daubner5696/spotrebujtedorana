@@ -20,11 +20,17 @@
   #knob { position:absolute; left:37px; top:37px; width:76px; height:76px; border-radius:50%; background:var(--c); border:4px solid var(--ink); will-change:transform; }
   #hit { position:absolute; width:160px; height:160px; margin:-80px 0 0 -80px; left:50%; top:55%; border-radius:50%; overflow:hidden; background:var(--pop); border:5px solid var(--ink); color:#fff; font-weight:700; font-size:29px; }
   #fill { position:absolute; left:0; right:0; bottom:0; height:100%; background:var(--tag); transform:scaleY(0); transform-origin:50% 100%; } #hit b { position:absolute; left:0; right:0; top:55px; text-align:center; text-shadow:2px 0 0 #17303d,-2px 0 0 #17303d,0 2px 0 #17303d,0 -2px 0 #17303d,2px 2px 0 #17303d,-2px 2px 0 #17303d,2px -2px 0 #17303d,-2px -2px 0 #17303d; } #hit.cool { background:#7f939c; } #hit.cool #fill { background:var(--pop); } #hit.full { transform:scale(1.07); }
+  /* Powerup na mobile: ikona s názvom a odpočtom v strede, zmrazenie, med a šmykľavka cez celý ovládač */
+  #game { position:relative; } #got { position:absolute; left:50%; top:50%; width:176px; margin-left:-88px; transform:translate(-3%,-50%); text-align:center; font-weight:700; font-size:21px; line-height:1.1; pointer-events:none; z-index:3; } #got .disc { width:104px; height:104px; margin:0 auto 6px; padding:12px; border-radius:50%; border:5px solid var(--ink); } #got svg { display:block; width:100%; height:100%; } #got.in .disc { animation:got .35s ease-out; } @keyframes got { from { transform:scale(.2) rotate(-40deg); } 70% { transform:scale(1.18) rotate(6deg); } to { transform:none; } }
+  #got u { display:block; height:10px; margin:7px 20px 0; border:2px solid var(--ink); border-radius:6px; background:var(--paper); overflow:hidden; } #got u i { display:block; height:100%; background:var(--pop); transform-origin:0 50%; }
+  #veil { position:absolute; left:0; top:0; right:0; bottom:0; z-index:2; pointer-events:none; opacity:0; transition:opacity .15s; } #veil svg { width:100%; height:100%; } .frozen #veil, .stuck #veil, .iced #veil { opacity:1; }
+  .iced #veil { background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,0) 32%,rgba(255,255,255,0) 68%,rgba(190,232,250,.9)); } .stuck #veil { background:rgba(245,174,38,.22); } .frozen #veil { background:linear-gradient(135deg,rgba(223,245,253,.93),rgba(143,208,234,.85) 60%,rgba(214,242,255,.93)); }
+  #veil path { display:none; } .stuck #veil .h, .frozen #veil .c { display:block; } .stuck.frozen #veil .h { display:none; }
   /* Hrá sa len na šírku: na výšku sa namiesto ovládača ukáže výzva */
   #turn { flex:1; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; font-weight:700; font-size:34px; line-height:1.15; } #turn svg { width:190px; height:190px; margin-bottom:22px; } #turn small { font-size:20px; font-weight:400; margin-top:14px; line-height:1.3; }
   @media (orientation:portrait) { #game { display:none; } #turn { display:flex; } }
   #menu { width:auto; min-height:40px; margin:0 0 0 14px; font-size:17px; color:#17303d; background:#d3e4e0; border:0; border-radius:8px; padding:8px 14px; } .two { background:var(--paper) !important; color:#17303d !important; margin-top:12px; }
-  .hide { display:none !important; }
+  .hide { display:none !important; } .full header { padding-top:env(safe-area-inset-top); padding-right:calc(64px + env(safe-area-inset-right)) !important; } /* miesto na X z phone.html */
   @media (orientation:landscape) { #msg { min-height:44px; padding-top:8px; } header { min-height:46px; padding:2px 24px; } header svg { width:28px; height:35px; } #joy, #hit { top:50%; } #wait .art { display:none; } #wait { padding:4px 6vw; } }
   .s3 { background:url(clay/potraviny.webp) 0 0/800% 400%; } header .s3 { width:38px; height:43px; margin-right:8px; } #wait .art .s3 { width:150px; height:170px; margin:0 auto; } @media (orientation:landscape) { header .s3 { width:31px; height:35px; } }
 </style>
@@ -34,7 +40,7 @@
 <div id="msg" class="hide"></div>
 <div id="wait" class="hide"><div class="art"></div><button class="main" id="start"></button><button class="main two" id="home" data-t="b_menu"></button></div>
 <div id="turn" class="hide"><svg viewBox="0 0 120 120" fill="none" stroke="#17303d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="42" height="74" rx="8" fill="#fffdf6"/><rect x="34" y="66" width="74" height="42" rx="8" fill="#ffd21f"/><path d="M70 22q26 2 28 28M88 41l10 10 9-11"/></svg><span data-t="b_turn"></span><small data-t="b_turn2"></small></div>
-<div id="game" class="hide"><div id="zone"><div id="joy"><div id="knob"></div></div></div><div id="side"><div id="hit"><div id="fill"></div><b data-t="b_hit"></b></div></div></div>
+<div id="game" class="hide"><div id="zone"><div id="joy"><div id="knob"></div></div></div><div id="side"><div id="hit"><div id="fill"></div><b data-t="b_hit"></b></div></div><div id="veil"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="h" fill="#f5ae26" stroke="#a8640c" stroke-width="3" vector-effect="non-scaling-stroke" d="M-2-2H102V14q-3 12-6 0-3-5-7 0-2 34-6 34t-6-34q-5-6-10 0-3 18-6 0-6-7-12 0-2 26-6 26t-5-26q-6-7-12 0-3 38-7 38t-6-38q-4-6-9 0-3 14-6 0z"/><path class="c" fill="none" stroke="#fff" stroke-width="4" vector-effect="non-scaling-stroke" d="M0 22l16 9 9-13 12 6M16 31l5 24-9 14M100 12l-14 14 5 17 9 5M86 26L70 20M100 88l-17-9-5-17-14-4M78 62l-6 24M30 100l6-17 14-5"/></svg></div><div id="got" class="hide"></div></div>
 <script src="art.js"></script>
 <script>
 'use strict';
@@ -45,15 +51,26 @@ $('#start').onclick = () => send({ t: 'start' }); $('#home').onclick = $('#menu'
 const note = t => { $('#msg').textContent = t; show('#msg', true); };
 // Mobil preberá vzhľad (2D alebo 3D) z TV
 const g3 = HOME.gfx, faceOf = (f, m) => g3 ? `<div class="s3" style="background-position:${FOOD_IDS.indexOf(f) / 7 * 100}% ${m === 'ok' ? 66.667 : 0}%"></div>` : food(f, m);
+// Čo hráč práve zobral: ikonu a trvanie posiela TV. Zmizne, keď účinok skončí
+const HELD = ['butter', 'chili', 'lid', 'small']; let gift = '', giftEnd = 0;
+const drop = () => { gift = ''; clearTimeout(giftEnd); show('#got', false); };
+function got(m) {
+  const box = $('#got'), text = m.text ? T(m.text) : T('b_i_' + m.k).split('|')[0]; gift = m.k; clearTimeout(giftEnd); giftEnd = setTimeout(drop, m.ms);
+  box.innerHTML = m.art + '<span></span><u><i></i></u>'; box.querySelector('span').textContent = text; box.classList.remove('in'); show('#got', true); void box.offsetWidth; box.classList.add('in');
+  const bar = box.querySelector('i'); bar.style.transition = `transform ${m.ms}ms linear`; void bar.offsetWidth; bar.style.transform = 'scaleX(0)';
+}
 const buzz = n => { try { if (navigator.vibrate) navigator.vibrate(n); } catch (e) { /* mobil nevibruje */ } };
 function on(m) {
   if (m.v === 'zero') { if (hold) hold = performance.now(); return; } if (m.v === 'buzz') return buzz(m.ms); if (m.v === 'cool') { coolFor = m.ms; coolTo = performance.now() + m.ms; return; }
+  if (m.v === 'got') return got(m);
   if (m.v !== 's') return;
   const old = S; S = m; document.documentElement.style.setProperty('--c', m.color); if (!old || old.look !== m.look) { $('#me').innerHTML = faceOf(m.look); $('#wait .art').innerHTML = faceOf(m.look, 'ok'); }
   $('#nm').textContent = m.name; $('#pts').innerHTML = [0, 1, 2].map(i => `<i class="${i < m.wins ? 'on' : ''}"></i>`).join('');
   const stopd = m.paused, end = m.phase === 'champ' || stopd; show('#menu', !end); show('header', true); show('#wait', end); show('#game', !end); show('#turn', !end);
   $('#start').textContent = T(stopd ? 'resume' : 'b_again');
   if (m.frozen) hold = 0;
+  for (const k of ['frozen', 'stuck', 'iced']) $('#game').classList.toggle(k, !!m[k] && m.on && m.phase === 'play');
+  if (gift && (!m.on || m.phase !== 'play' || HELD.indexOf(gift) >= 0 && m.has !== gift || gift === 'badfrost' && !m.frozen)) drop();
   const has = ['butter', 'chili', 'lid', 'small'].indexOf(m.has) >= 0 && 'b_h_' + m.has, x = { x: m.boss };
   note(stopd ? T('paused') : end ? (m.ace ? T('b_pace', { n: m.ace }) + ' ' : '') + (m.me ? T('b_iwin') : T('b_champ', x)) : m.phase === 'won' ? (m.me ? T('b_mine') : T('b_point', x)) : m.phase === 'lobby' ? T('w_tv') : m.phase === 'count' ? T('b_arena' + m.arena) : !m.on ? (m.by ? T('b_downby', { x: m.by }) : T('b_down')) + ' ' + T('b_sway') : T(m.frozen ? 'b_frozen' : m.small ? 'b_small' : m.iced ? 'b_iced' : m.stuck ? 'b_stuck' : m.edge ? 'b_edge' : has || 'b_stay'));
   if (end) { stick = null; hitId = null; hold = 0; move(0, 0); }

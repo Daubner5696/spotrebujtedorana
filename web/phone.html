@@ -22,6 +22,9 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
   body { display:flex; flex-direction:column; height:100vh; height:100dvh; background:linear-gradient(var(--wall),var(--wall2)); }
   #me { display:flex; align-items:center; gap:10px; padding:6px 16px; min-height:54px; font-weight:700; font-size:21px; background:var(--paper); color:var(--ink); } #me:empty { visibility:hidden; } #me svg { width:34px; height:42px; }
   #me { padding-right:66px; } #snd { position:fixed; top:3px; right:8px; width:48px; min-height:48px; padding:10px; background:none; box-shadow:none !important; color:var(--ink); } #snd svg { display:block; width:28px; height:28px; } #snd .x { display:none; } #snd.off .x { display:inline; } #snd.off .w { display:none; }
+  /* Celá obrazovka: vpravo hore pribudne X a zvuk sa posunie vedľa neho */
+  #quit { position:fixed; top:0; right:0; z-index:10; display:none; width:60px; min-height:54px; padding:12px 16px; background:none; box-shadow:none !important; color:var(--ink); } #quit svg { display:block; width:28px; height:28px; }
+  .full #quit { display:block; top:env(safe-area-inset-top); right:env(safe-area-inset-right); } .full #snd { top:calc(3px + env(safe-area-inset-top)); right:calc(60px + env(safe-area-inset-right)); } .full #me { padding-top:calc(6px + env(safe-area-inset-top)); padding-right:calc(118px + env(safe-area-inset-right)); }
   #time { height:7px; background:var(--pop); transform-origin:left; transform:scaleX(0); }
   main { flex:1; min-height:0; overflow:auto; padding:16px 16px max(16px,env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:calc(12px*var(--k,1)); }
   main.center { justify-content:center; text-align:center; }
@@ -46,6 +49,7 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
   .a0 { background:#b93227; } .a1 { background:#2457b8; } .a2 { background:#8a5a00; } .a3 { background:#1f7a43; } #answers .chosen { background:var(--tag); color:var(--ink); }
   .pic { display:block; align-self:center; justify-self:center; margin:0 auto; max-width:100%; height:24vh; min-height:0; object-fit:contain; } @media (max-height:640px) { .pic { height:17vh; } }
   #answers.flip { transform:rotate(180deg); }
+  .helps { display:grid; grid-template-columns:repeat(3,1fr); gap:calc(8px*var(--k,1)); } .helps button { min-height:calc(84px*var(--k,1)); padding:6px 4px; font-size:calc(18px*var(--k,1)); line-height:1.05; } .helps svg { display:block; width:calc(34px*var(--k,1)); height:calc(34px*var(--k,1)); margin:0 auto 2px; } .helps .thing { display:block; width:calc(40px*var(--k,1)); height:calc(40px*var(--k,1)); margin:-3px auto 1px; } .helps small { display:block; font-weight:400; font-size:calc(14px*var(--k,1)); } .helps + * { margin-top:0; } #answers .cut { opacity:.14; }
   .cover { position:absolute; top:-6px; right:-6px; bottom:-6px; left:-6px; z-index:3; touch-action:none; }
   .ice { display:grid; place-content:center; text-align:center; border-radius:12px; background:linear-gradient(135deg,#dff5fd,#9fd6ec 60%,#c9eefb); color:#17303d; font-size:calc(28px*var(--k,1)); font-weight:700; overflow:hidden; } .ice b { display:block; font-size:calc(92px*var(--k,1)); line-height:1; } .ice svg { position:absolute; top:0; right:0; bottom:0; left:0; width:100%; height:100%; } #answers.flip .ice div, #answers.flip .dark span { transform:rotate(180deg); }
   .ketchup i { position:absolute; width:40%; height:25%; background:#d42a1e; border-radius:52% 48% 44% 56%/58% 46% 54% 42%; box-shadow:inset 8px 8px 0 -3px #ff7466; }
@@ -66,7 +70,7 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
   #turn { position:fixed; top:0; right:0; bottom:0; left:0; z-index:7; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; background:linear-gradient(var(--wall),var(--wall2)); font-weight:700; font-size:34px; line-height:1.15; } #turn svg { width:190px; height:190px; margin-bottom:22px; } #turn small { font-size:20px; font-weight:400; margin-top:14px; line-height:1.3; }
   @media (orientation:portrait) { .draws #turn { display:flex; } }
   @media (orientation:landscape) {
-    .draws #me, .draws #snd { display:none; } main.drawing { display:grid; grid-template-columns:minmax(104px,1fr) auto minmax(104px,1fr); grid-template-rows:1fr auto; gap:8px 12px; padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); }
+    .draws #me, .draws #snd, .draws #quit { display:none; } main.drawing { display:grid; grid-template-columns:minmax(104px,1fr) auto minmax(104px,1fr); grid-template-rows:1fr auto; gap:8px 12px; padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); }
     .drawing .easel { grid-column:2; grid-row:1/3; width:calc((100vh - 23px)*var(--wide,1.334)); max-width:calc(100vw - 250px); } .drawing .topic { grid-column:1; grid-row:1; flex-direction:column; align-items:flex-start; align-self:start; } .drawing .topic div { flex:none; } .topic h2 { font-size:24px; } .topic h2 small { display:block; }
     .drawing .kit { display:contents; } .drawing #done { grid-column:1; grid-row:2; } .side { grid-column:3; grid-row:1/3; display:grid; gap:calc(8px*var(--k,1)); grid-template-rows:4fr 3fr; min-height:0; }
     .drawing .inks, .drawing .tools { grid-auto-flow:row; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; grid-auto-columns:auto; min-height:0; } .drawing .inks button, .drawing .tools button { min-height:0; }
@@ -88,11 +92,11 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
 #over { position:fixed; top:0; right:0; bottom:0; left:0; background:var(--wall); display:none; place-content:center; text-align:center; padding:24px; gap:calc(8px*var(--k,1)); z-index:9; } #over.on { display:grid; } #deck { position:fixed; top:0; left:0; width:100%; height:100%; border:0; z-index:8; }
   .match > div { padding:calc(8px*var(--k,1)) 10px; } .match { gap:calc(9px*var(--k,1)); } .match p { margin-bottom:calc(4px*var(--k,1)); line-height:1.15; font-size:calc(19px*var(--k,1)); } .match .row button { font-size:calc(17px*var(--k,1)); padding:2px 4px; } .targets { grid-template-columns:repeat(2,minmax(0,1fr)); } .targets.many { grid-template-columns:repeat(3,minmax(0,1fr)); } .targets .sprite { max-width:100%; } .targets.many .sprite { width:calc(80px*var(--k,1)); }
   /* Na šírku je málo výšky: možnosti idú vedľa seba */
-  @media (orientation:landscape) and (max-height:480px) { main:not(.drawing) { padding-top:8px; padding-bottom:8px; gap:8px; } #me { min-height:40px; padding-top:0; padding-bottom:0; } #me svg { height:34px; } #snd { top:0; min-height:40px; padding:6px; } .fill:not(.one):not([style]), .limits, .match { grid-template-columns:1fr 1fr; } .looks { grid-template-columns:repeat(8,1fr); } .targets, .targets.many { grid-template-columns:repeat(4,minmax(0,1fr)); } .targets svg, .targets .sprite, .targets.many .sprite { width:auto; height:calc(56px*var(--k,1)); } .rates { grid-template-columns:1fr 1fr; } #answers, .reading #answers { min-height:130px; } .hero .sprite { width:calc(130px*var(--k,1)); } .lies { grid-template-columns:1fr 1fr; } form { gap:6px !important; } main.center { padding-top:4px; } }
+  @media (orientation:landscape) and (max-height:480px) { main:not(.drawing) { padding-top:8px; padding-bottom:8px; gap:8px; } #me { min-height:40px; padding-top:0; padding-bottom:0; } #me svg { height:34px; } #snd { top:0; min-height:40px; padding:6px; } #quit { min-height:40px; padding-top:6px; padding-bottom:6px; } .full #me { padding-top:env(safe-area-inset-top); } .full #snd { top:env(safe-area-inset-top); } .fill:not(.one):not([style]), .limits, .match { grid-template-columns:1fr 1fr; } .looks { grid-template-columns:repeat(8,1fr); } .targets, .targets.many { grid-template-columns:repeat(4,minmax(0,1fr)); } .targets svg, .targets .sprite, .targets.many .sprite { width:auto; height:calc(56px*var(--k,1)); } .rates { grid-template-columns:1fr 1fr; } #answers, .reading #answers { min-height:130px; } .hero .sprite { width:calc(130px*var(--k,1)); } .lies { grid-template-columns:1fr 1fr; } form { gap:6px !important; } main.center { padding-top:4px; } }
 </style>
 </head>
 <body>
-<header id="me"></header><button id="snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor" stroke-linejoin="round"/><path class="w" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><div id="time"></div><main id="app"></main>
+<header id="me"></header><button id="snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor" stroke-linejoin="round"/><path class="w" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><button id="quit" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="time"></div><main id="app"></main>
 <div id="turn" role="status"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="42" height="74" rx="8" fill="#fffdf6"/><rect x="34" y="66" width="74" height="42" rx="8" fill="#ffd21f"/><path d="M70 22q26 2 28 28M88 41l10 10 9-11"/></svg><span></span><small></small></div>
 <div id="over" role="status"><h2></h2><p></p></div>
 <script src="art.js"></script>
@@ -132,14 +136,29 @@ app.addEventListener('click', e => { const b = e.target.closest('button'); if (b
 function cover(a, b) { over.classList.toggle('on', !!a); if (a) { over.children[0].textContent = T(a); over.children[1].textContent = T(b); } }
 const send = m => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
 const join = () => send({ t: 'join', name: localStorage.getItem(key('name')) || '', lang });
-function setLang(l) { lang = l; localStorage.setItem(key('lang'), l); document.documentElement.lang = l; document.title = T('title'); $('#snd').setAttribute('aria-label', T('sound')); }
+function setLang(l) { lang = l; localStorage.setItem(key('lang'), l); document.documentElement.lang = l; document.title = T('title'); $('#snd').setAttribute('aria-label', T('sound')); $('#quit').setAttribute('aria-label', T('away_x')); }
+
+// Celá obrazovka: prehliadač ju dovolí len na ťuknutie, preto sa zapína pri vstupe do hry. Kde to nejde (iPhone), ostane všetko po starom
+const goFull = () => { const e = document.documentElement; if (document.fullscreenEnabled && !document.fullscreenElement && matchMedia('(pointer:coarse)').matches) e.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); };
+const isFull = () => { const on = !!document.fullscreenElement; document.documentElement.classList.toggle('full', on); try { if (deck) deck.contentDocument.documentElement.classList.toggle('full', on); } catch (e) { /* ovládač sa ešte načítava */ } };
+document.addEventListener('fullscreenchange', isFull);
+// Po obnovení stránky (napríklad po aktualizácii hry) sa celá obrazovka vráti prvým ťuknutím
+let refull = joined; addEventListener('click', () => { if (refull) { refull = false; goFull(); } }, true);
+function rest() { if (film) film.pause(); if (lock && lock.release) lock.release().catch(() => {}); }
+// X: vypne celú obrazovku a odpojí hráča. Kartu prehliadač väčšinou zavrieť nedovolí, ťuknutie vráti hráča do hry s jeho bodmi
+$('#quit').onclick = () => {
+  closed = true; refull = false; clearTimeout(reconnect); clearTimeout(retry); if (ws) { ws.onclose = ws.onmessage = null; ws.close(); }
+  sessionStorage.removeItem(key('joined')); pult(null); stopFx.forEach(f => f()); stopFx = []; if (pad) { pad.stop(); pad = null; } sideways(false); rest();
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  cover('away', 'away2'); over.onclick = () => { over.onclick = null; closed = false; sessionStorage.setItem(key('joined'), '1'); goFull(); connect(); }; window.close();
+};
 
 // Hra sa vypla: mobil sa odpojí, prestane držať obrazovku zapnutú a skúsi zavrieť kartu. Prehliadač to často nedovolí, vtedy ostane rozlúčka a ťuknutie pripojí späť
 function goodnight() {
   if (closed) return; closed = true; clearTimeout(reconnect); ws.onclose = null; const old = ws;
   setTimeout(() => {
-    old.close(); if (film) film.pause(); if (lock && lock.release) lock.release().catch(() => {});
-    cover('bye_night', 'bye_tap'); over.onclick = () => { over.onclick = null; closed = false; connect(); }; window.close();
+    old.close(); rest(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    cover('bye_night', 'bye_tap'); over.onclick = () => { over.onclick = null; closed = false; goFull(); connect(); }; window.close();
   }, 2500);
 }
 function connect() {
@@ -156,22 +175,23 @@ function connect() {
 // Kuchynská bitka má vlastný ovládač na šírku. Beží v ráme cez celú obrazovku a správy idú tým istým spojením
 let deck = null, deckIn = null, deckOld = [];
 function pult(m) {
-  if (!m) { if (deck) { deck.remove(); deck = deckIn = null; deckOld = []; } return; }
+  if (!m) { if (deck) { deck.remove(); deck = deckIn = null; deckOld = []; freeTurn(); } return; }
   if (m.gfx && (m.gfx !== '2d') !== g3) { pult(null); setGfx(m.gfx); } if ('snd' in m) tvSound = m.snd;
   if (deckIn) return deckIn(m.b); deckOld.push(m.b); if (deck) return;
   window.PULT = { T, gfx: g3, awake: stayAwake, send: b => send({ t: 'bk', b }), ready: fn => { deckIn = fn; deckOld.forEach(fn); deckOld = []; } };
-  deck = document.createElement('iframe'); deck.id = 'deck'; deck.src = 'ovladac.html'; document.body.append(deck);
+  deck = document.createElement('iframe'); deck.id = 'deck'; deck.src = 'ovladac.html'; deck.onload = isFull; document.body.append(deck); if (document.fullscreenElement) lockWide();
 }
 
 const TURNS = ['draw', 'guess', 'rate', 'tell', 'soul', 'limits', 'say', 'three', 'slide', 'sorter', 'pairs', 'match', 'question', 'hint', 'bet', 'lie', 'lies', 'estimate', 'sort', 'vote', 'power']; // toss má vlastné vibrovanie
 let myTurn = '';
 // Kreslí sa len na šírku. Android vie na ťuknutie otočiť obrazovku aj pri zamknutom otáčaní, iPhone nie. Po kreslení sa mobil zase otáča voľne
 const lockWide = async () => { try { await screen.orientation.lock('landscape'); } catch (e) { /* mobil to nedovolí, treba ho otočiť */ } };
+const freeTurn = () => { try { screen.orientation.unlock(); } catch (e) { /* nebolo zamknuté */ } };
 $('#turn').onclick = async () => { try { await document.documentElement.requestFullscreen(); } catch (e) { /* bez celej obrazovky */ } if (document.body.classList.contains('draws')) lockWide(); };
 function sideways(on) {
   const was = document.body.classList.contains('draws'); document.body.classList.toggle('draws', on);
   if (on) { $('#turn span').textContent = T('b_turn'); $('#turn small').textContent = T('b_turn2'); if (!was && document.fullscreenElement) lockWide(); }
-  else if (was) try { screen.orientation.unlock(); } catch (e) { /* nebolo zamknuté */ }
+  else if (was) freeTurn();
 }
 function render(m) {
   // Po aktualizácii hry si mobil načíta nový ovládač
@@ -263,7 +283,7 @@ function form() {
     e.preventDefault();
     const name = $('#name').value.trim();
     if (!name) return;
-    localStorage.setItem(key('name'), name); sessionStorage.setItem(key('joined'), '1'); joined = true; join();
+    localStorage.setItem(key('name'), name); sessionStorage.setItem(key('joined'), '1'); joined = true; goFull(); join();
   };
 }
 
@@ -296,13 +316,16 @@ const views = {
     });
   },
   question(m) {
-    app.innerHTML = `${ask(m.q)}${reading && m.img ? `<img class="pic" alt="">` : ''}<div id="answers">${m.answers.map((a, i) => `<button class="a${i}">${esc(a)}</button>`).join('')}</div>`;
+    app.innerHTML = `${ask(m.q)}${reading && m.img ? `<img class="pic" alt="">` : ''}<div id="answers">${m.answers.map((a, i) => `<button class="a${i}">${esc(a)}</button>`).join('')}</div>${m.helps ? `<div class="helps">${m.helps.map(h => `<button type="button" data-h="${h.id}" ${h.on && m.chosen == null ? '' : 'disabled'}>${samPic(h.id, g3)}${esc(T('sam_' + h.id))}<small>${esc(T('sam_' + h.id + '2'))}</small></button>`).join('')}</div>` : ''}`;
     fitRead();
+    // Pasce v režime Sám v chladničke: TV po použití pošle otázku znova
+    for (const b of app.querySelectorAll('.helps button')) b.onclick = () => { app.querySelectorAll('.helps button').forEach(x => { x.disabled = true; }); send({ t: 'help', id: b.dataset.h }); };
     if (reading && m.img) picture($('.pic'), m.img);
     const box = $('#answers'), buttons = [...box.children], fx = m.chosen == null ? m.fx : [];
     const place = order => order.forEach((b, row) => { b.style.top = row * 25 + '%'; });
     place(buttons);
-    const pick = choose(buttons, m.chosen, i => { clear(); send({ t: 'answer', i }); });
+    const pick = choose(buttons, m.chosen, i => { clear(); app.querySelectorAll('.helps button').forEach(x => { x.disabled = true; }); send({ t: 'answer', i }); });
+    for (const k of m.cut || []) { buttons[k].disabled = true; buttons[k].classList.add('cut'); }
     // Trik vždy skončí tak, aby na odpoveď ostalo aspoň 6 sekúnd
     const max = Math.max(1500, m.left - 6000);
     const clear = () => { stopFx.forEach(f => f()); stopFx = []; box.querySelectorAll('.cover').forEach(c => c.remove()); box.classList.remove('flip'); buttons.forEach((b, i) => { b.textContent = m.answers[i]; }); };

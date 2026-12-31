@@ -79,6 +79,12 @@ const POWER_ICON = {
   double: icon(`<circle cx="32" cy="32" r="26" fill="#ffd21f"/><text x="32" y="42" text-anchor="middle" stroke="none" font-family="Arial,sans-serif" font-weight="900" font-size="27" fill="${INK}">×2</text>`),
 };
 
+// Pasce režimu Sám v chladničke. Mraznička má ikonu triku ice
+const SAM_ICON = {
+  butter: icon(`<path d="M6 40 18 22h40L48 40z" fill="#fff3a8"/><path d="M6 40h42v14H6z" fill="#ffd95a"/><path d="M48 40 58 22v14L48 54z" fill="#e8b93a"/><path d="M20 40v14M34 40v14" fill="none"/>`),
+  swap: icon(`<path d="M10 24h34l-8-9M54 40H20l8 9" fill="none" stroke="#2457b8" stroke-width="7"/>`),
+};
+
 // Zemiak a kôš pre režimy Horúci zemiak a Polica proti polici (rovnaké v 2D aj 3D)
 const POTATO = `<svg viewBox="0 0 160 160" aria-hidden="true"><defs><radialGradient id="pg1" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#f3d08c"/><stop offset=".5" stop-color="#cf9446"/><stop offset="1" stop-color="#7d4a1c"/></radialGradient></defs><g class="steam" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"><path d="M56 34q-10-10 0-18t0-14"/><path d="M82 28q-10-10 0-18t0-12"/><path d="M108 34q-10-10 0-18t0-14"/></g><path d="M80 40c34-6 62 18 62 54 0 34-26 56-62 56s-64-20-62-56c1-32 28-49 62-54z" fill="url(#pg1)" stroke="#5a3413" stroke-width="4"/><g fill="#8a5524"><circle cx="40" cy="76" r="4"/><circle cx="122" cy="118" r="4.5"/><circle cx="46" cy="122" r="3.5"/><circle cx="108" cy="62" r="3.5"/></g><g fill="#fff" stroke="#22313a" stroke-width="3"><circle cx="62" cy="90" r="13"/><circle cx="98" cy="90" r="13"/></g><g fill="#22313a"><circle cx="64" cy="92" r="5.5"/><circle cx="96" cy="92" r="5.5"/></g><path d="M46 72l22 8M114 72l-22 8" stroke="#22313a" stroke-width="6" stroke-linecap="round"/><path d="M60 122q20-16 40 0z" fill="#fff" stroke="#22313a" stroke-width="4" stroke-linejoin="round"/></svg>`;
 const BIN = `<svg viewBox="0 0 180 180" aria-hidden="true"><defs><linearGradient id="bn1"><stop offset="0" stop-color="#4b5f69"/><stop offset=".3" stop-color="#c8d8de"/><stop offset=".6" stop-color="#8ea4ae"/><stop offset="1" stop-color="#3f525b"/></linearGradient></defs><ellipse cx="90" cy="168" rx="66" ry="9" fill="#0b1318" opacity=".35"/><path d="M28 46h124l-14 112q-1 8-10 8H52q-9 0-10-8z" fill="url(#bn1)" stroke="#22313a" stroke-width="4" stroke-linejoin="round"/><path d="M62 66l6 84M90 66v84M118 66l-6 84" stroke="#22313a" stroke-width="5" stroke-linecap="round" opacity=".45"/><ellipse cx="90" cy="46" rx="66" ry="17" fill="#1a262d" stroke="#22313a" stroke-width="4"/><path d="M26 46a64 15 0 0 0 128 0" fill="none" stroke="#dfeaee" stroke-width="5"/></svg>`;
@@ -86,9 +92,12 @@ const BIN = `<svg viewBox="0 0 180 180" aria-hidden="true"><defs><linearGradient
 /* ---------- 3D verzia: obrázky z web/clay/, používa ich TV aj mobil ---------- */
 // potraviny.webp má 8 stĺpcov (potraviny) a 4 riadky (nálady), veci.webp 8 × 4 vecí v tomto poradí
 const CLAY_ROW = { idle: 0, ready: 0, think: 1, ok: 2, bad: 3, hit: 3 };
-const THINGS = ['ice', 'ketchup', 'mould', 'slam', 'dark', 'flip', 'foil', 'double', 'splat', 'spores', 'bowl', 'crown', 'crystals', 'stars', 'tag', 'paper', 'svet', 'slovensko', 'cesko', 'dejepis', 'matika', 'veda', 'priroda', 'kultura', 'sport', 'jedlo'];
+const THINGS = ['ice', 'ketchup', 'mould', 'slam', 'dark', 'flip', 'foil', 'double', 'splat', 'spores', 'bowl', 'crown', 'crystals', 'stars', 'tag', 'paper', 'svet', 'slovensko', 'cesko', 'dejepis', 'matika', 'veda', 'priroda', 'kultura', 'sport', 'jedlo', 'swap'];
 const HEAD = { avokado: -25, syr: -25, vajce: -9, redkovka: -43, mlieko: -25, baklazan: -41, mrkva: -43, klobasa: -36 }; // kde má postavička vrch hlavy
 const thing = (id, style = '', text = '') => { const n = THINGS.indexOf(id); return `<i class="thing" style="${n < 0 ? `background:url(clay/${id}.webp) center/contain no-repeat` : `background-position:${n % 8 / 7 * 100}% ${Math.floor(n / 8) / 3 * 100}%`};${style}">${text && `<b>${text}</b>`}</i>`; };
+// Sám v chladničke: ikony pascí. Vidlička a tanier ležia v 3D na voľnom mieste hárku veci.webp za políčkom swap
+const samPic = (id, d3) => d3 ? thing(id === 'butter' ? 'p-butter' : id) : id === 'ice' ? POWER_ICON.ice : SAM_ICON[id];
+const strip = (w, h, x, y) => `<div style="width:100%;height:100%;background:url(clay/veci.webp) ${x / (2112 - w) * 100}% ${y / (1056 - h) * 100}%/${211200 / w}% ${105600 / h}% no-repeat"></div>`;
 // Emoji majú v 3D vlastné plastelínové ikony z clay/ikony.webp, v 2D ostávajú znaky
 const ICONS = ['🛋️', '🎨', '✏️', '👀', '🧲', '⚖️', '🙋', '💬', '🌡️', '🔢', '👯', '📜', '💞', '🤫', '🎟️', '💋'], SAME = { '✍️': '✏️', '📋': '📜', '💌': '💞', '🤝': '💞', '🎰': '🎟️' };
 const emo = e => { if (!clay()) return e; if (e === '🦠') return thing('mould'); if (e === '🥒') return `<i class="ico">${PROP.cucumber()}</i>`; const n = ICONS.indexOf(SAME[e] || e); return n < 0 ? e : `<i class="ico sheet3" style="background-position:${n % 8 / 7 * 100}% ${Math.floor(n / 8) * 100}%"></i>`; };

@@ -4,7 +4,7 @@
 const ROUNDS = () => ({ 5: 4, 8: 6, 12: 9 })[cfg.len] || 6; // zemiak a klamár: koľko kôl má krátka, stredná a dlhá hra
 const atLeast = () => rules.min || (rules.teams || rules.potato || rules.liar ? 2 : 1);
 function resetModes() {
-  clearTug(); paint(false); panel.classList.remove('voting');
+  clearTug(); samClear(); paint(false); panel.classList.remove('voting');
   for (const p of all()) { if (p.fell) p.fell.cancel(); p.fell = null; p.team = undefined; p.dead = false; if (p.el) { p.el.style.removeProperty('--k'); p.el.classList.remove('spot'); } }
 }
 const noteOn = (p, text, cls = 'up') => { const n = document.createElement('div'); n.className = 'note ' + cls; n.textContent = text; p.el.append(n); setTimeout(() => n.remove(), 2400 / speed); };

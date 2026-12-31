@@ -178,6 +178,9 @@ const passOn = (from, to, [a, ca], [b, cb]) => ['', put(PROP.paper(360, 260) + s
 const drapes = open => `<div class="drape l ${open ? 'open' : ''}"></div><div class="drape r ${open ? 'open' : ''}"></div>`;
 // Nálev so zahmleným sklom: tvár zmizne za parou a ostanú len zavreté oči namaľované na skle
 const shutJar = (x, w, at) => { const jar = clay() ? '<div class="nalev" style="--pose:33.333%"><i></i></div>' : hostArt(), fog = 'M31 52h158v172q0 17-17 17H48q-17 0-17-17z'; return put(`<div class="swap shutjar" style="--at:${at}s;--plus:0s"><div>${jar}</div><div>${jar}${clay() ? '<div class="frost">' + shot('frost') + '</div>' : `<svg viewBox="0 0 220 270" style="position:absolute;top:0;left:0"><path d="${fog}" fill="#dfeef0" opacity=".94"/>${mark('M72 118q14 14 28 0M120 118q14 14 28 0M96 168h28', '#6f8f94', 7)}</svg>`}</div></div>`, x, w, w * 1.23); };
+const soloFood = () => (all()[0] || { look: 'vajce' }).look; // v príbehu Sám v chladničke hrá hráčova vlastná postavička
+// Alobal má v 3D miery v bodoch pre postavičku širokú 264, preto sa väčšia postavička zväčší aj s ním
+const wrapped = (html, w) => clay() ? `<div class="wrapped" style="transform:scale(${w / 264})">${html}</div>` : html;
 const SCENES = {
   spicy: [
     () => ['room', put(PROP.candle(), 960, 130, 325, 'calm', { z: 3, air: 1 }) + puffs(3, 'vapour gold', 960, 160, 100, { y: 300, z: 2, wait: 1 }) + figure(swap('baklazan', 'idle', 'ok', 2.2), 560, 'lean', { w: 290 }) + figure(swap('klobasa', 'idle', 'ok', 2.8), 1360, 'lean back', { w: 290 }) + cue('neon', .1), drapes(false)],
@@ -288,6 +291,14 @@ const SCENES = {
     // Osem sekúnd zrýchlene, potom je polievka studená
     () => ['kit', kitchen() + put(PROP.cup(), 960, 330, 330, '') + `<div class="cooling">${puffs(4, 'vapour', 960, 240, 120, { y: 400, z: 1 })}</div>` + put(PROP.frost(), 960, 336, 184, 'freeze', { y: 545, z: 3, wait: 4.2, air: 1 }) + cue('ice', 4.2)
       + put(inTurn([8, 7, 6, 5, 4, 3, 2, 1, 0].map(PROP.sign), .2, .5), 1330, 230, 230, '', { y: 330, z: 2, air: 1 }) + cue('tick', .2, { n: 8, every: .5 }) + figure(swap('klobasa', 'ready', 'bad', 4.2), 430, 'dash', { w: 310 }) + figure(swap('syr', 'ready', 'bad', 4.2), 1560, 'dash', { w: 310, wait: .2 })],
+  ],
+  sam: [
+    // Partia mizne z taniera po jednom, ostane len hráčova postavička
+    () => ['', [['syr', 330], ['mlieko', 645], ['klobasa', 1275], ['redkovka', 1590]].map(([f, x], i) => [f === soloFood() ? 'mrkva' : f, x, +(.7 + [0, 2, 3, 1][i] * .85).toFixed(2)]).map(([f, x, at]) => put(plateArt(), x, 270, 58, '', { y: FLOOR + 12, z: 0, air: 1 }) + figure(look(f, 'ok'), x, 'plucked', { w: 290, wait: at, z: 2 }) + cue('whoosh', at)).join('') + figure(swap(soloFood(), 'ok', 'bad', 4.2), 960, 'lean', { w: 330, z: 3 })],
+    // Dvere sa pootvoria, dnu padne svetlo a s ním tieň vidličky
+    () => ['midnight', '<i class="ray"></i>' + put(`<div class="ghostly">${forkArt()}</div>`, 1530, 1500, 303, 'creep', { y: 480, wait: 1.6, z: 0, air: 1 }) + cue('door', .2) + figure(swap(soloFood(), 'idle', 'bad', 2.4), 620, 'shiver', { w: 360, wait: 2.4, z: 3 })],
+    // Tri vrstvy alobalu dopadnú na hráča, vidlička o ne cinkne a ustúpi
+    () => ['', [0, 1, 2].map(i => put(sign('foil'), 330, 190, 190, 'stamp', { y: 330 + i * 185, wait: +(1.9 + i * .55).toFixed(2), z: 2, air: 1 }) + cue('foil', 1.9 + i * .55)).join('') + figure(`<div class="swap" style="--at:3s;--plus:0s"><div>${look(soloFood(), 'bad')}</div><div>${wrapped(look(soloFood(), 'ready', ['foil']), wide(380))}</div></div>`, 800, 'cheer', { w: 380, wait: 3, z: 3 }) + put(forkArt(), 1690, 1140, 230, 'poke', { y: 680, wait: 3.6, z: 2, air: 1 }) + cue('clink', 3.6, { plus: .55 }) + clockAt(1310, 220, 330, 'late', 0)],
   ],
   pohoda: [
     () => [clay() ? 'morning' : 'warm', put(PROP.butter(), 560, 480, 271, 'melt', { z: 2 }) + who('syr', 'ok', 1080, 'calm', { w: 350 }) + puffs(3, 'vapour gold', 1080, 170, 100, { y: 340, z: 2, wait: 3.4 }) + who('mlieko', 'ok', 1480, 'calm', { w: 310, wait: .8 })],
