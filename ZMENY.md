@@ -2,6 +2,11 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 51
+
+- Mobil počas hry nezhasne. Na Androide drží displej zapnutý hneď po pripojení, aj keď sa stránka obnoví, a na iPhone od prvého ťuknutia.
+- Keď mobil držanie displeja sám preruší, hra ho do pár sekúnd obnoví. Po odchode z hry mobil zhasína ako zvyčajne.
+
 ## Verzia 50
 
 - 3D chladnička je celá nanovo z plastelíny, v noci aj ráno. Všetko v nej ostalo na svojom mieste.
