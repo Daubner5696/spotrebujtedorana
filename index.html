@@ -45,6 +45,9 @@
   #about .games { display:flex; flex-wrap:wrap; justify-content:center; gap:30px 44px; } .games li { flex:0 1 320px; min-width:230px; } .games img { display:block; width:100%; max-width:340px; height:auto; margin:0 auto 4px; } .games li:nth-child(odd) img { transform:rotate(-2deg); } .games li:nth-child(even) img { transform:rotate(1.5deg); }
   #about div > b, #about li > b { display:block; font-size:25px; line-height:1.2; margin-bottom:5px; color:var(--tag); } #about b i { display:inline-block; margin-left:10px; padding:2px 10px 3px; border-radius:7px; background:var(--tag); color:var(--ink); font-size:17px; font-style:normal; rotate:3deg; vertical-align:3px; }
   #about .facts { grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin-top:44px; } .facts li { padding:22px 26px 24px; border-radius:18px 22px 17px 24px; background:#1c3a42; box-shadow:inset 0 3px 0 rgba(255,255,255,.08),inset 0 -5px 0 rgba(0,0,0,.22); }
+  /* Trailer: obrázok s tlačidlom, prehrávač z YouTube sa načíta až po kliknutí */
+  #trailer { background:var(--deep); text-align:center; } #trailer .film { --b:clamp(7px,1vw,12px); position:relative; display:block; box-sizing:content-box; width:calc(100% - 2*var(--b)); max-width:940px; aspect-ratio:16/9; border:var(--b) solid var(--paper); border-radius:22px; overflow:hidden; background:#000; box-shadow:0 12px 22px rgba(0,0,0,.45); } #trailer img, #trailer iframe { display:block; width:100%; height:100%; border:0; object-fit:cover; }
+  #trailer .film i { position:absolute; left:50%; top:69%; width:clamp(74px,14vw,190px); aspect-ratio:1; border-radius:50%; background:var(--pop); translate:-50% -50%; box-shadow:inset 0 5px 0 rgba(255,255,255,.35),inset 0 -7px 0 rgba(90,0,0,.3),0 8px 16px rgba(0,0,0,.5); transition:scale .15s; } #trailer .film i:after { content:""; position:absolute; left:37%; top:27%; width:36%; height:46%; background:#fff; clip-path:polygon(0 0,100% 50%,0 100%); } #trailer a:hover i { scale:1.08; }
   /* Kroky sú magnetky */
   .step { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:20px 44px; align-items:center; margin:0 0 34px; padding:34px 38px 40px; background:var(--paper); color:var(--ink); rotate:-.5deg; } .step:nth-child(even) { rotate:.5deg; }
   .step:before { content:""; position:absolute; left:50%; top:-15px; width:34px; height:34px; margin-left:-17px; border-radius:50%; background:var(--pop); box-shadow:inset 0 5px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(90,0,0,.3),0 5px 7px rgba(0,0,0,.4); } .step:nth-child(3n+2):before { background:var(--tag); } .step:nth-child(3n):before { background:#4fb3d9; }
@@ -90,6 +93,11 @@
   <div class="nalev" role="img" aria-label="Nálev, moderátor hry"><svg class="klip" viewBox="0 0 100 123.25" aria-hidden="true"><defs><radialGradient id="oko" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#e6dccd"/><stop offset=".7" stop-color="#d8ccbb"/><stop offset="1" stop-color="#c9bba8"/></radialGradient></defs><g transform="rotate(0 41 31.7)"><ellipse cx="41" cy="31.7" rx="4.7" ry="4.9" fill="url(#oko)"/><circle cx="41.6" cy="32.0" r="2.5" fill="#15100e"/><circle cx="40.8" cy="31.0" r=".75" fill="#fff"/></g><g transform="rotate(0 57 33.3)"><ellipse cx="57" cy="33.3" rx="4.7" ry="4.9" fill="url(#oko)"/><circle cx="57.6" cy="33.599999999999994" r="2.5" fill="#15100e"/><circle cx="56.8" cy="32.599999999999994" r=".75" fill="#fff"/></g></svg></div>
 </div></header>
 <div id="cast" aria-hidden="true"></div>
+
+<section class="band" id="trailer">
+  <h2 data-t>Pozri si trailer</h2>
+  <a class="film" href="https://youtu.be/tYraCHNL2XA"><img src="stranka/trailer.webp" width="1280" height="720" alt=""><i></i></a>
+</section>
 
 <section class="band" id="about">
   <h2 data-t>Čo v hre nájdeš</h2>
@@ -144,6 +152,7 @@
   const TEXT = { sk: spots.map(e => e.innerHTML),
     en: [
       "Best Before<br>Dawn",
+      "Watch the trailer (in Slovak)",
       "What is in the game",
       "<b>Quiz</b>Eight modes, from Wild night with tricks through Hot potato and the battle of the shelves to Secret recipe, where you guess special questions from clues.",
       "<b>Drawing</b>Guess my drawing, Finish the scribble, Jigsaw and Broken telephone. You draw with a finger on a phone turned sideways and everyone sees it on the TV.",
@@ -181,6 +190,7 @@
       "The game goes on while at least one phone is connected. When all of them drop out, it pauses, waits and continues once a phone returns. Just open the game page on the phone again."],
     uk: [
       "Спожити<br>до ранку",
+      "Дивись трейлер (словацькою)",
       "Що є у грі",
       "<b>Вікторина</b>Вісім режимів: від Шаленої ночі з хитрощами через Гарячу картоплю та битву полиць до Таємного рецепта, де за підказками вгадують особливі запитання.",
       "<b>Малювання</b>Вгадай, що малюю, Домалюй карлючку, Складанка та Зіпсований телефон. Малюєш пальцем на телефоні, повернутому горизонтально, а бачать усі на телевізорі.",
@@ -217,11 +227,11 @@
       "Ні. Гра відкриється в браузері телефону після сканування QR-коду.",
       "Гра триває, поки під’єднано хоча б один телефон. Якщо від’єднаються всі, вона зупиниться, зачекає й продовжиться, коли телефон повернеться. Просто знову відкрий сторінку гри на телефоні."] };
   const W = {
-    sk: { name: 'Slovenčina', title: 'Spotrebujte do rána – inštalácia', desc: document.querySelector('meta[name=description]').content, host: 'Nálev, moderátor hry', soon: 'Appka sa pripravuje', get: 'Stiahnuť hru (APK)', pc: 'Hra pre Windows', web: 'Hrať online', here: 'adresa tejto stránky', screen: 'Obrazovka', chosen: 'vybrané', browser: 'Prehliadač',
+    sk: { name: 'Slovenčina', title: 'Spotrebujte do rána – inštalácia', desc: document.querySelector('meta[name=description]').content, host: 'Nálev, moderátor hry', soon: 'Appka sa pripravuje', get: 'Stiahnuť hru (APK)', pc: 'Hra pre Windows', web: 'Hrať online', film: 'Prehrať trailer', here: 'adresa tejto stránky', screen: 'Obrazovka', chosen: 'vybrané', browser: 'Prehliadač',
       tv: ['Kde budete hrať', { google: 'Google TV', old: 'Staršia Android TV', pc: 'Počítač s Windows' }], how: ['Cez', { down: 'Downloader (odporúčam)', web: 'Prehliadač v TV' }] },
-    en: { name: 'English', title: 'Best Before Dawn – installation', desc: 'A party game for your TV. Phones are the controllers.', host: 'Brine, the host of the game', soon: 'The app is on its way', get: 'Download the game (APK)', pc: 'Game for Windows', web: 'Play online', here: 'address of this page', screen: 'Screen', chosen: 'selected', browser: 'Browser',
+    en: { name: 'English', title: 'Best Before Dawn – installation', desc: 'A party game for your TV. Phones are the controllers.', host: 'Brine, the host of the game', soon: 'The app is on its way', get: 'Download the game (APK)', pc: 'Game for Windows', web: 'Play online', film: 'Play the trailer', here: 'address of this page', screen: 'Screen', chosen: 'selected', browser: 'Browser',
       tv: ['Play on', { google: 'Google TV', old: 'Older Android TV', pc: 'Windows computer' }], how: ['Using', { down: 'Downloader (recommended)', web: 'TV browser' }] },
-    uk: { name: 'Українська', title: 'Спожити до ранку – встановлення', desc: 'Гра для компанії на телевізорі. Телефони — це пульти.', host: 'Розсіл, ведучий гри', soon: 'Застосунок готується', get: 'Завантажити гру (APK)', pc: 'Гра для Windows', web: 'Грати онлайн', here: 'адреса цієї сторінки', screen: 'Екран', chosen: 'вибрано', browser: 'Браузер',
+    uk: { name: 'Українська', title: 'Спожити до ранку – встановлення', desc: 'Гра для компанії на телевізорі. Телефони — це пульти.', host: 'Розсіл, ведучий гри', soon: 'Застосунок готується', get: 'Завантажити гру (APK)', pc: 'Гра для Windows', web: 'Грати онлайн', film: 'Відтворити трейлер', here: 'адреса цієї сторінки', screen: 'Екран', chosen: 'вибрано', browser: 'Браузер',
       tv: ['Де гратимете', { google: 'Google TV', old: 'Старіший Android TV', pc: 'Комп’ютер з Windows' }], how: ['Через', { down: 'Downloader (раджу)', web: 'Браузер у ТВ' }] } };
   let saved = null; try { saved = localStorage.getItem('weblang'); } catch {}
   const wanted = [new URLSearchParams(location.search).get('lang'), saved, ...(navigator.languages || [])].map(x => String(x || '').slice(0, 2)).map(x => x === 'cs' ? 'sk' : x);
@@ -288,7 +298,7 @@
     const w = W[lang], g = pick.tv === 'google', d = pick.how === 'down', a = $('#get');
     document.documentElement.lang = lang; document.title = w.title; $('meta[name=description]').content = w.desc; $('.nalev').setAttribute('aria-label', w.host);
     spots.forEach((e, i) => { e.innerHTML = TEXT[lang][i]; }); a.textContent = ready ? w.get : w.soon;
-    $('#getpc').textContent = w.pc; $('#play').textContent = w.web;
+    $('#getpc').textContent = w.pc; $('#play').textContent = w.web; const film = $('#trailer .film'); film.setAttribute('aria-label', w.film); if (film.firstChild.tagName === 'IFRAME') film.firstChild.title = w.film;
     $('#steps').innerHTML = (pick.tv === 'pc' ? PC[lang](w.pc) : STEPS[lang](g, d, d ? 'Downloader' : w.browser, owner ? location.host + '/' + repo : w.here, w.get)).map(([h, t, pic], i) => `<section class="step clay"><div><h3>${i + 1}. ${h}</h3><p>${t}</p></div>${pic}</section>`).join('');
     $('#pick').innerHTML = (pick.tv === 'pc' ? ['tv'] : ['tv', 'how']).map(k => { const [name, o] = w[k]; return `<div role="group" aria-label="${name}">${name}: ${Object.entries(o).map(([v, text]) => `<button id="${k}-${v}" aria-pressed="${pick[k] === v}">${text}</button>`).join('')}</div>`; }).join('');
     $('#lang').innerHTML = Object.keys(W).map(k => `<button id="lang-${k}" lang="${k}" aria-pressed="${k === lang}">${W[k].name}</button>`).join('');
@@ -297,6 +307,7 @@
     for (const b of document.querySelectorAll('#pick button, #lang button')) b.onclick = () => { const [k, v] = b.id.split('-'); if (k === 'lang') { lang = v; try { localStorage.setItem('weblang', v); } catch {} } else pick[k] = v; draw(); document.getElementById(b.id).focus(); };
   }
   draw();
+  $('#trailer .film').onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const box = document.createElement('div'), f = document.createElement('iframe'); box.className = 'film'; f.title = W[lang].film; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = 'https://www.youtube-nocookie.com/embed/tYraCHNL2XA?autoplay=1&rel=0&hl=' + lang; box.append(f); e.currentTarget.replaceWith(box); f.focus(); };
   // Tlačidlo ožije samo, keď je na GitHube vydaná appka. Pri výpadku kontroly radšej ponúkne odkaz.
   if (owner) fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`).then(r => r.ok ? r.json() : r.status !== 404, () => true).then(ok => { if (!ok) return; ready = true;
     const p = $('#getpc'); p.href = exe; p.hidden = !!ok.assets && !ok.assets.some(x => x.name === EXE); const a = $('#get'); a.href = apk; a.textContent = W[lang].get; a.removeAttribute('aria-disabled'); });
