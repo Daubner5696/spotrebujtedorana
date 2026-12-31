@@ -215,12 +215,15 @@ const Sfx = (() => {
   let talking = [];
   const hush = () => { say.last = null; talkEnd = 0; for (const s of talking) try { s.stop(); } catch { /* už dohovoril */ } talking = []; };
   // Rozbalená nahrávka zaberá asi 5 až 11 MB, preto v pamäti ostáva len posledných päť súborov. Keď sa niektorá nerozbalí, uvoľní sa pamäť a skúsi sa ešte raz
-  const KEEP = 5;
+  // Dlhšie súbory (do 95 s) zaberú viac, preto spolu smú mať najviac 240 sekúnd; dva posledné ostanú vždy
+  const KEEP = 5, LONG = 240, sizes = {};
+  const trim = () => { const k = Object.keys(clips); let sum = k.reduce((n, x) => n + (sizes[x] || 0), 0); while (k.length > 2 && sum > LONG) { const x = k.shift(); sum -= sizes[x] || 0; delete clips[x]; } };
   const unpack = name => fetch(`voice/${name}.mp3`).then(r => r.ok ? r.arrayBuffer().then(b => ac.decodeAudioData(b)) : null);
   const load = name => {
     const c = clips[name] || unpack(name).catch(() => { for (const k in clips) if (k !== name) delete clips[k]; return unpack(name); }).catch(() => { delete clips[name]; return null; });
     delete clips[name]; clips[name] = c; // naposledy použitá ide na koniec
     const old = Object.keys(clips); old.slice(0, Math.max(0, old.length - KEEP)).forEach(k => delete clips[k]);
+    c.then(b => { if (b) { sizes[name] = b.duration; trim(); } });
     return c;
   };
   let packs;
