@@ -1,6 +1,8 @@
 {
   "sk": {
     "skip_pc": "Stlačením Enter ukážku preskočíte",
+    "fr_retro": "Retro", "fridge": "Chladnička", "fr_nerez": "Moderná nerezová", "fr_bar": "Bar po polnoci", "fr_chalupa": "Babkina chalupa", "fr_mraz": "Stará mraznička",
+    "bye_old": "Stlač Späť. Nová appka z webu sa vypne sama.",
     "bye_off": "Hra sa hneď vypne.", "bye_tap": "Hra je vypnutá, kartu môžeš zavrieť. Keď ju znova spustíte, ťukni sem.",
     "samewifi_pc": "Hráči musia mať mobil v rovnakej domácej Wi‑Fi sieti ako tento počítač.",
     "dontturnoff_pc": "Nevypínaj počítač. Mobily sa pripoja späť samy.",
@@ -580,6 +582,8 @@
   },
   "en": {
     "skip_pc": "Press Enter to skip",
+    "fr_retro": "Retro", "fridge": "Fridge", "fr_nerez": "Modern steel", "fr_bar": "Midnight bar", "fr_chalupa": "Grandma's cottage", "fr_mraz": "Old freezer",
+    "bye_old": "Press Back. The new app from the web closes by itself.",
     "bye_off": "The game will close now.", "bye_tap": "The game is off, you can close this tab. When it starts again, tap here.",
     "samewifi_pc": "Players' phones must be on the same home Wi‑Fi network as this computer.",
     "dontturnoff_pc": "Keep the computer on. Phones will reconnect by themselves.",
@@ -1159,6 +1163,8 @@
   },
   "uk": {
     "skip_pc": "Натисніть Enter, щоб пропустити",
+    "fr_retro": "Ретро", "fridge": "Холодильник", "fr_nerez": "Сучасна сталева", "fr_bar": "Нічний бар", "fr_chalupa": "Бабусина хата", "fr_mraz": "Стара морозилка",
+    "bye_old": "Натисни «Назад». Новий застосунок із сайту вимикається сам.",
     "bye_off": "Гра зараз вимкнеться.", "bye_tap": "Гру вимкнено, вкладку можна закрити. Коли знову її запустите, торкнись тут.",
     "samewifi_pc": "Телефони гравців мають бути в тій самій домашній мережі Wi‑Fi, що й цей комп’ютер.",
     "dontturnoff_pc": "Не вимикай комп’ютер. Телефони під’єднаються самі.",
