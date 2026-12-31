@@ -2,6 +2,13 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 43
+
+- V 3D sa dá vybrať chladnička: Retro, Moderná nerezová, Bar po polnoci, Babkina chalupa alebo Stará mraznička.
+- V bare hrá namiesto bzukotu barová hudba a Nálev je tam zamlada. V chalupe má ľudový klobúčik a valašku.
+- Pikantné je v 3D oveľa červenšie, každá chladnička má preň vlastnú červenú podobu. Kabaretná hudba má vždy prednosť.
+- Po „Dobré ráno“ sa hra vypne skôr a bez ďalšieho stlačenia. Staršia appka v televízore to nevie, treba nainštalovať novú z webu.
+
 ## Verzia 42
 
 - Otáznik s pravidlami Kuchynskej bitky je už len na jednom mieste, vo Výbere hry.
