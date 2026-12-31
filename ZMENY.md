@@ -2,6 +2,11 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 41
+
+- Vo výbere hier je vedľa šípok otáznik. Pri každej hre ukáže jej pravidlá v štyroch krokoch.
+- Vianočné ozdoby sú už len v 2D, 3D verzia má vlastný vzhľad bez nich.
+
 ## Verzia 40
 
 - Nová hra Kuchynská bitka. V Šťuchanici sa potraviny vytláčajú z tácky, mobil je ovládač s páčkou a tlačidlom. Chýbajúcich hráčov doplnia roboti.

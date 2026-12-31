@@ -107,6 +107,10 @@ def problems():
     for m in modes:
         yield from names(f"Režim {m['id']}", m["name"])
         yield from names(f"Popis režimu {m['id']}", m["desc"])
+        for key in () if m.get("battle") else ("how", "how_spicy", "how_shy") if m.get("duo") else ("how",):
+            yield from names(f"Pravidlá režimu {m['id']}", m.get(key))
+            if any(len(rows) != 4 or not all(len(x.split("|")) == 2 and all(y.strip() for y in x.split("|")) for x in rows) for rows in (m.get(key) or {}).values()):
+                yield f"Pravidlá režimu {m['id']}: treba 4 kroky v tvare nadpis|text."
         if set(m["powers"]) - POWERS or not 5 <= m["answerSeconds"] <= 120:
             yield f"Režim {m['id']}: neznámy trik alebo zlý čas."
     hints = load("hints.json")
