@@ -28,7 +28,7 @@
   .lids { position:absolute; left:0; top:0; width:100%; height:100%; } .pol { animation:pol 5s step-end var(--z,0s) infinite; } .cel { animation:cel 5s step-end var(--z,0s) infinite; }
   @keyframes pol { 0%,95.2%,98.4% { opacity:0; } 94%,97.2% { opacity:1; } } @keyframes cel { 0%,97.2% { opacity:0; } 95.2% { opacity:1; } }
   .clay { border-radius:18px 22px 17px 24px; box-shadow:inset 0 4px 0 rgba(255,255,255,.6),inset 0 -7px 0 rgba(110,70,20,.2),0 10px 16px rgba(0,0,0,.42); }
-  .get { display:inline-block; margin:10px 0 18px; background:var(--pop); color:#fff; font-weight:700; font-size:clamp(22px,2.6vw,32px); line-height:1.2; padding:18px 32px 22px; text-decoration:none; rotate:-1deg; box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 0 -7px 0 rgba(90,0,0,.3),0 10px 16px rgba(0,0,0,.42); } .get[aria-disabled] { background:#33505e; }
+  .get { display:inline-block; margin:10px 14px 18px 0; background:var(--pop); color:#fff; font-weight:700; font-size:clamp(22px,2.6vw,32px); line-height:1.2; padding:18px 32px 22px; text-decoration:none; rotate:-1deg; box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 0 -7px 0 rgba(90,0,0,.3),0 10px 16px rgba(0,0,0,.42); } .get[aria-disabled] { background:#33505e; } .get[hidden] { display:none; } .get.pc { background:var(--tag); color:var(--ink); rotate:1deg; font-size:clamp(20px,2.1vw,27px); box-shadow:inset 0 4px 0 rgba(255,255,255,.5),inset 0 -7px 0 rgba(120,80,0,.3),0 10px 16px rgba(0,0,0,.42); }
   #hero .note { font-size:17px; max-width:52ch; }
   #hero { position:relative; } #hero #lang { position:absolute; top:clamp(16px,7.4vw,140px); right:max(9.5vw,18px); display:flex; gap:8px; margin:0; } #lang button { min-height:44px; padding:5px 14px 9px; }
   /* Polica s potravinami */
@@ -41,7 +41,7 @@
   #about { background:var(--deep); color:#fff; } #about ul { list-style:none; margin:0 auto; padding:0; display:grid; } #about a { color:var(--tag); } #about li { line-height:1.45; }
   #hero p, #about li, main p, details p { text-align:justify; hyphens:auto; -webkit-hyphens:auto; } details p { max-width:none; } main > p { max-width:none; } .step p { font-size:clamp(19px,1.75vw,23px); line-height:1.5; margin:0; } .step h3 { font-size:clamp(27px,2.6vw,35px); } .facts li { font-size:19px; }
   /* Hry sú magnetky z výberu hier, pod nimi vlastnosti hry */
-  .games { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:26px 30px; } .games img { display:block; width:100%; max-width:340px; height:auto; margin:0 auto 4px; } .games li:nth-child(odd) img { transform:rotate(-2deg); } .games li:nth-child(even) img { transform:rotate(1.5deg); }
+  #about .games { display:flex; flex-wrap:wrap; justify-content:center; gap:30px 44px; } .games li { flex:0 1 320px; min-width:230px; } .games img { display:block; width:100%; max-width:340px; height:auto; margin:0 auto 4px; } .games li:nth-child(odd) img { transform:rotate(-2deg); } .games li:nth-child(even) img { transform:rotate(1.5deg); }
   #about div > b, #about li > b { display:block; font-size:25px; line-height:1.2; margin-bottom:5px; color:var(--tag); } #about b i { display:inline-block; margin-left:10px; padding:2px 10px 3px; border-radius:7px; background:var(--tag); color:var(--ink); font-size:17px; font-style:normal; rotate:3deg; vertical-align:3px; }
   #about .facts { grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin-top:44px; } .facts li { padding:22px 26px 24px; border-radius:18px 22px 17px 24px; background:#1c3a42; box-shadow:inset 0 3px 0 rgba(255,255,255,.08),inset 0 -5px 0 rgba(0,0,0,.22); }
   /* Kroky sú magnetky */
@@ -63,9 +63,10 @@
 <header id="hero" class="band"><nav id="lang" aria-label="Jazyk / Language / Мова"></nav><div>
   <div>
     <h1 data-t>Spotrebujte<br>do rána</h1>
-    <p data-t>Kvíz, kreslenie a terapia pre 1 až 8 hráčov na Google TV a Android TV. Televízor je javisko, mobily sú ovládače.</p>
+    <p data-t>Kvíz, kreslenie, terapia a bitka pre 1 až 8 hráčov na Google TV, Android TV a na počítači s Windows. Veľká obrazovka je javisko, mobily sú ovládače.</p>
     <a class="get clay" id="get" aria-disabled="true">Appka sa pripravuje</a>
-    <p data-t class="note">Toto je skúšobná verzia (beta). Pred inštaláciou novej appky treba starú odinštalovať. Novinky v hre si potom stiahneš jedným kliknutím priamo na televízore v časti Nastavenia.</p>
+    <a class="get clay pc" id="getpc" hidden></a>
+    <p data-t class="note">Toto je skúšobná verzia (beta). Pred inštaláciou novej appky do televízora treba starú odinštalovať. Novinky si potom stiahneš jedným kliknutím priamo v hre v časti Nastavenia.</p>
   </div>
   <div class="nalev" role="img" aria-label="Nálev, moderátor hry"><svg class="klip" viewBox="0 0 100 123.25" aria-hidden="true"><defs><radialGradient id="oko" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#e6dccd"/><stop offset=".7" stop-color="#d8ccbb"/><stop offset="1" stop-color="#c9bba8"/></radialGradient></defs><g transform="rotate(0 41 31.7)"><ellipse cx="41" cy="31.7" rx="4.7" ry="4.9" fill="url(#oko)"/><circle cx="41.6" cy="32.0" r="2.5" fill="#15100e"/><circle cx="40.8" cy="31.0" r=".75" fill="#fff"/></g><g transform="rotate(0 57 33.3)"><ellipse cx="57" cy="33.3" rx="4.7" ry="4.9" fill="url(#oko)"/><circle cx="57.6" cy="33.599999999999994" r="2.5" fill="#15100e"/><circle cx="56.8" cy="32.599999999999994" r=".75" fill="#fff"/></g></svg></div>
 </div></header>
@@ -77,6 +78,7 @@
     <li><img src="stranka/hra-quiz.webp" width="764" height="612" alt=""><div data-t><b>Kvíz</b>Osem režimov od Divokej noci s trikmi cez Horúci zemiak a súboj políc až po Tajný recept, kde hádate vlastné otázky z indícií.</div></li>
     <li><img src="stranka/hra-draw.webp" width="764" height="612" alt=""><div data-t><b>Kreslenie</b>Hádaj, čo kreslím, Dokonči čmáranicu, Skladačka a Pokazený telefón. Kreslí sa prstom na mobile a obrázok vidia všetci na televízore.</div></li>
     <li><img src="stranka/hra-soul.webp" width="764" height="612" alt=""><div data-t><b>Terapia</b>Nálev vás posadí na maslovú pohovku, pýta sa, háda a rozdáva úlohy. Spoločenská je pre 3 až 8 hráčov, párová pre dvoch.</div></li>
+    <li><img src="stranka/hra-bitka.webp" width="764" height="612" alt=""><div data-t><b>Kuchynská bitka</b>V Šťuchanici sa potraviny vytláčajú z tácky, z mrazničky a z horúcej panvice. Mobil je ovládač s páčkou a tlačidlom. Pre 1 až 8 hráčov, chýbajúcich doplnia roboti.</div></li>
     <li><img src="stranka/hra-band.webp" width="764" height="612" alt=""><div data-t><b>Kapela <i>Čoskoro</i></b>Hudobnú hru ešte len ladíme. Každý bude mať svoj nástroj a hrať sa bude na hrncoch, varechách a mobiloch.</div></li>
   </ul>
   <ul class="facts">
@@ -90,8 +92,8 @@
 </section>
 
 <main class="band">
-  <h2 data-t>Nainštaluj hru do televízora</h2>
-  <p data-t>Zaberie to asi 10 minút a robí sa to iba raz. Vyber, čo máš, a návod sa prispôsobí.</p>
+  <h2 data-t>Spusti hru na televízore alebo počítači</h2>
+  <p data-t>Na televízore to zaberie asi 10 minút a robí sa to iba raz. Na počítači sa nič neinštaluje. Vyber, čo máš, a návod sa prispôsobí.</p>
   <div class="pick" id="pick"></div>
   <div id="steps"></div>
 </main>
@@ -107,15 +109,16 @@
     <details><summary data-t>Ako hru aktualizujem?</summary><p data-t>V hre otvor Nastavenia → Aktualizácia. Hra ukáže, čo pribudlo, a po potvrdení sa sama obnoví. Novú appku treba inštalovať len výnimočne, napríklad kvôli novej ikone.</p></details>
     <details><summary data-t>Nepočujem Nálevov hlas</summary><p data-t>V Nastaveniach skontroluj Zvuk a Hlas Náleva. Po slovensky, anglicky aj ukrajinsky hovorí vo všetkých hrách. Samotné otázky nečíta.</p></details>
     <details><summary data-t>Treba na mobil niečo inštalovať?</summary><p data-t>Nie. Hra sa na mobile otvorí v prehliadači po naskenovaní QR kódu.</p></details>
+    <details><summary data-t>Čo sa stane, keď sa mobil odpojí?</summary><p data-t>Hra ide ďalej, kým je pripojený aspoň jeden mobil. Keď sa odpoja všetky, zastaví sa, počká a po návrate mobilu pokračuje. Stačí na mobile znova otvoriť stránku hry.</p></details>
   </div>
 </section>
 
 <script src="web/art.js"></script>
 <script>
 {
-  const APK = 'spotrebujte-do-rana.apk';
+  const APK = 'spotrebujte-do-rana.apk', EXE = 'Spotrebujte-do-rana.exe';
   const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '', repo = location.pathname.split('/')[1];
-  const apk = `https://github.com/${owner}/${repo}/releases/latest/download/${APK}`;
+  const apk = `https://github.com/${owner}/${repo}/releases/latest/download/${APK}`, exe = apk.replace(APK, EXE);
   const $ = s => document.querySelector(s);
   // Slovenské texty sú priamo na stránke. Preklady majú poradie: nadpisy, zoznam a otázky, potom odseky.
   const spots = [...document.querySelectorAll('[data-t]:not(p)'), ...document.querySelectorAll('p[data-t]')];
@@ -126,6 +129,7 @@
       "<b>Quiz</b>Eight modes, from Wild night with tricks through Hot potato and the battle of the shelves to Secret recipe, where you guess special questions from clues.",
       "<b>Drawing</b>Guess my drawing, Finish the scribble, Jigsaw and Broken telephone. You draw with a finger on the phone and everyone sees it on the TV.",
       "<b>Therapy</b>Brine puts you on the butter couch, asks, guesses and hands out tasks. Group therapy is for 3 to 8 players, couples therapy for two.",
+      "<b>Kitchen battle</b>In Shove-Off the food pushes each other off a tray, out of a freezer and off a hot pan. The phone becomes a controller with a stick and a button. For 1 to 8 players, robots fill the empty places.",
       "<b>Band <i>Coming soon</i></b>The music game is still tuning up. Everyone will have their own instrument: pots, wooden spoons and phones.",
       "<b>Over 1000 questions</b>Four options, True or false, Put it in order and Match the pairs. Choose your topics and a country: World, Slovakia or Ukraine. More than a hundred questions have a picture (<a href=\"web/obrazky.html\">image authors</a>).",
       "<b>Classical music</b>The TV plays a famous tune on glasses, bottles and pots, and you guess what it is. There are also questions about composers, instruments and operas. The tunes come from the game itself, no internet needed. Topics that need sound carry a small speaker badge in the menu, and the game reminds you at the start.",
@@ -133,7 +137,7 @@
       "<b>For shy couples</b>A calmer Spicy pace with no points and no penalties. It starts gently, with a chat and holding hands, and goes further only when you both want to. The TV never shows who said no to what.",
       "<b>Brine speaks</b>The host from the pickle jar introduces the game, comments and teases you now and then. Play in Slovak, English or Ukrainian. Voice and sounds can be turned off separately.",
       "<b>2D or 3D</b>Drawn graphics for any TV, or clay graphics for more powerful ones. At Christmas and Easter the game decorates itself and adds seasonal questions.",
-      "Install the game on your TV",
+      "Get the game on your TV or computer",
       "If something goes wrong",
       "I cannot find unknown sources in the settings",
       "The TV says the app was not installed",
@@ -143,9 +147,10 @@
       "How do I update the game?",
       "I cannot hear Brine",
       "Do phones need an app?",
-      "Quiz, drawing and therapy for 1 to 8 players on Google TV and Android TV. The TV is the stage, phones are the controllers.",
-      "This is a beta version. Uninstall the old app before installing a new one. After that, you get new content with one click on the TV, in Settings.",
-      "It takes about 10 minutes and you only do it once. Choose what you have and the guide will adapt.",
+      "What happens when a phone disconnects?",
+      "Quiz, drawing, therapy and a battle for 1 to 8 players on Google TV, Android TV and Windows computers. The big screen is the stage, phones are the controllers.",
+      "This is a beta version. On a TV, uninstall the old app before installing a new one. After that, you get new content with one click in the game, in Settings.",
+      "On a TV it takes about 10 minutes and you only do it once. On a computer there is nothing to install. Choose what you have and the guide will adapt.",
       "On Google TV, turn on developer mode first, that is step 2. Names and order differ between brands. Look for “unknown sources” or “unknown apps”.",
       "Check the free space on the TV and download the file again. If you already had the game from another source, uninstall it first.",
       "The player's phone must be on the same home Wi‑Fi network as the TV. Turn off any VPN on it and avoid the guest network, which often keeps devices apart.",
@@ -153,13 +158,15 @@
       "Close other apps and start the game again. In Settings, check that Graphics is set to 2D. The 3D version needs a more powerful TV.",
       "In the game, open Settings → Update. It shows what is new and refreshes itself after you confirm. A new app is needed only rarely, for example for a new icon.",
       "In Settings, check Sound and Brine's voice. Brine speaks in every game in Slovak, English and Ukrainian. The questions themselves are not read out.",
-      "No. The game opens in the phone's browser after scanning the QR code."],
+      "No. The game opens in the phone's browser after scanning the QR code.",
+      "The game goes on while at least one phone is connected. When all of them drop out, it pauses, waits and continues once a phone returns. Just open the game page on the phone again."],
     uk: [
       "Спожити<br>до ранку",
       "Що є у грі",
       "<b>Вікторина</b>Вісім режимів: від Шаленої ночі з хитрощами через Гарячу картоплю та битву полиць до Таємного рецепта, де за підказками вгадують особливі запитання.",
       "<b>Малювання</b>Вгадай, що малюю, Домалюй карлючку, Складанка та Зіпсований телефон. Малюєш пальцем на телефоні, а бачать усі на телевізорі.",
       "<b>Терапія</b>Розсіл садить вас на масляну кушетку, розпитує, вгадує та роздає завдання. Терапія для компанії — на 3–8 гравців, парна — для двох.",
+      "<b>Кухонна битва</b>У «Штурханині» продукти виштовхують одне одного з таці, з морозилки та з гарячої сковорідки. Телефон стає пультом із джойстиком і кнопкою. Для 1–8 гравців, вільні місця займуть роботи.",
       "<b>Гурт <i>Незабаром</i></b>Музична гра ще налаштовується. Кожен матиме свій інструмент: каструлі, дерев’яні ложки й телефони.",
       "<b>Понад 1000 запитань</b>Чотири варіанти, Правда чи брехня, Розстав по порядку та З’єднай пари. Оберіть теми й країну: Світ, Словаччина або Україна. Понад сто запитань мають зображення (<a href=\"web/obrazky.html\">автори зображень</a>).",
       "<b>Класична музика</b>Телевізор грає відому мелодію на склянках, пляшках і каструлях, а ви вгадуєте, що це. Є й запитання про композиторів, інструменти та опери. Мелодії звучать із самої гри, інтернет не потрібен. Теми, для яких потрібен звук, мають у меню значок із динаміком, а на початку гра про це нагадає.",
@@ -167,7 +174,7 @@
       "<b>Для сором’язливих</b>Спокійніший темп без балів і покарань. Починається легенько, з розмови й дотику руки, і йде далі, лише коли хочете обоє. Хто від чого відмовився, телевізор не покаже.",
       "<b>Розсіл говорить</b>Ведучий із банки з огірками представляє гру, коментує й часом кепкує. Грати можна словацькою, англійською або українською. Голос і звуки вимикаються окремо.",
       "<b>2D або 3D</b>Мальована графіка для будь-якого телевізора або пластилінова для потужніших. На Різдво та Великдень гра сама прикрашається й додає сезонні запитання.",
-      "Встанови гру на телевізор",
+      "Запусти гру на телевізорі або комп’ютері",
       "Якщо щось не виходить",
       "Не бачу невідомих джерел у налаштуваннях",
       "Телевізор пише, що застосунок не встановлено",
@@ -177,9 +184,10 @@
       "Як оновити гру?",
       "Не чую голосу Розсолу",
       "Чи треба щось встановлювати на телефон?",
-      "Вікторина, малювання й терапія для 1–8 гравців на Google TV та Android TV. Телевізор — це сцена, а телефони — пульти.",
-      "Це бета-версія. Перед встановленням нового застосунку старий треба видалити. Новинки гри потім завантажиш одним натисканням на телевізорі, у розділі Налаштування.",
-      "Це займе близько 10 хвилин і робиться лише раз. Обери, що маєш, і інструкція підлаштується.",
+      "Що буде, якщо телефон від’єднається?",
+      "Вікторина, малювання, терапія та битва для 1–8 гравців на Google TV, Android TV та комп’ютері з Windows. Великий екран — це сцена, а телефони — пульти.",
+      "Це бета-версія. Перед встановленням нового застосунку на телевізор старий треба видалити. Новинки потім завантажиш одним натисканням просто у грі, у розділі Налаштування.",
+      "На телевізорі це займе близько 10 хвилин і робиться лише раз. На комп’ютері нічого не треба встановлювати. Обери, що маєш, і інструкція підлаштується.",
       "На Google TV спершу ввімкни режим розробника, це крок 2. Назви та порядок пунктів залежать від марки. Шукай слова «невідомі джерела», «невідомі застосунки» або «Unknown sources».",
       "Перевір вільне місце на телевізорі та завантаж файл знову. Якщо гру вже встановлено з іншого джерела, спершу видали її.",
       "Телефон гравця має бути в тій самій домашній мережі Wi‑Fi, що й телевізор. Вимкни на ньому VPN і не користуйся гостьовою мережею, вона часто відокремлює пристрої.",
@@ -187,14 +195,15 @@
       "Закрий інші застосунки та запусти гру знову. У Налаштуваннях перевір, чи Графіка стоїть на 2D. Для 3D потрібен потужніший телевізор.",
       "У грі відкрий Налаштування → Оновлення. Гра покаже новинки й після підтвердження оновиться сама. Новий застосунок потрібен рідко, наприклад для нової іконки.",
       "У Налаштуваннях перевір Звук і голос Розсолу. Словацькою, англійською та українською він говорить в усіх іграх. Самі запитання він не читає.",
-      "Ні. Гра відкриється в браузері телефону після сканування QR-коду."] };
+      "Ні. Гра відкриється в браузері телефону після сканування QR-коду.",
+      "Гра триває, поки під’єднано хоча б один телефон. Якщо від’єднаються всі, вона зупиниться, зачекає й продовжиться, коли телефон повернеться. Просто знову відкрий сторінку гри на телефоні."] };
   const W = {
-    sk: { name: 'Slovenčina', title: 'Spotrebujte do rána – inštalácia', desc: document.querySelector('meta[name=description]').content, host: 'Nálev, moderátor hry', soon: 'Appka sa pripravuje', get: 'Stiahnuť hru (APK)', here: 'adresa tejto stránky', screen: 'Obrazovka TV', chosen: 'vybrané', browser: 'Prehliadač',
-      tv: ['Televízor', { google: 'Google TV', old: 'Staršia Android TV' }], how: ['Cez', { down: 'Downloader (odporúčam)', web: 'Prehliadač v TV' }] },
-    en: { name: 'English', title: 'Best Before Dawn – installation', desc: 'A party game for your TV. Phones are the controllers.', host: 'Brine, the host of the game', soon: 'The app is on its way', get: 'Download the game (APK)', here: 'address of this page', screen: 'TV screen', chosen: 'selected', browser: 'Browser',
-      tv: ['TV', { google: 'Google TV', old: 'Older Android TV' }], how: ['Using', { down: 'Downloader (recommended)', web: 'TV browser' }] },
-    uk: { name: 'Українська', title: 'Спожити до ранку – встановлення', desc: 'Гра для компанії на телевізорі. Телефони — це пульти.', host: 'Розсіл, ведучий гри', soon: 'Застосунок готується', get: 'Завантажити гру (APK)', here: 'адреса цієї сторінки', screen: 'Екран телевізора', chosen: 'вибрано', browser: 'Браузер',
-      tv: ['Телевізор', { google: 'Google TV', old: 'Старіший Android TV' }], how: ['Через', { down: 'Downloader (раджу)', web: 'Браузер у ТВ' }] } };
+    sk: { name: 'Slovenčina', title: 'Spotrebujte do rána – inštalácia', desc: document.querySelector('meta[name=description]').content, host: 'Nálev, moderátor hry', soon: 'Appka sa pripravuje', get: 'Stiahnuť hru (APK)', pc: 'Hra pre Windows', here: 'adresa tejto stránky', screen: 'Obrazovka', chosen: 'vybrané', browser: 'Prehliadač',
+      tv: ['Kde budete hrať', { google: 'Google TV', old: 'Staršia Android TV', pc: 'Počítač s Windows' }], how: ['Cez', { down: 'Downloader (odporúčam)', web: 'Prehliadač v TV' }] },
+    en: { name: 'English', title: 'Best Before Dawn – installation', desc: 'A party game for your TV. Phones are the controllers.', host: 'Brine, the host of the game', soon: 'The app is on its way', get: 'Download the game (APK)', pc: 'Game for Windows', here: 'address of this page', screen: 'Screen', chosen: 'selected', browser: 'Browser',
+      tv: ['Play on', { google: 'Google TV', old: 'Older Android TV', pc: 'Windows computer' }], how: ['Using', { down: 'Downloader (recommended)', web: 'TV browser' }] },
+    uk: { name: 'Українська', title: 'Спожити до ранку – встановлення', desc: 'Гра для компанії на телевізорі. Телефони — це пульти.', host: 'Розсіл, ведучий гри', soon: 'Застосунок готується', get: 'Завантажити гру (APK)', pc: 'Гра для Windows', here: 'адреса цієї сторінки', screen: 'Екран', chosen: 'вибрано', browser: 'Браузер',
+      tv: ['Де гратимете', { google: 'Google TV', old: 'Старіший Android TV', pc: 'Комп’ютер з Windows' }], how: ['Через', { down: 'Downloader (раджу)', web: 'Браузер у ТВ' }] } };
   let saved = null; try { saved = localStorage.getItem('weblang'); } catch {}
   const wanted = [new URLSearchParams(location.search).get('lang'), saved, ...(navigator.languages || [])].map(x => String(x || '').slice(0, 2)).map(x => x === 'cs' ? 'sk' : x);
   let lang = wanted.find(x => W[x]) || 'sk', ready = false;
@@ -231,6 +240,26 @@
       ['Під’єднайте телефони та грайте', 'Під’єднайте телефони до <b>тієї самої домашньої мережі Wi‑Fi</b>, що й телевізор, і відскануйте QR-код з екрана. Кожен вводить ім’я та обирає продукт.', tv('Спожити до ранку', ['Скануй і залазь', 'Почати ніч'], 1)],
     ] };
 
+  const PC = {
+    sk: get => [
+      ['Stiahni hru', `Hore na tejto stránke vyber žlté tlačidlo <b>${get}</b>. Je to jeden súbor, asi 50 MB. Treba Windows 10 alebo 11 a prehliadač Edge alebo Chrome.`, tv('Stiahnuté súbory', [[EXE, 'hotovo'], 'Otvoriť priečinok'], 0)],
+      ['Spusti súbor', 'Otvor ho dvojitým kliknutím. Hra nemá platený podpis vydavateľa, preto sa môže ukázať modré okno „Systém Windows ochránil váš počítač“. Ak máš súbor z tejto stránky, vyber <b>Ďalšie informácie</b> a potom <b>Napriek tomu spustiť</b>.', tv('Systém Windows ochránil váš počítač', ['Ďalšie informácie', 'Napriek tomu spustiť'], 1)],
+      ['Povoľ prístup k sieti', 'Keď sa Windows opýta na sieť, daj <b>Povoliť</b>. Bez toho sa mobily k hre nepripoja. Hra sa potom sama otvorí na celú obrazovku.', tv('Povoliť prístup k sieti?', ['Povoliť', 'Zrušiť'], 0)],
+      ['Pripojte mobily a hrajte', 'Pripojte mobily do <b>rovnakej domácej Wi‑Fi siete</b>, v ktorej je počítač, a naskenujte QR kód z obrazovky. Ovláda sa myšou alebo šípkami a Enterom. Hru vypneš klávesom <b>Esc</b> v hlavnom menu.', tv('Spotrebujte do rána', ['Naskenuj a vlez dnu', 'Začať noc'], 1)],
+    ],
+    en: get => [
+      ['Download the game', `At the top of this page, choose the yellow button <b>${get}</b>. It is a single file, about 50 MB. You need Windows 10 or 11 and the Edge or Chrome browser.`, tv('Downloads', [[EXE, 'done'], 'Open folder'], 0)],
+      ['Run the file', 'Open it with a double click. The game has no paid publisher signature, so a blue window “Windows protected your PC” may appear. If you got the file from this page, choose <b>More info</b> and then <b>Run anyway</b>.', tv('Windows protected your PC', ['More info', 'Run anyway'], 1)],
+      ['Allow network access', 'When Windows asks about the network, choose <b>Allow</b>. Without it, phones cannot connect to the game. The game then opens in full screen by itself.', tv('Allow network access?', ['Allow', 'Cancel'], 0)],
+      ['Connect phones and play', 'Connect the phones to the <b>same home Wi‑Fi network</b> as the computer and scan the QR code on the screen. Use the mouse, or the arrow keys and Enter. To quit, press <b>Esc</b> in the main menu.', tv('Best Before Dawn', ['Scan and climb in', 'Start the night'], 1)],
+    ],
+    uk: get => [
+      ['Завантаж гру', `Угорі цієї сторінки обери жовту кнопку <b>${get}</b>. Це один файл, близько 50 МБ. Потрібні Windows 10 або 11 і браузер Edge чи Chrome.`, tv('Завантаження', [[EXE, 'готово'], 'Відкрити папку'], 0)],
+      ['Запусти файл', 'Відкрий його подвійним клацанням. Гра не має платного підпису видавця, тому може з’явитися синє вікно про захист Windows. Якщо файл із цієї сторінки, обери <b>Докладніше</b>, а потім <b>Усе одно запустити</b>.', tv('Захист Windows', ['Докладніше', 'Усе одно запустити'], 1)],
+      ['Дозволь доступ до мережі', 'Коли Windows запитає про мережу, обери <b>Дозволити</b>. Без цього телефони не під’єднаються до гри. Потім гра сама відкриється на весь екран.', tv('Дозволити доступ до мережі?', ['Дозволити', 'Скасувати'], 0)],
+      ['Під’єднайте телефони та грайте', 'Під’єднайте телефони до <b>тієї самої домашньої мережі Wi‑Fi</b>, що й комп’ютер, і відскануйте QR-код з екрана. Керуй мишею або стрілками та Enter. Вийти з гри можна клавішею <b>Esc</b> у головному меню.', tv('Спожити до ранку', ['Скануй і залазь', 'Почати ніч'], 1)],
+    ] };
+
   // Slovenské delenie slov, prehliadače ho nemajú. Delí len istotu: sa-mo-hlás-ka
   const V = 'aáäeéiíoóôuúyý', C = 'bcčdďfghjklĺľmnňpqrŕsštťvwxzž', CUT = new RegExp(`([${V}])(?=(?:ch|dz|dž|[${C}])[${V}])|([${V}][${C}])(?=(?:ch|dz|dž|[${C}])[${V}])`, 'gi');
   const hyphens = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), list = []; while (w.nextNode()) if (!w.currentNode.parentNode.closest('code')) list.push(w.currentNode);
@@ -240,15 +269,17 @@
     const w = W[lang], g = pick.tv === 'google', d = pick.how === 'down', a = $('#get');
     document.documentElement.lang = lang; document.title = w.title; $('meta[name=description]').content = w.desc; $('.nalev').setAttribute('aria-label', w.host);
     spots.forEach((e, i) => { e.innerHTML = TEXT[lang][i]; }); a.textContent = ready ? w.get : w.soon;
-    $('#steps').innerHTML = STEPS[lang](g, d, d ? 'Downloader' : w.browser, owner ? location.host + '/' + repo : w.here, w.get).map(([h, t, pic], i) => `<section class="step clay"><div><h3>${i + 1}. ${h}</h3><p>${t}</p></div>${pic}</section>`).join('');
-    $('#pick').innerHTML = ['tv', 'how'].map(k => { const [name, o] = w[k]; return `<div role="group" aria-label="${name}">${name}: ${Object.entries(o).map(([v, text]) => `<button id="${k}-${v}" aria-pressed="${pick[k] === v}">${text}</button>`).join('')}</div>`; }).join('');
+    $('#getpc').textContent = w.pc;
+    $('#steps').innerHTML = (pick.tv === 'pc' ? PC[lang](w.pc) : STEPS[lang](g, d, d ? 'Downloader' : w.browser, owner ? location.host + '/' + repo : w.here, w.get)).map(([h, t, pic], i) => `<section class="step clay"><div><h3>${i + 1}. ${h}</h3><p>${t}</p></div>${pic}</section>`).join('');
+    $('#pick').innerHTML = (pick.tv === 'pc' ? ['tv'] : ['tv', 'how']).map(k => { const [name, o] = w[k]; return `<div role="group" aria-label="${name}">${name}: ${Object.entries(o).map(([v, text]) => `<button id="${k}-${v}" aria-pressed="${pick[k] === v}">${text}</button>`).join('')}</div>`; }).join('');
     $('#lang').innerHTML = Object.keys(W).map(k => `<button id="lang-${k}" lang="${k}" aria-pressed="${k === lang}">${W[k].name}</button>`).join('');
     if (lang === 'sk') document.querySelectorAll('#hero p, #about li, .step p, details p').forEach(hyphens);
     for (const b of document.querySelectorAll('#pick button, #lang button')) b.onclick = () => { const [k, v] = b.id.split('-'); if (k === 'lang') { lang = v; try { localStorage.setItem('weblang', v); } catch {} } else pick[k] = v; draw(); document.getElementById(b.id).focus(); };
   }
   draw();
   // Tlačidlo ožije samo, keď je na GitHube vydaná appka. Pri výpadku kontroly radšej ponúkne odkaz.
-  if (owner) fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`).then(r => r.status !== 404, () => true).then(ok => { if (!ok) return; ready = true; const a = $('#get'); a.href = apk; a.textContent = W[lang].get; a.removeAttribute('aria-disabled'); });
+  if (owner) fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`).then(r => r.ok ? r.json() : r.status !== 404, () => true).then(ok => { if (!ok) return; ready = true;
+    const p = $('#getpc'); p.href = exe; p.hidden = !!ok.assets && !ok.assets.some(x => x.name === EXE); const a = $('#get'); a.href = apk; a.textContent = W[lang].get; a.removeAttribute('aria-disabled'); });
 }
 </script>
 </body>

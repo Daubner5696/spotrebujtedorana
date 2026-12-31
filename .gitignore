@@ -3,3 +3,5 @@ __pycache__/
 android/.gradle/
 android/**/build/
 android/local.properties
+pc/build/
+pc/hotovo/

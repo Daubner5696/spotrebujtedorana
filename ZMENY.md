@@ -2,6 +2,14 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 40
+
+- Nová hra Kuchynská bitka. V Šťuchanici sa potraviny vytláčajú z tácky, mobil je ovládač s páčkou a tlačidlom. Chýbajúcich hráčov doplnia roboti.
+- Tri arény: Tácka, Mraznička a Panvica. Z police padajú veci, ktoré pomôžu alebo uškodia, a pravidlá vysvetlí otáznik v menu.
+- Hra je aj pre počítač s Windows. Stiahne sa z webu ako jeden súbor a sama sa otvorí na celú obrazovku.
+- Keď sa odpoja všetky mobily, každá hra sa zastaví a po návrate mobilu pokračuje.
+- Pri vypnutí hry sa oči v tme zavrú a úplne zmiznú, zdola svitne a hra povie Dobré ráno. Mobily sa odpoja samy a s novou appkou sa hra vypne bez druhého stlačenia Späť.
+
 ## Verzia 39
 
 - Dabing je kompletný vo všetkých troch jazykoch: Nálev aj Madam Šľahačka hovoria po slovensky, anglicky aj ukrajinsky vo všetkých hrách.
