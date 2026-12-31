@@ -421,7 +421,7 @@ async function shyNight() {
   bond = []; heat = 1; await hostTalk(T('host_shy_spicy'), esc(T('tempo3')), 0, 1, ['host_shy_spicy']);
   let ok = 0; panel.innerHTML = `<div class="big"><h2>${esc(T('tempo3'))}</h2><p>${esc(T('lim_tv'))}</p><div class="ready"></div></div>`; unfold(panel.firstChild);
   await collect(p => ({ v: 'soul', head: T('tempo3', {}, p.lang), q: '', options: [T('lim_go', {}, p.lang)], big: true, pass: 'spicy_no' }), (p, m) => { if (m.t === 'pass') ok = -1; return m.t === 'vote'; }, { stop: () => ok < 0 });
-  if (ok < 0) { cfg.pmood = 1; tune(); panel.innerHTML = ''; softWait(); await hostTalk(T('lim_no'), '', 1800, 1); return false; }
+  if (ok < 0) { await curtain(() => { cfg.pmood = 1; panel.innerHTML = ''; return tune(); }); softWait(); await hostTalk(T('lim_no'), '', 1800, 1); return false; }
   const per = { 5: 2, 8: 3, 12: 4 }[cfg.len] || 3, plans = [['ends', 'couch', 'warm', 'act'], ['warm', 'spot', 'act', 'ends'], ['ends', 'warm', 'wish', 'act']], turn = shuffle(all()), at = {}; let stays = 0;
   for (;;) {
     setNight(heat - 1, (heat - 1) / 3); const label = T('shy_l' + heat), plan = plans[heat - 1];
@@ -494,7 +494,7 @@ async function agree() {
   panel.innerHTML = `<div class="big"><h2>${esc(T('pmood2'))}</h2><p>${esc(T('lim_tv'))}</p><div class="ready"></div></div>`; unfold(panel.firstChild);
   await collect(p => ({ v: 'limits', head: T('lim_head', {}, p.lang), options: ids.map(i => T('lim' + i, {}, p.lang)) }), (p, m) => { if (m.t === 'pass') { no = true; return true; } if (m.t !== 'limits' || !Array.isArray(m.v)) return false; p.ok18 = m.v.filter(i => ids.includes(i)); return true; }, { stop: () => no });
   if (!no && all().every(p => p.ok18)) { LIMITS = new Set(ids.filter(i => all().every(p => p.ok18.includes(i)))); return; }
-  cfg.pmood = 1; tune(); panel.innerHTML = ''; each(() => wait('w_tv', '')); await hostTalk(T('lim_no'), '', 1800, 1); // stačí, že jeden nechce
+  await curtain(() => { cfg.pmood = 1; panel.innerHTML = ''; return tune(); }); each(() => wait('w_tv', '')); await hostTalk(T('lim_no'), '', 1800, 1); // stačí, že jeden nechce
 }
 // Koleso šťastia: osem dielikov, ručička hore cvaká o kolíky a koleso zastane tesne za posledným
 const LUCK = [[/bozk/i, '💋'], [/oči|zrkad|striptíz|bielizn/i, '👀'], [/masáž|ruky|zadku|hračk/i, '✋'], [/poloh|stoličke|posteli|cudzinc/i, '🛋️'], [/ľad|vyvrchol|orálne/i, '🌡️']];

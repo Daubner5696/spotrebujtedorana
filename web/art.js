@@ -103,7 +103,7 @@ const samPic = (id, d3) => d3 ? thing(id === 'butter' ? 'p-butter' : id) : id ==
 const strip = (w, h, x, y) => `<div style="width:100%;height:100%;background:url(clay/veci.webp) ${x / (2112 - w) * 100}% ${y / (1056 - h) * 100}%/${211200 / w}% ${105600 / h}% no-repeat"></div>`;
 // Emoji majú v 3D vlastné plastelínové ikony z clay/ikony.webp, v 2D ostávajú znaky
 const ICONS = ['🛋️', '🎨', '✏️', '👀', '🧲', '⚖️', '🙋', '💬', '🌡️', '🔢', '👯', '📜', '💞', '🤫', '🎟️', '💋'], SAME = { '✍️': '✏️', '📋': '📜', '💌': '💞', '🤝': '💞', '🎰': '🎟️' };
-const emo = e => { if (!clay()) return e; if (e === '🦠') return thing('mould'); if (e === '🥒') return `<i class="ico">${PROP.cucumber()}</i>`; const n = ICONS.indexOf(SAME[e] || e); return n < 0 ? e : `<i class="ico sheet3" style="background-position:${n % 8 / 7 * 100}% ${Math.floor(n / 8) * 50}%"></i>`; };
+const emo = e => { if (!clay()) return e; if (e === '🦠') return thing('mould'); if (e === '🥔') return `<i class="ico">${PROP.potato().replace('blink', '')}</i>`; if (e === '🥒') return `<i class="ico">${PROP.cucumber()}</i>`; const n = ICONS.indexOf(SAME[e] || e); return n < 0 ? e : `<i class="ico sheet3" style="background-position:${n % 8 / 7 * 100}% ${Math.floor(n / 8) * 50}%"></i>`; };
 // Viečka na žmurkanie v 3D: pre riadky 0 pokoj, 1 premýšľa, 3 smutný: ľavé oko x, y, pravé x, y, polomer (v % obrázka, merané z potraviny.webp). Veselá tvár má oči privreté od smiechu
 const LIDS = {
   avokado: { 0: [42.8, 38.5, 57.5, 38.5, 5.4], 1: [40.1, 37.8, 55, 37.6, 5.4], 3: [42.8, 41, 58.1, 41, 5.8] },

@@ -143,7 +143,7 @@ async function potatoRound(skipped, label, level) {
   try {
     while (alive) {
       const q = quickQuestion(level), order = shuffle([0, 1, 2, 3]), right = order.indexOf(0), answers = l => { const a = q.answers(l); return order.map(i => a[i]); }, me = holder;
-      const card = await bigText(`<div class="label"><header><span>🥔 ${esc(T('p_has', { name: me.name }))}</span><span>${esc(label)}</span></header><div class="q">${esc(q.text(cfg.lang))}</div></div>`, 200);
+      const card = await bigText(`<div class="label"><header><span>${emo('🥔')} ${esc(T('p_has', { name: me.name }))}</span><span>${esc(label)}</span></header><div class="q">${esc(q.text(cfg.lang))}</div></div>`, 200);
       const paint = open => tight(`${card}<div class="answers">${answers(cfg.lang).map((a, i) => `<div class="answer ${!open ? '' : i === right ? 'yes' : 'no'}"><span>${esc(a)}</span><span>${open && me.pick === i ? mini(me) : ''}</span></div>`).join('')}</div>`);
       me.pick = null; spot(); paint(false);
       each(p => p === me ? { v: 'question', img: '', q: q.text(p.lang), answers: answers(p.lang), fx: [] } : wait('p_has', 'p_wait', { name: me.name }));

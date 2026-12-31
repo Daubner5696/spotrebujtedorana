@@ -99,9 +99,21 @@ const PROP = {
   sun: () => `<svg viewBox="0 0 300 300"><g fill="#ffd21f" opacity=".9"><circle cx="150" cy="150" r="72"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M138 50l12-46 12 46z" transform="rotate(${a} 150 150)"/>`).join('')}</g></svg>`,
 };
 // Skutočné 3D obrázky z clay/p-*.webp: [šírka, výška, počet záberov]. Druhý záber je žmurknutie alebo iný plameň
-const P3 = { cucumber: [220, 484, 2], candle: [132, 330, 2], banana: [174, 300, 2], buns: [385, 220, 2], wrap: [382, 200, 2], whisk: [150, 300, 1], peach: [260, 260, 1], oyster: [277, 240, 1], dough: [402, 220, 1], carton: [626, 200, 1], butter: [374, 220, 1], grater: [209, 300, 1], mustard: [190, 300, 1], spoons: [290, 280, 1], horse: [320, 280, 1], digits: [320, 240, 1], back: [222, 290, 1], chair: [213, 290, 1], bottle: [232, 290, 1], chilli: [150, 150, 1], frost: [330, 405, 1] };
-const shot = k => { const [w, h, n] = P3[k]; return `<svg class="p3" viewBox="0 0 ${w} ${h}" aria-hidden="true"><svg width="${w}" height="${h}" overflow="hidden"><image class="${n > 1 ? k === 'candle' ? 'flame' : 'blink' : ''}" style="--w:-${w}px;animation-delay:-${(Math.random() * 4).toFixed(1)}s" href="clay/p-${k}.webp" width="${w * n}" height="${h}" preserveAspectRatio="none"/></svg></svg>`; };
-for (const k of Object.keys(P3)) { const flat = PROP[k]; PROP[k] = (...a) => clay() || !flat ? shot(k) : flat(...a); }
+const P3 = { cucumber: [220, 484, 2], candle: [132, 330, 2], banana: [174, 300, 2], buns: [385, 220, 2], wrap: [382, 200, 2], whisk: [150, 300, 1], oyster: [277, 240, 1], dough: [402, 220, 1], carton: [626, 200, 1], butter: [374, 220, 1], grater: [209, 300, 1], mustard: [190, 300, 1], spoons: [290, 280, 1], horse: [320, 280, 1], digits: [320, 240, 1], back: [222, 290, 1], chair: [213, 290, 1], bottle: [232, 290, 1], chilli: [150, 150, 1], frost: [330, 405, 1],
+  // Horúci zemiak leží v súbore s broskyňou: ďalej súbor, posun x, y a celá veľkosť hárku
+  peach: [260, 260, 1, 'peach', 0, 0, 960, 1880], potato: [300, 300, 2, 'peach', 0, 260, 960, 1880],
+  cup: [256, 256, 1, 'peach', 300, 0, 960, 1880], pot: [360, 249, 1, 'peach', 600, 0, 960, 1880], kettle: [336, 258, 1, 'peach', 600, 254, 960, 1880],
+  clock: [260, 260, 1, 'peach', 0, 562, 960, 1880], bin: [286, 308, 1, 'peach', 262, 562, 960, 1880], honey: [246, 336, 1, 'peach', 550, 562, 960, 1880],
+  stove: [560, 390, 1, 'peach', 0, 902, 960, 1880], oven: [396, 396, 1, 'peach', 562, 902, 960, 1880], ovenDoor: [380, 298, 1, 'peach', 0, 1300, 960, 1880], hotDoor: [380, 298, 1, 'peach', 382, 1300, 960, 1880],
+  salt: [130, 217, 1, 'peach', 790, 1320, 960, 1880], mug: [240, 206, 1, 'peach', 0, 1600, 960, 1880], lens: [162, 212, 1, 'peach', 798, 562, 960, 1880],
+  toast: [180, 150, 1, 'peach', 240, 1600, 960, 1880], toast2: [180, 150, 1, 'peach', 422, 1600, 960, 1880], crown: [168, 115, 1, 'peach', 604, 1600, 960, 1880], hat: [180, 152, 1, 'peach', 774, 1600, 960, 1880],
+  strand: [182, 56, 1, 'peach', 240, 1752, 960, 1880], ropeL: [48, 56, 1, 'peach', 424, 1752, 960, 1880], ropeR: [48, 56, 1, 'peach', 474, 1752, 960, 1880], ladle: [275, 72, 1, 'peach', 0, 1808, 960, 1880] };
+const shot = k => { const [w, h, n, file = k, x = 0, y = 0, W = w * n, H = h] = P3[k]; return `<svg class="p3" viewBox="0 0 ${w} ${h}" aria-hidden="true"><svg width="${w}" height="${h}" overflow="hidden"><image class="${n > 1 ? k === 'candle' ? 'flame' : 'blink' : ''}" style="--w:-${w}px;animation-delay:-${(Math.random() * 4).toFixed(1)}s" href="clay/p-${file}.webp" x="${-x}" y="${-y}" width="${W}" height="${H}" preserveAspectRatio="none"/></svg></svg>`; };
+for (const k of Object.keys(P3)) { const flat = PROP[k]; PROP[k] = (...a) => clay() || !flat ? shot(a[0] && { ovenDoor: 'hotDoor', toast: 'toast2' }[k] || k) : flat(...a); }
+// Lano je poskladané z jedného kúska a dvoch koncov, lyžica leží v hárku naležato
+{ const rope = PROP.rope, spoon = PROP.spoon, piece = (k, x, w) => shot(k).replace('<svg class="p3"', `<svg x="${x}" width="${w}" height="70" preserveAspectRatio="none"`);
+  PROP.rope = (w = 1100) => { if (!clay()) return rope(w); const n = Math.round((w - 120) / 228), s = (w - 120) / n; return `<svg class="p3" viewBox="0 0 ${w} 70" aria-hidden="true">${piece('ropeL', 0, 61)}${Array.from({ length: n }, (_, i) => piece('strand', 60 + i * s, s + 1)).join('')}${piece('ropeR', w - 60, 60)}</svg>`; };
+  PROP.spoon = () => clay() ? `<svg class="p3" viewBox="0 0 72 275" aria-hidden="true"><g transform="matrix(0 1 -1 0 72 0)">${shot('ladle').replace('<svg class="p3"', '<svg width="275" height="72"')}</g></svg>` : spoon(); }
 // Madam v 3D je zložená z vrstiev, každá sa hýbe vlastným rytmom: telo s tvárou, koniec boa, ruka s mikrofónom a účes
 { const flat = PROP.madam; PROP.madam = () => clay() ? '<div class="m3"><i class="face"></i><i class="tail"></i><i class="arm"></i><i class="hair"></i></div>' : flat(); }
 

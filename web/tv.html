@@ -182,7 +182,7 @@
   #claybg:after { content:""; position:absolute; top:0; right:0; bottom:0; left:0; will-change:opacity; transition:background-color 1s steps(6); } [data-act="0"] #claybg:after { background-color:rgba(120,190,80,.08); } [data-act="2"] #claybg:after { background-color:rgba(60,140,255,.17); } [data-act="3"] #claybg:after { background-color:rgba(255,160,50,.16); }
   .clay #shelf, .clay #rail, .clay #props, .clay #bulb, .clay #wall { visibility:hidden; transition:none; }
   /* Hĺbka 3D chladničky: stmavené kúty, svetlo na polici a dva pásy studenej hmly za postavami. Hýbe sa len posun, na slabšej TV hmla zmizne */
-  #hmla { display:none; top:0; right:0; bottom:0; left:0; overflow:hidden; pointer-events:none; } .clay:not(.spicy):not(.kab):not(.gala):not(.door) #hmla { display:block; }
+  #hmla { display:none; top:0; right:0; bottom:0; left:0; overflow:hidden; pointer-events:none; } .clay:not(.spicy):not(.gala):not(.door) #hmla { display:block; }
   #hmla:before { content:""; position:absolute; top:0; right:0; bottom:0; left:0; background:radial-gradient(760px 90px at 50% 868px,rgba(255,214,140,.20),transparent),radial-gradient(1250px 860px at 50% 46%,transparent 55%,rgba(2,10,18,.55)); }
   #hmla i { position:absolute; left:0; width:3840px; height:250px; background:radial-gradient(330px 74px at 300px 160px,rgba(206,236,246,.34),transparent),radial-gradient(420px 58px at 900px 186px,rgba(206,236,246,.30),transparent),radial-gradient(280px 88px at 1420px 150px,rgba(206,236,246,.26),transparent),radial-gradient(240px 50px at 1690px 196px,rgba(206,236,246,.30),transparent); background-size:1920px 250px; animation:hmla 75s linear infinite; }
   #hmla i { top:690px; opacity:.75; } #hmla i + i { top:706px; opacity:.45; animation-duration:48s; animation-direction:reverse; } @keyframes hmla { to { transform:translateX(-1920px); } }
@@ -505,6 +505,29 @@
   #stage.clay.door #panel button:not(.ware) { background-image:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,0) 16%,rgba(96,54,18,0) 78%,rgba(96,54,18,.2)),url(clay/hlina.webp) !important; background-size:100% 100%,320px 320px !important; }
   #stage.clay.door #panel .home #start { box-shadow:inset 0 3px 0 rgba(255,255,255,.4), inset 0 -5px 0 rgba(90,0,0,.22), 0 6px 0 rgba(0,0,0,.22), 0 13px 0 rgba(0,0,0,.09); }
   #stage.clay.door #panel .home #start:before, #stage.clay.door #panel .home .season:before, #stage.clay.door #panel .home .tile:before { background-image:radial-gradient(circle at 34% 28%,rgba(255,255,255,.75),rgba(255,255,255,0) 42%),radial-gradient(circle at 42% 38%,rgba(40,10,0,0) 45%,rgba(40,10,0,.42) 100%); box-shadow:0 5px 0 rgba(0,0,0,.2); }
+/* Opona pri zapnutí a vypnutí Pikantného: dve polovice, hýbe sa len transform */
+#opona { top:0; right:0; bottom:0; left:0; z-index:18; overflow:hidden; } #opona i { position:absolute; top:0; bottom:-64px; left:0; width:51%; background:repeating-linear-gradient(90deg,#5c0a1f 0 18px,#a3153a 60px 74px,#5c0a1f 118px); will-change:transform; transform:translateX(-104%); } #opona .r { left:auto; right:0; transform:translateX(104%); } .clay #opona i { background:url(clay/opona.webp) 0 0/100% 100%; }
+/* Text na prešívaných dvierkach má tmavý štítok so zlatým okrajom, bez rozmazaných tieňov */
+#stage.clay.spicy.dz.door .bar { background:#34061a; border:3px solid #d9a441; border-radius:20px; padding:10px 14px 10px 26px; } #stage.clay.spicy.dz.door .bar h2, #stage.clay.spicy.dz.door .bar p, #stage.clay.spicy.dz.door .rows > b, #stage.clay.spicy.dz.door .home > p:not(.hello) { color:#fff6e0; text-shadow:none; }
+#stage.clay.spicy.dz.door .rows > b, #stage.clay.spicy.dz.door .home > p:not(.hello) { background:#34061a; border-radius:14px; padding:12px 18px; } #stage.clay.spicy.dz.door .home > p:not(.hello) { width:auto; max-width:1080px; top:936px; left:216px; }
+/* Bum! v 3D: hrubé plastelínové písmená, hrana je z ostrých vrstiev bez rozmazania, aby TV nesekala */
+#stage.clay #panel .big h2.boom { font-size:250px; line-height:1; color:#ff8a3d; transform:rotate(-4deg); text-shadow:0 -4px 0 #ffc07a, 0 4px 0 #e0602a, 0 8px 0 #c74d1c, 0 12px 0 #a93c12, 0 16px 0 #86290a, 0 24px 0 rgba(0,0,0,.35) !important; }
+/* Rebríček poradia v 3D: poctivé police s hranou a držiakmi namiesto čiar, mierka čerstvosti ako plastelínová trubička. Len ostré prechody, žiadne rozmazanie */
+#stage.clay #ledges i { margin-top:3px; height:20px; opacity:1; border-radius:7px 7px 10px 10px; background:linear-gradient(rgba(255,255,255,.75) 0 4px,rgba(255,255,255,.12) 5px,rgba(10,50,66,.12) 55%,rgba(10,40,54,.55)),#8fc3d1 url(clay/hlina.webp) 0 0/320px 320px; background-blend-mode:normal,multiply; box-shadow:0 -12px 0 #5d8794, 0 6px 0 rgba(0,0,0,.34); }
+#stage.clay #ledges i:before, #stage.clay #ledges i:after { content:""; position:absolute; top:-9px; width:26px; height:44px; border-radius:9px; background:linear-gradient(90deg,#fff3d0,#d9b56a 45%,#8f6a2c); box-shadow:0 5px 0 rgba(0,0,0,.3); } #stage.clay #ledges i:before { left:-8px; } #stage.clay #ledges i:after { right:-8px; }
+#stage.clay #ledges i:nth-child(n+4) { background-color:#a5d3c4; } #stage.clay #ledges i:nth-child(n+7) { background-color:#aedc9d; }
+#stage.clay #meter { width:26px; background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,0) 42%,rgba(0,0,0,.34)),linear-gradient(#4fb35f,#ffd21f 45%,#8a5a2b 85%,#4a3420); box-shadow:0 0 0 6px #f3e6c4, 0 0 0 10px #b99658, 0 9px 0 10px rgba(0,0,0,.28); }
+#stage.clay #good, #stage.clay #bin b { background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0) 30%,rgba(0,0,0,.22)); box-shadow:inset 0 4px 0 rgba(255,255,255,.3), inset 0 -6px 0 rgba(0,0,0,.22), 0 8px 0 rgba(0,0,0,.3); }
+/* Žiarovky na ráme kabaretných dvierok občas prebliknú: malé zhasnuté žiarovky ležia na nakreslených a mení sa im len priehľadnosť */
+#door s { display:none; } #stage.clay.spicy.door[data-fridge="kabaret18"] #door s { display:block; position:absolute; width:32px; height:32px; margin:-16px 0 0 -16px; border-radius:50%; background:radial-gradient(circle at 40% 34%,#c99a58,#80511f 60%,#5a3512); opacity:0; animation:preblik 8s step-end infinite; } .swing #door s { visibility:hidden; }
+@keyframes preblik { 0% { opacity:0; } 90% { opacity:1; } 91.5% { opacity:0; } 93% { opacity:1; } 97% { opacity:0; } }
+/* Postavy stoja nohami na ploche police, nie na jej hrane, aby nevyzerali, že levitujú */
+#stage.clay:not(.climb):not(.gala):not(.door):not(.tug) #cast { top:-16px; } #stage.clay:not(.door) .tien { background:radial-gradient(closest-side,rgba(0,0,0,.95),rgba(0,0,0,.6) 50%,transparent); }
+/* Kreslenie v 3D: drevený rám s letokruhmi, klinčekmi v rohoch a papierom zapusteným dovnútra. Všetko stojí, nič sa neprekresľuje */
+.clay .sheet { background:radial-gradient(circle at 12px 12px,#ffe9a8 0 2px,#c08a2a 3px 6px,rgba(60,25,0,.55) 7px,transparent 8px),radial-gradient(circle at calc(100% - 12px) 12px,#ffe9a8 0 2px,#c08a2a 3px 6px,rgba(60,25,0,.55) 7px,transparent 8px),radial-gradient(circle at 12px calc(100% - 12px),#ffe9a8 0 2px,#c08a2a 3px 6px,rgba(60,25,0,.55) 7px,transparent 8px),radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#ffe9a8 0 2px,#c08a2a 3px 6px,rgba(60,25,0,.55) 7px,transparent 8px),repeating-linear-gradient(2deg,rgba(70,30,5,.26) 0 2px,transparent 3px 9px,rgba(255,220,160,.14) 10px 12px,transparent 13px 19px),linear-gradient(135deg,#c98a4b,#8f5528); box-shadow:inset 0 4px 0 rgba(255,232,190,.5), inset 0 -6px 0 rgba(60,25,0,.42), 0 9px 0 #5a3415, 0 17px 0 rgba(0,0,0,.28); }
+.clay .atelier > .sheet { padding:22px; } .clay .atelier > .sheet canvas { box-shadow:0 0 0 4px #6d4019, inset 0 7px 0 rgba(40,30,20,.13), inset 6px 0 0 rgba(40,30,20,.07); }
+/* Kreslený Nálev doskáče v 2D úvode */
+.hopsa { position:absolute; left:826px; top:380px; z-index:2; width:268px; height:330px; transform-origin:50% 100%; } .hopsa svg { display:block; width:100%; height:100%; }
 </style>
 </head>
 <body>
@@ -514,7 +537,7 @@
   <div id="top" class="hidden"><span class="sticker" id="act"></span><div id="rank" aria-hidden="true"></div><div id="duo"></div><span id="clock">00:00</span></div>
   <div id="shelf"></div><div id="rail"></div><div id="bar"></div><div id="tags"></div>
   <div id="tug" aria-hidden="true"></div><div id="cast"></div><div id="rope" aria-hidden="true"></div>
-  <div id="frame" aria-hidden="true"></div><div id="door"><i></i><b></b></div>
+  <div id="frame" aria-hidden="true"></div><div id="door"><i></i><b></b><s style="left:337px;top:88px;animation-duration:7.3s;animation-delay:-1.1s"></s><s style="left:871px;top:88px;animation-duration:9.7s;animation-delay:-4.2s"></s><s style="left:1317px;top:88px;animation-duration:8.1s;animation-delay:-6.4s"></s><s style="left:1672px;top:88px;animation-duration:11.3s;animation-delay:-2.7s"></s><s style="left:515px;top:994px;animation-duration:10.1s;animation-delay:-5.6s"></s><s style="left:1049px;top:994px;animation-duration:7.9s;animation-delay:-3.3s"></s><s style="left:1583px;top:994px;animation-duration:9.1s;animation-delay:-0.6s"></s><s style="left:84px;top:364px;animation-duration:8.7s;animation-delay:-7.5s"></s><s style="left:84px;top:720px;animation-duration:10.7s;animation-delay:-2.1s"></s><s style="left:1836px;top:276px;animation-duration:9.3s;animation-delay:-5.1s"></s><s style="left:1836px;top:632px;animation-duration:7.7s;animation-delay:-3.9s"></s></div>
   <div id="ghost" aria-hidden="true"></div>
   <div id="veil"></div><div id="snow" aria-hidden="true"></div><div id="xmas" aria-hidden="true"></div>
   <main id="panel" aria-live="polite"></main>
