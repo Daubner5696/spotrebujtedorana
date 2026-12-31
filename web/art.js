@@ -117,3 +117,13 @@ function clayFood(id, mood = 'idle', effects = []) {
   const cls = ['dark', 'flip', 'ice'].filter(e => effects.includes(e)).map(e => 'is-' + e).join(' ');
   return `<div class="sprite ${cls}" style="background-position:${FOOD_IDS.indexOf(id) / 7 * 100}% ${CLAY_ROW[mood] / 3 * 100}%">${LIDS[id] ? lids(id, CLAY_ROW[mood]) : ''}</div>${effects.map(e => top[e] ? top[e]() : '').join('')}`;
 }
+// Žmurkanie postavičiek na miestach zo zoznamu: raz za čas dostane kresba triedu zh (privreté) a zc (zavreté).
+// Nekonečná animácia očí by nútila televízor počítať každú snímku, toto pracuje len pri samom žmurknutí
+function zmurkanie(where) {
+  const eyes = where.split(',').map(w => `${w} .lids,${w} .oko,${w} .klip`).join(',');
+  setInterval(() => {
+    if (document.hidden) return;
+    const list = new Set(); document.querySelectorAll(eyes).forEach(e => { if (!e.closest('.glint,.shutjar')) list.add(e.closest('svg')); });
+    for (const s of list) if (Math.random() < .12) { s.classList.add('zh'); setTimeout(() => { s.classList.remove('zh'); s.classList.add('zc'); }, 60); setTimeout(() => { s.classList.remove('zc'); s.classList.add('zh'); }, 160); setTimeout(() => s.classList.remove('zh'), 220); }
+  }, 600);
+}

@@ -57,7 +57,7 @@ async function teamsNight() {
       const to = (x, y, k, r, o = 1) => ({ transform: `translate(${x - 88}px,${y}px) scale(${k}) rotate(${r}deg)`, opacity: o });
       p.fell = p.el.animate([to(p.x, p.y, 1, 0), to((p.x + 960) / 2, p.y - 190, .8, 120), to(960, p.y + 10, .4, 300), to(960, p.y + 70, .3, 330, 0)], { duration: 760 / speed, easing: 'ease-in', fill: 'forwards' });
       Sfx.play('toss'); await rest(620); Sfx.play('thud'); FX.burst('mould', 960, 740, 12);
-      $('#tug .can > *').animate([0, -7, 6, -3, 0].map(a => ({ transform: `rotate(${a}deg)`, transformOrigin: '50% 100%' })), 420 / speed);
+      $('#tug .can > *').style.transformOrigin = '50% 100%'; $('#tug .can > *').animate([0, -7, 6, -3, 0].map(a => ({ transform: `rotate(${a}deg)` })), 420 / speed);
     }
     for (const p of teamOf(1 - win)) p.dead = true;
     calm(); quake(); await react('team_ko', null, 2);
@@ -73,7 +73,7 @@ async function shove(limit) {
   panel.innerHTML = `<div class="push"><h2>${esc(strong < 0 ? T('t_even') : T('t_push', { x: teamName(strong) }))}</h2><div class="sides">${TEAMS.map((t, k) => `<div class="side" style="--c:${t.c}"><small>${esc(teamName(k))}</small><b>${tug.score[k]}</b><em>${had[k] < 0 ? '−' : '+'}${Math.abs(had[k])}</em></div>`).join('')}</div></div>`;
   drawCast();
   each(p => ({ v: 'result', ok: p.team === strong || strong < 0, title: strong < 0 ? 't_even' : p.team === strong ? 't_we' : 't_they', text: 't_score', vars: { a: tug.score[p.team], b: tug.score[1 - p.team] } }));
-  $('#rope').classList.add('taut'); for (const p of all()) { const lean = p.team ? 1 : -1; p.el.querySelector('.art').animate([0, 13, 8, 14, 0].map(a => ({ transform: `rotate(${a * lean * (p.team === strong ? 1 : -.7)}deg)`, transformOrigin: '50% 100%', easing: IO })), { duration: 1500 / speed }); }
+  $('#rope').classList.add('taut'); for (const p of all()) { const lean = p.team ? 1 : -1, art = p.el.querySelector('.art'); art.style.transformOrigin = '50% 100%'; art.animate([0, 13, 8, 14, 0].map(a => ({ transform: `rotate(${a * lean * (p.team === strong ? 1 : -.7)}deg)`, easing: IO })), { duration: 1500 / speed }).onfinish = () => { art.style.transformOrigin = ''; }; }
   Sfx.play('push'); await rest(550);
   tug.at = Math.max(-1, Math.min(1, (tug.score[0] - tug.score[1]) / limit));
   $('#rope i').animate([0, -5, 4, -4, 3, 0].map(y => ({ transform: `translateY(${y}px)` })), { duration: 260 / speed, iterations: 4 });

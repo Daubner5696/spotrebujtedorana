@@ -16,7 +16,7 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
 <title>Spotrebujte do rána</title>
 <link rel="icon" href="data:,">
 <style>
-  :root { --wall:#d5e8ee; --wall2:#a9cbd8; --text:#17303d; --ink:#17303d; --paper:#fffdf6; --tag:#ffd21f; --pop:#e2382d; --cond:"Roboto Condensed","sans-serif-condensed",Bahnschrift,"Arial Narrow",system-ui,sans-serif; }
+  :root { --wall:#d5e8ee; --wall2:#a9cbd8; --text:#17303d; --ink:#17303d; --paper:#fffdf6; --tag:#ffd21f; --pop:#e2382d; --cond:"Roboto Condensed","sans-serif-condensed","Avenir Next Condensed",Bahnschrift,"Arial Narrow",system-ui,sans-serif; }
   * { box-sizing:border-box; margin:0; -webkit-tap-highlight-color:transparent; }
   html, body { height:100%; overflow:hidden; background:var(--wall); color:var(--text); font:19px/1.3 var(--cond); user-select:none; -webkit-user-select:none; }
   body { display:flex; flex-direction:column; height:100vh; height:100dvh; background:linear-gradient(var(--wall),var(--wall2)); }
@@ -77,9 +77,8 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
   .thing { display:inline-block; width:66px; height:66px; background:url(clay/veci.webp) 0 0/800% 400%; } .power .thing { grid-row:span 2; } .g3 .power { grid-template-columns:66px 1fr; } .g3 .fill .thing { width:86px; height:86px; vertical-align:middle; margin-right:12px; }
   .g3 .ketchup i { background:radial-gradient(circle at 35% 28%,#ff7466,#d42a1e 35%,#9c1509); box-shadow:0 6px 8px rgba(0,0,0,.35); } .g3 .ice { background:radial-gradient(circle at 30% 20%,#fff,#bfe8f7 35%,#6fb6d6); }
     /* Žmurkanie: skoky namiesto plynulej animácie, aby sa medzi žmurknutiami nič neprekresľovalo */ .sprite { position:relative; } .lids { position:absolute; left:0; top:0; width:100% !important; height:100% !important; margin:0 !important; }
-  .hero .pol,#me .pol { animation:pol 5s step-end var(--z,0s) infinite; } .hero .cel,#me .cel,.hero .zav,#me .zav { animation:cel 5s step-end var(--z,0s) infinite; }
-  .hero .oko,#me .oko { transform-box:fill-box; transform-origin:50% 50%; animation:oko 5s step-end var(--z,0s) infinite; }
-  @keyframes pol { 0%,95.2%,98.4% { opacity:0; } 94%,97.2% { opacity:1; } } @keyframes cel { 0%,97.2% { opacity:0; } 95.2% { opacity:1; } } @keyframes oko { 0%,98.4% { transform:none; opacity:1; } 94%,97.2% { transform:scaleY(.5); opacity:1; } 95.2% { transform:none; opacity:0; } }
+  /* zh a zc dáva zmurkanie() v art.js */ .zh .pol, .zc .cel, .zc .zav { opacity:1; }
+  .oko { transform-box:fill-box; transform-origin:50% 50%; } .zh .oko { transform:scaleY(.5); } .zc .oko { opacity:0; }
 @media (prefers-reduced-motion:reduce) { .hero .sprite { animation:none; } }
   #awake { position:fixed; top:0; right:0; bottom:0; left:0; width:100%; height:100%; object-fit:fill; opacity:.01; z-index:-1; pointer-events:none; }
 #over { position:fixed; top:0; right:0; bottom:0; left:0; background:var(--wall); display:none; place-content:center; text-align:center; padding:24px; gap:calc(8px*var(--k,1)); z-index:9; } #over.on { display:grid; } #deck { position:fixed; top:0; left:0; width:100%; height:100%; border:0; z-index:8; }
@@ -516,7 +515,7 @@ fetch('content/lang.json').then(r => r.json()).then(l => {
   LANG = l; setSound();
   const want = [localStorage.getItem(key('lang')), ...(navigator.languages || []).map(x => x.slice(0, 2)).map(x => x === 'cs' ? 'sk' : x), 'en'];
   setLang(want.find(x => LANG[x]) || Object.keys(LANG)[0]);
-  form(); connect();
+  form(); connect(); zmurkanie('.hero,#me');
 });
 </script>
 </body>

@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], barena: 'mix', bots: 0, sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 45; // zapisuje vydat.py
+const VERSION = 46; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -796,7 +796,7 @@ function start() {
     resetModes();
     for (const p of all()) { if (!p.online) players.delete(p.id); p.fx = []; p.mood = 'idle'; p.step = 0; p.dead = false; if (p.el) p.el.classList.remove('star', 'spot', 'out'); }
     setPaused(false); Sfx.music(false); bar.style.transform = 'scaleX(0)'; $('#fly').innerHTML = ''; panel.style.opacity = 1;
-    $('#dawn').style.transition = 'none'; stage.classList.remove('morning', 'gala');
+    $('#dawn').style.transition = $('#dawn i').style.transition = 'none'; stage.classList.remove('morning', 'gala');
     page = ''; mode = 'menu'; lobbyChanged(); swing(false);
     if (choice === 'again') setTimeout(start, 1850 / speed); // dvere sa zabuchnú a noc začne odznova
   });
@@ -1199,7 +1199,7 @@ async function finale() {
 // Otvoria sa dvere a dnu vojde ráno
 async function sunrise() {
   Sfx.music(false); panel.innerHTML = ''; setHour(360, false); Sfx.play('door'); quake();
-  const light = $('#dawn'); light.style.transition = `transform ${1.6 / speed}s ease-in, clip-path ${1.6 / speed}s ease-in`; stage.classList.add('morning');
+  const light = $('#dawn'); light.style.transition = light.firstChild.style.transition = `transform ${1.6 / speed}s ease-in`; stage.classList.add('morning');
   for (const p of all()) p.fx = [];
   each(() => wait('w_tv', ''));
   await rest(1700);
@@ -1373,8 +1373,8 @@ async function installUpdate() {
     location.reload();
   } catch { settings('look', T('updatefail')); }
 }
-function measure() { // slabšia TV: menej častíc a bez pohupovania
-  let n = 0, t0; const f = t => { t0 = t0 || t; if (++n < 90) return requestAnimationFrame(f); if ((t - t0) / n > 28 && !document.hidden) { FX.low = true; stage.classList.add('low'); } };
+function measure() { // slabšia TV: menej častíc a bez pohupovania, silnejšia: častice v plnom rozlíšení
+  let n = 0, t0; const f = t => { t0 = t0 || t; if (++n < 90) return requestAnimationFrame(f); if ((t - t0) / n > 28 && !document.hidden) { FX.low = true; stage.classList.add('low'); } FX.sharp(!FX.low && (t - t0) / n < 19); };
   requestAnimationFrame(f);
 }
 setInterval(() => { if (mode === 'game' && !paused && !FX.low) measure(); }, 15000);
@@ -1420,7 +1420,8 @@ async function boot() {
   $('#ledges').innerHTML = Array.from({ length: TOP }, (_, i) => `<i style="top:${880 - (i + 1) * 80}px"></i>`).join('');
   $('#props').innerHTML = PROPS;
   $('#gala').innerHTML = Array.from({ length: 25 }, (_, i) => `<i style="left:${i * 80 - 14}px;top:${28 + Math.abs(Math.sin(i / 5 * Math.PI)) * 62}px;background:${['#ffd21f', '#e2382d', '#4fb3d9', '#7ac65a'][i % 4]};animation-delay:${-(i % 4) * .4}s"></i>`).join('');
-  await loadClay(); connect(); measure(); tvReady();
+  await loadClay(); connect(); measure(); tvReady(); zmurkanie('.actor,.who,.slot,.lying,.doodle,.tale,.host,#story');
+  if (cfg.sound || cfg.voice) Sfx.wake(); // príprava zvuku chvíľu trvá, preto ešte pod tmou
   if (!cfg.zoom && !params.has('nointro')) { const c = calibrate(); uncover(); await c; }
   const show = intro(); if (!params.has('nointro')) uncover(); await show; // úvod má hneď vlastnú tmu
   mode = 'menu'; lobbyChanged(); uncover(); if (afterIntro) swing(false); checkUpdate();

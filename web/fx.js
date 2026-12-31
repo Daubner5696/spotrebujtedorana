@@ -1,5 +1,5 @@
 'use strict';
-/* ---------- Častice: jedno plátno v polovičnom rozlíšení, kreslí len keď treba ---------- */
+/* ---------- Častice: jedno plátno v polovičnom rozlíšení (na silnejších zariadeniach v plnom, viď sharp()), kreslí len keď treba ---------- */
 const FX = (() => {
   let ctx, tints = {}, parts = [], running = false, last = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -11,7 +11,7 @@ const FX = (() => {
     put(); x.globalCompositeOperation = 'multiply'; x.fillStyle = p.color; x.fillRect(0, 0, 64, 64); x.globalCompositeOperation = 'destination-in'; put(); return c;
   }
   function frame(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const dt = Math.min(.05, (now - last) / 1000); last = now; const Q = ctx.canvas.width / 960; ctx.setTransform(Q, 0, 0, Q, 0, 0);
     ctx.clearRect(0, 0, 960, 540);
     parts = parts.filter(p => (p.life -= dt) > 0 && p.y < 1150);
     for (const p of parts) {
@@ -34,6 +34,7 @@ const FX = (() => {
   return {
     low: false, skin: null, zoom: 1, // zoom: nastavená veľkosť obsahu, viď fit() v tv.js
     init(canvas) { ctx = canvas.getContext('2d'); },
+    sharp(on) { const w = on ? 1920 : 960; if (!running && ctx.canvas.width !== w) { ctx.canvas.width = w; ctx.canvas.height = w * 9 / 16; } },
     burst(kind, x, y, n = 26) {
       if (this.low) n = Math.ceil(n / 4);
       const [shape, colors] = LOOK[kind];
