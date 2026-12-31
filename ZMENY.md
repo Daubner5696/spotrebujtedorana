@@ -2,6 +2,12 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 38
+
+- Slovenský dabing je kompletný: Nálev aj Madam Šľahačka komentujú koleso šťastia a Madam má hlas aj v pokojnom režime pre hanblivých.
+- Štyri vety Madam Šľahačky sú nahrané znova, s lepšou výslovnosťou.
+- Po anglicky má Nálev hlas v príbehoch ku kresleniu a terapii a v úvodoch prvých troch kresliacich hier. Zvyšok angličtiny a ukrajinčiny doplníme.
+
 ## Verzia 37
 
 - Dvere chladničky sa otvárajú ako ozajstné: vyklopia sa dopredu, vidno im hrúbku a rám stojí na mieste.
