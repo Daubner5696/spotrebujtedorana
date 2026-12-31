@@ -2,6 +2,13 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 49
+
+- Nový režim kvízu pre jedného hráča Sám v chladničke: šestnásť otázok, tri vrstvy alobalu, tri pasce a nočný jedlík s vidličkou. Má vlastný príbeh a po slovensky ho hovorí Nálev.
+- V Šťuchanici mobil ukáže, čo si práve zobral(a) a ako dlho to trvá, aj zmrazenie, med a ľad.
+- Na Androide sa mobil po vstupe do hry prepne na celú obrazovku. Ikona X ťa z hry odpojí a ťuknutím sa vrátiš aj s bodmi.
+- Nová hra sa spustí v 3D. Ak už hru máš, tvoje nastavenie ostane.
+
 ## Verzia 48
 
 - Hra má rýchlejšie tempo: kratšie prestávky medzi otázkami, pri menšom počte hráčov ešte kratšie. Čas na odpoveď ostal rovnaký.
