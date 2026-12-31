@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 36; // zapisuje vydat.py
+const VERSION = 37; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -173,8 +173,14 @@ function drawCast() {
     p.el.style.transform = `translate(${p.x - 88}px,${p.y}px)`; p.el.classList.toggle('dead', !!p.dead);
     const key = [p.look, p.mood, p.fx, clay(), food.hat].join();
     if (p.drawn !== key) {
-      p.drawn = key; p.el.dataset.mood = p.mood; p.el.querySelector('.art').innerHTML = look(p.look, p.mood, p.fx);
-      if (clay()) p.el.querySelector('.sprite').animate([{ transform: 'scale(1.06,.92)' }, { transform: 'none' }], { duration: 320, easing: OUT });
+      // Nová póza sa vymení v najnižšom bode prikrčenia a každý ju zmení o chvíľku neskôr, nie všetci naraz
+      const art = p.el.querySelector('.art'), swap = () => { p.el.dataset.mood = p.mood; art.innerHTML = look(p.look, p.mood, p.fx); }, soft = !p.fresh && p.posed !== p.mood && art.firstElementChild && !document.hidden;
+      p.drawn = key; p.posed = p.mood; clearTimeout(p.swap);
+      if (!soft) swap();
+      else p.swap = setTimeout(() => {
+        art.firstElementChild.animate([{ transform: 'none' }, { transform: 'scale(1.05,.9)' }], { duration: 130, easing: IO, fill: 'forwards' });
+        p.swap = setTimeout(() => { swap(); art.firstElementChild.animate([{ transform: 'scale(1.05,.9)' }, { transform: 'scale(.985,1.025)', offset: .55 }, { transform: 'none' }], { duration: 380, easing: OUT }); }, 125);
+      }, i * 60);
     }
     if (p.fresh) { p.fresh = false; p.el.offsetWidth; p.el.style.transition = ''; if (mode !== 'intro') act(p, 'drop'); }
   });
@@ -379,8 +385,14 @@ async function intro() {
     + `<p>${esc(T('tagline'))}</p>${three ? `<div class="walker"><div class="nalev" style="--pose:33.333%"></div>${WALKER}</div>` : ''}`;
   logo.style.display = 'block'; logo.style.zIndex = '';
   const title = logo.firstChild, stamp = logo.querySelector('p'), jar = logo.querySelector('.walker'); title.style.opacity = stamp.style.opacity = .004;
-  if (jar) jar.style.transform = `translateX(${-WALK.way}px)`;
-  afterIntro = () => { for (const el of [logo, dark, box, digits]) el.getAnimations().forEach(a => a.cancel()); logo.style.display = 'none'; logo.innerHTML = ''; dark.style.opacity = 0; box.classList.remove('on', 'glow'); extras.forEach(el => el.remove()); stage.classList.remove('outro'); };
+  // Cesta sa ráta zo skutočnej mierky (mení ju veľkosť obrazu v nastaveniach), aby Nálev vždy začínal až za rámom chladničky
+  let f = 1;
+  if (jar) {
+    jar.style.transform = 'none'; f = jar.getBoundingClientRect().width / jar.offsetWidth / (stage.getBoundingClientRect().width / 1920) || 1;
+    WALK.steps = Math.max(10, Math.round(1150 / f / 111 / 2) * 2); WALK.way = 1150 / f; WALK.ms = WALK.steps * 235;
+    jar.style.transform = `translateX(${-WALK.way}px)`;
+  }
+  afterIntro = () => { for (const el of [logo, dark, box, digits]) el.getAnimations().forEach(a => a.cancel()); logo.style.display = 'none'; logo.innerHTML = ''; dark.style.opacity = 0; box.classList.remove('on', 'glow'); extras.forEach(el => el.remove()); stage.classList.remove('outro', 'roh'); };
 
   await nap(1100);
   for (let s = 57; s < 60 && !skipped; s++) { Sfx.play('tick'); turn('23:59:' + s); await nap(1000); }
@@ -391,7 +403,7 @@ async function intro() {
   if (!skipped) {
     Sfx.play('neon'); box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1000, easing: IO, fill: 'forwards' });
     dark.animate([[0, 1], [.2, .6], [.34, .82], [.55, .4], [.67, .52], [1, 0]].map(([offset, opacity]) => ({ offset, opacity, easing: IO })), { duration: 2100, fill: 'forwards' });
-    if (three) $('#claybg').animate([{ transform: 'scale(1.1)' }, { transform: 'none' }], { duration: 9000, easing: 'ease-out' });
+    if (three) $('#claybg').animate([{ transform: 'scale(1.1)' }, { transform: 'none' }], { duration: 4200, easing: 'ease-out' });
   }
   await nap(1150);
 
@@ -410,7 +422,16 @@ async function intro() {
 
   // V 3D prikráča Nálev
   if (three && !skipped) {
-    jar.animate([{ transform: `translateX(${-WALK.way}px)` }, { transform: 'none' }], { duration: WALK.ms, fill: 'forwards' }); stride(jar); arts.forEach((el, i) => { extras[i].dataset.mood = 'think'; el.innerHTML = face(i, 'think'); });
+    // Rám chladničky je teraz pred ním: najprv spoza ľavého rohu vykukne, stiahne sa a až potom vojde
+    stage.classList.add('roh'); at(350, () => Sfx.play('pop'));
+    const lean = (x, deg, offset, easing) => ({ transform: `translateX(${x}px) rotate(${deg}deg)`, offset, easing });
+    jar.animate([lean(-1150 / f, 0, 0, OUT), lean(-922 / f, 19, .3, IO), lean(-930 / f, 15, .5, IO), lean(-922 / f, 19, .7, IO), lean(-1150 / f, 0, 1)], 1700);
+    await nap(1750);
+  }
+  if (three && !skipped) {
+    jar.animate([{ transform: `translateX(${-WALK.way}px)` }, { transform: 'none' }], { duration: WALK.ms, fill: 'forwards' }); stride(jar); 
+    // Postavičky ostanú, ako sú; každá len mierne nadskočí, keď okolo nej Nálev prejde
+    arts.forEach((el, i) => { const t = (204 + i * 216 - 960 + 1150) / 1150 * WALK.ms; if (t > 0 && t < WALK.ms) at(t, () => move(el, 'crowned')); });
     for (let i = 1; i <= WALK.steps; i += 2) at(i * WALK.ms / WALK.steps, () => Sfx.play('thud'));
     await nap(WALK.ms); jar.classList.add('there'); await nap(400);
   }
@@ -445,7 +466,8 @@ let page = '';
 const button = (id, html, fn, cls = '') => { button.on[id] = fn; return `<button id="${id}" class="${cls}">${html}</button>`; };
 // Dvere chladničky: menu je na nich ako magnetky. Dvere aj panel sa točia spolu okolo pravého okraja.
 function swing(open) {
-  const turn = a => ({ transform: `perspective(13000px) rotateY(${a}deg)` }), ms = (open ? 1500 : 1300) / speed;
+  // Divák stojí oproti stredu obrazovky, nie oproti pántom (S = vzdialenosť pántov od stredu). Rám tak stojí a otvárajú sa len dvierka
+  const S = clay() ? 938 : 930, turn = a => ({ transform: `translateX(${-S}px) perspective(5200px) translateX(${S}px) rotateY(${a}deg)` }), ms = (open ? 1500 : 1300) / speed;
   const frames = open ? [turn(0), turn(90)] : [turn(90), turn(0)]; // jeden plynulý ťah bez zastávok
   clearTimeout(swing.timer); if (open) endIntro(); stage.classList.add('door', 'swing');
   const both = [$('#door'), panel], go = () => {
@@ -460,7 +482,7 @@ function swing(open) {
   swing.timer = setTimeout(() => { const mine = swing.timer, ready = () => { if (mine === swing.timer) go(); }; document.hidden ? ready() : requestAnimationFrame(() => requestAnimationFrame(ready)); }, 300 / speed);
 }
 function shutDone() { endIntro(); clearTimeout(swing.timer); for (const el of [$('#door'), panel]) el.getAnimations().forEach(a => a.cancel()); stage.classList.remove('swing'); }
-function leaveDoor() { panel.innerHTML = ''; shutDone(); stage.classList.remove('door'); all().forEach(p => act(p, 'hop')); }
+function leaveDoor() { panel.innerHTML = ''; shutDone(); stage.classList.remove('door'); shuffle([...all()]).forEach((p, i) => setTimeout(() => { if (p.el && !p.dead) act(p, 'hop'); }, i * 110 / speed)); }
 // Prepíše len to, čo sa v menu naozaj zmenilo. Keby sa zakaždým postavilo celé odznova, na TV by trhal sneh aj QR kód
 function morph(a, b) {
   if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) return a.replaceWith(b);

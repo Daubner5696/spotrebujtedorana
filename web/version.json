@@ -1,7 +1,7 @@
 {
-  "version": 36,
+  "version": 37,
   "shell": 1,
-  "notes": "Pri žmurknutí ostávajú oči biele a ukáže sa len čiarka, rovnako ako pri smiechu. Platí to pre postavičky aj Náleva.\nAj v záverečnej scéne pri vypnutí hry (3D) sa zatvoria biele oči, už nie zelené a oranžové.",
+  "notes": "Dvere chladničky sa otvárajú ako ozajstné: vyklopia sa dopredu, vidno im hrúbku a rám stojí na mieste.\nNálev v úvode (3D) vykukne spoza rohu a potom prikráča. Predtým sa pri menšej veľkosti obrazu objavil zo vzduchu.\nPostavičky menia pózu plynulo a postupne, nie všetky naraz. V úvode už nepozerajú hore.",
   "files": {
     "art.js": "db52c0fb7a3eac2f0dbc7325f4d76efa379ecdf77e4a80385b2d312f049f1346",
     "clay/castice.webp": "539f358c2f084fc90737944762251ab03436d2cfca2fdf954d6fc659465ee7ab",
@@ -168,8 +168,8 @@
     "rezimy.js": "182f7cd923d2a6891a7ce7fce68543536360b909d2fad27632bb55408561a3a0",
     "stare.js": "6578d2b318d9dc6ba8f819e9ff0ac8f707a70c045cdbe73cb5f82795fc70e755",
     "terapia.js": "d8d035db264ad0c4b649fa052850b403c1ff7fb6a75d5be96cd673c95888aff4",
-    "tv.html": "83a614725a254b45c64709b496ce612035c6b36f4a3cbd89a145e9da93393ecb",
-    "tv.js": "ac5f7690f70ac7b7a69c1e86929e670308cc2dd39c03c14cb0d8a751b0c212b8",
+    "tv.html": "d3347f4fc6bebef2b5530b0a874d9f695282c565f87f44d83b90389b678162ff",
+    "tv.js": "a6f3fa172b1e795bcdc159d095aa0cfb3bd024e12e01b9b3b52666de1572df16",
     "typy.js": "c13f2908468d66c675932028e6cb449f92b611a0b41633011d079832582268bb",
     "voice/en-avokado-vety.mp3": "f35c7dc564db38eafc38481aff07f289c48cbdee5e20753495c6646d981e2fbf",
     "voice/en-baklazan-vety.mp3": "04ee8e39e1f74054bda027129c7a77183ffd3bf0d6b43d002439972508d192e9",

@@ -88,9 +88,9 @@
   /* Dvere chladničky s magnetkami */
   #door { top:30px; right:30px; bottom:30px; left:30px; border-radius:30px; overflow:hidden; display:none; z-index:5; transform-origin:100% 50%; background:linear-gradient(100deg,var(--wall),var(--wall2)); box-shadow:inset 0 0 0 12px var(--shelf); } #door i { position:absolute; left:40px; top:330px; width:40px; height:420px; border-radius:20px; background:var(--shelf); box-shadow:inset -10px 0 0 rgba(20,50,65,.22), 10px 12px 0 rgba(20,50,65,.16); }
   /* vlastné vrstvy vopred: dvere sa pri otváraní už len otočia a zmena jedného tlačidla neprekreslí celé menu */
-  .door #door, .door #panel { will-change:transform; } .swing .bob, .swing #xmas svg { animation-play-state:paused; }
+  .door #door, .door #panel { will-change:transform; } #door b { display:none; } .swing #door { overflow:visible; transform-style:preserve-3d; } .swing #door, .swing #panel { backface-visibility:hidden; } .swing #door b { display:block; position:absolute; left:2px; top:34px; bottom:34px; width:84px; transform-origin:0 50%; transform:rotateY(90deg); background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,.42) 60%,rgba(0,0,0,.2) 64%,rgba(0,0,0,.6)),var(--wall2); } .clay.swing #door b { left:27px; top:46px; bottom:46px; background:linear-gradient(90deg,#2f8a80,#23695f 52%,#d8cdb4 56%,#a99f88 86%,#6f6858); } .clay.spicy.kab.swing #door b { background:linear-gradient(90deg,#7d1230,#4e0a1e 52%,#d9a441 56%,#8a6322); } .swing .bob, .swing #xmas svg { animation-play-state:paused; }
   .outro #tags, .outro #cast .actor:not(.extra) { opacity:0; } .outro .letter { animation-play-state:paused; }
-  .door #door { display:block; } .door #panel { left:0; right:0; top:0; height:1080px; padding:0 120px 0 222px; z-index:6; transform-origin:100% 50%; } .door:not(.swing) #cast, .door:not(.swing) #tags, .door:not(.swing) #top { opacity:0; } /* nie visibility: prehliadač ju po skončení animácie neobnoví a postava ostane neviditeľná */
+  .door #door { display:block; } .door #panel { left:0; right:0; top:0; height:1080px; padding:0 120px 0 222px; z-index:6; transform-origin:1890px 50%; } .door:not(.swing) #cast, .door:not(.swing) #tags, .door:not(.swing) #top { opacity:0; } /* nie visibility: prehliadač ju po skončení animácie neobnoví a postava ostane neviditeľná */
   .home > * { position:absolute; } .home h1 { left:222px; top:80px; font-size:120px; line-height:1.12; rotate:-2deg; white-space:nowrap; } .home p { left:222px; top:948px; width:1080px; font-size:34px; font-weight:700; }
   /* bez zväčšovania tlačidiel: pri presúvaní trhalo vločky */ .home button:focus { z-index:2; }
   .lead { left:222px; top:376px; width:1060px; display:grid; grid-template-columns:54fr 50fr; gap:44px; } .lead .wide { grid-column:span 2; } .lead #start { font-size:80px; height:196px; text-align:center; rotate:-2deg; }
@@ -185,7 +185,7 @@
   .clay h1 { color:#ffcf3d; text-shadow:0 1px 0 #ffe894,0 3px 0 #e9a51a,0 6px 0 #c98309,0 9px 0 #a06205,0 18px 18px rgba(0,0,0,.6); } .clay h2 { text-shadow:0 2px 8px rgba(0,0,0,.6); } .clay.morning h2, .clay #menu h2 { text-shadow:none; }
   .clay #panel p, .clay #ghost p { text-shadow:0 2px 6px rgba(0,0,0,.7); }
   /* Stena okolo dvierok je samostatný obrázok a pri otváraní stojí, točia sa len dvierka */
-  #frame { top:0; right:0; bottom:0; left:0; z-index:5; opacity:0; pointer-events:none; transition:opacity .35s; } .door #frame { opacity:1; }
+  #frame { top:0; right:0; bottom:0; left:0; z-index:5; opacity:0; pointer-events:none; transition:opacity .35s; } .door #frame { opacity:1; } .clay.roh:not(.door) #frame { opacity:1; z-index:10; } #stage #logo { overflow:visible; }
   #stage:not(.clay) #frame:before { content:""; position:absolute; top:28px; right:28px; bottom:28px; left:28px; border-radius:32px; box-shadow:0 0 0 60px rgba(20,50,65,.16), 0 0 0 60px var(--wall2), inset 0 0 0 5px rgba(20,50,65,.45), inset 0 0 90px rgba(20,50,65,.5); } /* 2D: telo chladničky okolo dverí stojí, otvárajú sa len dvere */ .clay #frame { background:url(clay/ram.webp) 0 0/100% 100%; }
   .clay #door { top:0; right:0; bottom:0; left:0; border-radius:0; overflow:visible; background:url(clay/dvere.webp) 0 0/100% 100%; box-shadow:none; } .clay.door #door, .clay.door #panel { transform-origin:1898px 50%; } .clay #door i { display:none; }
   .clay .season .thing { width:146px; height:146px; flex:none; margin:0; } .clay .season.off .thing { filter:grayscale(1); opacity:.5; } .clay .option .emo { font-size:130px; line-height:190px; }
@@ -475,7 +475,7 @@
   <div id="top" class="hidden"><span class="sticker" id="act"></span><div id="rank" aria-hidden="true"></div><div id="duo"></div><span id="clock">00:00</span></div>
   <div id="shelf"></div><div id="rail"></div><div id="bar"></div><div id="tags"></div>
   <div id="tug" aria-hidden="true"></div><div id="cast"></div><div id="rope" aria-hidden="true"></div>
-  <div id="frame" aria-hidden="true"></div><div id="door"><i></i></div>
+  <div id="frame" aria-hidden="true"></div><div id="door"><i></i><b></b></div>
   <div id="ghost" aria-hidden="true"></div>
   <div id="veil"></div><div id="snow" aria-hidden="true"></div><div id="xmas" aria-hidden="true"></div>
   <main id="panel" aria-live="polite"></main>
