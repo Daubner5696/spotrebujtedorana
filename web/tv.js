@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], barena: 'mix', bots: 0, sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 44; // zapisuje vydat.py
+const VERSION = 45; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -1399,6 +1399,8 @@ function hideMouse(w) { let t; const root = w.document.documentElement, on = () 
 // Po „Dobré ráno“ sa hra vypne sama: na počítači zavrie okno program, v televízore appka (staršia appka to ešte nevie, tam ostáva Späť)
 const canClose = () => onPc || !!window.Appka, oldApp = () => !window.Appka && /; wv\)/.test(navigator.userAgent);
 const closeWindow = () => { if (window.Appka) window.Appka.zavri(); else if (onPc) fetch('/zavri', { method: 'POST' }).catch(() => {}); };
+// Kým sa hra načítava a oblieka, drží pred ňou tma (#tma v tv.html), aby nebolo vidno, ako sa vzhľady striedajú
+const uncover = () => { const t = $('#tma'); if (t) t.remove(); };
 async function boot() {
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   let info, packs;
@@ -1419,9 +1421,9 @@ async function boot() {
   $('#props').innerHTML = PROPS;
   $('#gala').innerHTML = Array.from({ length: 25 }, (_, i) => `<i style="left:${i * 80 - 14}px;top:${28 + Math.abs(Math.sin(i / 5 * Math.PI)) * 62}px;background:${['#ffd21f', '#e2382d', '#4fb3d9', '#7ac65a'][i % 4]};animation-delay:${-(i % 4) * .4}s"></i>`).join('');
   await loadClay(); connect(); measure(); tvReady();
-  if (!cfg.zoom && !params.has('nointro')) await calibrate();
-  await intro();
-  mode = 'menu'; lobbyChanged(); if (afterIntro) swing(false); checkUpdate();
+  if (!cfg.zoom && !params.has('nointro')) { const c = calibrate(); uncover(); await c; }
+  const show = intro(); if (!params.has('nointro')) uncover(); await show; // úvod má hneď vlastnú tmu
+  mode = 'menu'; lobbyChanged(); uncover(); if (afterIntro) swing(false); checkUpdate();
   setInterval(() => { if (mode === 'menu' && !news) checkUpdate(); }, 300000);
 }
-HRA = 1; boot().catch(e => { console.error(e); if (HRA < 2) return tvFail(e); panel.innerHTML = `<h2>${esc(LANG ? T('loadfail') : 'Hru sa nepodarilo načítať. / The game could not load.')}</h2>`; });
+HRA = 1; boot().catch(e => { console.error(e); uncover(); if (HRA < 2) return tvFail(e); panel.innerHTML = `<h2>${esc(LANG ? T('loadfail') : 'Hru sa nepodarilo načítať. / The game could not load.')}</h2>`; });

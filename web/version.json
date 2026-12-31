@@ -1,7 +1,7 @@
 {
-  "version": 44,
+  "version": 45,
   "shell": 1,
-  "notes": "Šťuchanica v 3D ide plynulejšie, obrázky sa pripravia ešte pred bojom. Hlas Náleva sa v Nastaveniach volá Hlas moderátora.",
+  "notes": "Po zapnutí už nevidno striedanie vzhľadov. V príbehu pred hrou postavičky lepšie vyniknú a displej na nerezovej chladničke je ostrý.",
   "files": {
     "art.js": "db52c0fb7a3eac2f0dbc7325f4d76efa379ecdf77e4a80385b2d312f049f1346",
     "bitka.html": "ffa292a991eb5bd707e7fdce8e3b06adccc22da80814ead28da0cdbf9c1eaa33",
@@ -171,8 +171,8 @@
     "rezimy.js": "182f7cd923d2a6891a7ce7fce68543536360b909d2fad27632bb55408561a3a0",
     "stare.js": "6578d2b318d9dc6ba8f819e9ff0ac8f707a70c045cdbe73cb5f82795fc70e755",
     "terapia.js": "b69667bcc26e738c04f4a2e90c8312be2284622941b74ad05fdd2d3ace9a59f4",
-    "tv.html": "3c899ea7d654f7e7f284fb6b1a4153fe1cca9ea558b5b87ea268f417635c7824",
-    "tv.js": "72e260100245f000208f48f93c9d3b7597adb0ac3a46ddac6f63e77a14a6ff9d",
+    "tv.html": "82cbc60ba475e6a4456f47b496dba44fb14e27dfda17e5113af345bcd6ca3b2c",
+    "tv.js": "2e7fbb979b0e2b1440a93cc9522fe305514902fbf97df2be0460336c2a79b8f4",
     "typy.js": "c13f2908468d66c675932028e6cb449f92b611a0b41633011d079832582268bb",
     "voice/bitka.mp3": "2f7dd15614809786015af5339a9558209299fc418e6fac7c6e038b711c4d0068",
     "voice/en-avokado-vety.mp3": "f35c7dc564db38eafc38481aff07f289c48cbdee5e20753495c6646d981e2fbf",
