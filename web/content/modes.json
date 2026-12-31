@@ -304,5 +304,24 @@
     "soul": true,
     "duo": true,
     "min": 2
+  },
+  {
+    "id": "stuchanica",
+    "name": {
+      "sk": "Šťuchanica",
+      "en": "Shove-Off",
+      "uk": "Штурханина"
+    },
+    "desc": {
+      "sk": "Zostaň na tácke ako posledný. Zhoď ostatných skôr, než zhodia oni teba.",
+      "en": "Be the last one on the tray. Shove the others off before they shove you.",
+      "uk": "Залишся на таці останнім. Скинь інших, перш ніж вони скинуть тебе."
+    },
+    "powers": [],
+    "answerSeconds": 30,
+    "speedBonus": false,
+    "specials": false,
+    "finale": false,
+    "battle": true
   }
 ]
