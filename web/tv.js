@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 35; // zapisuje vydat.py
+const VERSION = 36; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -521,7 +521,7 @@ async function farewell() {
   box.innerHTML = `<div class="night"><div class="eyes">${(clay() ? '<i><u></u><b></b></i>' : '<i></i>').repeat(4)}</div><h2>${esc(T('bye_night'))}</h2><p>${esc(T('bye_keys'))}</p></div>`; box.classList.add('on');
   const [eyes, title, keys] = box.firstChild.children; title.style.opacity = keys.style.opacity = 0;
   await go(box, [{ opacity: 0 }, { opacity: 1 }], 500);
-  // V 3D klesne na oko viečko, v 2D sa kreslené oko zúži
+  // V 3D klesne na oko biele viečko s čiarkou (farbu z oci.webp uberá filter), v 2D sa kreslené oko zúži
   const shut = [[-84, 0], [0, .16], [-70, .36], [-70, .62], [2, 1]].map(([y, offset]) => ({ transform: `translateY(${y}%)`, offset }));
   for (const [i, el] of [...eyes.children].entries()) if (clay()) go(el.lastChild, shut, 1900, { delay: (i > 1 ? 260 : 0) / speed }); else go(el, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.08)', offset: .2 }, { transform: 'scaleY(1)', offset: .4 }, { transform: 'scaleY(1)', offset: .75 }, { transform: 'scaleY(.08)' }], 1500, { delay: i * 220 / speed });
   await new Promise(r => setTimeout(r, 2000 / speed));
