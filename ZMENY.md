@@ -2,6 +2,13 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 52
+
+- Víťaz v 3D stojí na novom plastelínovom javisku s červenou oponou, drevenou podlahou a girlandou žiaroviek.
+- Úvod začína plastelínový budík. Pri každej sekunde poskočí a o polnoci sa rozkmitá.
+- Pri vypnutí hry odbije ten istý budík 06:00 a vyjde usmiate slnko.
+- Nálev kráča živšie, na konci zabrzdí a vyskočí od radosti. Pri dlhšej reči strieda gestá.
+
 ## Verzia 51
 
 - Mobil počas hry nezhasne. Na Androide drží displej zapnutý hneď po pripojení, aj keď sa stránka obnoví, a na iPhone od prvého ťuknutia.
