@@ -2,6 +2,11 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 36
+
+- Pri žmurknutí ostávajú oči biele a ukáže sa len čiarka, rovnako ako pri smiechu. Platí to pre postavičky aj Náleva.
+- Aj v záverečnej scéne pri vypnutí hry (3D) sa zatvoria biele oči, už nie zelené a oranžové.
+
 ## Verzia 35
 
 - Nálev v úvode hry (3D) kráča plynulo: hýbu sa mu nohy, kolená, ruky aj telo a nohy sa nešmýkajú.
