@@ -12,6 +12,7 @@ import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -64,6 +65,7 @@ public class MainActivity extends Activity {
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);
         s.setTextZoom(100);
+        web.addJavascriptInterface(new Appka(), "Appka");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
@@ -102,6 +104,14 @@ public class MainActivity extends Activity {
         if (web == null || alive) return;
         web.evaluateJavascript("typeof HRA!=='undefined'||typeof mode!=='undefined'", r -> alive |= "true".equals(r));
         handler.postDelayed(this::check, 5000);
+    }
+
+    /** Stránka hry cez toto appku vypne po rozlúčke, netreba druhýkrát stláčať Späť. Cudzia stránka sa sem nedostane. */
+    private final class Appka {
+        @JavascriptInterface
+        public void zavri() {
+            handler.post(MainActivity.this::finish);
+        }
     }
 
     private enum Problem { START, WEBVIEW }
