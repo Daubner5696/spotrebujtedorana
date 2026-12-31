@@ -2,6 +2,12 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 35
+
+- Nálev v úvode hry (3D) kráča plynulo: hýbu sa mu nohy, kolená, ruky aj telo a nohy sa nešmýkajú.
+- Nálev žmurká vo všetkých pózach, v 3D aj v 2D.
+- Postavička na mobile žmurká aj vtedy, keď má telefón vypnuté animácie.
+
 ## Verzia 34
 
 - Veľká noc: vlastný vzhľad so zajačími ušami a 24 nových otázok. Vianoce aj Veľká noc sa zapnú a vypnú samy podľa dátumu.
