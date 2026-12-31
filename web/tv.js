@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 34; // zapisuje vydat.py
+const VERSION = 35; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -331,6 +331,26 @@ async function comment() {
 // Jeden súvislý pohyb: hodiny sa rozplynú do svetla, postavy a názov pristanú a dvere sa zavrú priamo pred nimi.
 // Postavy aj názov sú postavené ešte v tme, počas pohybu sa už nič nevytvára. Upratuje endIntro(), keď sú dvere zavreté.
 let afterIntro = null;
+// Chôdza Náleva v úvode. Chodidlo na zemi ide dozadu presne tak rýchlo, ako ide telo dopredu; koleno sa dopočíta z dĺžky nohy
+const WALK = { way: 1330, steps: 12, ms: 3000 };
+const WALKER = '<div class="walk"><i class="ruka"></i><i class="palec"></i>' + [143, 184].map(x => `<b class="noha" style="left:${x}px;top:391px"><b style="left:3px;top:49px"><i class="bota"></i></b></b>`).join('') + '<div class="telo"><i class="trup"></i><i class="vieko"></i></div></div>';
+function stride(jar) {
+  const L = 49, half = WALK.way / WALK.steps / 2, cycle = WALK.ms / WALK.steps * 2, N = 32, deg = 180 / Math.PI, run = { duration: cycle, iterations: WALK.steps / 2 + 1 }, wave = Math.PI * 2;
+  const drop = f => 7 + 8 * Math.cos(f * wave * 2 ); // telo je najnižšie, keď sú nohy najďalej od seba
+  const roll = (el, fn) => { if (el) el.animate([...Array(N + 1)].map((_, i) => ({ transform: fn(i / N) })), run); };
+  jar.querySelectorAll('.noha').forEach((leg, k) => {
+    const pose = f => {
+      const p = (f + k / 2) % 1, s = p < .5 ? 0 : (p - .5) * 2, e = s * s * (3 - 2 * s), x = p < .5 ? half * (1 - 4 * p) : half * (2 * e - 1), up = Math.sin(s * Math.PI);
+      const y = 95 - drop(f) - 26 * up, base = Math.atan2(-x, y), bend = Math.acos(Math.min(1, Math.hypot(x, y) / (2 * L)));
+      return { y: drop(f), a: (base - bend) * deg, b: 2 * bend * deg, foot: (s < .5 ? 34 * Math.sin(s * wave) : -16 * Math.sin((s - .5) * wave)) - (base + bend) * deg };
+    };
+    roll(leg, f => { const q = pose(f); return `translateY(${q.y.toFixed(2)}px) rotate(${q.a.toFixed(2)}deg)`; });
+    roll(leg.firstChild, f => `rotate(${pose(f).b.toFixed(2)}deg)`); roll(leg.querySelector('.bota'), f => `rotate(${pose(f).foot.toFixed(2)}deg)`);
+  });
+  const sway = f => `translateY(${drop(f).toFixed(2)}px) rotate(${(1.6 * Math.sin(f * wave)).toFixed(2)}deg)`;
+  const body = jar.querySelector('.telo'); body.style.transformOrigin = '171px 391px'; body.style.position = 'absolute'; roll(body, sway);
+  roll(jar.querySelector('.ruka'), f => `translateY(${drop(f).toFixed(2)}px) rotate(${(13 * Math.cos(f * wave)).toFixed(2)}deg)`); roll(jar.querySelector('.palec'), f => `translateY(${drop(f).toFixed(2)}px) rotate(${(-9 * Math.cos(f * wave)).toFixed(2)}deg)`);
+}
 function endIntro() { if (afterIntro) { afterIntro(); afterIntro = null; } }
 async function intro() {
   if (params.has('nointro')) return;
@@ -356,10 +376,10 @@ async function intro() {
   }), arts = extras.map(el => el.querySelector('.art'));
   const words = T('title').split(' '), lines = [words[0], words.slice(1).join(' ')], size = Math.min(206, 1720 / (Math.max(...lines.map(l => l.length)) * .5));
   logo.innerHTML = (three ? `<h1 aria-label="${esc(T('title'))}" style="font-size:${size}px">${lines.map(l => `<span class="line">${[...l].map((c, i) => `<span class="letter" style="--r:${[-4, 3, -2, 5, -3][i % 5]}deg;--d:${-i * .17}s">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</span>`).join('')}</h1>` : `<h1>${esc(T('title'))}</h1>`)
-    + `<p>${esc(T('tagline'))}</p>${three ? '<div class="walker"><div class="nalev" style="--pose:33.333%"></div><div class="walk"></div></div>' : ''}`;
+    + `<p>${esc(T('tagline'))}</p>${three ? `<div class="walker"><div class="nalev" style="--pose:33.333%"></div>${WALKER}</div>` : ''}`;
   logo.style.display = 'block'; logo.style.zIndex = '';
   const title = logo.firstChild, stamp = logo.querySelector('p'), jar = logo.querySelector('.walker'); title.style.opacity = stamp.style.opacity = .004;
-  if (jar) jar.style.transform = 'translateX(-1590px)';
+  if (jar) jar.style.transform = `translateX(${-WALK.way}px)`;
   afterIntro = () => { for (const el of [logo, dark, box, digits]) el.getAnimations().forEach(a => a.cancel()); logo.style.display = 'none'; logo.innerHTML = ''; dark.style.opacity = 0; box.classList.remove('on', 'glow'); extras.forEach(el => el.remove()); stage.classList.remove('outro'); };
 
   await nap(1100);
@@ -390,9 +410,9 @@ async function intro() {
 
   // V 3D prikráča Nálev
   if (three && !skipped) {
-    jar.animate([{ transform: 'translateX(-1590px)' }, { transform: 'none' }], { duration: 2160, fill: 'forwards' }); arts.forEach((el, i) => { extras[i].dataset.mood = 'think'; el.innerHTML = face(i, 'think'); });
-    for (let i = 0; i < 6; i++) at(i * 360, () => Sfx.play('thud'));
-    await nap(2160); jar.classList.add('there'); await nap(400);
+    jar.animate([{ transform: `translateX(${-WALK.way}px)` }, { transform: 'none' }], { duration: WALK.ms, fill: 'forwards' }); stride(jar); arts.forEach((el, i) => { extras[i].dataset.mood = 'think'; el.innerHTML = face(i, 'think'); });
+    for (let i = 1; i <= WALK.steps; i += 2) at(i * WALK.ms / WALK.steps, () => Sfx.play('thud'));
+    await nap(WALK.ms); jar.classList.add('there'); await nap(400);
   }
 
   // Pečiatka s podtitulom dosadne jedným ťahom, potom sa postavy jedna po druhej zasmejú a poskočia

@@ -80,7 +80,7 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
   .hero .pol,#me .pol { animation:pol 5s step-end var(--z,0s) infinite; } .hero .cel,#me .cel,.hero .zav,#me .zav { animation:cel 5s step-end var(--z,0s) infinite; }
   .hero .oko,#me .oko { transform-box:fill-box; transform-origin:50% 50%; animation:oko 5s step-end var(--z,0s) infinite; }
   @keyframes pol { 0%,95.2%,98.4% { opacity:0; } 94%,97.2% { opacity:1; } } @keyframes cel { 0%,97.2% { opacity:0; } 95.2% { opacity:1; } } @keyframes oko { 0%,98.4% { transform:none; opacity:1; } 94%,97.2% { transform:scaleY(.5); opacity:1; } 95.2% { transform:none; opacity:0; } }
-@media (prefers-reduced-motion:reduce) { .hero .sprite, .hero .pol, .hero .cel, .hero .zav, .hero .oko, #me .pol, #me .cel, #me .zav, #me .oko { animation:none; } }
+@media (prefers-reduced-motion:reduce) { .hero .sprite { animation:none; } }
   #awake { position:fixed; top:0; right:0; bottom:0; left:0; width:100%; height:100%; object-fit:fill; opacity:.01; z-index:-1; pointer-events:none; }
 #over { position:fixed; top:0; right:0; bottom:0; left:0; background:var(--wall); display:none; place-content:center; text-align:center; padding:24px; gap:calc(8px*var(--k,1)); z-index:9; } #over.on { display:grid; }
   .match > div { padding:calc(8px*var(--k,1)) 10px; } .match { gap:calc(9px*var(--k,1)); } .match p { margin-bottom:calc(4px*var(--k,1)); line-height:1.15; font-size:calc(19px*var(--k,1)); } .match .row button { font-size:calc(17px*var(--k,1)); padding:2px 4px; } .targets { grid-template-columns:repeat(2,minmax(0,1fr)); } .targets.many { grid-template-columns:repeat(3,minmax(0,1fr)); } .targets .sprite { max-width:100%; } .targets.many .sprite { width:calc(80px*var(--k,1)); }
