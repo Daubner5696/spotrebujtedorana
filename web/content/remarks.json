@@ -1,5 +1,10 @@
 {
  "sk": {
+   "solo_mid": ["Počuješ? V kuchyni zavŕzgala podlaha.", "Niekto si vonku oblizol pery. Ja som to nebol, ja mám fúzy v náleve.", "Klapkajú papuče. Tie papuče poznám, tie chodia len po jedlo."],
+   "solo_last": ["Posledná vrstva alobalu. Pod ňou si už len ty.", "Už len jeden alobal. Ďalšia chyba je večera."],
+   "solo_back": ["Tri správne po sebe! Alobal je späť a pekne sa leskne.", "Nová vrstva. Vidlička práve sklamane zacinkala."],
+   "solo_win": ["Šesť hodín! Nočný jedlík si ide spraviť hrianku. Bez teba.", "Ráno je tu a ty tiež. Skladám viečko."],
+   "solo_lose": ["No čo, chutíš aspoň dobre. Hovorí vidlička.", "Budem na teba spomínať. Minimálne do raňajok."],
     "diva_wheel_spin": ["Dámy a páni, koleso! Roztáčam ho ja, vy sa len tvárte nevinne.", "Držte sa, zlatíčka. Toto sa točí rýchlejšie ako ja v mixéri.", "Šťastie je ako šľahačka. Stačí to poriadne roztočiť."],
     "diva_wheel_slow": ["Pomaličky... Tu sa už nikto nenadychuje.", "Spomaľuje. Napínať viem aj ja, zlatíčka.", "Ešte kúsok. Alebo ešte dva?"],
     "diva_wheel_yes": ["Dohodnuté! Svedkom je celá chladnička.", "Obaja súhlasia. Ja sa taktne otočím k jogurtom.", "Výborne. A nezabudnite, sľúbené sa nekazí."],
@@ -260,6 +265,11 @@
   ]
  },
  "en": {
+   "solo_mid": ["Hear that? The kitchen floor just creaked.", "Someone out there licked their lips. It was not me, my moustache is in brine.", "Slippers. I know those slippers, they only ever come for food."],
+   "solo_last": ["The last layer of foil. Under it, there is only you.", "One foil left. The next mistake is dinner."],
+   "solo_back": ["Three in a row! The foil is back, and nicely shiny.", "A new layer. The fork just gave a disappointed clink."],
+   "solo_win": ["Six o’clock! The night snacker is off to make toast. Without you.", "Morning is here, and so are you. I take my lid off to you."],
+   "solo_lose": ["Well, at least you taste good. The fork says so.", "I will remember you. At least until breakfast."],
     "diva_wheel_spin": ["Ladies and gentlemen, the wheel! I spin it, you just look innocent.", "Hold on, darlings. This spins faster than me in a mixer.", "Luck is like whipped cream. You just have to whip it up."],
     "diva_wheel_slow": ["Slowly now... Nobody here is breathing.", "It is slowing down. I know how to tease too, darlings.", "Just a little more. Or two?"],
     "diva_wheel_yes": ["Deal! The whole fridge is your witness.", "You both agree. I will politely turn to face the yoghurts.", "Lovely. And remember, a promise never goes off."],
@@ -520,6 +530,11 @@
   ]
  },
  "uk": {
+   "solo_mid": ["Чуєш? На кухні рипнула підлога.", "Хтось там облизнувся. Не я, у мене вуса в розсолі.", "Човгають капці. Я знаю ці капці, вони ходять лише по їжу."],
+   "solo_last": ["Останній шар фольги. Під ним уже тільки ти.", "Лишилася одна фольга. Наступна помилка — це вечеря."],
+   "solo_back": ["Три поспіль! Фольга повернулася й гарно блищить.", "Новий шар. Виделка щойно розчаровано дзенькнула."],
+   "solo_win": ["Шоста година! Нічний ласун іде робити грінку. Без тебе.", "Ранок настав, а ти досі тут. Знімаю кришку."],
+   "solo_lose": ["Що ж, принаймні смачно. Так каже виделка.", "Я тебе пам’ятатиму. Щонайменше до сніданку."],
     "diva_wheel_spin": ["Пані та панове, колесо! Кручу я, а ви лише вдавайте невинних.", "Тримайтеся, золотка. Воно крутиться швидше, ніж я в міксері.", "Удача — як збиті вершки. Її треба добре розкрутити."],
     "diva_wheel_slow": ["Повільно... Тут уже ніхто не дихає.", "Сповільнюється. Я теж умію тримати інтригу, золотка.", "Ще трішечки. Чи ще два?"],
     "diva_wheel_yes": ["Домовилися! Свідок — увесь холодильник.", "Обоє згодні. Я тактовно відвернуся до йогуртів.", "Чудово. І пам’ятайте: обіцянки не псуються."],
