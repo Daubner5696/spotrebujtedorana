@@ -16,7 +16,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'clay', country: '', topics: [], barena: 'mix', bots: 0, sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
-const VERSION = 53; // zapisuje vydat.py
+const VERSION = 54; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -168,7 +168,7 @@ function applyGfx() {
 // keep: obrázky ostávajú načítané v pamäti, aby pri zmene postoja nepreblikli
 async function loadClay() {
   if (!clayReady && cfg.gfx === 'clay') {
-    try { await Promise.all(['potraviny', 'chladnicka', 'veci', 'nalev', 'rano', 'chodza', 'dvere', 'ram', 'ikony', 'oci', 'castice', 'magnety', 'kolo', 'gala'].map(n => { const i = new Image(); i.src = `clay/${n}.webp`; loadClay.keep.push(i); return i.decode(); })); clayReady = true; stage.classList.add('has-gala'); for (const n of ['kos']) { const i = new Image(); i.onload = () => stage.classList.add('has-' + n); i.src = `clay/${n}.webp`; } if (season && season.image) { const i = new Image(); i.src = `clay/${season.id}.webp`; await i.decode().catch(() => { season.image = false; }); } }
+    try { await Promise.all(['potraviny', 'chladnicka', 'veci', 'nalev', 'rano', 'chodza', 'dvere', 'ram', 'ikony', 'oci', 'castice', 'magnety', 'kolo', 'gala', 'hlina'].map(n => { const i = new Image(); i.src = `clay/${n}.webp`; loadClay.keep.push(i); return i.decode(); })); clayReady = true; stage.classList.add('has-gala'); for (const n of ['kos']) { const i = new Image(); i.onload = () => stage.classList.add('has-' + n); i.src = `clay/${n}.webp`; } if (season && season.image) { const i = new Image(); i.src = `clay/${season.id}.webp`; await i.decode().catch(() => { season.image = false; }); } }
     catch { cfg.gfx = 'draw'; /* obrázky chýbajú: hrá sa v 2D */ }
   }
   applyGfx(); await redress();
