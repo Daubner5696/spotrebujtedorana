@@ -2,6 +2,12 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 45
+
+- Po zapnutí hry už nevidno, ako sa jednotlivé vzhľady striedajú. Do úvodu je pokojná tma.
+- V príbehu pred hrou je v nových chladničkách pozadie stlmené, aby postavičky vynikli.
+- Displej s teplotou na nerezovej chladničke je ostrý.
+
 ## Verzia 44
 
 - Šťuchanica v 3D ide plynulejšie. Obrázky sa pripravia ešte pred bojom, nie počas neho.
