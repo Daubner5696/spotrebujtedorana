@@ -2,6 +2,13 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 48
+
+- Hra má rýchlejšie tempo: kratšie prestávky medzi otázkami, pri menšom počte hráčov ešte kratšie. Čas na odpoveď ostal rovnaký.
+- Po otázke je na mobile tlačidlo Ďalej. Keď ho stlačia všetci, ide sa hneď na ďalšiu.
+- Ukážka a pravidlá sa prehrajú pri každom režime raz a potom sa samy vypnú. V nastaveniach sa dajú znova zapnúť. Nálevove vstupy sú potom kratšie.
+- Krátke odpovede a názvy sa na mobile nelámu do dvoch riadkov.
+
 ## Verzia 47
 
 - Kreslí sa už len s mobilom otočeným na šírku. Na výšku sa namiesto plátna ukáže výzva na otočenie.

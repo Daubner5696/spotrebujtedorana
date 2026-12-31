@@ -48,7 +48,7 @@
   /* Kroky sú magnetky */
   .step { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:20px 44px; align-items:center; margin:0 0 34px; padding:34px 38px 40px; background:var(--paper); color:var(--ink); rotate:-.5deg; } .step:nth-child(even) { rotate:.5deg; }
   .step:before { content:""; position:absolute; left:50%; top:-15px; width:34px; height:34px; margin-left:-17px; border-radius:50%; background:var(--pop); box-shadow:inset 0 5px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(90,0,0,.3),0 5px 7px rgba(0,0,0,.4); } .step:nth-child(3n+2):before { background:var(--tag); } .step:nth-child(3n):before { background:#4fb3d9; }
-  .step b { background:var(--tag); padding:0 6px; border-radius:5px; }
+  .step b.whole { white-space:nowrap; } .step b { background:var(--tag); padding:0 6px; border-radius:5px; }
   .tv { background:var(--deep); border:11px solid #0b1318; border-radius:16px; aspect-ratio:16/9; padding:4.5% 6%; color:#e9f4f7; display:flex; flex-direction:column; justify-content:center; gap:5px; font-size:clamp(13px,1.7vw,18px); line-height:1.25; box-shadow:inset 0 0 0 2px #2c4650,0 8px 12px rgba(0,0,0,.35); }
   .tv strong { font-size:1.25em; margin-bottom:4px; } .tv span { padding:5px 12px; border-radius:8px; display:flex; justify-content:space-between; gap:10px; overflow-wrap:anywhere; } .tv .on { background:var(--tag); color:var(--ink); font-weight:700; }
   #help { background:var(--deep); } details { background:var(--paper); border-radius:16px 19px 15px 20px; margin-bottom:14px; padding:0 24px; box-shadow:inset 0 -5px 0 rgba(110,70,20,.2),0 6px 10px rgba(0,0,0,.4); } summary { cursor:pointer; font-weight:700; font-size:21px; padding:14px 0 18px; } details p { padding-bottom:16px; }
@@ -67,6 +67,13 @@
     .step { padding:30px 20px 28px; gap:18px; margin-bottom:30px; } .step b { padding:0 4px; } .step p { font-size:18px; }
   }
   @media (max-width:720px) { html:lang(uk) *, html:lang(en) * { text-align:left !important; } }
+  /* Mobil: písmo je v percentách šírky obrazovky, preto sa riadky lámu na každom mobile rovnako */
+  @media (max-width:720px) {
+    #hero p, #about li, main p, details p { hyphens:none; -webkit-hyphens:none; } html { -webkit-text-size-adjust:100%; text-size-adjust:100%; } body { font-size:min(4.6vw,24px); }
+    #hero p { font-size:min(4.6vw,24px); } #hero .note { font-size:min(4.05vw,21px); } .get, .get.pc { font-size:min(5.4vw,30px); white-space:nowrap; } #hero #lang button { font-size:min(3.8vw,20px); white-space:nowrap; }
+    h2 { font-size:min(8.2vw,46px); } h3, .step h3 { font-size:min(6.8vw,38px); } .step p, .facts li { font-size:min(4.6vw,24px); } #about div > b, #about li > b { font-size:min(6.1vw,34px); } #about b i { font-size:min(4.1vw,22px); }
+    .pick div:before { font-size:min(4.6vw,24px); } .pick button { font-size:min(4.2vw,23px); padding-inline:2.6vw; white-space:nowrap; } summary { font-size:min(5.3vw,29px); } .tv { font-size:min(3.8vw,21px); }
+  }
   /* Kto má v systéme vypnuté animácie, nemá na stránke kývanie. Žmurknutie je drobné, to ostáva */
   @media (prefers-reduced-motion:reduce) { *:not(.pol):not(.cel):not(.klip) { animation:none !important; } }
 </style>
@@ -274,7 +281,7 @@
 
   // Slovenské delenie slov, prehliadače ho nemajú. Delí len istotu: sa-mo-hlás-ka
   const V = 'aáäeéiíoóôuúyý', C = 'bcčdďfghjklĺľmnňpqrŕsštťvwxzž', CUT = new RegExp(`([${V}])(?=(?:ch|dz|dž|[${C}])[${V}])|([${V}][${C}])(?=(?:ch|dz|dž|[${C}])[${V}])`, 'gi');
-  const hyphens = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), list = []; while (w.nextNode()) if (!w.currentNode.parentNode.closest('code')) list.push(w.currentNode);
+  const hyphens = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), list = []; while (w.nextNode()) if (!w.currentNode.parentNode.closest('code, b')) list.push(w.currentNode);
     for (const n of list) n.data = n.data.replace(/[a-záäčďéíĺľňóôŕšťúýž]{6,}/gi, x => x.replace(CUT, (m, a, b, at) => { const end = at + m.length; return m.toLowerCase() === 'ch' || end < 2 || x.length - end < 2 || /c$/i.test(m) && /^h/i.test(x.slice(end)) || /d$/i.test(m) && /^[zž]/i.test(x.slice(end)) ? m : m + '\u00ad'; })); };
 
   function draw() {
@@ -285,6 +292,7 @@
     $('#steps').innerHTML = (pick.tv === 'pc' ? PC[lang](w.pc) : STEPS[lang](g, d, d ? 'Downloader' : w.browser, owner ? location.host + '/' + repo : w.here, w.get)).map(([h, t, pic], i) => `<section class="step clay"><div><h3>${i + 1}. ${h}</h3><p>${t}</p></div>${pic}</section>`).join('');
     $('#pick').innerHTML = (pick.tv === 'pc' ? ['tv'] : ['tv', 'how']).map(k => { const [name, o] = w[k]; return `<div role="group" aria-label="${name}">${name}: ${Object.entries(o).map(([v, text]) => `<button id="${k}-${v}" aria-pressed="${pick[k] === v}">${text}</button>`).join('')}</div>`; }).join('');
     $('#lang').innerHTML = Object.keys(W).map(k => `<button id="lang-${k}" lang="${k}" aria-pressed="${k === lang}">${W[k].name}</button>`).join('');
+    for (const b of document.querySelectorAll('.step b')) b.classList.toggle('whole', b.textContent.length <= 24); // názvy tlačidiel sa nedelia
     if (lang === 'sk') document.querySelectorAll('#hero p, #about li, .step p, details p').forEach(hyphens);
     for (const b of document.querySelectorAll('#pick button, #lang button')) b.onclick = () => { const [k, v] = b.id.split('-'); if (k === 'lang') { lang = v; try { localStorage.setItem('weblang', v); } catch {} } else pick[k] = v; draw(); document.getElementById(b.id).focus(); };
   }
