@@ -2,6 +2,12 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 37
+
+- Dvere chladničky sa otvárajú ako ozajstné: vyklopia sa dopredu, vidno im hrúbku a rám stojí na mieste.
+- Nálev v úvode (3D) vykukne spoza rohu a potom prikráča. Predtým sa pri menšej veľkosti obrazu objavil zo vzduchu.
+- Postavičky menia pózu plynulo a postupne, nie všetky naraz. V úvode už nepozerajú hore.
+
 ## Verzia 36
 
 - Pri žmurknutí ostávajú oči biele a ukáže sa len čiarka, rovnako ako pri smiechu. Platí to pre postavičky aj Náleva.
