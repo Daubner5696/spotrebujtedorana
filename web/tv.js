@@ -16,7 +16,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'clay', country: '', topics: [], barena: 'mix', bots: 0, sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
-const VERSION = 52; // zapisuje vydat.py
+const VERSION = 53; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -140,8 +140,8 @@ const CLAY_COLORS = { wall: '#1d3a47', wall2: '#0a1820', shelf: '#9fc4d2', text:
 // Spicy má vlastný kabaretný vzhľad. Prebije zvolenú tému, tá sa po odchode vráti sama, lebo cfg.theme sa nemení
 const CABARET = { wall: '#7d1230', wall2: '#2f0618', shelf: '#d9a441', text: '#fff1d6', ink: '#2f0a16', paper: '#fff8ec', tag: '#ffcf5a', pop: '#d6202a' };
 const colors = () => rules && spicy() && !clay() ? CABARET : clay() ? { ...THEMES[0].colors, ...CLAY_COLORS } : theme.colors;
-// Dizajny 3D chladničky (cfg.fridge). Pikantné má z každého červenú podobu, z retra kabaret. Obrázky sú v dvoch balíkoch, v pamäti ostáva len ten, čo je na obrazovke
-const FRIDGES = ['retro', 'nerez', 'bar', 'chalupa', 'mraz'], fridgeNow = () => FRIDGES.includes(cfg.fridge) ? cfg.fridge : 'retro';
+// Dizajny 3D chladničky (cfg.fridge). Zatiaľ je len retro, ostatné sa budú skladať nanovo; výber v Nastaveniach sa ukáže, keď ich bude viac. Pikantné má z každého červenú podobu, z retra kabaret (dizajny18.json)
+const FRIDGES = ['retro'], fridgeNow = () => FRIDGES.includes(cfg.fridge) ? cfg.fridge : 'retro';
 const outfit = () => !clay() ? '' : rules && spicy() ? (fridgeNow() === 'retro' ? 'kabaret' : fridgeNow()) + '18' : fridgeNow() === 'retro' ? '' : fridgeNow();
 let worn = '', wornParts = [];
 async function dress() {
@@ -602,7 +602,7 @@ function askExit() {
 }
 // Párová terapia: Spicy sa zapne až po potvrdení a s ním aj kabaretná hudba
 const spicy = () => !!(rules.duo && cfg.pmood === 2);
-const musicStyle = () => rules && spicy() ? 'kabaret' : clay() && fridgeNow() === 'bar' ? 'bar' : ''; // Pikantné má vždy prednosť
+const musicStyle = () => rules && spicy() ? 'kabaret' : '';
 function tune() { if (spicy()) loadKab(); else redress(); const was = stage.classList.contains('spicy'); Sfx.tune(musicStyle()); stage.classList.toggle('spicy', spicy()); if (theme && was !== spicy()) { wearTheme(); drawCast(); if (mode !== 'game') lobbyChanged(); } fridge(); }
 // Pravidlá vybranej hry v štyroch krokoch. Kuchynská bitka má vlastné okno, lebo ukazuje aj veci, čo padajú z police
 let howto = false;
@@ -694,7 +694,7 @@ function settings(which, hint = '') {
   } else {
     rows = chips('language', 'lang', Object.keys(LANG), cfg.lang, l => LANG[l]._name, l => { cfg.lang = l; applyLang(); })
       + chips('gfx', 'gfx', ['draw', 'clay'], cfg.gfx, x => T('gfx_' + x), x => { cfg.gfx = x; loadClay(); })
-      + (clay() ? chips('fridge', 'fridge', FRIDGES, fridgeNow(), x => T('fr_' + x), x => { cfg.fridge = x; redress(); }) : '')
+      + (clay() && FRIDGES.length > 1 ? chips('fridge', 'fridge', FRIDGES, fridgeNow(), x => T('fr_' + x), x => { cfg.fridge = x; redress(); }) : '')
       + (clay() || spicy() ? '' : chips('look', 'theme', [...plainThemes(), ...(festive ? [festive] : [])].map(x => x.id), theme.id, id => L(THEMES.find(x => x.id === id).name), id => changeTheme(THEMES.find(x => x.id === id))))
       + `<b>${esc(T('switches'))}</b><div class="chips">${check('sound', on => { Sfx.on = on; })}${check('voice', on => { if (!on) Sfx.hush(); })}${button('k_story', `<i></i>${esc(T('story'))}`, () => { setHelped(!helped()); settings(which); }, 'toggle check ' + (helped() ? 'off' : 'on'))}${food.hat ? check('snow', on => stage.classList.toggle('nosnow', !on), food.hat === 'usi' ? 'petals' : 'snow') : ''}</div>`
       + action('screen', 'fit', T('screen_set', { n: cfg.zoom || ZOOM }), () => calibrate().then(() => settings(which)))
