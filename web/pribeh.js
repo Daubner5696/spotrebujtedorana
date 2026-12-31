@@ -2,7 +2,6 @@
 // Príbeh pred hrou: krátke scény s textom z content/stories.json. Každý režim ho povie raz za zapnutie hry.
 // Nahrávky: sk-story_<režim><číslo scény>.mp3. Bez nahrávky je tam len text.
 let STORIES = {};
-const told = new Set();
 
 /* ---------- Predmety ---------- */
 // V 2D majú obrys ako postavičky, v 3D plastelínový povrch. V 3D je z kresby obrázok, aby sa povrch počítal len raz.
@@ -305,8 +304,8 @@ const noShade = page => { const what = '.nalev, .glint, .place, .fling, .rollout
 // Vráti true, keď príbeh naozaj zaznel. Ľubovoľné tlačidlo alebo klik preskočí celý príbeh, Späť je pauza.
 async function story(id) {
   const all3 = L(STORIES) || {}, lines = all3[id], scenes = SCENES[id];
-  if (!lines || !scenes || told.has(id)) return false;
-  told.add(id); each(() => wait('w_tv', ''));
+  if (!lines || !scenes) return false;
+  each(() => wait('w_tv', ''));
   const el = $('#story'); hurried = false; $('#skip').textContent = T('skipintro');
   try {
     for (let i = 0; i < lines.length; i++) {

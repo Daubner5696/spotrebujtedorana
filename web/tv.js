@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], barena: 'mix', bots: 0, sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 47; // zapisuje vydat.py
+const VERSION = 48; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -123,6 +123,15 @@ function setHour(min, roll = true) {
   nightRoll = setInterval(() => { nightMin = Math.min(min, nightMin + step); if (nightMin >= min) clearInterval(nightRoll); if (!countdown) drawClock(); }, 50);
 }
 const rest = ms => { setClock(ms, false); return run(); };
+// Tempo podľa počtu hráčov: vo dvojici je na obrazovke menej čo pozerať, preto sú prestávky kratšie. Čas na odpoveď sa nemení
+const crowd = () => { const n = all().length; return n < 3 ? .75 : n < 5 ? .85 : n < 7 ? .93 : 1; };
+// Výsledok otázky: base = pozretie, kto uhádol, read = čítanie zaujímavosti. Keď všetci stlačia na mobile Ďalej alebo niekto OK na ovládači, ide sa hneď ďalej
+async function digest(base, read = 0) {
+  for (const p of all()) p.next = false;
+  input = (p, m) => { if (m.t === 'next') { p.next = true; if (p.view) p.view.next = 2; } };
+  setClock(Math.round(base * crowd()) + read, false); hurried = false;
+  try { await run(() => hurried || everyone(p => p.next || p.dead)); } finally { hurried = null; }
+}
 
 /* ---------- 3D verzia (cfg.gfx: clay = 3D, draw = 2D) ---------- */
 let clayReady = false;
@@ -290,7 +299,12 @@ const topicIcon = id => clay() ? has3d(id) ? thing(look3d(id)) : `<span class="e
 
 /* ---------- Moderátor Nálev ---------- */
 const HOST_POSE = { host_intro: 2, host_act0_tricks: 3, host_act1: 3, host_act2: 3, host_finale: 2 }; // 1 = pokojný, 2 = smeje sa, 3 = niečo chystá
-const hostSays = (key, title = '', ms = 0) => hostTalk(T(key), title && esc(title), ms, HOST_POSE[key] || 1, [key.replace('host_intro', 'intro')]);
+// Ukážka a pravidlá: pri každom režime zaznejú prvýkrát celé a potom sa samy vypnú. V nastaveniach sa dajú pre vybraný režim znova zapnúť.
+// known = režim už tu niekto hral, dlhé vysvetlenia preto nahradí krátky nadpis. Pikantné vysvetľuje vždy, hovorí sa tam o súhlase
+let known = false; const helpId = () => spicy() ? 'spicy' : rules.id;
+const helped = () => { const s = (cfg.seen || {})[helpId()]; return s === undefined ? cfg.story === false : !!s; }, setHelped = on => { cfg.seen = { ...cfg.seen, [helpId()]: on ? 1 : 0 }; saveCfg(); };
+const RULES = new Set(['intro', 'act0', 'act0_tricks', 'act1', 'act2', 'estimate', 'sort', 'hints', 'finale', 'last', 'teams', 'potato', 'liar', 'finish', 'guess', 'phone', 'puzzle', 'soul', 'duo', 'xtf', 'xorder', 'xpairs'].map(x => 'host_' + x));
+const hostSays = (key, title = '', ms = 0) => known && RULES.has(key) ? title ? hostTalk(title, '', 1100, HOST_POSE[key] || 1) : null : hostTalk(T(key), title && esc(title), ms, HOST_POSE[key] || 1, [key.replace('host_intro', 'intro')]);
 // lines = nahrávky k textu. Obrazovka počká, kým Nálev dohovorí; OK na ovládači alebo klik ho preskočí
 // Komentáre podľa toho, čo sa práve stalo (content/remarks.json). Vety sa striedajú; nahrávka sk-remark_lead_new0.mp3 sa prehrá, keď existuje
 let REMARKS = {};
@@ -302,7 +316,7 @@ function remark(kind) {
 async function react(kind, p = null, pose = 1) {
   const r = remark(kind); if (!r) return;
   each(() => wait('w_tv', '')); if (p) act(p, 'hop');
-  await hostTalk(r.text, p ? `${mini(p)} ${esc(fullName(p))}` : '', 1500 + r.text.length * 40, pose, p ? [p.look, r.line] : [r.line]);
+  await hostTalk(r.text, p ? `${mini(p)} ${esc(fullName(p))}` : '', 1000 + r.text.length * 34, pose, p ? [p.look, r.line] : [r.line]);
 }
 async function hostTalk(text, title, ms, pose, lines = []) { // title je už hotové HTML
   tight(`<div class="host"><div class="jar">${spicy() && mode === 'game' ? PROP.madam() : clay() ? `<div class="nalev" style="--pose:${pose / 3 * 100}%"><i></i></div>` : hostArt()}</div><div class="bubble">${title ? `<small>${title}</small>` : ''}${esc(text)}</div></div>`);
@@ -312,7 +326,7 @@ async function hostTalk(text, title, ms, pose, lines = []) { // title je už hot
   try {
     const spoken = await sayLine(...(spicy() && mode === 'game' ? lines.filter(x => /diva|spicy/.test(x)) : lines)); // Nálevove nahrávky by z úst Madam Šľahačky nesedeli
     const lips = panel.querySelector('.m3'); if (lips) { lips.classList.add('lipsync'); setTimeout(() => lips.classList.remove('lipsync'), (spoken || Math.min(4500, text.length * 60)) / speed); }
-    setClock(Math.max(ms || 2200 + text.length * 45, spoken ? spoken + 450 : 0), false); await run(() => hurried);
+    setClock(spoken ? Math.max(1500, spoken + 250) : ms || 1700 + text.length * 43, false); await run(() => hurried);
   } finally { hurried = null; Sfx.hush(); act.classList.remove('aside'); if (act.textContent === T('skip')) act.textContent = before; }
 }
 
@@ -351,7 +365,7 @@ async function comment() {
   const [p, kind] = shuffle(pool).sort((a, b) => a[0].teased - b[0].teased)[0] || [], text = p && quip(p, kind);
   if (!text) return;
   p.teased++; each(() => wait('w_tv', '')); drawCast(); act(p, kind === 'ok' ? 'hop' : 'shake');
-  await hostTalk(text, `${mini(p)} ${esc(fullName(p))}`, 1700 + text.length * 40, kind === 'ok' ? 2 : 3, [p.look, quip.line]);
+  await hostTalk(text, `${mini(p)} ${esc(fullName(p))}`, 1100 + text.length * 34, kind === 'ok' ? 2 : 3, [p.look, quip.line]);
 }
 
 /* ---------- Úvodná animácia ---------- */
@@ -636,7 +650,7 @@ function settings(which, hint = '') {
       + chips('gfx', 'gfx', ['draw', 'clay'], cfg.gfx, x => T('gfx_' + x), x => { cfg.gfx = x; loadClay(); })
       + (clay() ? chips('fridge', 'fridge', FRIDGES, fridgeNow(), x => T('fr_' + x), x => { cfg.fridge = x; redress(); }) : '')
       + (clay() || spicy() ? '' : chips('look', 'theme', [...plainThemes(), ...(festive ? [festive] : [])].map(x => x.id), theme.id, id => L(THEMES.find(x => x.id === id).name), id => changeTheme(THEMES.find(x => x.id === id))))
-      + `<b>${esc(T('switches'))}</b><div class="chips">${check('sound', on => { Sfx.on = on; })}${check('voice', on => { if (!on) Sfx.hush(); })}${check('story')}${food.hat ? check('snow', on => stage.classList.toggle('nosnow', !on), food.hat === 'usi' ? 'petals' : 'snow') : ''}</div>`
+      + `<b>${esc(T('switches'))}</b><div class="chips">${check('sound', on => { Sfx.on = on; })}${check('voice', on => { if (!on) Sfx.hush(); })}${button('k_story', `<i></i>${esc(T('story'))}`, () => { setHelped(!helped()); settings(which); }, 'toggle check ' + (helped() ? 'off' : 'on'))}${food.hat ? check('snow', on => stage.classList.toggle('nosnow', !on), food.hat === 'usi' ? 'petals' : 'snow') : ''}</div>`
       + action('screen', 'fit', T('screen_set', { n: cfg.zoom || ZOOM }), () => calibrate().then(() => settings(which)))
       + action('updates', 'update', news ? T('update_to', { n: news.version }) : T('checknow'), () => { if (news) return askUpdate(); checkUpdate().then(ok => { if (mode === 'topics' && page === which) news ? askUpdate() : settings(which, T(ok ? 'uptodate' : 'checkfail')); }); }, news ? 'hot' : '');
   }
@@ -813,8 +827,9 @@ async function night() {
   Sfx.music(true);
   if (spicy()) await sign18();
   // Môže prísť otázka s ukážkou: Nálev vopred poprosí o zvuk, alebo povie, že je v nastaveniach vypnutý
-  if (!rules.draw && !rules.soul && !rules.potato && !rules.liar && !rules.hints && packsNow().some(noisy)) { const k = Sfx.live ? 'host_sound' : 'host_mute'; await hostTalk(T(k), LOUD, 0, 0, [k]); }
-  const heard = cfg.story && await story(spicy() ? 'spicy' : rules.id);
+  known = helped();
+  if (!known && !rules.draw && !rules.soul && !rules.potato && !rules.liar && !rules.hints && packsNow().some(noisy)) { const k = Sfx.live ? 'host_sound' : 'host_mute'; await hostTalk(T(k), LOUD, 0, 0, [k]); }
+  const heard = !known && await story(helpId()); if (!known) setHelped(true);
   if (rules.draw || rules.soul) { await (rules.draw ? drawNight() : soulNight()); return shy() ? shyDawn() : dawn(); }
   if (rules.last) { await lastFresh(); return dawn(); }
   if (rules.teams) return teamsNight();
@@ -841,7 +856,7 @@ async function night() {
     const label = T('question', { a: i + 1, b: n }), level = cfg.level || now + 1;
     if (!odd || !await twist(pack, label, level)) await question(pack, label, rules.answerSeconds * 1000, level);
     }
-    if (i % 2 === 1 || i === n - 1) await standings(); else await comment();
+    if (i % 3 === 2 || i === n - 1) await standings(); else if (i % 3 === 0) await comment(); // poradie po každej tretej otázke, medzitým jedna hláška
   }
   if (rules.finale) await finale();
   return dawn();
@@ -858,7 +873,7 @@ async function vote(i, n) {
   const paint = (win, text) => {
     tight(`<h2>${esc(T('vote'))}</h2><div class="options">${options.map((c, k) => `<div class="option ${win == null ? '' : win === k ? 'win' : 'lose'}"><i>${topicIcon(c)}</i>${noisy(c) ? LOUD : ''}${esc(L(packOf(c).name))}<div class="votes">${all().filter(p => p.pick === k).map(mini).join('')}</div></div>`).join('')}</div>${text ? `<p class="say">${esc(text)}</p>` : ''}`);
   };
-  setClock(12000); paint();
+  setClock(10000); paint();
   each(p => ({ v: 'vote', options: options.map(o => clay() && has3d(o) ? L(packOf(o).name, p.lang) : packName(o, p.lang)), icons: clay() ? options.map(o => has3d(o) ? look3d(o) : null) : null }));
   input = (p, m) => { if (m.t === 'vote' && p.pick === null && options[m.i]) { p.pick = m.i; p.view.chosen = m.i; Sfx.play('pop'); act(p, 'hop'); paint(); } };
   await run(() => everyone(p => p.pick !== null));
@@ -868,7 +883,7 @@ async function vote(i, n) {
   paint(win, r && r.text); Sfx.play('good');
   if (r) sayLine(r.line);
   each(p => wait('w_vote', 'w_tv', { x: packName(options[win], p.lang) }));
-  await rest(r ? 1500 + r.text.length * 32 : 1900);
+  await rest(r ? (cfg.voice ? 1500 : 1000) + r.text.length * 32 : 1300);
   return options[win];
 }
 
@@ -885,7 +900,7 @@ async function sabotage() {
     p.offer = p.dead ? hits.slice(0, 2) : [...hits.slice(0, self.length ? size - 1 : size), ...self.slice(0, 1)]; // z koša sa dá už len škodiť
   }
   const paint = () => { panel.innerHTML = `<div class="big"><h2 style="font-size:88px">${esc(T('tricks'))}</h2><p>${esc(T('trickshint'))}</p><div class="deck">${rules.powers.filter(x => x in POWERS).map(x => `<div class="tcard" style="--t:${POWER_COLOR[x]}"><i>${sign(x)}</i><b>${esc(T('p_' + x))}</b></div>`).join('')}</div></div>`; };
-  setClock(18000); paint(); drawCast();
+  setClock(15000); paint(); drawCast();
   each(p => ({ v: 'power', powers: p.offer.map(id => ({ id, self: !POWERS[id] })), targets: live().filter(x => x !== p && (!tug || x.team !== p.team)).map(x => ({ id: x.id, name: x.name, look: x.look })) }));
   input = (p, m) => {
     if (m.t !== 'power' || p.attack || !p.offer.includes(m.power)) return;
@@ -922,7 +937,7 @@ async function sabotage() {
     target.fx = [...target.fx, a.power]; mood(target, 'hit'); from.stats.evil++; target.stats.hit++;
     Sfx.play(a.power); FX.burst(a.power, target.x, 740); if (a.power === 'slam') quake();
     drawCast(); act(target, 'shake');
-    await rest(1300); // čas prečítať kartičku
+    await rest(attacks.length > 4 ? 900 : 1200); // čas prečítať kartičku, pri veľa trikoch kratšie
   }
   await rest(500);
 }
@@ -945,7 +960,7 @@ async function question(pack, label, ms, level, final = false) {
   arrive(panel.firstChild);
   each(p => p.dead ? wait('w_bin', 'w_bin2') : wait('w_read', 'w_soon')); if (packOf(pack).sound) Sfx.play(packOf(pack).sound);
   tuneNow = q.tune || null; const long = q.tune ? Sfx.melody(q.tune) * 1000 : 0; // hrá aj počas odpovedania: kto skôr spozná, má viac bodov
-  await rest(1800 + text.length * 32 + (q.img ? 1200 : 0));
+  await rest(1300 + text.length * 32 + (q.img ? 1000 : 0));
 
   setClock(ms + (q.tune ? 5000 : 0)); panel.innerHTML = card.replace('</span><span>', `</span><b>📱 ${esc(T(final ? 'finalhint' : 'onphone'))}</b><span>`); Sfx.play('pop');
   each(p => p.dead ? wait('w_bin', 'w_bin2') : { v: 'question', img: q.img, q: q.text(p.lang), answers: answers(p.lang), fx: p.fx.filter(f => POWERS[f]) });
@@ -958,7 +973,7 @@ async function question(pack, label, ms, level, final = false) {
 
   // Napätie pred odhalením
   if (q.tune) { tuneNow = null; Sfx.melody(null); }
-  Sfx.play('drum'); await rest(1100);
+  Sfx.play('drum'); await rest(900);
   const good = live().filter(p => p.pick === right).sort((a, b) => b.time - a.time);
   for (const p of live()) {
     const ok = p.pick === right, twice = p.fx.includes('double');
@@ -976,10 +991,10 @@ async function question(pack, label, ms, level, final = false) {
   tight(`${solved(card)}<div class="answers">${list.map((a, i) => `<div class="answer ${i === right ? 'yes' : 'no'}"><span>${esc(a)}</span><span>${all().filter(p => p.pick === i).map(mini).join('')}</span></div>`).join('')}</div>${fact ? `<p class="fact">${esc(fact)}</p>` : ''}`);
   drawCast(); Sfx.play(good.length ? 'good' : 'bad');
   for (const p of live()) { act(p, p.pick === right ? 'cheer' : 'shake'); if (p.pick === right) FX.burst('good', p.x, 680, 12); if (rules.last && p.gain) lossNote(p); }
-  each(p => p.dead ? wait('w_bin', 'w_bin2') : { v: 'result', ok: p.pick === right, title: p.pick === right ? 'ok' : p.pick === null ? 'late' : 'bad',
+  each(p => p.dead ? wait('w_bin', 'w_bin2') : { v: 'result', next: 1, ok: p.pick === right, title: p.pick === right ? 'ok' : p.pick === null ? 'late' : 'bad',
     text: rules.last ? (p.gain ? 'f_loss' : 'f_keep') : p.gain > 0 ? (final ? 'climb' : 'gain') : p.gain < 0 ? 'loss' : 'correctis', vars: { n: Math.abs(p.gain), x: answers(p.lang)[right], s: p.score }, fact: q.fact(p.lang) });
   if (q.tune) { await rest(1100); tuneNow = q.tune; Sfx.melody(q.tune, true); } // po odhalení zaznie ešte raz
-  await rest(Math.max((final ? 2600 : 4600) + fact.length * 40, Math.min(9000, long)));
+  await digest(Math.max(final ? 2400 : 3400, Math.min(9000, long) - fact.length * 40), fact.length * 40);
   if (q.tune) { tuneNow = null; Sfx.melody(null); }
 }
 
@@ -1068,7 +1083,7 @@ async function hintRound(label) {
     return everyone(p => p.pick !== null);
   });
 
-  Sfx.play('drum'); await rest(1100);
+  Sfx.play('drum'); await rest(900);
   for (const p of all()) {
     const ok = p.pick === right; p.gain = p.pick === null ? 0 : ok ? points[p.stage] : -loss(p.stage);
     p.score += p.gain; if (ok) { p.stats.right++; p.stats.time += p.time; } mood(p, ok ? 'ok' : 'bad');
@@ -1077,9 +1092,9 @@ async function hintRound(label) {
   tight(`${solved(card)}<div class="answers">${answers(cfg.lang).map((a, i) => `<div class="answer ${i === right ? 'yes' : 'no'}"><span>${esc(a)}</span><span>${all().filter(p => p.pick === i).map(p => `<em>${p.gain > 0 ? '+' : '−'}${Math.abs(p.gain)}</em>${mini(p)}`).join('')}</span></div>`).join('')}</div><p class="fact">${esc(fact)}</p>`);
   drawCast(); Sfx.play(all().some(p => p.pick === right) ? 'good' : 'bad');
   for (const p of all()) { act(p, p.pick === right ? 'cheer' : 'shake'); if (p.pick === right) FX.burst('good', p.x, 680, 12); }
-  each(p => ({ v: 'result', ok: p.pick === right, title: p.pick === right ? 'ok' : p.pick === null ? 'late' : 'bad',
+  each(p => ({ v: 'result', next: 1, ok: p.pick === right, title: p.pick === right ? 'ok' : p.pick === null ? 'late' : 'bad',
     text: p.gain > 0 ? 'gain' : p.gain < 0 ? 'loss' : 'correctis', vars: { n: Math.abs(p.gain), x: answers(p.lang)[right] }, fact: row(p.lang)[8] }));
-  await rest(4600 + fact.length * 40);
+  await digest(3600, fact.length * 40);
 
   const bets = all().filter(p => p.bet && p.bet.target && players.has(p.bet.target.id));
   if (!bets.length) return;
@@ -1087,8 +1102,8 @@ async function hintRound(label) {
   for (const p of all()) mood(p, !bets.includes(p) ? 'idle' : p.won ? 'ok' : 'bad');
   tight(`<h2>${esc(T('bets'))}</h2><div class="bets">${bets.map(p => `<div class="${p.won ? 'won' : ''}">${mini(p)}<span>${esc(p.name)}: ${esc(p.bet.target.name)} ${esc(T(p.bet.yes ? 'bet_knows' : 'bet_not'))}</span><b>${p.won ? '+' : '−'}${bet}</b></div>`).join('')}</div>`);
   drawCast(); Sfx.play(bets.some(p => p.won) ? 'good' : 'bad');
-  each(p => bets.includes(p) ? { v: 'result', ok: p.won, title: p.won ? 'bet_won' : 'bet_lost', text: p.won ? 'gain' : 'loss', vars: { n: bet } } : wait('w_tv', ''));
-  await rest(2600 + bets.length * 450);
+  each(p => bets.includes(p) ? { v: 'result', next: 1, ok: p.won, title: p.won ? 'bet_won' : 'bet_lost', text: p.won ? 'gain' : 'loss', vars: { n: bet } } : wait('w_tv', ''));
+  await digest(2200, bets.length * 400);
 }
 
 /* ---------- Špeciálne kolá ---------- */
@@ -1108,7 +1123,7 @@ async function estimate() {
     p.pick = Math.max(e.min, Math.min(e.max, m.n)); p.view = wait('w_ready', 'w_others'); mood(p, 'ready'); drawCast(); act(p, 'hop'); Sfx.play('pop');
   };
   await run(() => everyone(p => p.pick !== null));
-  Sfx.play('drum'); await rest(1100);
+  Sfx.play('drum'); await rest(900);
   const off = p => p.pick === null ? Infinity : Math.abs(p.pick - e.answer) / (e.max - e.min), best = Math.min(...all().map(off));
   for (const p of all()) {
     p.gain = off(p) === Infinity ? 0 : Math.round(Math.max(0, 1 - off(p) * 4) * 80) * 10 + (off(p) === best ? 200 : 0);
@@ -1117,8 +1132,8 @@ async function estimate() {
   const pos = n => (n - e.min) / (e.max - e.min) * 100;
   tight(`${card}<div class="scale">${all().filter(p => p.pick !== null).map(p => `<div class="pin" style="left:${pos(p.pick)}%">${look(p.look, p.mood)}</div>`).join('')}<div class="pin right" style="left:${pos(e.answer)}%"><b>${esc(num(e.answer))}</b></div></div>`);
   drawCast(); Sfx.play('good'); all().filter(p => p.mood === 'ok').forEach(p => { FX.burst('good', p.x, 680, 16); act(p, 'cheer'); });
-  each(p => ({ v: 'result', ok: p.gain > 400, title: 'correctis', text: 'gain', vars: { x: num(e.answer), n: p.gain } }));
-  await rest(5200);
+  each(p => ({ v: 'result', next: 1, ok: p.gain > 400, title: 'correctis', text: 'gain', vars: { x: num(e.answer), n: p.gain } }));
+  await digest(4400);
   const top = all().filter(p => p.pick !== null).sort((a, b) => off(a) - off(b))[0];
   if (top) { calm(); await react(best === 0 ? 'est_hit' : best < .12 ? 'est_near' : 'est_far', top, best < .12 ? 2 : 1); }
 }
@@ -1136,15 +1151,15 @@ async function sorting() {
     if (p.sorted.length === items.length) { p.time = clock.left / clock.total; mood(p, 'ready'); drawCast(); Sfx.play('pop'); }
   };
   await run(() => everyone(p => p.sorted.length === items.length));
-  Sfx.play('drum'); await rest(1100);
+  Sfx.play('drum'); await rest(900);
   for (const p of all()) {
     p.hits = p.sorted.filter((x, i) => x === items[i].side).length;
     p.gain = p.hits * 100 + (p.hits === items.length && rules.speedBonus ? Math.round(p.time * 40) * 10 : 0);
     p.score += p.gain; mood(p, p.hits >= 6 ? 'ok' : 'bad');
   }
   tight(piles(true)); drawCast(); Sfx.play('good');
-  each(p => ({ v: 'result', ok: p.hits >= 6, title: '', head: `${p.hits} / ${items.length}`, text: 'gain', vars: { n: p.gain } }));
-  await rest(5200);
+  each(p => ({ v: 'result', next: 1, ok: p.hits >= 6, title: '', head: `${p.hits} / ${items.length}`, text: 'gain', vars: { n: p.gain } }));
+  await digest(4400);
   const top = all().sort((a, b) => b.gain - a.gain)[0];
   if (top) { calm(); await react(top.hits === items.length ? 'sort_all' : top.hits >= 6 ? 'sort_best' : 'sort_bad', top, top.hits >= 6 ? 2 : 1); }
 }
@@ -1155,7 +1170,7 @@ async function standings() {
   const list = ranking();
   for (const p of all()) { const step = Math.max(0, Math.min(HALF, Math.floor(p.score / (rules.draw ? drawTop : rules.soul ? soulTop : cfg.len * 1000) * (HALF + 1)))); p.gain = step - p.step; p.step = step; p.fx = []; }
   list.forEach((p, i) => show(p, wait('w_place', 'w_score', { n: 0, place: i + 1, score: p.score })));
-  await climb(4000, 'mid');
+  await climb(Math.round(3300 * crowd()), 'mid');
   await climbDown();
   // Najzaujímavejšia zmena poradia: výmena na čele, veľký pád, veľký skok, tesný súboj, inak vedúci hráč
   if (list.length > 1 && list[0].score) {
@@ -1189,11 +1204,11 @@ async function finale() {
   calm(); setNight(3, .94); Sfx.music(true, true);
   each(() => wait('w_tv', '')); await hostSays('host_finale', T('act3'));
   for (const p of all()) p.gain = 0;
-  await climb(4200, 'first');
+  await climb(3300, 'first');
   for (let n = 1; n <= 10 && !all().some(p => p.step >= TOP); n++) {
     await climbDown(); setNight(3, Math.min(1, .94 + n * .006));
     await question(shuffle(packsNow())[0], T('finaleq', { a: n }), Math.min(12000, rules.answerSeconds * 1000), cfg.level || 2 + n % 2, true);
-    calm(); await climb(2400);
+    calm(); await climb(2000);
   }
 }
 // Otvoria sa dvere a dnu vojde ráno

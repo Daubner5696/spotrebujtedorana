@@ -19,7 +19,7 @@ async function twist(pack, label, level) {
   const four = shuffle([0, 1, 2, 3]), other = shuffle([0, 1, 2, 3]), sides = l => x.mid(l).map(p => p.split('=')), yesno = l => [T('x_true', {}, l), T('x_false', {}, l)];
   for (const p of all()) { p.pick = null; p.sortd = null; p.gain = 0; p.time = 0; p.hits = 0; p.fx = []; mood(p, 'think'); }
   const mine = () => sides(cfg.lang), body = kind === 'tf' ? optGrid(yesno(cfg.lang).map(esc), 'duo2') : kind === 'order' ? optGrid(four.map(i => esc(x.mid(cfg.lang)[i]))) : optGrid(four.map(i => esc(mine()[i][0]))) + optGrid(other.map(i => esc(mine()[i][1])), 'second');
-  tight(card + `<div class="twist">${body}</div>`); drawCast(); unfold(panel.firstChild, .92); Sfx.play('whoosh'); each(() => wait('w_read', 'w_soon')); await rest(1500 + text.length * 32);
+  tight(card + `<div class="twist">${body}</div>`); drawCast(); unfold(panel.firstChild, .92); Sfx.play('whoosh'); each(() => wait('w_read', 'w_soon')); await rest(1300 + text.length * 32);
   setClock(TWIST_MS[kind]); const key = 'x' + Math.random(), full = v => Array.isArray(v) && v.length === 4 && [0, 1, 2, 3].every(i => v.includes(i));
   each(p => kind === 'tf' ? { v: 'soul', head: T('x_tf', {}, p.lang), q: x.q(p.lang), options: yesno(p.lang) } : kind === 'order' ? { v: 'sorter', key: key + p.id, head: T('x_order', {}, p.lang), q: x.q(p.lang), items: four.map(i => [i, x.mid(p.lang)[i]]) }
     : { v: 'pairs', key: key + p.id, head: T('x_pairs', {}, p.lang), q: x.q(p.lang), a: four.map(i => [i, sides(p.lang)[i][0]]), b: other.map(i => [i, sides(p.lang)[i][1]]) });
@@ -28,7 +28,7 @@ async function twist(pack, label, level) {
     if (kind === 'tf') { if (m.t !== 'vote' || (m.i !== 0 && m.i !== 1)) return; p.pick = m.i; } else { if (m.t !== (kind === 'order' ? 'order' : 'pairs') || !full(m.v)) return; p.sortd = m.v; p.pick = 0; }
     p.time = clock.left / clock.total; show(p, wait('w_ready', 'w_others')); mood(p, 'ready'); drawCast(); act(p, 'hop'); Sfx.play('pop');
   };
-  await run(() => everyone(p => p.pick !== null)); Sfx.play('drum'); await rest(1100);
+  await run(() => everyone(p => p.pick !== null)); Sfx.play('drum'); await rest(900);
   // Pri zoraďovaní je v sortd poradie, pri dvojiciach ku každému vľavo číslo toho vpravo. Správne je v oboch 0, 1, 2, 3
   const right = x.truth ? 0 : 1, most = kind === 'tf' ? 1 : 4;
   for (const p of all()) {
@@ -42,6 +42,6 @@ async function twist(pack, label, level) {
   if (kind === 'tf') panel.querySelectorAll('.opt').forEach((el, i) => { el.classList.add(i === right ? 'yes' : 'no'); el.querySelector('.tips').innerHTML = names(p => p.pick === i); });
   drawCast(); Sfx.play(all().some(p => p.hit) ? 'good' : 'bad');
   for (const p of all()) { act(p, p.hit ? 'cheer' : p.hits ? 'hop' : 'shake'); if (p.hit) FX.burst('good', p.x, 680, 12); if (p.gain) noteOn(p, '+' + p.gain); }
-  each(p => ({ v: 'result', ok: p.hits > most / 2, title: kind === 'tf' ? p.hit ? 'ok' : p.pick === null ? 'late' : 'bad' : '', head: kind === 'tf' ? '' : `${p.hits} / 4`, text: p.gain ? 'gain' : 'correctis', vars: { n: p.gain, x: kind === 'tf' ? yesno(p.lang)[right] : x.mid(p.lang).join(kind === 'order' ? ' › ' : ', '), s: p.score }, fact: x.fact(p.lang) }));
-  await rest(5200 + fact.length * 40); return true;
+  each(p => ({ v: 'result', next: 1, ok: p.hits > most / 2, title: kind === 'tf' ? p.hit ? 'ok' : p.pick === null ? 'late' : 'bad' : '', head: kind === 'tf' ? '' : `${p.hits} / 4`, text: p.gain ? 'gain' : 'correctis', vars: { n: p.gain, x: kind === 'tf' ? yesno(p.lang)[right] : x.mid(p.lang).join(kind === 'order' ? ' › ' : ', '), s: p.score }, fact: x.fact(p.lang) }));
+  await digest(kind === 'tf' ? 3400 : 4600, fact.length * 40); return true;
 }

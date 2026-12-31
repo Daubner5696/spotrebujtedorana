@@ -32,6 +32,7 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
   input[type=text] { font:inherit; font-size:calc(26px*var(--k,1)); font-weight:700; width:100%; padding:13px; border-radius:8px; border:3px solid var(--ink); background:#fff; color:#111; user-select:text; -webkit-user-select:text; }
   button { font:inherit; font-weight:700; font-size:calc(23px*var(--k,1)); line-height:1.15; color:var(--ink); background:var(--paper); border:0; border-radius:10px; padding:12px 14px; min-height:calc(60px*var(--k,1)); touch-action:manipulation; overflow-wrap:anywhere; }
   button:focus-visible, input:focus-visible { outline:4px solid var(--pop); outline-offset:2px; }
+  #next { margin-top:calc(16px*var(--k,1)); align-self:center; min-width:62%; font-size:calc(22px*var(--k,1)); }
   .main { background:var(--pop); color:#fff; } .chosen { background:var(--tag); } button:disabled:not(.chosen) { opacity:.45; }
   .row { display:flex; gap:calc(10px*var(--k,1)); } .row button { flex:1; font-size:calc(18px*var(--k,1)); min-height:calc(48px*var(--k,1)); padding:6px; } .row .on { background:var(--tag); }
   .fill { flex:1; display:grid; gap:calc(12px*var(--k,1)); grid-auto-rows:1fr; min-height:0; } .fill button { font-size:calc(28px*var(--k,1)); }
@@ -497,7 +498,9 @@ const views = {
   result(m) {
     const v = { ...m.vars, ...(m.title === 'w_place' ? { n: m.vars.place } : {}) };
     app.className = 'center ' + (m.ok ? 'good' : 'bad');
-    app.innerHTML = `<div class="hero">${pic(me.look, m.ok ? 'ok' : 'bad')}</div><h1>${esc(m.head || T(m.title, v))}</h1><p>${esc(T(m.text, m.vars))}</p>${m.fact ? `<p style="margin-top:14px;font-weight:700">${esc(m.fact)}</p>` : ''}`;
+    app.innerHTML = `<div class="hero">${pic(me.look, m.ok ? 'ok' : 'bad')}</div><h1>${esc(m.head || T(m.title, v))}</h1><p>${esc(T(m.text, m.vars))}</p>${m.fact ? `<p style="margin-top:14px;font-weight:700">${esc(m.fact)}</p>` : ''}${m.next ? `<button type="button" class="pass" id="next">${esc(T(m.next === 1 ? 'next' : 'w_others'))}</button>` : ''}`;
+    // Kto dočítal, stlačí Ďalej. Keď tak urobia všetci, hra nečaká
+    if (m.next) { const b = $('#next'); if (m.next === 1) b.onclick = () => { b.disabled = true; b.textContent = T('w_others'); send({ t: 'next' }); }; else b.disabled = true; }
     buzz(m.ok ? [40, 40, 40] : 200); if (!m.paused) Sfx.play(m.ok ? 'good' : 'bad');
   },
 };
@@ -506,7 +509,18 @@ const views = {
 const tooBig = () => app.scrollHeight > app.clientHeight + 1 || [...app.querySelectorAll('.match,.limits,.fill,.lies,button')].some(e => e.scrollHeight > e.clientHeight + 3 || e.scrollWidth > e.clientWidth + 3);
 function fitView() {
   if (app.classList.contains('drawing') || (document.activeElement && document.activeElement.type === 'text')) return;
-  for (let k = 1; k > .67; k -= .04) { app.style.setProperty('--k', k); if (!tooBig()) return; }
+  for (let k = 1; k > .67; k -= .04) { app.style.setProperty('--k', k); if (!tooBig()) break; }
+  oneLine();
+}
+// Dve-tri krátke slová v tlačidle ostanú v jednom riadku: radšej o kúsok menšie písmo než zalomenie
+function oneLine() {
+  for (const b of app.querySelectorAll('button')) {
+    if (b.children.length || !b.textContent.includes(' ') || b.textContent.length > 22) continue;
+    b.style.fontSize = b.style.whiteSpace = ''; const full = parseFloat(getComputedStyle(b).fontSize); b.style.whiteSpace = 'nowrap';
+    if (b.scrollWidth <= b.clientWidth) continue;
+    const style = getComputedStyle(b), side = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight), k = (b.clientWidth - side) / (b.scrollWidth - side) * .97;
+    if (k >= .72) b.style.fontSize = full * k + 'px'; else b.style.whiteSpace = '';
+  }
 }
 new MutationObserver(fitView).observe(app, { childList: true }); addEventListener('resize', fitView);
 

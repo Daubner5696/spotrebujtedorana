@@ -40,7 +40,7 @@ async function teamsNight() {
   await hostSays('host_teams', L(rules.name));
   calm();
   panel.innerHTML = `<div class="sides">${TEAMS.map((t, k) => `<div class="side" style="--c:${t.c}"><h2>${esc(teamName(k))}</h2>${teamOf(k).map(p => `<div class="mate">${mini(p)} ${esc(p.name)}</div>`).join('')}</div>`).join('')}</div>`;
-  each(p => wait('t_you', 'w_tv', { x: teamName(p.team, p.lang) })); Sfx.play('slam'); await rest(4200);
+  each(p => wait('t_you', 'w_tv', { x: teamName(p.team, p.lang) })); Sfx.play('slam'); await rest(3400);
   let sly = false;
   for (let i = 0; i < n + 5; i++) {
     if (i >= n && tug.score[0] !== tug.score[1]) break; // po poslednej otázke sa hrá ďalej len pri rovnosti
@@ -77,7 +77,7 @@ async function shove(limit) {
   Sfx.play('push'); await rest(550);
   tug.at = Math.max(-1, Math.min(1, (tug.score[0] - tug.score[1]) / limit));
   $('#rope i').animate([0, -5, 4, -4, 3, 0].map(y => ({ transform: `translateY(${y}px)` })), { duration: 260 / speed, iterations: 4 });
-  drawTug(); drawCast(); await rest(2500);
+  drawTug(); drawCast(); await rest(2000);
   if (Math.abs(tug.at) === 1) return true;
   const kind = before && Math.sign(before) === -Math.sign(tug.at) ? 'team_turn' : Math.abs(tug.at) > .65 ? 'team_edge' : Math.abs(tug.at) < .12 ? 'team_tight' : 'team_push';
   calm(); await react(kind, null, kind === 'team_edge' ? 3 : 2);
@@ -239,8 +239,8 @@ async function liarRound(label) {
   for (const p of all()) { p.score += p.gain; if (p.pick === null) mood(p, 'bad'); }
   const fact = row(cfg.lang)[4]; paint(); panel.firstChild.insertAdjacentHTML('beforeend', `<p class="fact">${esc(fact)}</p>`); tight(panel.firstChild.innerHTML);
   drawCast(); Sfx.play(fooled(right).length ? 'good' : 'bad');
-  each(p => ({ v: 'result', ok: p.gain > 0, title: p.pick === right ? 'ok' : p.pick === null ? 'late' : 'l_fell', text: p.gain ? 'gain' : 'correctis', vars: { n: p.gain, x: options[right].text(p.lang) }, fact: row(p.lang)[4] }));
-  await rest(4000 + fact.length * 40);
+  each(p => ({ v: 'result', ok: p.gain > 0, next: 1, title: p.pick === right ? 'ok' : p.pick === null ? 'late' : 'l_fell', text: p.gain ? 'gain' : 'correctis', vars: { n: p.gain, x: options[right].text(p.lang) }, fact: row(p.lang)[4] }));
+  await digest(3400, fact.length * 40);
   const star = all().filter(p => p.lie).map(p => [p, fooled(options.findIndex(o => o.by.includes(p))).length]).sort((a, b) => b[1] - a[1])[0];
   calm();
   if (star && star[1]) await react('liar_best', star[0], 3); else if (fooled(right).length === all().length) await react('liar_none', null, 2); else if (!fooled(right).length) await react('liar_all', null, 3);
