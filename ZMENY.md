@@ -2,6 +2,10 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 42
+
+- Otáznik s pravidlami Kuchynskej bitky je už len na jednom mieste, vo Výbere hry.
+
 ## Verzia 41
 
 - Vo výbere hier je vedľa šípok otáznik. Pri každej hre ukáže jej pravidlá v štyroch krokoch.
