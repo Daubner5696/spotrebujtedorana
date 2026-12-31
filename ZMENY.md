@@ -2,6 +2,11 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 44
+
+- Šťuchanica v 3D ide plynulejšie. Obrázky sa pripravia ešte pred bojom, nie počas neho.
+- Nastavenie „Hlas Náleva“ sa volá „Hlas moderátora“, lebo hovorí aj Madam Šľahačka.
+
 ## Verzia 43
 
 - V 3D sa dá vybrať chladnička: Retro, Moderná nerezová, Bar po polnoci, Babkina chalupa alebo Stará mraznička.
