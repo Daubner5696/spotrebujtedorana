@@ -2,6 +2,16 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 58
+
+- Pikantné sa zapína a vypína s oponou, chladnička sa prezlečie za ňou.
+- Text na kabaretných dvierkach je čitateľnejší a žiarovky na ráme občas prebliknú.
+- Rebríček poradia má v 3D poctivé police a postavy už nelevitujú.
+- Horúci zemiak a broskyňa v príbehu sú vymodelované v 3D, Bum! je z plastelíny.
+- Námraza v chladničke je ostrejšia a ruka v hre pre jedného je z plastelíny.
+- Papier pri kreslení má v 3D drevený rám, kuchyňa a predmety v príbehoch sú z plastelíny.
+- Nálev príde v úvode už aj v 2D.
+
 ## Verzia 57
 
 - Menu na chladničke reaguje na televízore rýchlejšie.
