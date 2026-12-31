@@ -29,6 +29,7 @@
   @keyframes pol { 0%,95.2%,98.4% { opacity:0; } 94%,97.2% { opacity:1; } } @keyframes cel { 0%,97.2% { opacity:0; } 95.2% { opacity:1; } }
   .clay { border-radius:18px 22px 17px 24px; box-shadow:inset 0 4px 0 rgba(255,255,255,.6),inset 0 -7px 0 rgba(110,70,20,.2),0 10px 16px rgba(0,0,0,.42); }
   .get { display:inline-block; margin:10px 14px 18px 0; background:var(--pop); color:#fff; font-weight:700; font-size:clamp(22px,2.6vw,32px); line-height:1.2; padding:18px 32px 22px; text-decoration:none; rotate:-1deg; box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 0 -7px 0 rgba(90,0,0,.3),0 10px 16px rgba(0,0,0,.42); } .get[aria-disabled] { background:#33505e; } .get[hidden] { display:none; } .get.pc { background:var(--tag); color:var(--ink); rotate:1deg; font-size:clamp(20px,2.1vw,27px); box-shadow:inset 0 4px 0 rgba(255,255,255,.5),inset 0 -7px 0 rgba(120,80,0,.3),0 10px 16px rgba(0,0,0,.42); }
+  .get.web { background:var(--paper); rotate:-.6deg; }
   #hero .note { font-size:17px; max-width:52ch; }
   #hero { position:relative; } #hero #lang { position:absolute; top:clamp(16px,7.4vw,140px); right:max(9.5vw,18px); display:flex; gap:8px; margin:0; } #lang button { min-height:44px; padding:5px 14px 9px; }
   /* Polica s potravinami */
@@ -52,7 +53,9 @@
   .tv strong { font-size:1.25em; margin-bottom:4px; } .tv span { padding:5px 12px; border-radius:8px; display:flex; justify-content:space-between; gap:10px; overflow-wrap:anywhere; } .tv .on { background:var(--tag); color:var(--ink); font-weight:700; }
   #help { background:var(--deep); } details { background:var(--paper); border-radius:16px 19px 15px 20px; margin-bottom:14px; padding:0 24px; box-shadow:inset 0 -5px 0 rgba(110,70,20,.2),0 6px 10px rgba(0,0,0,.4); } summary { cursor:pointer; font-weight:700; font-size:21px; padding:14px 0 18px; } details p { padding-bottom:16px; }
   code { font-family:Consolas,monospace; overflow-wrap:anywhere; }
-  @media (min-width:721px) and (max-width:1240px) { #hero { padding-top:clamp(124px,13.5vw,150px); padding-bottom:64px; } }
+  @media (min-width:721px) and (max-width:1240px) { #hero { padding-top:clamp(124px,13.5vw,150px); padding-bottom:104px; } }
+  /* Široká obrazovka: nadpis sa riadi aj výškou okna, aby text ostal medzi tesneniami dverí a nezasahoval do jazykov */
+  @media (min-width:1241px) { #hero { padding-block:clamp(84px,13vh,170px); } #hero > div { max-width:1280px; } #hero h1 { font-size:clamp(76px,min(6.7vw,13.5vh),128px); } #hero .get { font-size:clamp(21px,1.45vw,27px); padding:16px 22px 20px; margin-right:10px; } }
   @media (max-width:720px) { #hero { min-height:0; padding:116px 11vw 70px; background-image:url(stranka/dvere-mobil.webp); background-size:110% 102%; } #hero > div { grid-template-columns:minmax(0,1fr); } .nalev { width:min(62%,230px); } .step { grid-template-columns:minmax(0,1fr); padding:32px 22px 32px; } .tv { font-size:15px; } #hero #lang { top:56px; left:11vw; right:11vw; gap:6px; } #hero #lang button { padding:5px 9px 9px; font-size:15px; } h1 { font-size:11.6vw; } .get { padding-inline:24px; } #cast { aspect-ratio:2.4/1; padding-bottom:5.4vw; } #cast > div { width:22%; } #cast > div:nth-child(n+6) { display:none; } #about .facts li { padding:18px 20px 20px; } }
   /* Mobil: všetko drží v dverách aj so širším písmom, hry sú v riadkoch s obrázkom vľavo */
   @media (max-width:720px) {
@@ -74,7 +77,7 @@
     <h1 data-t>Spotrebujte<br>do rána</h1>
     <p data-t>Kvíz, kreslenie, terapia a bitka pre 1 až 8 hráčov na Google TV, Android TV a na počítači s Windows. Veľká obrazovka je javisko, mobily sú ovládače.</p>
     <a class="get clay" id="get" aria-disabled="true">Appka sa pripravuje</a>
-    <a class="get clay pc" id="getpc" hidden></a>
+    <a class="get clay pc" id="getpc" hidden></a><a class="get clay pc web" id="play" href="online/"></a>
     <p data-t class="note">Toto je skúšobná verzia (beta). Pred inštaláciou novej appky do televízora treba starú odinštalovať. Novinky si potom stiahneš jedným kliknutím priamo v hre v časti Nastavenia.</p>
   </div>
   <div class="nalev" role="img" aria-label="Nálev, moderátor hry"><svg class="klip" viewBox="0 0 100 123.25" aria-hidden="true"><defs><radialGradient id="oko" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#e6dccd"/><stop offset=".7" stop-color="#d8ccbb"/><stop offset="1" stop-color="#c9bba8"/></radialGradient></defs><g transform="rotate(0 41 31.7)"><ellipse cx="41" cy="31.7" rx="4.7" ry="4.9" fill="url(#oko)"/><circle cx="41.6" cy="32.0" r="2.5" fill="#15100e"/><circle cx="40.8" cy="31.0" r=".75" fill="#fff"/></g><g transform="rotate(0 57 33.3)"><ellipse cx="57" cy="33.3" rx="4.7" ry="4.9" fill="url(#oko)"/><circle cx="57.6" cy="33.599999999999994" r="2.5" fill="#15100e"/><circle cx="56.8" cy="32.599999999999994" r=".75" fill="#fff"/></g></svg></div>
@@ -207,11 +210,11 @@
       "Ні. Гра відкриється в браузері телефону після сканування QR-коду.",
       "Гра триває, поки під’єднано хоча б один телефон. Якщо від’єднаються всі, вона зупиниться, зачекає й продовжиться, коли телефон повернеться. Просто знову відкрий сторінку гри на телефоні."] };
   const W = {
-    sk: { name: 'Slovenčina', title: 'Spotrebujte do rána – inštalácia', desc: document.querySelector('meta[name=description]').content, host: 'Nálev, moderátor hry', soon: 'Appka sa pripravuje', get: 'Stiahnuť hru (APK)', pc: 'Hra pre Windows', here: 'adresa tejto stránky', screen: 'Obrazovka', chosen: 'vybrané', browser: 'Prehliadač',
+    sk: { name: 'Slovenčina', title: 'Spotrebujte do rána – inštalácia', desc: document.querySelector('meta[name=description]').content, host: 'Nálev, moderátor hry', soon: 'Appka sa pripravuje', get: 'Stiahnuť hru (APK)', pc: 'Hra pre Windows', web: 'Hrať online', here: 'adresa tejto stránky', screen: 'Obrazovka', chosen: 'vybrané', browser: 'Prehliadač',
       tv: ['Kde budete hrať', { google: 'Google TV', old: 'Staršia Android TV', pc: 'Počítač s Windows' }], how: ['Cez', { down: 'Downloader (odporúčam)', web: 'Prehliadač v TV' }] },
-    en: { name: 'English', title: 'Best Before Dawn – installation', desc: 'A party game for your TV. Phones are the controllers.', host: 'Brine, the host of the game', soon: 'The app is on its way', get: 'Download the game (APK)', pc: 'Game for Windows', here: 'address of this page', screen: 'Screen', chosen: 'selected', browser: 'Browser',
+    en: { name: 'English', title: 'Best Before Dawn – installation', desc: 'A party game for your TV. Phones are the controllers.', host: 'Brine, the host of the game', soon: 'The app is on its way', get: 'Download the game (APK)', pc: 'Game for Windows', web: 'Play online', here: 'address of this page', screen: 'Screen', chosen: 'selected', browser: 'Browser',
       tv: ['Play on', { google: 'Google TV', old: 'Older Android TV', pc: 'Windows computer' }], how: ['Using', { down: 'Downloader (recommended)', web: 'TV browser' }] },
-    uk: { name: 'Українська', title: 'Спожити до ранку – встановлення', desc: 'Гра для компанії на телевізорі. Телефони — це пульти.', host: 'Розсіл, ведучий гри', soon: 'Застосунок готується', get: 'Завантажити гру (APK)', pc: 'Гра для Windows', here: 'адреса цієї сторінки', screen: 'Екран', chosen: 'вибрано', browser: 'Браузер',
+    uk: { name: 'Українська', title: 'Спожити до ранку – встановлення', desc: 'Гра для компанії на телевізорі. Телефони — це пульти.', host: 'Розсіл, ведучий гри', soon: 'Застосунок готується', get: 'Завантажити гру (APK)', pc: 'Гра для Windows', web: 'Грати онлайн', here: 'адреса цієї сторінки', screen: 'Екран', chosen: 'вибрано', browser: 'Браузер',
       tv: ['Де гратимете', { google: 'Google TV', old: 'Старіший Android TV', pc: 'Комп’ютер з Windows' }], how: ['Через', { down: 'Downloader (раджу)', web: 'Браузер у ТВ' }] } };
   let saved = null; try { saved = localStorage.getItem('weblang'); } catch {}
   const wanted = [new URLSearchParams(location.search).get('lang'), saved, ...(navigator.languages || [])].map(x => String(x || '').slice(0, 2)).map(x => x === 'cs' ? 'sk' : x);
@@ -278,7 +281,7 @@
     const w = W[lang], g = pick.tv === 'google', d = pick.how === 'down', a = $('#get');
     document.documentElement.lang = lang; document.title = w.title; $('meta[name=description]').content = w.desc; $('.nalev').setAttribute('aria-label', w.host);
     spots.forEach((e, i) => { e.innerHTML = TEXT[lang][i]; }); a.textContent = ready ? w.get : w.soon;
-    $('#getpc').textContent = w.pc;
+    $('#getpc').textContent = w.pc; $('#play').textContent = w.web;
     $('#steps').innerHTML = (pick.tv === 'pc' ? PC[lang](w.pc) : STEPS[lang](g, d, d ? 'Downloader' : w.browser, owner ? location.host + '/' + repo : w.here, w.get)).map(([h, t, pic], i) => `<section class="step clay"><div><h3>${i + 1}. ${h}</h3><p>${t}</p></div>${pic}</section>`).join('');
     $('#pick').innerHTML = (pick.tv === 'pc' ? ['tv'] : ['tv', 'how']).map(k => { const [name, o] = w[k]; return `<div role="group" aria-label="${name}">${name}: ${Object.entries(o).map(([v, text]) => `<button id="${k}-${v}" aria-pressed="${pick[k] === v}">${text}</button>`).join('')}</div>`; }).join('');
     $('#lang').innerHTML = Object.keys(W).map(k => `<button id="lang-${k}" lang="${k}" aria-pressed="${k === lang}">${W[k].name}</button>`).join('');
