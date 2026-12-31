@@ -2,6 +2,12 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 56
+
+- Postavy v 3D sú ostrejšie na televízore, na mobile aj v Kuchynskej bitke. Vidno na nich kresbu plastelíny.
+- Po polici sa pomaly plazí studená hmla a kúty chladničky sú tmavšie.
+- Keď televízor nestíha, hra hmlu sama vypne.
+
 ## Verzia 55
 
 - Aktualizácia si pred sťahovaním vždy zistí najnovšiu verziu a výsledok kontroly ukáže priamo na tlačidle.
