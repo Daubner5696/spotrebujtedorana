@@ -133,7 +133,7 @@ const Sfx = (() => {
   // Melódia nad basom: a mol, dve otázky a dve odpovede; keď Nálev hovorí, hudba sa stíši
   const TUNE = [440, 0, 0, 523, 0, 494, 440, 0, 0, 392, 0, 440, 0, 0, 0, 0, 440, 0, 0, 523, 0, 587, 659, 0, 0, 587, 523, 494, 0, 415, 0, 0, 659, 0, 0, 587, 0, 523, 587, 0, 0, 494, 0, 523, 0, 0, 0, 0, 523, 0, 494, 440, 0, 415, 494, 0, 0, 440, 0, 0, 0, 0, 0, 0];
   // Kabaret do párovej terapie: lenivý klavír, kontrabas a metličky, hojdavý rytmus
-  let cabaret = false;
+  let style = '';
   const CHORDS = [[110, 262, 330, 440], [82, 247, 294, 415], [110, 262, 330, 440], [110, 277, 330, 392], [147, 294, 349, 440], [110, 262, 330, 440], [123, 247, 311, 440], [82, 247, 294, 415]];
   const SONG = [0, 659, 622, 659, 0, 523, 440, 0, 0, 587, 554, 587, 0, 494, 415, 0, 0, 659, 622, 659, 880, 0, 784, 659, 0, 0, 554, 659, 784, 0, 659, 0, 0, 698, 659, 698, 0, 587, 440, 0, 0, 659, 0, 523, 0, 440, 523, 0, 622, 0, 659, 622, 0, 494, 440, 0, 415, 0, 494, 0, 587, 494, 415, 0];
   function show2() {
@@ -146,6 +146,22 @@ const Sfx = (() => {
       if (k % 2) hiss(7000, .05, { at, vol: .04, type: 'highpass' });
       if (m) { tone(m, .34, { at, vol: .15, bus: band }); tone(m * 2, .16, { at, vol: .035, type: 'sine', bus: band }); }
       step++; next += (step % 2 ? .27 : .16) * pace;
+    }
+  }
+  // Bar po polnoci: kráčajúci kontrabas, tiché klávesy, metličky a vibrafón. Vlastná skladba, osem taktov dookola
+  const WALK = [73, 87, 110, 131, 98, 123, 147, 175, 131, 165, 196, 165, 110, 139, 165, 196, 147, 131, 110, 87, 98, 147, 123, 98, 131, 98, 82, 98, 110, 98, 82, 69];
+  const KEYS = [[175, 220, 262, 330], [175, 247, 330], [165, 196, 247, 294], [196, 277, 330, 466], [175, 220, 262, 330], [175, 247, 330], [165, 196, 247, 294], [196, 277, 330]];
+  const VIBES = [0, 0, 0, 440, 0, 523, 659, 0, 0, 587, 0, 0, 494, 0, 0, 0, 0, 0, 392, 0, 494, 587, 0, 659, 0, 0, 0, 0, 554, 0, 659, 784, 698, 0, 0, 659, 0, 523, 440, 0, 0, 0, 494, 0, 587, 0, 659, 0, 784, 0, 0, 659, 0, 0, 587, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  function lounge() {
+    band.gain.setTargetAtTime(ac.currentTime < talkEnd ? .35 : 1, ac.currentTime, .15);
+    if (next < ac.currentTime) next = ac.currentTime + .05;
+    while (next < ac.currentTime + .5) {
+      const at = next - ac.currentTime, k = step % 8, c = KEYS[(step >> 3) % 8], m = VIBES[step % 64], pace = tense ? .8 : 1;
+      if (!(k % 2)) { const f = WALK[(step >> 1) % 32]; tone(f, .5, { at, vol: .3, bus: band }); tone(f * 2, .22, { at, vol: .07, type: 'sine', bus: band }); hiss(k % 4 ? 4200 : 3000, .2, { at, vol: k % 4 ? .07 : .035, type: 'bandpass', bus: band }); }
+      else if (k % 4 === 3) hiss(7500, .05, { at, vol: .035, type: 'highpass', bus: band });
+      if (k === 1 || k === 6) for (const f of c) { tone(f, k === 1 ? .9 : .5, { at, vol: .045, type: 'sine', bus: band }); tone(f * 2, .25, { at, vol: .012, bus: band }); }
+      if (m) { tone(m, 1.1, { at, vol: .12, type: 'sine', bus: band }); tone(m * 4, .25, { at, vol: .02, type: 'sine', bus: band }); }
+      step++; next += (step % 2 ? .36 : .22) * pace;
     }
   }
   // Melódie k otázkam (content/melodies.json): noty zahrané na kuchynské nástroje. „E5:1.5“ = nota a počet dôb, „-“ = pomlčka
@@ -182,7 +198,8 @@ const Sfx = (() => {
   function music() {
     if (!ready()) return;
     if (tuneBus) { band.gain.setTargetAtTime(0, ac.currentTime, .08); next = 0; return; }
-    if (cabaret) return show2();
+    if (style === 'kabaret') return show2();
+    if (style === 'bar') return lounge();
     band.gain.setTargetAtTime(ac.currentTime < talkEnd ? .35 : 1, ac.currentTime, .15);
     const beat = tense ? .17 : .24;
     if (next < ac.currentTime) next = ac.currentTime + .05;
@@ -250,7 +267,7 @@ const Sfx = (() => {
   return {
     on: true, hum, say, hush, melody, wake: engine, get live() { return ready(); }, get humming() { return !!humming; },
     play(name) { if (play[name]) play[name](); },
-    tune(on) { if (cabaret !== !!on) { cabaret = !!on; step = 0; } },
+    tune(s) { if (style !== (s || '')) { style = s || ''; step = 0; } },
     music(on, isTense = false) { tense = isTense; clearInterval(timer); if (on) timer = setInterval(music, 150); },
   };
 })();

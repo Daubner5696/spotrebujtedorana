@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], barena: 'mix', bots: 0, sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 42; // zapisuje vydat.py
+const VERSION = 43; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -132,10 +132,29 @@ const CLAY_COLORS = { wall: '#1d3a47', wall2: '#0a1820', shelf: '#9fc4d2', text:
 // Spicy má vlastný kabaretný vzhľad. Prebije zvolenú tému, tá sa po odchode vráti sama, lebo cfg.theme sa nemení
 const CABARET = { wall: '#7d1230', wall2: '#2f0618', shelf: '#d9a441', text: '#fff1d6', ink: '#2f0a16', paper: '#fff8ec', tag: '#ffcf5a', pop: '#d6202a' };
 const colors = () => rules && spicy() && !clay() ? CABARET : clay() ? { ...THEMES[0].colors, ...CLAY_COLORS } : theme.colors;
+// Dizajny 3D chladničky (cfg.fridge). Pikantné má z každého červenú podobu, z retra kabaret. Obrázky sú v dvoch balíkoch, v pamäti ostáva len ten, čo je na obrazovke
+const FRIDGES = ['retro', 'nerez', 'bar', 'chalupa', 'mraz'], fridgeNow = () => FRIDGES.includes(cfg.fridge) ? cfg.fridge : 'retro';
+const outfit = () => !clay() ? '' : rules && spicy() ? (fridgeNow() === 'retro' ? 'kabaret' : fridgeNow()) + '18' : fridgeNow() === 'retro' ? '' : fridgeNow();
+let worn = '', wornParts = [];
+async function dress() {
+  Sfx.tune(musicStyle()); fridge();
+  const want = outfit(), root = document.documentElement.style; if (want === worn) return;
+  let parts = [];
+  if (want) {
+    const red = want.endsWith('18'), r = await fetch(`clay/dizajny${red ? '18' : ''}.json`); if (!r.ok) throw new Error('dizajny');
+    const pack = (await r.json())[want.replace('18', '')];
+    parts = await Promise.all(Object.keys(pack).map(async part => { const raw = atob(pack[part]), bytes = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i); const img = new Image(); img.src = URL.createObjectURL(new Blob([bytes], { type: 'image/webp' })); await img.decode(); return { part, img }; }));
+  }
+  const old = wornParts; if (outfit() !== want) return parts.forEach(p => URL.revokeObjectURL(p.img.src)); // medzitým si vybrali iný
+  for (const part of ['ram', 'dvere', 'noc', 'rano', 'nalev', 'ozdoba']) { const p = parts.find(x => x.part === part); if (p) root.setProperty('--d-' + part, `url(${p.img.src})`); else root.removeProperty('--d-' + part); }
+  worn = want; wornParts = parts; stage.classList.toggle('dz', !!want); if (want) stage.dataset.fridge = want; else delete stage.dataset.fridge;
+  setTimeout(() => old.forEach(p => URL.revokeObjectURL(p.img.src)), 2000);
+}
+const redress = () => dress().catch(() => { /* balík chýba: ostane retro chladnička */ });
 function applyGfx() {
   const on = clayReady && cfg.gfx === 'clay';
   if (clay() === on) return;
-  stage.classList.toggle('clay', on); FX.skin = on ? loadClay.keep.find(i => /castice/.test(i.src)) : null; setTheme(theme); if (rules && spicy()) loadKab();
+  stage.classList.toggle('clay', on); FX.skin = on ? loadClay.keep.find(i => /castice/.test(i.src)) : null; setTheme(theme); if (rules && spicy()) loadKab(); else redress();
   if (mode === 'menu' || mode === 'topics') { lobbyChanged(); if (page === 'bye') askExit(); else if (page) settings(page); }
 }
 // keep: obrázky ostávajú načítané v pamäti, aby pri zmene postoja nepreblikli
@@ -144,16 +163,16 @@ async function loadClay() {
     try { await Promise.all(['potraviny', 'chladnicka', 'veci', 'nalev', 'rano', 'chodza', 'dvere', 'ram', 'ikony', 'oci', 'castice', 'magnety', 'kolo'].map(n => { const i = new Image(); i.src = `clay/${n}.webp`; loadClay.keep.push(i); return i.decode(); })); clayReady = true; for (const n of ['gala', 'kos']) { const i = new Image(); i.onload = () => stage.classList.add('has-' + n); i.src = `clay/${n}.webp`; } if (season && season.image) { const i = new Image(); i.src = `clay/${season.id}.webp`; await i.decode().catch(() => { season.image = false; }); } }
     catch { cfg.gfx = 'draw'; /* obrázky chýbajú: hrá sa v 2D */ }
   }
-  applyGfx();
+  applyGfx(); await redress();
 }
 
 loadClay.keep = [];
 // Kabaret má v 3D vlastné obrázky. Načítajú sa až pri zapnutí Pikantného a scéna sa prepne naraz, keď sú hotové
 let kabReady = 0;
 function loadKab() {
-  if (kabReady || !clay()) return; kabReady = 1;
+  if (kabReady || !clay()) { redress(); return; } kabReady = 1;
   const get = n => { const i = new Image(); i.src = `clay/${n}.webp`; loadClay.keep.push(i); return i.decode(); };
-  Promise.all(['kabaret', 'dvere18', 'zaves', 'lem', 'madam', 'opona'].map(get)).then(() => { stage.classList.add('kab'); for (const k of Object.keys(P3)) get('p-' + k).catch(() => {}); }).catch(() => { kabReady = 0; });
+  Promise.all([redress(), ...['zaves', 'lem', 'madam', 'opona'].map(get)]).then(() => { stage.classList.add('kab'); for (const k of Object.keys(P3)) get('p-' + k).catch(() => {}); }).catch(() => { kabReady = 0; });
 }
 
 /* ---------- Postavy na polici ---------- */
@@ -286,7 +305,7 @@ async function react(kind, p = null, pose = 1) {
   await hostTalk(r.text, p ? `${mini(p)} ${esc(fullName(p))}` : '', 1500 + r.text.length * 40, pose, p ? [p.look, r.line] : [r.line]);
 }
 async function hostTalk(text, title, ms, pose, lines = []) { // title je už hotové HTML
-  tight(`<div class="host"><div class="jar">${spicy() && mode === 'game' ? PROP.madam() : clay() ? `<div class="nalev" style="--pose:${pose / 3 * 100}%"></div>` : hostArt()}</div><div class="bubble">${title ? `<small>${title}</small>` : ''}${esc(text)}</div></div>`);
+  tight(`<div class="host"><div class="jar">${spicy() && mode === 'game' ? PROP.madam() : clay() ? `<div class="nalev" style="--pose:${pose / 3 * 100}%"><i></i></div>` : hostArt()}</div><div class="bubble">${title ? `<small>${title}</small>` : ''}${esc(text)}</div></div>`);
   unfold(panel.querySelector('.bubble'));
   Sfx.play('pop');
   const act = $('#act'), before = act.textContent; act.textContent = T('skip'); act.classList.add('aside'); hurried = false;
@@ -531,7 +550,8 @@ function askExit() {
 }
 // Párová terapia: Spicy sa zapne až po potvrdení a s ním aj kabaretná hudba
 const spicy = () => !!(rules.duo && cfg.pmood === 2);
-function tune() { if (spicy()) loadKab(); const was = stage.classList.contains('spicy'); Sfx.tune(spicy()); stage.classList.toggle('spicy', spicy()); if (theme && was !== spicy()) { wearTheme(); drawCast(); if (mode !== 'game') lobbyChanged(); } if (mode !== 'game') Sfx.music(spicy()); }
+const musicStyle = () => rules && spicy() ? 'kabaret' : clay() && fridgeNow() === 'bar' ? 'bar' : ''; // Pikantné má vždy prednosť
+function tune() { if (spicy()) loadKab(); else redress(); const was = stage.classList.contains('spicy'); Sfx.tune(musicStyle()); stage.classList.toggle('spicy', spicy()); if (theme && was !== spicy()) { wearTheme(); drawCast(); if (mode !== 'game') lobbyChanged(); } fridge(); }
 // Pravidlá vybranej hry v štyroch krokoch. Kuchynská bitka má vlastné okno, lebo ukazuje aj veci, čo padajú z police
 let howto = false;
 function showHow() {
@@ -546,12 +566,13 @@ function askSpicy() {
   draw3(`<div class="ask leave"><h2>${esc(T('spicy_ask'))}</h2><p>${esc(T('spicy_text'))}</p><div class="crew"><i>${look('vajce', 'think')}</i><i>${look('vajce', 'ok')}</i><i>${PROP.cucumber()}</i><i>${look('mrkva', 'bad')}</i><i>${look('baklazan', 'think')}</i></div><div>${button('spicyno', esc(T('spicy_no')), () => settings('soul'))}${button('leave', esc(T('spicy_yes')), () => { cfg.pmood = 2; tune(); settings('soul'); })}</div></div>`, '#spicyno');
 }
 async function farewell() {
+  if (canClose()) setTimeout(closeWindow, 8000); // poistka: hra sa vypne, aj keby sa animácia zasekla
   mode = 'closed'; each(() => wait('bye_night', '')); Sfx.hush(); Sfx.play('neon'); fridge(); document.activeElement.blur();
   const box = $('#intro'), go = (el, frames, ms, more = {}) => el.animate(frames, { duration: ms / speed, easing: IO, fill: 'forwards', ...more }).finished;
   await go(dark, [[0, 0], [.12, .7], [.2, .15], [.42, .3], [.5, .85], [.58, .4], [.75, .55], [1, 1]].map(([offset, opacity]) => ({ offset, opacity })), 1700);
   panel.innerHTML = ''; Sfx.play('shut');
   // Dva spiace obrysy očí v tme a rozlúčka
-  box.innerHTML = `<div class="night"><div class="eyes">${(clay() ? '<i><u></u><b></b></i>' : '<i></i>').repeat(4)}</div><h2>${esc(T('bye_night'))}</h2><p>${esc(T(canClose() ? 'bye_off' : 'bye_keys'))}</p></div><div class="dawn"></div>`; box.classList.add('on');
+  box.innerHTML = `<div class="night"><div class="eyes">${(clay() ? '<i><u></u><b></b></i>' : '<i></i>').repeat(4)}</div><h2>${esc(T('bye_night'))}</h2><p>${esc(T(canClose() ? 'bye_off' : oldApp() ? 'bye_old' : 'bye_keys'))}</p></div><div class="dawn"></div>`; box.classList.add('on');
   const [eyes, title, keys] = box.firstChild.children; title.style.opacity = keys.style.opacity = 0;
   await go(box, [{ opacity: 0 }, { opacity: 1 }], 500);
   // V 3D klesne na oko biele viečko s čiarkou (farbu z oci.webp uberá filter), v 2D sa kreslené oko zúži
@@ -559,11 +580,11 @@ async function farewell() {
   for (const [i, el] of [...eyes.children].entries()) if (clay()) go(el.lastChild, shut, 1900, { delay: (i > 1 ? 260 : 0) / speed }); else go(el, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.08)', offset: .2 }, { transform: 'scaleY(1)', offset: .4 }, { transform: 'scaleY(1)', offset: .75 }, { transform: 'scaleY(.08)' }], 1500, { delay: i * 220 / speed });
   // Zavreté oči v tme úplne zmiznú, čiarky po nich neostanú
   for (const [i, el] of [...eyes.children].entries()) go(el, [{ opacity: 1 }, { opacity: 0 }], 260, { delay: (clay() ? 1900 + (i > 1 ? 260 : 0) : 1500 + i * 220) / speed });
-  await new Promise(r => setTimeout(r, 2000 / speed));
+  await new Promise(r => setTimeout(r, 1700 / speed));
   go(box.lastChild, [{ opacity: 0, transform: 'translateY(260px)' }, { opacity: 1, transform: 'none' }], 1700); // noc sa končí, zdola svitá
-  go(title, [{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], 900); await go(keys, [{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: .75 }], 1400);
+  go(title, [{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], 900); await go(keys, [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: .75 }], 800);
   asleep = true; // až teraz, inak by podržané OK hru hneď znova otvorilo
-  if (canClose()) setTimeout(closeWindow, 1800);
+  if (canClose()) setTimeout(closeWindow, 900);
 }
 const pick = {};
 function settings(which, hint = '') {
@@ -613,6 +634,7 @@ function settings(which, hint = '') {
   } else {
     rows = chips('language', 'lang', Object.keys(LANG), cfg.lang, l => LANG[l]._name, l => { cfg.lang = l; applyLang(); })
       + chips('gfx', 'gfx', ['draw', 'clay'], cfg.gfx, x => T('gfx_' + x), x => { cfg.gfx = x; loadClay(); })
+      + (clay() ? chips('fridge', 'fridge', FRIDGES, fridgeNow(), x => T('fr_' + x), x => { cfg.fridge = x; redress(); }) : '')
       + (clay() || spicy() ? '' : chips('look', 'theme', [...plainThemes(), ...(festive ? [festive] : [])].map(x => x.id), theme.id, id => L(THEMES.find(x => x.id === id).name), id => changeTheme(THEMES.find(x => x.id === id))))
       + `<b>${esc(T('switches'))}</b><div class="chips">${check('sound', on => { Sfx.on = on; })}${check('voice', on => { if (!on) Sfx.hush(); })}${check('story')}${food.hat ? check('snow', on => stage.classList.toggle('nosnow', !on), food.hat === 'usi' ? 'petals' : 'snow') : ''}</div>`
       + action('screen', 'fit', T('screen_set', { n: cfg.zoom || ZOOM }), () => calibrate().then(() => settings(which)))
@@ -1357,7 +1379,12 @@ function measure() { // slabšia TV: menej častíc a bez pohupovania
 }
 setInterval(() => { if (mode === 'game' && !paused && !FX.low) measure(); }, 15000);
 // V menu ticho bzučí chladnička, počas hry a pri vypnutom zvuku nie
-const fridge = () => Sfx.hum(Sfx.on && !document.hidden && ['menu', 'topics'].includes(mode));
+// Bar a Pikantné majú v menu namiesto bzukotu hudbu
+let jukebox = false;
+function fridge() {
+  const on = Sfx.on && !document.hidden && ['menu', 'topics'].includes(mode), song = on && !!musicStyle(); Sfx.hum(on && !song);
+  if (song !== jukebox) { jukebox = song; if (song || !['game', 'bitka'].includes(mode)) Sfx.music(song); }
+}
 setInterval(fridge, 1000); addEventListener('visibilitychange', fridge);
 // Vianočný vzhľad: girlanda so svetielkami a padajúci sneh
 // Svetielka sú dve vrstvy, ktoré sa striedajú: bliká celá vrstva, nie 30 samostatných svetiel
@@ -1370,7 +1397,7 @@ $('#snow').innerHTML = Array.from({ length: 12 }, (_, i) => { const d = 22 + i *
 // Na počítači sa kurzor po troch sekundách pokoja skryje
 function hideMouse(w) { let t; const root = w.document.documentElement, on = () => { root.style.cursor = ''; root.classList.remove('nomouse'); clearTimeout(t); t = setTimeout(() => root.classList.add('nomouse'), 3000); }; w.addEventListener('mousemove', on); on(); }
 // Po „Dobré ráno“ sa hra vypne sama: na počítači zavrie okno program, v televízore appka (staršia appka to ešte nevie, tam ostáva Späť)
-const canClose = () => onPc || !!window.Appka;
+const canClose = () => onPc || !!window.Appka, oldApp = () => !window.Appka && /; wv\)/.test(navigator.userAgent);
 const closeWindow = () => { if (window.Appka) window.Appka.zavri(); else if (onPc) fetch('/zavri', { method: 'POST' }).catch(() => {}); };
 async function boot() {
   const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
