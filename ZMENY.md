@@ -2,6 +2,11 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 53
+
+- Chladnička v 3D je teraz len jedna, retro. Ostatné dizajny sme zrušili a poskladáme ich nanovo. Kto mal zapnutý iný, uvidí retro.
+- Kabaret v Pikantnom ostáva. Hra je menšia o necelé 3 MB.
+
 ## Verzia 52
 
 - Víťaz v 3D stojí na novom plastelínovom javisku s červenou oponou, drevenou podlahou a girlandou žiaroviek.
