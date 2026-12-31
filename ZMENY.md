@@ -2,6 +2,14 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 57
+
+- Menu na chladničke reaguje na televízore rýchlejšie.
+- Prechod k víťazovi je plynulý a po hre sa chladnička zavrie tak, ako sa na začiatku otvorila.
+- Víťaza privíta fanfára, dabing začne až po nej.
+- Obrázok postáv zaberá v pamäti o polovicu menej.
+- Hra má novú ikonu, uvidíš ju po novej inštalácii appky.
+
 ## Verzia 56
 
 - Postavy v 3D sú ostrejšie na televízore, na mobile aj v Kuchynskej bitke. Vidno na nich kresbu plastelíny.
