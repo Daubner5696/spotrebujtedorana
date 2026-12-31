@@ -94,6 +94,9 @@ const BIN = `<svg viewBox="0 0 180 180" aria-hidden="true"><defs><linearGradient
 const CLAY_ROW = { idle: 0, ready: 0, think: 1, ok: 2, bad: 3, hit: 3 };
 const THINGS = ['ice', 'ketchup', 'mould', 'slam', 'dark', 'flip', 'foil', 'double', 'splat', 'spores', 'bowl', 'crown', 'crystals', 'stars', 'tag', 'paper', 'svet', 'slovensko', 'cesko', 'dejepis', 'matika', 'veda', 'priroda', 'kultura', 'sport', 'jedlo', 'swap'];
 const HEAD = { avokado: -25, syr: -25, vajce: -9, redkovka: -43, mlieko: -25, baklazan: -41, mrkva: -43, klobasa: -36 }; // kde má postavička vrch hlavy
+// Korunka víťaza: stred, spodný okraj, veľkosť a náklon. Merané vo víťaznej póze, listy a stopka trčia z korunky von
+const CROWN = { avokado: [87, 2, 100, 0], syr: [87, 6, 84, 0], vajce: [89, 14, 104, 0], redkovka: [88, 52, 92, 0], mlieko: [84, -15, 104, 0], baklazan: [89, 8, 96, 0], mrkva: [88, 28, 88, 0], klobasa: [82, -7, 84, -9] };
+const crownTop = id => Math.min(CROWN[id][1] - CROWN[id][2] * .8, HEAD[id] - 8);
 const thing = (id, style = '', text = '') => { const n = THINGS.indexOf(id); return `<i class="thing" style="${n < 0 ? `background:url(clay/${id}.webp) center/contain no-repeat` : `background-position:${n % 8 / 7 * 100}% ${Math.floor(n / 8) / 3 * 100}%`};${style}">${text && `<b>${text}</b>`}</i>`; };
 // Sám v chladničke: ikony pascí. Vidlička a tanier ležia v 3D na voľnom mieste hárku veci.webp za políčkom swap
 const samPic = (id, d3) => d3 ? thing(id === 'butter' ? 'p-butter' : id) : id === 'ice' ? POWER_ICON.ice : SAM_ICON[id];
@@ -117,12 +120,26 @@ function lids(id, row) {
   const r = e[4] * .95, K = 1.1333, two = f => f(e[0], e[1] * K) + f(e[2], e[3] * K), n = v => v.toFixed(2);
   const lash = (x, y, d) => `<path d="M${n(x - r * .66)} ${n(y + d * .1)}Q${n(x)} ${n(y + d * 1.75)} ${n(x + r * .66)} ${n(y + d * .25)}" fill="none" stroke="#2a1a14" stroke-width="1.15" stroke-linecap="round"/>`;
   // Zatvorené oko ostáva biele ako pri smiechu, zmizne len zrenička a pribudne čiarka
-  return `<svg class="lids" viewBox="0 0 100 113.33" preserveAspectRatio="none" style="--z:-${(Math.random() * 5).toFixed(2)}s"><g class="pol" opacity="0">${two((x, y) => `<path d="M${n(x - r)} ${n(y)}A${n(r)} ${n(r)} 0 0 1 ${n(x + r)} ${n(y)}Q${n(x)} ${n(y + r * .35)} ${n(x - r)} ${n(y)}z" fill="#f1eee8"/>` + lash(x, y, r * .1))}</g><g class="cel" opacity="0">${two((x, y) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="#e4e0d8"/><circle cx="${n(x - r * .06)}" cy="${n(y - r * .1)}" r="${n(r * .88)}" fill="#f4f1eb"/>` + lash(x, y, r * .5))}</g></svg>`;
+  return `<svg class="lids" viewBox="0 0 100 113.33" preserveAspectRatio="none" style="--z:-${(Math.random() * 5).toFixed(2)}s">${row ? '' : gaze(e, r, two, n)}<g class="pol" opacity="0">${two((x, y) => `<path d="M${n(x - r)} ${n(y)}A${n(r)} ${n(r)} 0 0 1 ${n(x + r)} ${n(y)}Q${n(x)} ${n(y + r * .35)} ${n(x - r)} ${n(y)}z" fill="#f1eee8"/>` + lash(x, y, r * .1))}</g><g class="cel" opacity="0">${two((x, y) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="#e4e0d8"/><circle cx="${n(x - r * .06)}" cy="${n(y - r * .1)}" r="${n(r * .88)}" fill="#f4f1eb"/>` + lash(x, y, r * .5))}</g></svg>`;
+}
+// Pohľad inam: na oko si sadne rovnaká biela guľa a zrenička sa po nej posunie. Vidno ju len počas pohľadu
+const gaze = (e, r, two, n) => `<g class="gul" opacity="0">${two((x, y) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="#e2ddd4"/><circle cx="${n(x - r * .06)}" cy="${n(y - r * .1)}" r="${n(r * .9)}" fill="#f6f3ee"/>`)}<g class="zre" style="--r:${n(r)}px">${two((x, y) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r * .47)}" fill="#15110f"/><circle cx="${n(x - r * .16)}" cy="${n(y - r * .18)}" r="${n(r * .12)}" fill="#fff"/>`)}</g></g>`;
+// Kto pokojne stojí, raz za čas pozrie hore na otázku alebo na suseda. Beží len počas samotného pohľadu
+function pohlady() {
+  setInterval(() => {
+    if (document.hidden || document.querySelector('#stage.low,#stage.paused,#stage.door')) return;
+    const list = [...document.querySelectorAll('#cast .actor .art .lids')].filter(s => s.querySelector('.gul') && !s.classList.contains('poz'));
+    if (!list.length || Math.random() < .35) return;
+    const s = list[Math.floor(Math.random() * list.length)], me = s.getBoundingClientRect().left, near = [...document.querySelectorAll('#cast .actor .art .sprite')].map(x => x.getBoundingClientRect().left - me).filter(d => Math.abs(d) > 9);
+    const side = near.length && Math.random() < .55 ? Math.sign(near.sort((a, b) => Math.abs(a) - Math.abs(b))[Math.random() < .6 ? 0 : Math.floor(Math.random() * near.length)]) : 0;
+    s.classList.add('poz'); const eye = s.querySelector('.zre'); eye.getBoundingClientRect(); eye.style.transform = side ? `translate(calc(var(--r)*${side * .42}),calc(var(--r)*.02))` : 'translate(0,calc(var(--r)*-.42))';
+    setTimeout(() => { eye.style.transform = ''; setTimeout(() => s.classList.remove('poz'), 220); }, 1000 + Math.random() * 1100);
+  }, 1500);
 }
 function clayFood(id, mood = 'idle', effects = []) {
   const h = HEAD[id], put = (what, size, x, y, text) => thing(what, `position:absolute;width:${size}px;height:${size}px;left:${x}px;top:${y}px`, text);
   const top = { ketchup: () => put('splat', 176, 0, h + 14), mould: () => put('spores', 172, 2, 22), foil: () => put('bowl', 196, -10, 76), ice: () => put('crystals', 190, -7, 62), slam: () => put('stars', 138, 19, h - 66),
-    crown: () => put('crown', 104, 36, h - 76), sale: () => put('tag', 152, 12, 88, '−50 %'), double: () => put('double', 84, 124, h - 4, '×2') };
+    crown: () => { const [x, y, size, tilt] = CROWN[id]; return thing('crown', `position:absolute;width:${size}px;height:${size}px;left:${x - size / 2}px;top:${(y - size * .865).toFixed(1)}px;transform:rotate(${tilt}deg);transform-origin:50% 86%`); }, sale: () => put('tag', 152, 12, 88, '−50 %'), double: () => put('double', 84, 124, h - 4, '×2') };
   const cls = ['dark', 'flip', 'ice'].filter(e => effects.includes(e)).map(e => 'is-' + e).join(' ');
   return `<div class="sprite ${cls}" style="background-position:${FOOD_IDS.indexOf(id) / 7 * 100}% ${CLAY_ROW[mood] / 3 * 100}%">${LIDS[id] ? lids(id, CLAY_ROW[mood]) : ''}</div>${effects.map(e => top[e] ? top[e]() : '').join('')}`;
 }
