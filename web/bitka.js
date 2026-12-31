@@ -93,7 +93,8 @@ const G3 = (() => {
     // Mäkké svetlo okolo postavičky, aby tmavé nohy nezanikli na panvici
     const g = canvas(200, 256 + EX), y = g.getContext('2d'); y.shadowColor = 'rgba(255,250,235,.9)'; y.shadowBlur = 5; y.drawImage(o, 0, 0); y.shadowBlur = 0; y.shadowColor = 'transparent'; y.drawImage(o, 0, 0); return g; }
   function blink(x, look, m) { const e = (LIDS[look] || {})[ROW[m]]; if (!e) return; const r = e[4] * 2 * .97; for (const i of [0, 2]) { const X = e[i] * 2, Y = e[i + 1] / 100 * H * S + OY; x.beginPath(); x.arc(X, Y, r, 0, 6.284); x.fillStyle = '#efebe3'; x.fill(); x.beginPath(); x.moveTo(X - r * .66, Y + 1); x.quadraticCurveTo(X, Y + r * .85, X + r * .66, Y + 1); x.strokeStyle = '#2a1a14'; x.lineWidth = 2.4; x.lineCap = 'round'; x.stroke(); } }
-  const face = (look, m) => `<div class="s3" style="background-position:${FOOD_IDS.indexOf(look) / 7 * 100}% ${ROW[m || 'idle'] / 3 * 100}%"></div>`;
+  // Tvár do menovky a do oznamu o páde: malý hotový obrázok, aby TV pri každom páde nerozbaľoval celý veľký hárok
+  const faces = {}, face = (look, m) => { const r = ROW[m || 'idle'], k = look + r; if (!faces[k]) { const c = canvas(132, 150), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(sheet, FOOD_IDS.indexOf(look) * W, r * H, W, H, 0, 0, 132, 150); faces[k] = c.toDataURL(); } return `<img class="s3" src="${faces[k]}" alt="">`; };
   const disc = k => `<div class="d3c" style="background-position:${DISCS.indexOf(k) / 13 * 100}% 0"></div>`, arrow = n => `<div class="sip" style="background-position:${n / 8 * 100}% 0"></div>`;
   const pic = (n, w, h, more) => `<div style="position:absolute;left:0;top:0;width:${w}px;height:${h}px;background:var(--b-${n}) 0 0/100% 100%;${more || ''}"></div>`;
   // Nálev má zreničky zvlášť, aby sa mohol obzerať, a text 1987 na štítku
@@ -206,9 +207,11 @@ function rim(c) { const o = document.createElement('canvas'), x = o.getContext('
 function pump() { while (busy < 4 && queue.length) { const [k, look, m, f] = queue.shift(), i = new Image(); busy++;
   i.onload = () => { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = PW; c.height = PH; x.drawImage(i, 0, 0, PW, PH); x.globalCompositeOperation = 'source-atop'; const g = x.createRadialGradient(PW * .38, PH * .42, 10, PW * .5, PH * .58, PH * .44); g.addColorStop(0, 'rgba(255,255,255,.26)'); g.addColorStop(.45, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(20,10,50,.34)'); x.fillStyle = g; x.fillRect(0, 0, PW, PH); art[k] = rim(c); busy--; pump(); }; i.onerror = () => { busy--; pump(); };
   i.src = 'data:image/svg+xml,' + encodeURIComponent(food(look, MOODS[m][0], MOODS[m][1]).replace('<svg viewBox="0 0 120 150" overflow="visible"', `<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}" viewBox="-20 -50 160 205"`).replace(LEGS, legs(f)).replace(/<\/svg>$/, helmet(look, m) + '</svg>')); } }
-// 3D obrázky sa skladajú po troch za snímku, aby hra pri tom netrhala
-function shape() { for (let i = 0; i < 3 && shapes.length; i++) { const [k, look, m, f] = shapes.shift(); art[k] = G3.sprite(look, m, f); } }
-function wear(p, m, f) { if (g3 && m === 'ready') m = 'idle'; const b = g3 && p.blink < .13 && (m === 'idle' || m === 'bad'), k = (g3 ? '3' : '') + p.look + m + (RUNS[m] ? f : -1), id = k + (b ? 'b' : ''); if (p.worn === id) return; const c = art[k]; if (!c) return; p.worn = id; const x = p.cv.getContext('2d'); x.clearRect(0, 0, PW, PH + G3.EX); x.drawImage(c, 0, 0); if (b) G3.blink(x, p.look, m); }
+// 3D obrázky sa poskladajú ešte za zavretými dverami. Najprv chôdza a zásahy, víťazi nakoniec. Čo sa nestihne, dorobí sa pri odpočítavaní, nikdy nie počas boja
+function shape(ms) { const t = performance.now(); let go = true; while (go && shapes.length) { const [k, look, m, f] = shapes.shift(); art[k] = G3.sprite(look, m, f); go = performance.now() - t < ms; } }
+const FIRST = ['idle', 'hit', 'bad', 'king', 'ace', 'kingace'];
+function shapeAll(done) { shapes.sort((a, b) => FIRST.indexOf(a[2]) - FIRST.indexOf(b[2])); const t = performance.now(), more = () => { shape(25); if (shapes.length && performance.now() - t < 3000) setTimeout(more, 0); else done(); }; more(); }
+function wear(p, m, f) { if (g3 && m === 'ready') m = 'idle'; const b = g3 && p.blink < .13 && (m === 'idle' || m === 'bad'), k = (g3 ? '3' : '') + p.look + m + (RUNS[m] ? f : -1), id = k + (b ? 'b' : ''); if (p.worn === id) return; const c = art[k] || g3 && art['3' + p.look + 'idle' + (RUNS[m] ? f : -1)]; if (!c) return; p.worn = art[k] ? id : ''; const x = p.cv.getContext('2d'); x.clearRect(0, 0, PW, PH + G3.EX); x.drawImage(c, 0, 0); if (b) G3.blink(x, p.look, m); }
 
 let fire = [];
 function drawArena() { Fx.clear(); if (g3) { $('#bg').innerHTML = G3.bg(arena); $('#base').innerHTML = G3.base(arena); fire = Array.from(document.querySelectorAll('.fire')); $('#front').innerHTML = G3.front(arena); $('#plate').innerHTML = G3.plate(arena); return; } $('#bg').innerHTML = `<svg viewBox="0 0 1920 1080">${[fridgeBack, freezeBack, panBack][arena]()}</svg>`; $('#base').innerHTML = BASE[arena]; fire = Array.from(document.querySelectorAll('.fire')); $('#front').innerHTML = FRONT[arena]; $('#plate').innerHTML = plateSvg(arena); }
@@ -223,7 +226,7 @@ function add(id, name, kind, want) {
     const e = p.el = document.createElement('div'); e.className = 'p'; e.innerHTML = '<div class="sh"></div><canvas></canvas><div class="has"></div><div class="pow"><i></i></div><div class="cube"></div><div class="aim"></div><div class="nm"></div>'; p.cv = e.children[1]; p.cv.width = PW; $('#field').appendChild(e); players.set(id, p); }
   p.name = String(name || '?').trim().slice(0, 12) || '?'; p.online = true; p.sent = ''; dress(p); return p;
 }
-function dress(p) { p.color = FOODS[p.look].color; p.el.children[0].style.borderColor = p.color; p.cv.height = PH + (g3 ? G3.EX : 0); p.el.children[5].innerHTML = g3 ? G3.arrow(FOOD_IDS.indexOf(p.look)) : `<svg viewBox="0 0 60 50"><path d="M6 6 54 25 6 44 16 25z" fill="${p.color}" stroke="#17303d" stroke-width="5" stroke-linejoin="round"/></svg>`; p.hasShown = null; p.el.children[6].textContent = p.name; p.el.children[6].style.borderColor = p.color; p.worn = ''; prepare(p.look); }
+function dress(p) { p.color = FOODS[p.look].color; p.el.children[0].style.borderColor = p.color; p.cv.height = PH + (g3 ? G3.EX : 0); p.el.children[5].innerHTML = g3 ? G3.arrow(FOOD_IDS.indexOf(p.look)) : `<svg viewBox="0 0 60 50"><path d="M6 6 54 25 6 44 16 25z" fill="${p.color}" stroke="#17303d" stroke-width="5" stroke-linejoin="round"/></svg>`; p.hasShown = null; p.el.children[6].textContent = p.name; p.el.children[6].style.borderColor = p.color; p.worn = ''; if (g3) ['idle', 'hit', 'ok'].forEach(m => G3.face(p.look, m)); prepare(p.look); }
 function drop(p) { p.el.remove(); players.delete(p.id); }
 
 /* ---------- Spojenie s mobilmi ---------- */
@@ -339,7 +342,10 @@ function step(d) {
 /* ---------- Kreslenie: hýbu sa len hotové vrstvy ---------- */
 let tc = 1, ts = 0;
 function at(u, v) { const x = u * RX, y = v * RY; return [CX + x * tc - y * ts, CY + y * tc + x * ts]; }
-function tags() { $('#tags').innerHTML = all().map(p => `<div class="tag${players.size > 6 ? ' many' : ''}${p.on || phase === 'lobby' ? '' : ' off'}" style="border-color:${p.color}"><div class="mini">${faceOf(p.look)}</div><div>${esc(p.name)}<br>${[0, 1, 2].map(i => `<i class="${i < p.wins ? 'on' : ''}"></i>`).join('')}</div></div>`).join(''); }
+// Menovky sa postavia raz, potom sa mení len to, čo treba
+let tagKey = '';
+function tags() { const P = all(), key = g3 + P.map(p => p.id + p.look + p.name).join('|'); if (key === tagKey) { P.forEach((p, i) => { const e = $('#tags').children[i], off = !(p.on || phase === 'lobby'); e.classList.toggle('off', off); e.querySelectorAll('i').forEach((o, n) => o.classList.toggle('on', n < p.wins)); }); return; } tagKey = key;
+  $('#tags').innerHTML = all().map(p => `<div class="tag${players.size > 6 ? ' many' : ''}${p.on || phase === 'lobby' ? '' : ' off'}" style="border-color:${p.color}"><div class="mini">${faceOf(p.look)}</div><div>${esc(p.name)}<br>${[0, 1, 2].map(i => `<i class="${i < p.wins ? 'on' : ''}"></i>`).join('')}</div></div>`).join(''); }
 function hud() { const end = phase === 'champ', box = $('#again'); if (end && box.style.display !== 'flex') { box.style.display = 'flex'; $('#more').focus(); } else if (!end) box.style.display = 'none'; $('#name').textContent = T('b_arena' + arena); $('#clock').style.visibility = end ? 'hidden' : 'visible'; }
 let shownT = '';
 const set = (e, k, v) => { if (e['_' + k] !== v) { e['_' + k] = v; e.style[k] = v; } };
@@ -350,7 +356,7 @@ function nalev(d) { const h = $('#host'), eyes = h.querySelector('.pupils'), lid
   if ((N.blink -= d) < 0) N.blink = R() < .2 ? .32 : 2.2 + R() * 3.5; set(lid, 'opacity', N.blink < .13 ? 1 : 0);
   const k = kos[kos.length - 1]; if (k && k !== N.ko) { N.ko = k; N.gx = clamp((k.x - 1680) / 500, -1, 1); N.gy = 1; N.look = 1.6; if (!N.act && R() < .5) { N.act = 'hop'; N.at = 0; } }
   else if ((N.look -= d) < 0) { const on = phase === 'play' && R() < .6; N.gx = on ? -.9 : phase === 'champ' ? -.8 : R() * 2 - 1; N.gy = on ? .8 : phase === 'champ' ? .7 : R() * 1.2 - .5; N.look = 1.4 + R() * 2.6; }
-  const g = Math.min(1, d * 9); N.x += (N.gx * 7 - N.x) * g; N.y += (N.gy * 7 - N.y) * g; eyes.setAttribute('transform', `translate(${N.x.toFixed(1)} ${N.y.toFixed(1)})`);
+  const g = Math.min(1, d * 9); N.x += (N.gx * 7 - N.x) * g; N.y += (N.gy * 7 - N.y) * g; const look = `translate(${Math.round(N.x * 2) / 2} ${Math.round(N.y * 2) / 2})`; if (N.eyes !== look) { N.eyes = look; eyes.setAttribute('transform', look); }
   if (!N.act && (N.next -= d) < 0) { N.act = pick(['lean', 'lean', 'hop', 'stretch', 'shake']); N.at = 0; N.next = 5 + R() * 6; }
   let up = 0, rot = Math.sin(N.t * .9) * .8, sy = 1 + Math.sin(N.t * 2.1) * .012; const u = N.at / { lean: 1.8, hop: .7, stretch: 1.3, shake: .8, '': 1 }[N.act];
   if (N.act && u >= 1) N.act = ''; else if (N.act) { const s = Math.sin(u * Math.PI); if (N.act === 'lean') rot -= 9 * Math.min(1, s * 1.5); else if (N.act === 'hop') { up = s * 26; sy += Math.cos(u * 6.283) * -.05; } else if (N.act === 'stretch') sy += s * .1; else rot += Math.sin(u * 25) * 5 * s; }
@@ -362,8 +368,8 @@ function paint(d) {
   const S = all().filter(p => p.on);
   const t = tilt * Math.PI / 180; tc = Math.cos(t); ts = Math.sin(t); quake = Math.max(0, quake - d); const qx = quake ? Math.sin(clockT * 90) * quake * 40 : 0, qy = quake ? Math.cos(clockT * 77) * quake * 26 : 0;
   for (const e of [$('#field'), $('#front')]) set(e, 'transform', `translate(${qx.toFixed(1)}px,${qy.toFixed(1)}px)`); const turned = `rotate(${tilt.toFixed(3)}deg) scale(${size.toFixed(4)})`; set(plate, 'transform', turned);
-  const warn = shrink && shrink.t < 2.8; set(ring, 'display', warn ? 'block' : 'none'); if (warn) { set(ring, 'transform', turned); set(ring, 'opacity', (.25 + .75 * Math.abs(Math.sin(shrink.t * 7))).toFixed(2)); }
-  set(frost, 'display', iced > 0 ? 'block' : 'none'); if (iced > 0) { set(frost, 'transform', turned); set(frost, 'opacity', Math.min(1, (ITEMS.ice.time - iced) * 3, iced * 1.5).toFixed(2)); }
+  const warn = shrink && shrink.t < 2.8; if (!warn) set(ring, 'opacity', '0'); else { set(ring, 'transform', turned); set(ring, 'opacity', (.25 + .75 * Math.abs(Math.sin(shrink.t * 7))).toFixed(2)); }
+  if (!(iced > 0)) set(frost, 'opacity', '0'); else { set(frost, 'transform', turned); set(frost, 'opacity', Math.min(1, (ITEMS.ice.time - iced) * 3, iced * 1.5).toFixed(2)); }
   fire.forEach((f, i) => { f.style.transform = `scaleY(${(1 + Math.sin(clockT * (9 + i * 3) + i * 2) * .16 + Math.sin(clockT * 23) * .06).toFixed(3)})`; });
   for (const q of puddles) { const [x, y] = at(q.u, q.v), k = Math.min(1, (9 - q.t) * 4, q.t * 2); q.el.style.transform = `translate(${(x - 150).toFixed(1)}px,${(y - 55).toFixed(1)}px) rotate(${tilt.toFixed(2)}deg) scale(${Math.max(.01, k).toFixed(3)})`; }
   for (const p of all()) {
@@ -418,10 +424,10 @@ function dressAll(on) { g3 = on; stage.classList.toggle('d3', on); if (HOME.help
   arena = choice === 'mix' ? 0 : choice; drawArena(); HOME.players.forEach(p => add(p.id, p.name, 'phone', p.look)); for (let i = 0; i < HOME.bots && players.size < 8; i++) add('bot' + i, BOTS[i], 'bot'); hud(); tags(); requestAnimationFrame(loop); }
 document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); }); document.documentElement.lang = HOME.lang;
 window.Bitka = { receive, begin, key, pause: () => pause(true) };
-(HOME.gfx ? G3.load().then(() => true, () => false) : Promise.resolve(false)).then(on => { dressAll(on); setTimeout(HOME.ready, 60); });
+(HOME.gfx ? G3.load().then(() => true, () => false) : Promise.resolve(false)).then(on => { dressAll(on); shapeAll(() => setTimeout(HOME.ready, 60)); });
 
 // Čas sa rozdelí na rovnaké kúsky podľa skutočnej snímky, preto pohyb netrhá ani pri 50 alebo 60 obrázkoch za sekundu
 let last = 0, even = STEP, frames = 0, since = 0, weak = 0;
 function loop(n) { const raw = clamp((n - (last || n)) / 1000, 0, .1); last = n; even += (raw - even) * (Math.abs(raw - even) > .012 ? 1 : .2); let d = even;
-  if (paused) d = 0; if (slowmo > 0) { slowmo -= d; d *= .35; } if (stop > 0) { stop -= d; d = 0; } const k = Math.ceil(d / STEP - .05); if (phase !== 'lobby' && !paused) for (let i = 0; i < k; i++) step(d / k); paint(d); if (shapes.length) shape();
+  if (paused) d = 0; if (slowmo > 0) { slowmo -= d; d *= .35; } if (stop > 0) { stop -= d; d = 0; } const k = Math.ceil(d / STEP - .05); if (phase !== 'lobby' && !paused) for (let i = 0; i < k; i++) step(d / k); paint(d); if (shapes.length && (phase === 'count' || phase === 'won')) shape(3);
   frames++; if (n - since > 1000) { const fps = frames * 1000 / (n - since); weak = fps > 8 && fps < 45 && phase === 'play' ? weak + 1 : 0; if (weak > 3) Fx.rich = false; frames = 0; since = n; } requestAnimationFrame(loop); }
