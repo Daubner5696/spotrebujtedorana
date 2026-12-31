@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotrebujte do rána – hrať na webe</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing:border-box; margin:0; }
+  body { min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:24px 18px; background:linear-gradient(#d5e8ee,#a9cbd8) fixed; color:#17303d; font:18px/1.4 "Roboto Condensed",Bahnschrift,"Arial Narrow",Arial,sans-serif; }
+  main { width:100%; max-width:760px; } h1 { font-size:clamp(34px,8vw,60px); line-height:1.02; text-align:center; margin-bottom:26px; }
+  .two { display:grid; gap:18px; } @media (min-width:640px) { .two { grid-template-columns:1fr 1fr; } }
+  section { background:#fffdf6; border-radius:18px; padding:22px; box-shadow:0 8px 22px rgba(20,50,65,.2); display:flex; flex-direction:column; gap:12px; } section p { flex:1; } h2 { font-size:26px; line-height:1.1; }
+  button, input { font:inherit; min-height:56px; width:100%; border-radius:12px; } button { border:0; background:#e2382d; color:#fff; font-size:22px; font-weight:700; cursor:pointer; } input { border:2px solid #17303d; background:#fff; color:#17303d; text-align:center; font-size:28px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+  button:focus-visible, input:focus-visible { outline:4px solid #ffd21f; outline-offset:2px; } #err { text-align:center; margin-top:18px; font-weight:700; color:#a01c12; min-height:1.4em; }
+</style>
+</head>
+<body>
+<main hidden>
+  <h1>Spotrebujte do rána</h1>
+  <div class="two">
+    <section><h2 data-t="h1"></h2><p data-t="p1"></p><button id="host" type="button" data-t="b1"></button></section>
+    <section><h2 data-t="h2"></h2><p data-t="p2"></p><form><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button style="margin-top:12px" data-t="b2"></button></form></section>
+  </div>
+  <p id="err" role="alert"></p>
+</main>
+<script>
+(function () {
+  var TEXTS = {
+    sk: { h1: 'Mám veľkú obrazovku', p1: 'Otvor hru na počítači. Ukáže kód, ktorým sa pripoja mobily.', b1: 'Spustiť hru', h2: 'Som hráč', p2: 'Na mobile zadaj kód z obrazovky.', b2: 'Pripojiť sa', code: 'Kód miestnosti', bad: 'Kód má 5 znakov.', fail: 'Hru sa nepodarilo načítať. Skontroluj internet.', old: 'Tento prehliadač to nevie. Skús najnovší Chrome, Edge alebo Safari.' },
+    en: { h1: 'I have the big screen', p1: 'Open the game on a computer. It will show a code for the phones.', b1: 'Start the game', h2: 'I am a player', p2: 'On your phone, enter the code from the screen.', b2: 'Join', code: 'Room code', bad: 'The code has 5 characters.', fail: 'The game could not load. Check your internet.', old: 'This browser cannot do it. Try the latest Chrome, Edge or Safari.' },
+    uk: { h1: 'У мене великий екран', p1: 'Відкрий гру на комп’ютері. Вона покаже код для телефонів.', b1: 'Почати гру', h2: 'Я гравець', p2: 'На телефоні введи код з екрана.', b2: 'Приєднатися', code: 'Код кімнати', bad: 'Код має 5 символів.', fail: 'Не вдалося завантажити гру. Перевір інтернет.', old: 'Цей браузер не підтримується. Спробуй найновіший Chrome, Edge або Safari.' }
+  };
+  var ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', base = location.href.split('?')[0].split('#')[0], q = location.search.slice(1).split('&')[0].toUpperCase();
+  var want = (navigator.languages || []).map(function (x) { x = x.slice(0, 2); return x === 'cs' ? 'sk' : x; }).filter(function (x) { return TEXTS[x]; })[0] || 'en', T = TEXTS[want];
+  var clean = function (s) { return s.toUpperCase().split('').filter(function (c) { return ABC.indexOf(c) >= 0; }).join(''); }, $ = function (s) { return document.querySelector(s); };
+  function room() { // po obnovení stránky ostáva tá istá miestnosť, mobily sa vrátia samy
+    var c = sessionStorage.getItem('miestnost'); if (c) return c;
+    c = Array.prototype.map.call(crypto.getRandomValues(new Uint32Array(5)), function (n) { return ABC[n % ABC.length]; }).join(''); sessionStorage.setItem('miestnost', c); return c;
+  }
+  // Hra aj ovládač sú tie isté súbory ako v televízore. Načítajú sa sem a pred ne sa vloží siet.js
+  function start(role, code) {
+    if (!window.RTCPeerConnection) { menu(); $('#err').textContent = T.old; return; }
+    var web = new URL('../web/', base).href;
+    fetch(web + (role === 'hra' ? 'tv.html' : 'phone.html')).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var head = '<head><base href="' + web + '"><script>window.ONLINE=' + JSON.stringify({ role: role, code: code, base: base }) + '<\/script><script src="' + new URL('siet.js', base).href + '"><\/script>';
+      document.open(); document.write(html.replace('<head>', function () { return head; })); document.close();
+    }).catch(function () { menu(); $('#err').textContent = T.fail; });
+  }
+  function menu() {
+    document.documentElement.lang = want; document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = T[e.dataset.t]; }); $('#code').setAttribute('aria-label', T.code); $('main').hidden = false;
+    $('#host').onclick = function () { history.replaceState(null, '', base + '?hra' + (location.search.indexOf('nointro') >= 0 ? '&nointro' : '')); start('hra', room()); };
+    $('form').onsubmit = function (e) { e.preventDefault(); var c = clean($('#code').value); if (c.length !== 5) { $('#err').textContent = T.bad; return; } history.replaceState(null, '', base + '?' + c); start('mobil', c); };
+  }
+  if (q === 'HRA') start('hra', room()); else if (q.length === 5 && clean(q) === q) start('mobil', q); else menu();
+})();
+</script>
+</body>
+</html>
