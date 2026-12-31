@@ -56,9 +56,19 @@
   .tv strong { font-size:1.25em; margin-bottom:4px; } .tv span { padding:5px 12px; border-radius:8px; display:flex; justify-content:space-between; gap:10px; overflow-wrap:anywhere; } .tv .on { background:var(--tag); color:var(--ink); font-weight:700; }
   #help { background:var(--deep); } details { background:var(--paper); border-radius:16px 19px 15px 20px; margin-bottom:14px; padding:0 24px; box-shadow:inset 0 -5px 0 rgba(110,70,20,.2),0 6px 10px rgba(0,0,0,.4); } summary { cursor:pointer; font-weight:700; font-size:21px; padding:14px 0 18px; } details p { padding-bottom:16px; }
   code { font-family:Consolas,monospace; overflow-wrap:anywhere; }
-  @media (min-width:721px) and (max-width:1240px) { #hero { padding-top:clamp(124px,13.5vw,150px); padding-bottom:104px; } }
-  /* Široká obrazovka: nadpis sa riadi aj výškou okna, aby text ostal medzi tesneniami dverí a nezasahoval do jazykov */
-  @media (min-width:1241px) { #hero { padding-block:clamp(84px,13vh,170px); } #hero > div { max-width:1280px; } #hero h1 { font-size:clamp(76px,min(6.7vw,13.5vh),128px); } #hero .get { font-size:clamp(21px,1.45vw,27px); padding:16px 22px 20px; margin-right:10px; } }
+  /* Počítač a tablet: dvere, nadpis, texty, tlačidlá aj Nálev majú spoločnú jednotku --u, preto sa zväčšujú naraz ako obrázok. Nízke okno ju zmenší, aby sa dvere zmestili */
+  @media (min-width:721px) {
+    #hero { --u:clamp(.76vw,1.95vh,1vw); min-height:calc(50*var(--u)); padding:calc(6.4*var(--u)) 9vw calc(5.6*var(--u)) 14vw; } #hero > div { max-width:calc(80*var(--u)); grid-template-columns:minmax(0,46fr) minmax(0,27fr); gap:calc(3*var(--u)); }
+    #hero h1 { font-size:calc(6.8*var(--u)); } #hero p { font-size:max(1.6*var(--u),15px); max-width:calc(45*var(--u)); margin-bottom:calc(.8*var(--u)); } #hero .note { font-size:max(1.15*var(--u),13px); max-width:calc(39*var(--u)); margin:0; }
+    #hero .get { font-size:calc(1.5*var(--u)); padding:calc(1*var(--u)) calc(1.4*var(--u)) calc(1.25*var(--u)); margin:calc(.5*var(--u)) calc(.7*var(--u)) calc(1.1*var(--u)) 0; white-space:nowrap; } #hero .get[hidden] { display:none; }
+    #hero .nalev { width:min(100%,calc(25*var(--u))); margin-top:calc(3.5*var(--u)); }
+    #hero #lang { top:calc(6*var(--u)); right:9.5vw; gap:calc(.5*var(--u)); } #hero #lang button { font-size:max(1.2*var(--u),14px); min-height:max(3*var(--u),34px); padding:calc(.3*var(--u)) calc(1*var(--u)) calc(.55*var(--u)); white-space:nowrap; }
+  }
+  @media (min-width:721px) and (max-width:1100px) {
+    #hero { --u:1vw; min-height:70vw; padding-block:14vw 9vw; } #hero h1 { font-size:7.1vw; } #hero p { font-size:2.1vw; } #hero .note { font-size:max(1.65vw,13px); max-width:none; } #hero .get { font-size:2vw; padding:1.35vw 1.7vw 1.65vw; margin-right:1.2vw; } #hero #lang { top:8.4vw; } #hero #lang button { font-size:max(1.7vw,14px); padding-inline:1.5vw; } #hero .nalev { margin-top:0; }
+  }
+  /* Veľké monitory: zvyšok stránky sa zväčší, aby neostal úzky a drobný */
+  @media (min-width:1600px) { .band:not(#hero) { zoom:1.15; } } @media (min-width:1880px) { .band:not(#hero) { zoom:1.3; } } @media (min-width:2200px) { .band:not(#hero) { zoom:1.5; } } @media (min-width:2500px) { .band:not(#hero) { zoom:1.75; } } @media (min-width:3200px) { .band:not(#hero) { zoom:2.2; } } @media (min-width:3800px) { .band:not(#hero) { zoom:2.6; } }
   @media (max-width:720px) { #hero { min-height:0; padding:116px 11vw 70px; background-image:url(stranka/dvere-mobil.webp); background-size:110% 102%; } #hero > div { grid-template-columns:minmax(0,1fr); } .nalev { width:min(62%,230px); } .step { grid-template-columns:minmax(0,1fr); padding:32px 22px 32px; } .tv { font-size:15px; } #hero #lang { top:56px; left:11vw; right:11vw; gap:6px; } #hero #lang button { padding:5px 9px 9px; font-size:15px; } h1 { font-size:11.6vw; } .get { padding-inline:24px; } #cast { aspect-ratio:2.4/1; padding-bottom:5.4vw; } #cast > div { width:22%; } #cast > div:nth-child(n+6) { display:none; } #about .facts li { padding:18px 20px 20px; } }
   /* Mobil: všetko drží v dverách aj so širším písmom, hry sú v riadkoch s obrázkom vľavo */
   @media (max-width:720px) {
