@@ -1,7 +1,7 @@
 {
-  "version": 41,
+  "version": 42,
   "shell": 1,
-  "notes": "Vo výbere hier je vedľa šípok otáznik s pravidlami každej hry. Vianočné ozdoby sú už len v 2D.",
+  "notes": "Otáznik s pravidlami Kuchynskej bitky je už len na jednom mieste, vo Výbere hry.",
   "files": {
     "art.js": "db52c0fb7a3eac2f0dbc7325f4d76efa379ecdf77e4a80385b2d312f049f1346",
     "bitka.html": "536af40df0cc4393805bf249ebbf6750cf3120a0ece5a7dbedcab1379ff20317",
@@ -172,7 +172,7 @@
     "stare.js": "6578d2b318d9dc6ba8f819e9ff0ac8f707a70c045cdbe73cb5f82795fc70e755",
     "terapia.js": "d8d035db264ad0c4b649fa052850b403c1ff7fb6a75d5be96cd673c95888aff4",
     "tv.html": "5d2cd935c34d39f7501a0188a4a3d43bd16e3eb0619d33cc3ec7970f098b3bbc",
-    "tv.js": "171be5d16ec20c16446f65291b630fdfef1f53caf17a364c6973817913f2d16a",
+    "tv.js": "22184da74e8ca7158ffd7d3c717b36832f95d2d5504691a1090e46b1a2e81db5",
     "typy.js": "c13f2908468d66c675932028e6cb449f92b611a0b41633011d079832582268bb",
     "voice/bitka.mp3": "2f7dd15614809786015af5339a9558209299fc418e6fac7c6e038b711c4d0068",
     "voice/en-avokado-vety.mp3": "f35c7dc564db38eafc38481aff07f289c48cbdee5e20753495c6646d981e2fbf",

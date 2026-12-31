@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], barena: 'mix', bots: 0, sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 41; // zapisuje vydat.py
+const VERSION = 42; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -602,7 +602,7 @@ function settings(which, hint = '') {
     }).join('')}${button('w_band', souvenir('band', T('game_band')) + `<s class="soon">${esc(T('soon'))}</s>`, () => { settings(which, T('band_soon')); $('#w_band').focus(); }, 'ware later')}</div>`; // Kapela sa ešte len chystá
     rows = modeRow() + (rules.battle ? battleRows(chips) : chips('length', 'len', [5, 8, 12], cfg.len, x => T('len' + x) + (rules.draw || rules.soul || rules.last || rules.potato || rules.liar ? '' : ` (${x})`), x => { cfg.len = x; }));
   } else if (which === 'arena') {
-    note = L(rules.desc); rows = modeRow() + battleRows(chips);
+    note = L(rules.desc); rows = battleRows(chips); // minihra aj otáznik s pravidlami sú vo Výbere hry
   } else if (which === 'soul') {
     note = L(rules.desc);
     rows = rules.duo ? chips('soul_mood', 'pmood', [1, 2], cfg.pmood, x => T('pmood' + x), x => { if (x === 2) setTimeout(askSpicy, 0); else { cfg.pmood = 1; tune(); } }) + (spicy() ? chips('tempo', 'tempo', [3, 1, 2], cfg.tempo === 2 || cfg.tempo === 3 ? cfg.tempo : 1, x => T('tempo' + x), x => { cfg.tempo = x; }) : '') : chips('soul_mood', 'smood', [0, 1, 2, 3], cfg.smood, x => T('mood' + x), x => { cfg.smood = x; });
