@@ -16,7 +16,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'clay', country: '', topics: [], barena: 'mix', bots: 0, sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
-const VERSION = 56; // zapisuje vydat.py
+const VERSION = 57; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -295,7 +295,7 @@ new MutationObserver(list => {
 }).observe(panel, { childList: true });
 const ZOOM_MIN = 70, ZOOM = 80; // predvolená veľkosť obrazu v percentách, kým si ju niekto nenastaví
 const zoomNow = () => Math.max(ZOOM_MIN, cfg.zoom || ZOOM) / 100;
-const quake = () => stage.animate([0, -14, 11, -7, 4, 0].map(y => ({ translate: `0 ${y}px`, easing: IO })), 460);
+const quake = () => (stage.classList.contains('gala') ? cast : stage).animate([0, -14, 11, -7, 4, 0].map(y => ({ translate: `0 ${y}px`, easing: IO })), 460);
 // <div> by v odseku <p> prehliadač vyhodil von, preto je malá postavička z <u>
 const mini = p => `<span class="mini">${clay() ? clayFood(p.look, p.mood).replace(/<(\/?)div/g, '<$1u') : food(p.look)}</span>`;
 // 3D obrázok má každá bežná téma v spoločnom hárku, sezóna vlastný súbor clay/<id>.webp ("image": true v seasons.json)
@@ -542,7 +542,7 @@ function swing(open) {
   // Divák stojí oproti stredu obrazovky, nie oproti pántom (S = vzdialenosť pántov od stredu). Rám tak stojí a otvárajú sa len dvierka
   const S = clay() ? 938 : 930, turn = a => ({ transform: `translateX(${-S}px) perspective(5200px) translateX(${S}px) rotateY(${a}deg)` }), ms = (open ? 1500 : 1300) / speed;
   const frames = open ? [turn(0), turn(90)] : [turn(90), turn(0)]; // jeden plynulý ťah bez zastávok
-  clearTimeout(swing.timer); if (open) endIntro(); stage.classList.add('door', 'swing');
+  clearTimeout(swing.timer); if (open) { endIntro(); unfreeze(); } stage.classList.add('door', 'swing');
   const both = [$('#door'), panel], go = () => {
     Sfx.play(open ? 'door' : 'shut');
     for (const el of both) { el.getAnimations().forEach(a => a.cancel()); el.animate(frames, { duration: ms, easing: open ? 'cubic-bezier(.45,0,.75,.75)' : 'cubic-bezier(.3,.25,.3,1)', fill: 'forwards' }); }
@@ -554,7 +554,7 @@ function swing(open) {
   // Dva snímky navyše: slabšia TV skladá menu aj pol sekundy, dvere sa pohnú až keď je naozaj hotové
   swing.timer = setTimeout(() => { const mine = swing.timer, ready = () => { if (mine === swing.timer) go(); }; document.hidden ? ready() : requestAnimationFrame(() => requestAnimationFrame(ready)); }, 300 / speed);
 }
-function shutDone() { endIntro(); clearTimeout(swing.timer); for (const el of [$('#door'), panel]) el.getAnimations().forEach(a => a.cancel()); stage.classList.remove('swing'); }
+function shutDone() { endIntro(); unfreeze(); clearTimeout(swing.timer); for (const el of [$('#door'), panel]) el.getAnimations().forEach(a => a.cancel()); stage.classList.remove('swing'); }
 function leaveDoor() { panel.innerHTML = ''; shutDone(); stage.classList.remove('door'); shuffle([...all()]).forEach((p, i) => setTimeout(() => { if (p.el && !p.dead) act(p, 'hop'); }, i * 110 / speed)); }
 // Prepíše len to, čo sa v menu naozaj zmenilo. Keby sa zakaždým postavilo celé odznova, na TV by trhal sneh aj QR kód
 function morph(a, b) {
@@ -852,12 +852,13 @@ function start() {
   if (all().length < atLeast()) { home(T('need' + atLeast())); Sfx.play('locked'); return; }
   mode = 'game'; aborted = ending = false; resetModes();
   for (const p of all()) Object.assign(p, { score: 0, step: 0, place: undefined, fx: [], mood: 'idle', foiled: false, dead: false, eaten: false, lasted: 0, teased: 0, stats: { art: 0, time: 0, right: 0, evil: 0, hit: 0 } });
-  night().catch(e => { hurried = null; tuneNow = null; Sfx.melody(null); if (e.message !== 'abort') console.error(e); }).then(choice => {
+  night().catch(e => { hurried = null; tuneNow = null; Sfx.melody(null); if (e.message !== 'abort') console.error(e); }).then(async choice => {
     if (mode === 'closed') return;
+    await freeze(); if (mode === 'closed') return;
     resetModes();
     for (const p of all()) { if (!p.online) players.delete(p.id); p.fx = []; p.mood = 'idle'; p.step = 0; p.dead = false; if (p.el) p.el.classList.remove('star', 'spot', 'out'); }
     setPaused(false); Sfx.music(false); bar.style.transform = 'scaleX(0)'; $('#fly').innerHTML = ''; panel.style.opacity = 1;
-    $('#dawn').style.transition = $('#dawn i').style.transition = 'none'; stage.classList.remove('morning', 'gala');
+    $('#dawn').style.transition = $('#dawn i').style.transition = 'none'; stage.classList.remove('morning', 'gala', 'soon');
     page = ''; mode = 'menu'; lobbyChanged(); swing(false);
     if (choice === 'again') setTimeout(start, 1850 / speed); // dvere sa zabuchnú a noc začne odznova
   });
@@ -866,6 +867,16 @@ function setNight(actNo, progress) {
   stage.dataset.act = actNo; $('#act').textContent = T('act' + actNo);
   setHour(Math.round(progress * 350));
 }
+// Koniec hry: texty sa stratia a scéna aj s víťazom ostane stáť, kým sa pred ňou nezavrú dvere chladničky. Potom ju shutDone() uprace
+async function freeze() {
+  unfreeze(); const old = ['#top', '#tags'].map($).concat(panel).map(el => el.animate([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: 240 / speed, easing: 'ease-in', fill: 'forwards' }));
+  await new Promise(r => setTimeout(r, 250 / speed));
+  const still = cast.cloneNode(true), real = cast.querySelectorAll('.size, .bob, .art, .art > *'), copy = still.querySelectorAll('.size, .bob, .art, .art > *'), pose = getComputedStyle(cast);
+  copy.forEach((el, i) => { const c = getComputedStyle(real[i]); el.style.animation = el.style.transition = 'none'; el.style.setProperty('transform', c.transform, 'important'); el.style.opacity = c.opacity; });
+  still.removeAttribute('id'); still.className = 'still'; still.style.transform = pose.transform; still.style.scale = pose.scale; still.style.transformOrigin = pose.transformOrigin;
+  cast.after(still); if (stage.classList.contains('gala')) stage.classList.add('afterglow'); stage.classList.add('frozen'); panel.innerHTML = ''; old.forEach(a => a.cancel());
+}
+function unfreeze() { stage.classList.remove('frozen', 'afterglow'); for (const el of stage.querySelectorAll('.still')) el.remove(); }
 async function night() {
   const n = cfg.len, tricks = rules.powers.length > 0 && all().length > 1;
   $('#top').classList.remove('hidden'); setNight(0, 0); if (rules.solo) setHour(samAt(0), false); drawCast();
@@ -1262,7 +1273,7 @@ async function finale() {
 // Otvoria sa dvere a dnu vojde ráno
 async function sunrise() {
   Sfx.music(false); panel.innerHTML = ''; setHour(360, false); Sfx.play('door'); quake();
-  const light = $('#dawn'); light.style.transition = light.firstChild.style.transition = `transform ${1.6 / speed}s ease-in`; stage.classList.add('morning');
+  const light = $('#dawn'); light.style.transition = light.firstChild.style.transition = `transform ${1.6 / speed}s ease-in`; stage.classList.add('morning', 'soon'); // víťazné pozadie sa neviditeľne vykreslí vopred
   for (const p of all()) p.fx = [];
   each(() => wait('w_tv', ''));
   await rest(1700);
@@ -1280,7 +1291,7 @@ async function again(win, ...lines) {
   ending = true;
   let choice = ''; await rest(700);
   for (const id of ['again', 'tomenu']) $('#' + id).onclick = () => { Sfx.hush(); Sfx.play('pop'); choice = id; };
-  $('#again').focus();
+  $('#again').focus(); if (lines.length) { setClock(1050, false); await run(() => choice); if (choice) return choice; } // hlas počká, kým dohrá fanfára
   // Po oslave tri sekundy ticha a až potom pokyn, čo ďalej
   const spoken = await sayLine(...lines); setClock(Math.max(2800, spoken + 3000), false); await run(() => choice);
   if (!choice) { if (!win.eaten) FX.rain(); act(win, win.el && win.el.classList.contains('star') ? 'crowned' : 'hop'); const say = $('.say'); say.textContent = T('host_end'); say.classList.add('next'); fitStar(); say.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 500); sayLine('host_end'); }
@@ -1303,7 +1314,7 @@ async function dawn() {
   const awards = [];
   const give = (key, value) => { const p = all().sort((a, b) => value(b) - value(a))[0]; if (many && value(p) > 0) awards.push([key, p]); };
   give('aw_art', p => p.stats.art); give('aw_fast', p => p.stats.right ? p.stats.time / p.stats.right : 0); give('aw_evil', p => p.stats.evil); give('aw_hit', p => p.stats.hit);
-  stage.classList.add('gala'); $('#gala').animate(clay() ? [{ opacity: 0, transform: 'scale(1.08)' }, { opacity: 1, transform: 'none' }] : [{ transform: 'translateY(-150px)' }, { transform: 'none' }], { duration: 700 / speed, easing: 'ease-out' });
+  stage.classList.add('gala'); stage.classList.remove('soon'); $('#gala').animate([{ opacity: .003 }, { opacity: 1 }], { duration: 700 / speed, easing: 'ease-in-out' });
   if (many) { panel.innerHTML = `<div class="big"><h2 style="font-size:130px">${esc(T('final'))}</h2></div>`; Sfx.play('drum'); await nap(1800); }
   for (const [key, p] of awards) {
     if (hurried) break;
@@ -1340,7 +1351,7 @@ async function dawn() {
   if (rules.soul && rules.duo) {
     // Párová terapia: najprv víťaz s oslavou, až potom koleso šťastia a na konci znova víťaz s tlačidlami
     for (const b of panel.querySelectorAll('button')) b.style.visibility = 'hidden';
-    await rest(700); const spoken = await sayLine(win.look, praiseLine); await rest(Math.max(4200, spoken + 700));
+    await rest(1750); const spoken = await sayLine(win.look, praiseLine); await rest(Math.max(4200, spoken + 700));
     win.el.classList.remove('star'); calm(); await verdict();
     for (const p of order) mood(p, p === win ? 'ok' : 'idle'); win.fx = ['crown']; win.el.classList.add('star'); drawCast(); act(win, 'crowned'); last3(); tell();
     return again(win);

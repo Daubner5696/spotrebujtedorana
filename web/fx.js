@@ -81,6 +81,13 @@ const Sfx = (() => {
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
     s.connect(f).connect(g).connect(bus || out); s.start(t); s.stop(t + len);
   }
+  // plechový nástroj: dva mierne rozladené tóny cez filter, ktorý sa pri nábehu otvorí
+  function brass(f, len, at, vol) {
+    if (!ready()) return;
+    const t = ac.currentTime + at, g = ac.createGain(), lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(f * 1.5, t); lp.frequency.linearRampToValueAtTime(f * 5 + 700, t + .07); lp.frequency.linearRampToValueAtTime(f * 2.5 + 400, t + len);
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + .03); g.gain.setValueAtTime(vol, t + len * .55); g.gain.linearRampToValueAtTime(.0001, t + len);
+    for (const d of [.997, 1.004]) { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f * d; o.connect(lp); o.start(t); o.stop(t + len + .02); } lp.connect(g).connect(out);
+  }
   const play = {
     crack: () => { tone(1700 + Math.random() * 900, .09, { vol: .2, type: 'sine' }); hiss(4200, .06, { vol: .3, type: 'highpass' }); }, wipe: () => hiss(900, .16, { vol: .45, type: 'bandpass' }),
     locked: () => { [0, .15].forEach((at, i) => { tone(92 - i * 14, .24, { at, to: 38, vol: .7 - i * .2, type: 'sine' }); hiss(320, .13, { at, vol: .5 - i * .15 }); }); },
@@ -127,7 +134,13 @@ const Sfx = (() => {
     good: () => [523, 659, 784].forEach((f, i) => tone(f, .25, { at: i * .08 })), bad: () => [220, 185].forEach((f, i) => tone(f, .3, { at: i * .16, type: 'sawtooth', vol: .15 })),
     jackpot: () => { [659, 784, 988, 1319, 988, 1319, 1568].forEach((f, i) => tone(f, .18, { at: i * .08, vol: .22 })); for (let i = 0; i < 12; i++) tone(2000 + Math.random() * 1200, .07, { at: .6 + i * .07, vol: .07, type: 'sine' }); },
     roll: () => { for (let i = 0; i < 25; i++) hiss(i % 2 ? 260 : 320, .07, { at: i * .042, vol: .12 + (i % 2) * .05 }); }, // vírenie na jednu sekundu, dá sa nadväzovať
-  drum: () => { for (let i = 0; i < 16; i++) hiss(300, .06, { at: i * .07, vol: .1 + i * .015 }); }, win: () => [523, 523, 523, 698, 880, 784, 1047].forEach((f, i) => tone(f, .35, { at: [0, .12, .24, .36, .56, .76, .96][i], vol: .3 })),
+  drum: () => { for (let i = 0; i < 16; i++) hiss(300, .06, { at: i * .07, vol: .1 + i * .015 }); }, 
+    // víťazná fanfára „ta-dáá“: krátky a dlhý plechový akord, tympan a činel. Dohrá do 1,65 s, hlas začína až potom
+    win: () => {
+      [196, 262, 330, 392].forEach(f => brass(f, .13, 0, .15)); [131, 262, 392, 523, 659, 784].forEach((f, i) => brass(f, 1.35, .22, i ? .13 : .2));
+      tone(98, .2, { to: 62, vol: .4, type: 'sine' }); tone(131, .8, { at: .22, to: 62, vol: .6, type: 'sine' }); hiss(6500, 1.2, { at: .22, vol: .2, type: 'highpass' });
+      [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, .4, { at: .62 + i * .09, vol: .06, type: 'sine' }));
+    },
   };
   // Zakrádavá nočná hudba: basa po špičkách a sem-tam kvapka
   const BASS = [110, 0, 131, 0, 147, 0, 131, 123, 110, 0, 98, 0, 82, 0, 98, 104];
