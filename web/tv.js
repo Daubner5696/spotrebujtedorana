@@ -17,7 +17,7 @@ let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'draw', country: '', topics: [], sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
 if (!cfg.flat) { cfg.gfx = 'draw'; cfg.flat = 1; } // 3D na televízoroch sekalo, preto raz prepne na 2D aj tých, čo ho mali z predvolieb
-const VERSION = 33; // zapisuje vydat.py
+const VERSION = 34; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -43,7 +43,7 @@ function connect() {
 const raw = (id, data) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ to: id, data })); };
 function show(p, view) {
   p.view = view;
-  if (p.online) raw(p.id, { ...view, left: clock.show ? clock.left : 0, me: { name: p.name, look: p.look }, lang: p.lang, theme: colors(), gfx: clay() ? '3d' : '2d', hat: !!food.hat, snd: !!cfg.sound, paused, team: p.team === undefined ? null : { bg: TEAMS[p.team][clay() ? 'deep' : 'light'], name: teamName(p.team, p.lang), c: TEAMS[p.team].c } });
+  if (p.online) raw(p.id, { ...view, left: clock.show ? clock.left : 0, me: { name: p.name, look: p.look }, lang: p.lang, theme: colors(), gfx: clay() ? '3d' : '2d', hat: food.hat || false, snd: !!cfg.sound, paused, team: p.team === undefined ? null : { bg: TEAMS[p.team][clay() ? 'deep' : 'light'], name: teamName(p.team, p.lang), c: TEAMS[p.team].c } });
 }
 const each = fn => { for (const p of all()) show(p, fn(p)); };
 const wait = (title, text, v = {}) => ({ v: 'wait', title, text, vars: v });
@@ -85,7 +85,7 @@ const ranking = () => all().sort((a, b) => b.score - a.score);
 function setClock(ms, visible = true) { clock = { left: ms / speed, total: ms / speed, show: visible }; }
 function run(done = () => false) {
   return new Promise((resolve, reject) => {
-    let last = performance.now(), sec = 99;
+    let last = performance.now(), beat = 0;
     // Pásik posúva prehliadač sám, preto ide plynulo aj na pomalšej TV
     const strip = clock.show ? bar.animate([{ transform: `scaleX(${clock.left / clock.total})` }, { transform: 'scaleX(0)' }], { duration: clock.left, fill: 'forwards' }) : null;
     const stop = () => { clearInterval(timer); input = null; if (strip) { strip.cancel(); countdown = 0; drawClock(); } };
@@ -99,10 +99,11 @@ function run(done = () => false) {
       if (clock.show) {
         const s = Math.ceil(clock.left / 1000);
         if (s !== countdown) { countdown = s; drawClock(); }
-        if (s < sec && s <= 5 && s > 0) Sfx.play('tick');
-        sec = s;
+        // Tikanie sa ku koncu zrýchľuje: od desiatej sekundy raz za sekundu, od piatej dvakrát, posledné dve štyrikrát
+        const from = clock.total * speed >= 14000 ? 10000 : 5000, left = clock.left * speed;
+        if (left > 0 && left <= from) { const now_ = left > 5000 ? 1000 : left > 2000 ? 500 : 250, k = now_ + ':' + Math.ceil(left / now_); if (k !== beat) { beat = k; Sfx.play('tick'); } }
       }
-      if (clock.left === 0 || done()) { stop(); resolve(); }
+      if (clock.left === 0 || done()) { if (clock.left === 0 && clock.show) Sfx.play('bell'); stop(); resolve(); }
     }, 50);
   });
 }
@@ -126,23 +127,32 @@ let clayReady = false;
 const clay = () => stage.classList.contains('clay');
 const look = (id, m, fx) => (clay() ? clayFood : food)(id, m, fx);
 const CLAY_COLORS = { wall: '#1d3a47', wall2: '#0a1820', shelf: '#9fc4d2', text: '#fff3d6' };
-const colors = () => clay() ? { ...THEMES[0].colors, ...CLAY_COLORS } : theme.colors;
+// Spicy má vlastný kabaretný vzhľad. Prebije zvolenú tému, tá sa po odchode vráti sama, lebo cfg.theme sa nemení
+const CABARET = { wall: '#7d1230', wall2: '#2f0618', shelf: '#d9a441', text: '#fff1d6', ink: '#2f0a16', paper: '#fff8ec', tag: '#ffcf5a', pop: '#d6202a' };
+const colors = () => rules && spicy() && !clay() ? CABARET : clay() ? { ...THEMES[0].colors, ...CLAY_COLORS } : theme.colors;
 function applyGfx() {
   const on = clayReady && cfg.gfx === 'clay';
   if (clay() === on) return;
-  stage.classList.toggle('clay', on); setTheme(theme);
+  stage.classList.toggle('clay', on); FX.skin = on ? loadClay.keep.find(i => /castice/.test(i.src)) : null; setTheme(theme); if (rules && spicy()) loadKab();
   if (mode === 'menu' || mode === 'topics') { lobbyChanged(); if (page === 'bye') askExit(); else if (page) settings(page); }
 }
 // keep: obrázky ostávajú načítané v pamäti, aby pri zmene postoja nepreblikli
 async function loadClay() {
   if (!clayReady && cfg.gfx === 'clay') {
-    try { await Promise.all(['potraviny', 'chladnicka', 'veci', 'nalev', 'rano', 'chodza', 'dvere', 'ram'].map(n => { const i = new Image(); i.src = `clay/${n}.webp`; loadClay.keep.push(i); return i.decode(); })); clayReady = true; for (const n of ['gala', 'kos']) { const i = new Image(); i.onload = () => stage.classList.add('has-' + n); i.src = `clay/${n}.webp`; } if (season && season.image) { const i = new Image(); i.src = `clay/${season.id}.webp`; await i.decode().catch(() => { season.image = false; }); } }
+    try { await Promise.all(['potraviny', 'chladnicka', 'veci', 'nalev', 'rano', 'chodza', 'dvere', 'ram', 'ikony', 'oci', 'castice', 'magnety', 'kolo'].map(n => { const i = new Image(); i.src = `clay/${n}.webp`; loadClay.keep.push(i); return i.decode(); })); clayReady = true; for (const n of ['gala', 'kos']) { const i = new Image(); i.onload = () => stage.classList.add('has-' + n); i.src = `clay/${n}.webp`; } if (season && season.image) { const i = new Image(); i.src = `clay/${season.id}.webp`; await i.decode().catch(() => { season.image = false; }); } }
     catch { cfg.gfx = 'draw'; /* obrázky chýbajú: hrá sa v 2D */ }
   }
   applyGfx();
 }
 
 loadClay.keep = [];
+// Kabaret má v 3D vlastné obrázky. Načítajú sa až pri zapnutí Pikantného a scéna sa prepne naraz, keď sú hotové
+let kabReady = 0;
+function loadKab() {
+  if (kabReady || !clay()) return; kabReady = 1;
+  const get = n => { const i = new Image(); i.src = `clay/${n}.webp`; loadClay.keep.push(i); return i.decode(); };
+  Promise.all(['kabaret', 'dvere18', 'zaves', 'lem', 'madam', 'opona'].map(get)).then(() => { stage.classList.add('kab'); for (const k of Object.keys(P3)) get('p-' + k).catch(() => {}); }).catch(() => { kabReady = 0; });
+}
 
 /* ---------- Postavy na polici ---------- */
 // Pri lezení je vľavo miesto na nápis Čerstvé a kôš, preto sú postavy bližšie pri sebe a viac vpravo
@@ -171,7 +181,7 @@ function drawCast() {
   drawTags();
 }
 function drawTags() {
-  tags.innerHTML = all().map((p, i) => { const w = slotW(i) - 12; return `<div class="price ${p.online && !p.dead ? '' : 'off'}" style="--c:${FOODS[p.look].color};width:${w}px;left:${slotX(i) - w / 2}px"><span style="font-size:${fitName(p.name, w - 16, 36)}px">${esc(p.name)}</span><b>${p.dead ? esc(T('bin')) : p.score + (rules.last && mode === 'game' ? ' %' : '')}</b></div>`; }).join('');
+  tags.innerHTML = all().map((p, i) => { const w = slotW(i) - 12; return `<div class="price ${p.online && !p.dead ? '' : 'off'}" style="--c:${FOODS[p.look].color};width:${w}px;left:${slotX(i) - w / 2}px"><span style="font-size:${fitName(p.name, w - 16, 36)}px">${esc(p.name)}</span><b>${p.dead ? esc(T('bin')) : shy() && mode === 'game' ? emo('💋') : p.score + (rules.last && mode === 'game' ? ' %' : '')}</b></div>`; }).join('');
   drawRank();
 }
 // Priebežné poradie v pravom hornom rohu, len pri kreslení: miesto, meno, body. Pri zmene sa riadky plynulo vymenia
@@ -195,7 +205,7 @@ const key = (offset, transform, easing = IO) => ({ offset, transform, easing });
 const pos = (y, x = 1, s = 1, r = 0) => `translateY(${y}px) rotate(${r}deg) scale(${x},${s})`;
 const MOVES = {
   drop: [[key(0, pos(-1300, .97, 1.06), IN), key(.5, pos(0, .97, 1.06), OUT), key(.61, pos(0, 1.1, .82), OUT), key(.77, pos(-38, .98, 1.04), IN), key(.9, pos(0, 1.03, .95), OUT), key(1, pos(0))], 1050],
-  hop: [[key(0, pos(0)), key(.22, pos(0, 1.07, .86), OUT), key(.52, pos(-70, .97, 1.05), IN), key(.8, pos(0, 1.05, .93), OUT), key(1, pos(0))], 620],
+  hop: [[key(0, pos(0)), key(.22, pos(0, 1.07, .86), OUT), key(.52, pos(-70, .97, 1.05), IN), key(.8, pos(0, 1.05, .93), OUT), key(1, pos(0))], 620], crowned: [[key(0, pos(0)), key(.22, pos(0, 1.07, .86), OUT), key(.52, pos(-16, .97, 1.05), IN), key(.8, pos(0, 1.05, .93), OUT), key(1, pos(0))], 620],
   cheer: [[key(0, pos(0)), key(.22, pos(0, 1.05, .9), OUT), key(.52, pos(-26, .98, 1.03), IN), key(.8, pos(0, 1.03, .96), OUT), key(1, pos(0))], 560],
   slip: [[key(0, pos(0), OUT), key(.3, pos(-70, 1, 1, -8)), key(.48, pos(-55, 1, 1, 14), IN), key(.76, pos(0, 1.06, .84, -6), OUT), key(1, pos(0))], 950],
   shake: [[0, -14, 12, -9, 6, -3, 0].map((x, i) => key(i / 6, `translateX(${x}px) rotate(${x / 2}deg)`)), 620],
@@ -242,9 +252,13 @@ new MutationObserver(list => {
 const ZOOM_MIN = 70, ZOOM = 80; // predvolená veľkosť obrazu v percentách, kým si ju niekto nenastaví
 const zoomNow = () => Math.max(ZOOM_MIN, cfg.zoom || ZOOM) / 100;
 const quake = () => stage.animate([0, -14, 11, -7, 4, 0].map(y => ({ translate: `0 ${y}px`, easing: IO })), 460);
-const mini = p => `<span class="mini">${clay() ? clayFood(p.look, p.mood) : food(p.look)}</span>`;
+// <div> by v odseku <p> prehliadač vyhodil von, preto je malá postavička z <u>
+const mini = p => `<span class="mini">${clay() ? clayFood(p.look, p.mood).replace(/<(\/?)div/g, '<$1u') : food(p.look)}</span>`;
 // 3D obrázok má každá bežná téma v spoločnom hárku, sezóna vlastný súbor clay/<id>.webp ("image": true v seasons.json)
 const look3d = id => packOf(id).like || id, has3d = id => THINGS.includes(look3d(id)) || !!packOf(id).image;
+// Témy, v ktorých TV hrá ukážky, majú v menu aj v hlasovaní značku s reproduktorom
+const noisy = id => !!((Q[id] || {}).tune || []).some(x => x);
+const LOUD = '<s class="loud"><svg viewBox="0 0 24 24"><path d="M3 9.2v5.600h3.800L12 19V5L6.800 9.200z" fill="#fff"/><path d="M14.800 9q2.200 3 0 6M17.400 6.600q4.200 5.400 0 10.800" fill="none" stroke="#fff" stroke-width="2.100" stroke-linecap="round"/></svg></s>';
 const topicIcon = id => clay() ? has3d(id) ? thing(look3d(id)) : `<span class="emo">${packOf(id).icon}</span>` : packOf(id).icon;
 
 /* ---------- Moderátor Nálev ---------- */
@@ -256,7 +270,7 @@ let REMARKS = {};
 function remark(kind) {
   const list = (REMARKS[cfg.lang] || {})[kind] || []; if (!list.length) return null;
   const i = remark[kind] = ((remark[kind] === undefined ? Math.floor(Math.random() * list.length) : remark[kind]) + 1) % list.length;
-  return { text: list[i], line: `remark_${kind}${i}` };
+  return { text: list[i].replace(/^~/, ''), line: `remark_${kind}${i}`, fizz: list[i][0] === '~' }; // ~ na začiatku = so syčaním šľahačky
 }
 async function react(kind, p = null, pose = 1) {
   const r = remark(kind); if (!r) return;
@@ -270,6 +284,7 @@ async function hostTalk(text, title, ms, pose, lines = []) { // title je už hot
   const act = $('#act'), before = act.textContent; act.textContent = T('skip'); act.classList.add('aside'); hurried = false;
   try {
     const spoken = await sayLine(...(spicy() && mode === 'game' ? lines.filter(x => /diva|spicy/.test(x)) : lines)); // Nálevove nahrávky by z úst Madam Šľahačky nesedeli
+    const lips = panel.querySelector('.m3'); if (lips) { lips.classList.add('lipsync'); setTimeout(() => lips.classList.remove('lipsync'), (spoken || Math.min(4500, text.length * 60)) / speed); }
     setClock(Math.max(ms || 2200 + text.length * 45, spoken ? spoken + 450 : 0), false); await run(() => hurried);
   } finally { hurried = null; Sfx.hush(); act.classList.remove('aside'); if (act.textContent === T('skip')) act.textContent = before; }
 }
@@ -287,7 +302,7 @@ function quip(p, kind) {
   saidQuips.add(key(i)); quip.line = `${p.look}-${kind}${i}`; return list[i]; // quip.line = názov nahrávky
 }
 // Pokyny nahlas: scan = naskenujte kód, start = začíname, intro = úvod. Vráti dĺžku nahrávky v ms, bez nahrávky 0
-const sayLine = async (...keys) => cfg.voice && keys.length ? await Sfx.say(...keys.map(k => `${cfg.lang}-${k}`)) * 1000 : 0;
+const sayLine = async (...keys) => cfg.voice && (keys = spicy() && mode === 'game' ? keys.filter(x => /diva|spicy/.test(x)) : keys).length ? await Sfx.say(...keys.map(k => `${cfg.lang}-${k}`)) * 1000 : 0;
 // Kým nikto nie je pripojený, Nálev v menu vyzve na naskenovanie kódu, najviac trikrát
 let invites = 0, invited = 0;
 function invite() {
@@ -384,7 +399,7 @@ async function intro() {
   if (!skipped) {
     stamp.style.opacity = 1; at(300, () => Sfx.play('slam'));
     stamp.animate([{ transform: 'scale(1.5) rotate(4deg)', opacity: 0, easing: IN }, { transform: 'scale(.97) rotate(0deg)', opacity: 1, offset: .55, easing: OUT }, { transform: 'scale(1) rotate(0deg)', opacity: 1 }], 620);
-    if (jar) at(400, () => { jar.firstChild.style.setProperty('--pose', '66.667%'); FX.rain(); });
+    if (jar) at(400, () => { jar.firstChild.style.setProperty('--pose', '66.667%'); });
     arts.forEach((el, i) => at(620 + i * 80, () => { move(el, 'cheer'); at(110, () => { extras[i].dataset.mood = 'ok'; el.innerHTML = face(i, 'ok'); }); }));
   }
   await nap(three ? 4000 : 2700);
@@ -459,7 +474,7 @@ function home(hint = '') {
   });
   draw3(`<div class="home"><h1>${esc(words[0])}<br>${esc(words.slice(1).join(' '))}</h1>
     <div class="lead">${button('start', esc(T('start')), start, s ? '' : 'wide')}${s ? button('season', `<span><small>${esc(T('season', { x: until }))}</small>${esc(L(s.name)).replace(/ (a|and|і|та|й) /, ' $1<br>').replace(/ (?=[^<]*$)/g, '&nbsp;')}<br><em>${esc(T('s_' + seasonMode()))}</em></span>${clay() && s.image ? thing(s.id) : `<i class="emoji">${s.icon}</i>`}`, () => { cfg.seasons = { ...cfg.seasons, [s.id]: after(['mix', 'only', 'off'], seasonMode()) }; saveCfg(); home(); }, 'season ' + seasonMode()) : ''}</div>
-    <div class="tiles">${tile('game', art('crown', rules.draw ? '🎨' : rules.soul ? '🛋️' : '👑'), L(rules.name), T('len' + cfg.len))}${rules.soul ? tile('soul', '<i class="emoji">🌶️</i>', rules.duo ? T('pmood' + cfg.pmood) : T('mood' + cfg.smood), '') : rules.draw ? tile('words', '<i class="emoji">✏️</i>', T('d_secs', { n: cfg.dtime }), rules.draw === 'guess' ? T('lvl' + cfg.level) : '') : tile('questions', art('svet', '🌍'), rules.hints || rules.liar ? L(rules.name) : seasonMode() === 'only' ? L(s.name) : `${T('c_' + country())} · ${allTopics() ? T('all') : T('some', { n: chosen().length, m: topics().length })}`, rules.hints || rules.liar ? T('ownq') : T('lvl' + cfg.level))}${tile('look', art('dark', '💡'), T('_name'), `${T('gfx_' + cfg.gfx)} · ${T(cfg.sound ? 'on' : 'off')}`)}</div>
+    <div class="tiles">${tile('game', rules.draw || rules.soul ? `<i class="emoji">${emo(rules.draw ? '🎨' : '🛋️')}</i>` : art('crown', '👑'), L(rules.name), T('len' + cfg.len))}${rules.soul ? tile('soul', `<i class="emoji">${clay() ? PROP.chilli() : '🌶️'}${spicy() ? '<s class="s18">18+</s>' : ''}</i>`, rules.duo ? T('pmood' + cfg.pmood) : T('mood' + cfg.smood), '') : rules.draw ? tile('words', `<i class="emoji">${emo('✏️')}</i>`, T('d_secs', { n: cfg.dtime }), rules.draw === 'guess' ? T('lvl' + cfg.level) : '') : tile('questions', art('svet', '🌍'), rules.hints || rules.liar ? L(rules.name) : seasonMode() === 'only' ? L(s.name) : `${T('c_' + country())} · ${allTopics() ? T('all') : T('some', { n: chosen().length, m: topics().length })}`, rules.hints || rules.liar ? T('ownq') : T('lvl' + cfg.level))}${tile('look', art('dark', '💡'), T('_name'), `${T('gfx_' + cfg.gfx)} · ${T(cfg.sound ? 'on' : 'off')}`)}</div>
     ${!hint && hello && all().includes(hello.p) ? `<p class="hello"><b>${esc(fullName(hello.p))}</b>${esc(hello.text)}</p>` : `<p>${esc(hint || (news ? T('newhint', { n: news.version }) : all().length ? L(rules.desc) : T('samewifi')))}</p>`}
     <div class="qr">${url ? `<img src="${qrImage()}" alt="${esc(T('scan'))}" decoding="sync">` : ''}${esc(T('scan'))}<span>${esc(url.replace('http://', ''))}</span></div><div class="slots">${slots.join('')}</div></div>`, back && back !== 'bye' ? '#g_' + back : '#start');
 }
@@ -472,7 +487,7 @@ function askExit() {
 }
 // Párová terapia: Spicy sa zapne až po potvrdení a s ním aj kabaretná hudba
 const spicy = () => !!(rules.duo && cfg.pmood === 2);
-function tune() { Sfx.tune(spicy()); stage.classList.toggle('spicy', spicy()); if (mode !== 'game') Sfx.music(spicy()); }
+function tune() { if (spicy()) loadKab(); const was = stage.classList.contains('spicy'); Sfx.tune(spicy()); stage.classList.toggle('spicy', spicy()); if (theme && was !== spicy()) { wearTheme(); drawCast(); if (mode !== 'game') lobbyChanged(); } if (mode !== 'game') Sfx.music(spicy()); }
 function askSpicy() {
   mode = 'topics'; page = 'soul'; Sfx.play('pop');
   draw3(`<div class="ask leave"><h2>${esc(T('spicy_ask'))}</h2><p>${esc(T('spicy_text'))}</p><div class="crew"><i>${look('vajce', 'think')}</i><i>${look('vajce', 'ok')}</i><i>${PROP.cucumber()}</i><i>${look('mrkva', 'bad')}</i><i>${look('baklazan', 'think')}</i></div><div>${button('spicyno', esc(T('spicy_no')), () => settings('soul'))}${button('leave', esc(T('spicy_yes')), () => { cfg.pmood = 2; tune(); settings('soul'); })}</div></div>`, '#spicyno');
@@ -500,28 +515,33 @@ function settings(which, hint = '') {
   const chips = (label, key, list, now, name, set) => {
     const id = 'c_' + key, k = list.indexOf(now), step = d => { set(list[k < 0 ? 0 : (k + d + list.length) % list.length]); saveCfg(); settings(which); };
     pick[id] = step;
-    return `<b>${esc(T(label))}</b>${button(id, `<i>‹</i><span>${esc(name(now))}</span><i>›</i>`, () => step(1), 'pick')}`;
+    return `<b>${esc(T(label))}</b>${button(id, `<i>‹</i><span>${esc(name(now))}</span>${key === 'pmood' && now === 2 ? '<s class="s18">18+</s>' : ''}<i>›</i>`, () => step(1), 'pick')}`;
   };
   const action = (label, key, text, fn, hot = '') => { delete pick['c_' + key]; return `<b>${esc(T(label))}</b>${button('c_' + key, `<span>${esc(text)}</span>`, fn, 'pick ' + hot)}`; };
-  const check = (key, then) => button('k_' + key, `<i></i>${esc(T(key))}`, () => { cfg[key] = !cfg[key]; if (then) then(cfg[key]); saveCfg(); settings(which); }, 'toggle check ' + (cfg[key] ? 'on' : 'off'));
-  let rows = '', note = hint;
+  const check = (key, then, label = key) => button('k_' + key, `<i></i>${esc(T(label))}`, () => { cfg[key] = !cfg[key]; if (then) then(cfg[key]); saveCfg(); settings(which); }, 'toggle check ' + (cfg[key] ? 'on' : 'off'));
+  let rows = '', shelf = '', note = hint;
   if (which === 'questions') {
     if ((rules.hints || rules.liar) && !hint) note = T('ownq_note');
     const every = allTopics();
     rows = chips('country', 'country', ['svet', 'sk', 'ua'], country(), x => T('c_' + x), x => { cfg.country = x; cfg.topics = []; })
       + chips('level', 'level', [0, 1, 2, 3], cfg.level, x => T('lvl' + x), x => { cfg.level = x; })
-      + `<b>${esc(T('topics'))}</b><div class="chips five">${button('t_all', esc(T('all')), () => { cfg.topics = []; saveCfg(); settings(which); }, 'toggle ' + (every ? 'on' : 'off'))}${topics().map(p => button('t_' + p.id, `${topicIcon(p.id)} ${esc(L(p.name))}`, () => {
+      + `<b>${esc(T('topics'))}</b><div class="chips five">${button('t_all', esc(T('all')), () => { cfg.topics = []; saveCfg(); settings(which); }, 'toggle ' + (every ? 'on' : 'off'))}${topics().map(p => button('t_' + p.id, `${topicIcon(p.id)} ${esc(L(p.name))}${noisy(p.id) ? LOUD : ''}`, () => {
         const now = every ? [] : chosen(), next = now.includes(p.id) ? now.filter(x => x !== p.id) : [...now, p.id];
         cfg.topics = next.length === topics().length ? [] : next; saveCfg(); settings(which);
       }, 'toggle ' + (!every && chosen().includes(p.id) ? 'on' : 'off'))).join('')}</div>`;
   } else if (which === 'game') {
-    note = L(rules.desc);
-    rows = chips('g_game', 'game', ['quiz', 'draw', 'soul'], cfg.game, x => T('game_' + x), x => { cfg.game = x; pickRules(); tune(); })
-      + (modesNow().length < 2 ? '' : chips('mode', 'mode', modesNow().map(m => m.id), rules.id, id => L(MODES.find(m => m.id === id).name), id => { cfg[modeKey()] = id; pickRules(); tune(); }))
+    if (!hint) note = L(rules.desc);
+    const turn = x => { cfg.game = x; cfg.pmood = 1; pickRules(); tune(); };
+    // Hry sú magnetky z dovolenky. OK hru vyberie a prejde na riadok s režimom
+    shelf = `<div class="magnets">${['quiz', 'draw', 'soul'].map(id => {
+      const on = id === cfg.game;
+      return button('w_' + id, souvenir(id, T('game_' + id)), () => { if (!on) turn(id); saveCfg(); settings(which); $('#c_mode').focus(); }, 'ware' + (on ? ' on' : ''));
+    }).join('')}${button('w_band', souvenir('band', T('game_band')) + `<s class="soon">${esc(T('soon'))}</s>`, () => { settings(which, T('band_soon')); $('#w_band').focus(); }, 'ware later')}</div>`; // Kapela sa ešte len chystá
+    rows = (modesNow().length < 2 ? '' : chips('mode', 'mode', modesNow().map(m => m.id), rules.id, id => L(MODES.find(m => m.id === id).name), id => { cfg[modeKey()] = id; cfg.pmood = 1; pickRules(); tune(); }))
       + chips('length', 'len', [5, 8, 12], cfg.len, x => T('len' + x) + (rules.draw || rules.soul || rules.last || rules.potato || rules.liar ? '' : ` (${x})`), x => { cfg.len = x; });
   } else if (which === 'soul') {
     note = L(rules.desc);
-    rows = rules.duo ? chips('soul_mood', 'pmood', [1, 2], cfg.pmood, x => T('pmood' + x), x => { if (x === 2) setTimeout(askSpicy, 0); else { cfg.pmood = 1; tune(); } }) + (spicy() ? chips('tempo', 'tempo', [1, 2], cfg.tempo === 2 ? 2 : 1, x => T('tempo' + x), x => { cfg.tempo = x; }) : '') : chips('soul_mood', 'smood', [0, 1, 2, 3], cfg.smood, x => T('mood' + x), x => { cfg.smood = x; });
+    rows = rules.duo ? chips('soul_mood', 'pmood', [1, 2], cfg.pmood, x => T('pmood' + x), x => { if (x === 2) setTimeout(askSpicy, 0); else { cfg.pmood = 1; tune(); } }) + (spicy() ? chips('tempo', 'tempo', [3, 1, 2], cfg.tempo === 2 || cfg.tempo === 3 ? cfg.tempo : 1, x => T('tempo' + x), x => { cfg.tempo = x; }) : '') : chips('soul_mood', 'smood', [0, 1, 2, 3], cfg.smood, x => T('mood' + x), x => { cfg.smood = x; });
   } else if (which === 'words') {
     note = L(rules.desc);
     rows = (rules.draw === 'guess' ? chips('d_level', 'level', [0, 1, 2, 3], cfg.level, x => T('lvl' + x), x => { cfg.level = x; }) : '')
@@ -529,21 +549,34 @@ function settings(which, hint = '') {
   } else {
     rows = chips('language', 'lang', Object.keys(LANG), cfg.lang, l => LANG[l]._name, l => { cfg.lang = l; applyLang(); })
       + chips('gfx', 'gfx', ['draw', 'clay'], cfg.gfx, x => T('gfx_' + x), x => { cfg.gfx = x; loadClay(); })
-      + (clay() ? '' : chips('look', 'theme', THEMES.map(x => x.id), theme.id, id => L(THEMES.find(x => x.id === id).name), id => changeTheme(THEMES.find(x => x.id === id))))
-      + `<b>${esc(T('switches'))}</b><div class="chips">${check('sound', on => { Sfx.on = on; })}${check('voice', on => { if (!on) Sfx.hush(); })}${check('story')}${food.hat ? check('snow', on => stage.classList.toggle('nosnow', !on)) : ''}</div>`
+      + (clay() || spicy() ? '' : chips('look', 'theme', [...plainThemes(), ...(festive ? [festive] : [])].map(x => x.id), theme.id, id => L(THEMES.find(x => x.id === id).name), id => changeTheme(THEMES.find(x => x.id === id))))
+      + `<b>${esc(T('switches'))}</b><div class="chips">${check('sound', on => { Sfx.on = on; })}${check('voice', on => { if (!on) Sfx.hush(); })}${check('story')}${food.hat ? check('snow', on => stage.classList.toggle('nosnow', !on), food.hat === 'usi' ? 'petals' : 'snow') : ''}</div>`
       + action('screen', 'fit', T('screen_set', { n: cfg.zoom || ZOOM }), () => calibrate().then(() => settings(which)))
       + action('updates', 'update', news ? T('update_to', { n: news.version }) : T('checknow'), () => { if (news) return askUpdate(); checkUpdate().then(ok => { if (mode === 'topics' && page === which) news ? askUpdate() : settings(which, T(ok ? 'uptodate' : 'checkfail')); }); }, news ? 'hot' : '');
   }
-  draw3(`<div class="bar"><h2>${esc(T('m_' + which))}</h2>${which === 'look' ? `<small class="ver">${esc(T('version', { n: VERSION }))}</small>` : ''}<p>${esc(note)}</p>${button('done', esc(T('done')), () => home())}</div><div class="rows">${rows}</div>`, '#done');
+  draw3(`<div class="bar"><h2>${esc(T('m_' + which))}</h2>${which === 'look' ? `<small class="ver">${esc(T('version', { n: VERSION }))}</small>` : ''}<p>${esc(note)}</p>${button('done', esc(T('done')), () => home())}</div>${shelf}<div class="rows">${rows}</div>`, shelf ? '#w_' + cfg.game : '#done');
 }
+// Sviatočný vzhľad (téma s rovnakým id ako sezóna) sa zapne aj vypne sám podľa dátumu. cfg.theme drží bežnú tému,
+// ku ktorej sa hra po sviatkoch vráti. Kto si cez sviatky vyberie inú, má pokoj do ďalšieho roka (cfg.nofest).
+let festive = null, festYear = '';
+const plainThemes = () => THEMES.filter(t => !SEASONS.some(s => s.id === t.id));
+function todaysTheme() {
+  const s = pickSeason(), d = new Date(); festive = s && THEMES.find(t => t.id === s.id) || null;
+  festYear = s ? s.id + (d.getFullYear() - (s.from > s.to && d.getMonth() + 1 <= Number(s.to.slice(0, 2)) ? 1 : 0)) : '';
+  const plain = plainThemes().find(t => t.id === cfg.theme) || THEMES[0]; cfg.theme = plain.id;
+  return festive && cfg.nofest !== festYear ? festive : plain;
+}
+const chooseTheme = t => { if (t === festive) cfg.nofest = ''; else { cfg.theme = t.id; if (festive) cfg.nofest = festYear; } };
 function setTheme(t) {
-  theme = t; cfg.theme = t.id; saveCfg();
-  food.hat = !clay() && t.id === 'vianoce'; stage.classList.toggle('xmas', food.hat); stage.classList.toggle('nosnow', !cfg.snow);
+  theme = t; saveCfg(); wearTheme();
+}
+function wearTheme() {
+  const feast = rules && spicy() ? '' : { vianoce: 'santa', velkanoc: 'usi' }[theme.id] || ''; food.hat = clay() ? '' : feast; stage.classList.toggle('xmas', feast === 'santa'); stage.classList.toggle('easter', feast === 'usi'); stage.classList.toggle('nosnow', !cfg.snow);
   for (const [k, c] of Object.entries(colors())) document.documentElement.style.setProperty('--' + k, c);
 }
 // Zmena vzhľadu prekreslí celú obrazovku a na TV to chvíľu trvá, preto prebehne pod krátkym stmavnutím
 function changeTheme(t) {
-  const veil = $('#veil'); theme = t; cfg.theme = t.id; veil.style.opacity = 1; clearTimeout(changeTheme.timer);
+  const veil = $('#veil'); theme = t; chooseTheme(t); veil.style.opacity = 1; clearTimeout(changeTheme.timer);
   changeTheme.timer = setTimeout(() => {
     setTheme(t); if (mode !== 'game') lobbyChanged();
     setTimeout(() => { veil.style.opacity = 0; }, 80);
@@ -586,21 +619,34 @@ function maths(level) {
 let SMALL = {};
 const pic = img => SMALL[img] || `content/img/${img}.webp`;
 // Najprv nepoužité otázky žiadanej zložitosti, potom najbližšej inej. Opakuje sa až po minutí celej témy.
-function draw(pack, level) {
+// heard = kolo vie zahrať melódiu; inde a bez zvuku sa hudobné ukážky vynechajú
+let MELODIES = {}, tuneNow = null;
+function draw(pack, level, heard) {
   if (pack === 'matika') return maths(level);
   const levels = Q[pack].levels, off = i => Math.abs(levels[i] - level);
   // skip = pre ktorú krajinu je otázka príliš ľahká; text bez prekladu sa ukáže v náhradnom jazyku
-  const fits = [...levels.keys()].filter(i => (Q[pack].skip || [])[i] !== country()), row = (l, i) => (Q[pack][l] || Q[pack].en)[i];
+  const tunes = Q[pack].tune || [], sound = heard && tunes.length && Sfx.live;
+  const fits = [...levels.keys()].filter(i => (Q[pack].skip || [])[i] !== country() && (!tunes[i] || (sound && MELODIES[tunes[i]]))), row = (l, i) => (Q[pack][l] || Q[pack].en)[i];
   let ids = fits.filter(i => !used.has(`${pack}:${i}`));
   if (!ids.length) { ids = fits; ids.forEach(i => used.delete(`${pack}:${i}`)); }
+  if (sound && Math.random() < .65 && ids.some(i => tunes[i])) ids = ids.filter(i => tunes[i]); // ukážky chodia častejšie než bežné otázky
   const i = shuffle(ids).sort((a, b) => off(a) - off(b))[0];
   used.add(`${pack}:${i}`); localStorage.setItem('used2', JSON.stringify([...used]));
-  return { pack, key: `${pack}:${i}`, img: (Q[pack].img || [])[i] || '', level: levels[i], text: l => row(l, i)[0], answers: l => row(l, i).slice(1, 5), fact: l => row(l, i)[5] || '' };
+  return { pack, key: `${pack}:${i}`, tune: MELODIES[tunes[i]], img: (Q[pack].img || [])[i] || '', level: levels[i], text: l => row(l, i)[0], answers: l => row(l, i).slice(1, 5), fact: l => row(l, i)[5] || '' };
 }
 const packOf = id => PACKS.find(p => p.id === id) || SEASONS.find(s => s.id === id);
 // Sezóna platí od–do (MM-DD, môže prejsť cez Nový rok). V seasons.json ju "on": true zapne natrvalo a "on": false vypne.
+// Veľká noc sa každý rok posúva, preto má "easter": [od, do] v dňoch okolo nedele. Ukrajina slávi podľa juliánskeho kalendára.
+function easterSunday(y, julian) {
+  if (julian) { const d = (19 * (y % 19) + 15) % 30, e = (2 * (y % 4) + 4 * (y % 7) - d + 34) % 7, n = d + e + 114; return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1 + 13); }
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+  return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
+}
+const monthDay = d => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function pickSeason() {
-  const d = new Date(), today = params.get('datum') || `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  for (const s of SEASONS) if (s.easter) { const day = easterSunday(new Date().getFullYear(), country() === 'ua'), move = n => monthDay(new Date(day.getFullYear(), day.getMonth(), day.getDate() + n)); s.from = move(s.easter[0]); s.to = move(s.easter[1]); }
+  const d = new Date(), today = params.get('datum') || monthDay(d);
   const now = s => s.from <= s.to ? today >= s.from && today <= s.to : today >= s.from || today <= s.to;
   return SEASONS.find(s => s.on === true || (s.on !== false && now(s))) || null;
 }
@@ -625,7 +671,7 @@ function start() {
   if (all().length < atLeast()) { home(T('need' + atLeast())); Sfx.play('locked'); return; }
   mode = 'game'; aborted = false; resetModes();
   for (const p of all()) Object.assign(p, { score: 0, step: 0, place: undefined, fx: [], mood: 'idle', foiled: false, dead: false, lasted: 0, teased: 0, stats: { art: 0, time: 0, right: 0, evil: 0, hit: 0 } });
-  night().catch(e => { hurried = null; if (e.message !== 'abort') console.error(e); }).then(choice => {
+  night().catch(e => { hurried = null; tuneNow = null; Sfx.melody(null); if (e.message !== 'abort') console.error(e); }).then(choice => {
     if (mode === 'closed') return;
     resetModes();
     for (const p of all()) { if (!p.online) players.delete(p.id); p.fx = []; p.mood = 'idle'; p.step = 0; p.dead = false; if (p.el) p.el.classList.remove('star', 'spot', 'out'); }
@@ -646,8 +692,10 @@ async function night() {
   try { await rest(1500); } finally { leaveDoor(); }
   Sfx.music(true);
   if (spicy()) await sign18();
+  // Môže prísť otázka s ukážkou: Nálev vopred poprosí o zvuk, alebo povie, že je v nastaveniach vypnutý
+  if (!rules.draw && !rules.soul && !rules.potato && !rules.liar && !rules.hints && packsNow().some(noisy)) { const k = Sfx.live ? 'host_sound' : 'host_mute'; await hostTalk(T(k), LOUD, 0, 0, [k]); }
   const heard = cfg.story && await story(spicy() ? 'spicy' : rules.id);
-  if (rules.draw || rules.soul) { await (rules.draw ? drawNight() : soulNight()); return dawn(); }
+  if (rules.draw || rules.soul) { await (rules.draw ? drawNight() : soulNight()); return shy() ? shyDawn() : dawn(); }
   if (rules.last) { await lastFresh(); return dawn(); }
   if (rules.teams) return teamsNight();
   if (rules.potato || rules.liar) { await (rules.potato ? potatoNight() : liarNight()); return dawn(); }
@@ -688,7 +736,7 @@ async function vote(i, n) {
   calm();
   for (const p of all()) p.pick = null;
   const paint = (win, text) => {
-    tight(`<h2>${esc(T('vote'))}</h2><div class="options">${options.map((c, k) => `<div class="option ${win == null ? '' : win === k ? 'win' : 'lose'}"><i>${topicIcon(c)}</i>${esc(L(packOf(c).name))}<div class="votes">${all().filter(p => p.pick === k).map(mini).join('')}</div></div>`).join('')}</div>${text ? `<p class="say">${esc(text)}</p>` : ''}`);
+    tight(`<h2>${esc(T('vote'))}</h2><div class="options">${options.map((c, k) => `<div class="option ${win == null ? '' : win === k ? 'win' : 'lose'}"><i>${topicIcon(c)}</i>${noisy(c) ? LOUD : ''}${esc(L(packOf(c).name))}<div class="votes">${all().filter(p => p.pick === k).map(mini).join('')}</div></div>`).join('')}</div>${text ? `<p class="say">${esc(text)}</p>` : ''}`);
   };
   setClock(12000); paint();
   each(p => ({ v: 'vote', options: options.map(o => clay() && has3d(o) ? L(packOf(o).name, p.lang) : packName(o, p.lang)), icons: clay() ? options.map(o => has3d(o) ? look3d(o) : null) : null }));
@@ -768,17 +816,18 @@ async function fly(power, from, to) {
 
 /* ---------- Bežná otázka ---------- */
 async function question(pack, label, ms, level, final = false) {
-  const q = draw(pack, level), order = shuffle([0, 1, 2, 3]), right = order.indexOf(0), text = q.text(cfg.lang);
+  const q = draw(pack, level, true), order = shuffle([0, 1, 2, 3]), right = order.indexOf(0), text = q.text(cfg.lang);
   const answers = l => { const a = q.answers(l); return order.map(i => a[i]); };
   for (const p of all()) { p.pick = null; p.gain = 0; p.time = 0; p.hit = false; mood(p, p.dead ? 'bad' : p.fx.some(f => POWERS[f]) ? 'hit' : 'think'); }
-  let card = `<div class="label ${q.img ? 'has' : ''} ${SMALL[q.img] ? 'flat' : ''}"><header><span>${topicIcon(pack)} ${esc(L(packOf(pack).name))}</span><span>${esc(T('lvl' + q.level))} · ${esc(label)}</span></header><div class="q ${text.length > 56 ? 'long' : ''}">${esc(text)}</div>${q.img ? `<img class="pic" src="${pic(q.img)}" alt="">` : ''}</div>`;
+  let card = `<div class="label ${q.img ? 'has' : ''} ${SMALL[q.img] ? 'flat' : ''}"><header><span>${topicIcon(pack)} ${esc(L(packOf(pack).name))}</span><span>${esc(T('lvl' + q.level))} · ${esc(label)}</span></header><div class="q ${text.length > 56 ? 'long' : ''}">${esc(text)}</div>${q.tune ? `<div class="eq">${'<i></i>'.repeat(9)}</div>` : ''}${q.img ? `<img class="pic" src="${pic(q.img)}" alt="">` : ''}</div>`;
   if (q.img) { const im = new Image(); im.src = pic(q.img); await im.decode().catch(() => 0); } // fotka sa ukáže naraz s otázkou
   card = await bigText(card, 335); panel.innerHTML = card; drawCast();
   arrive(panel.firstChild);
   each(p => p.dead ? wait('w_bin', 'w_bin2') : wait('w_read', 'w_soon')); if (packOf(pack).sound) Sfx.play(packOf(pack).sound);
+  tuneNow = q.tune || null; const long = q.tune ? Sfx.melody(q.tune) * 1000 : 0; // hrá aj počas odpovedania: kto skôr spozná, má viac bodov
   await rest(1800 + text.length * 32 + (q.img ? 1200 : 0));
 
-  setClock(ms); panel.innerHTML = card.replace('</span><span>', `</span><b>📱 ${esc(T(final ? 'finalhint' : 'onphone'))}</b><span>`); Sfx.play('pop');
+  setClock(ms + (q.tune ? 5000 : 0)); panel.innerHTML = card.replace('</span><span>', `</span><b>📱 ${esc(T(final ? 'finalhint' : 'onphone'))}</b><span>`); Sfx.play('pop');
   each(p => p.dead ? wait('w_bin', 'w_bin2') : { v: 'question', img: q.img, q: q.text(p.lang), answers: answers(p.lang), fx: p.fx.filter(f => POWERS[f]) });
   input = (p, m) => {
     if (m.t !== 'answer' || p.dead || p.pick !== null || !(m.i >= 0 && m.i < 4)) return;
@@ -788,6 +837,7 @@ async function question(pack, label, ms, level, final = false) {
   await run(() => everyone(p => p.dead || p.pick !== null));
 
   // Napätie pred odhalením
+  if (q.tune) { tuneNow = null; Sfx.melody(null); }
   Sfx.play('drum'); await rest(1100);
   const good = live().filter(p => p.pick === right).sort((a, b) => b.time - a.time);
   for (const p of live()) {
@@ -808,7 +858,9 @@ async function question(pack, label, ms, level, final = false) {
   for (const p of live()) { act(p, p.pick === right ? 'cheer' : 'shake'); if (p.pick === right) FX.burst('good', p.x, 680, 12); if (rules.last && p.gain) lossNote(p); }
   each(p => p.dead ? wait('w_bin', 'w_bin2') : { v: 'result', ok: p.pick === right, title: p.pick === right ? 'ok' : p.pick === null ? 'late' : 'bad',
     text: rules.last ? (p.gain ? 'f_loss' : 'f_keep') : p.gain > 0 ? (final ? 'climb' : 'gain') : p.gain < 0 ? 'loss' : 'correctis', vars: { n: Math.abs(p.gain), x: answers(p.lang)[right], s: p.score }, fact: q.fact(p.lang) });
-  await rest((final ? 2600 : 4600) + fact.length * 40);
+  if (q.tune) { await rest(1100); tuneNow = q.tune; Sfx.melody(q.tune, true); } // po odhalení zaznie ešte raz
+  await rest(Math.max((final ? 2600 : 4600) + fact.length * 40, Math.min(9000, long)));
+  if (q.tune) { tuneNow = null; Sfx.melody(null); }
 }
 
 /* ---------- Posledný v chladničke ---------- */
@@ -1033,7 +1085,13 @@ async function sunrise() {
   await rest(1700);
   stage.classList.remove('climb'); calm();
 }
-const finalHtml = (title, praise, middle) => `<div class="big"><h2 style="font-size:104px">${esc(title)}</h2><p class="say">${esc(praise)}</p></div><div class="awards end"><button id="again">${esc(T('again'))}</button>${middle}<button id="tomenu">${esc(T('tomenu'))}</button></div>`;
+// Víťaz je čo najväčší, ale korunka musí ostať celá pod lištou s poradím. Každá postavička má hlavu inde
+function fitStar() {
+  const star = all().find(p => p.el && p.el.classList.contains('star')), bar = panel.querySelector('.awards.end'); if (!star || !bar) return;
+  const low = (bar.getBoundingClientRect().bottom - stage.getBoundingClientRect().top) / (stage.getBoundingClientRect().height / 1080), tall = clay() ? 304 - (HEAD[star.look] || 0) : 268;
+  star.el.style.setProperty('--star', Math.max(1, Math.min(1.45, (880 - low - 26) / tall)).toFixed(3));
+}
+const finalHtml = (title, praise, middle) => `<div class="big fin"><h2 style="font-size:104px">${esc(title)}</h2><p class="say">${esc(praise)}</p></div><div class="awards end"><button id="again">${esc(T('again'))}</button>${middle}<button id="tomenu">${esc(T('tomenu'))}</button></div>`;
 // Tlačidlá na konci: hrať znova alebo do menu. line = nahrávka oslavnej vety
 async function again(win, ...lines) {
   let choice = ''; await rest(700);
@@ -1041,7 +1099,7 @@ async function again(win, ...lines) {
   $('#again').focus();
   // Po oslave tri sekundy ticha a až potom pokyn, čo ďalej
   const spoken = await sayLine(...lines); setClock(Math.max(2800, spoken + 3000), false); await run(() => choice);
-  if (!choice) { FX.rain(); act(win, 'hop'); const say = $('.say'); say.textContent = T('host_end'); say.classList.add('next'); say.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 500); sayLine('host_end'); }
+  if (!choice) { FX.rain(); act(win, win.el && win.el.classList.contains('star') ? 'crowned' : 'hop'); const say = $('.say'); say.textContent = T('host_end'); say.classList.add('next'); fitStar(); say.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 500); sayLine('host_end'); }
   setClock(60000, false); await run(() => choice); return choice; // bez voľby sa po minúte vráti menu
 }
 // Vyhodnotenie: ocenenia po jednom, miesta od posledného po tretie, súboj posledných dvoch, víťaz
@@ -1087,26 +1145,48 @@ async function dawn() {
   for (const p of order.slice(2)) { p.el.classList.add('out'); if (p === last) { p.fx = ['sale']; mood(p, 'bad'); } else mood(p, 'idle'); }
   const second = order[1];
   if (many) { mood(second, second === last ? 'bad' : 'ok'); if (second === last) second.fx = ['sale']; }
-  mood(win, 'ok'); win.fx = ['crown']; win.el.classList.remove('out'); win.el.classList.add('star'); drawCast(); act(win, 'hop'); quake(); FX.rain(); Sfx.play('win');
+  mood(win, 'ok'); win.fx = ['crown']; win.el.classList.remove('out'); win.el.classList.add('star'); drawCast(); act(win, 'crowned'); quake(); FX.rain(); Sfx.play('win');
   // Oslavná veta sa pri každej hre strieda: jedna patrí potravine, osem je spoločných (cheer1 až cheer8)
   const turn = (+(localStorage.getItem('cheer') || Math.floor(Math.random() * 9)) + 1) % 9; localStorage.setItem('cheer', turn);
   const praise = turn ? T('cheer' + turn) : quip(win, 'win'), praiseLine = turn ? 'cheer' + turn : quip.line;
-  panel.innerHTML = finalHtml(T('winner', { name: win.name }), praise, many ? order.slice(0, 3).map((p, i) => `<div>${mini(p)}<span>${esc(T('w_place', { n: i + 1 }))}<br>${esc(p.name)}</span></div>`).join('') : '');
-  unfold(panel.firstChild, .7, 620);
-  each(p => ({ v: 'result', ok: p === win, title: p === win ? 'youwin' : 'w_place', text: p === win ? 'youwin2' : 'whowon', vars: { name: win.name, place: order.indexOf(p) + 1 } }));
+  const last3 = () => { panel.innerHTML = finalHtml(T('winner', { name: win.name }), praise, many ? order.slice(0, 3).map((p, i) => `<div>${mini(p)}<span>${esc(T('w_place', { n: i + 1 }))}<br>${esc(p.name)}</span></div>`).join('') : '');
+  fitStar(); unfold(panel.firstChild, .7, 620); };
+  const tell = () => each(p => ({ v: 'result', ok: p === win, title: p === win ? 'youwin' : 'w_place', text: p === win ? 'youwin2' : 'whowon', vars: { name: win.name, place: order.indexOf(p) + 1 } }));
+  last3(); tell();
+  if (rules.soul && rules.duo) {
+    // Párová terapia: najprv víťaz s oslavou, až potom koleso šťastia a na konci znova víťaz s tlačidlami
+    for (const b of panel.querySelectorAll('button')) b.style.visibility = 'hidden';
+    await rest(700); const spoken = await sayLine(win.look, praiseLine); await rest(Math.max(4200, spoken + 700));
+    win.el.classList.remove('star'); calm(); await verdict();
+    for (const p of order) mood(p, p === win ? 'ok' : 'idle'); win.fx = ['crown']; win.el.classList.add('star'); drawCast(); act(win, 'crowned'); last3(); tell();
+    return again(win);
+  }
   return again(win, win.look, praiseLine);
 }
 
 /* ---------- Pauza a diaľkový ovládač ---------- */
 function setPaused(on) {
   if (on && mode !== 'game') return;
-  paused = on; if (on) Sfx.hush(); menu.classList.toggle('on', on); stage.classList.toggle('paused', on); Sfx.music(!on && mode === 'game');
+  paused = on; if (on) Sfx.hush(); if (tuneNow) Sfx.melody(on ? null : tuneNow); menu.classList.toggle('on', on); stage.classList.toggle('paused', on); Sfx.music(!on && mode === 'game');
   if (mode === 'game') for (const p of all()) if (p.view) show(p, p.view);
   if (on) $('#resume').focus();
 }
 $('#resume').onclick = () => setPaused(false);
 $('#quit').onclick = () => { aborted = true; };
 addEventListener('pointerdown', () => { if (asleep) location.reload(); if (skip) skip(); else if (hurried === false && !paused) hurried = true; });
+// Kam skočí šípka. Hore a dole: najbližší riadok a v ňom tlačidlo pod sebou alebo nad sebou, široké patrí ku všetkým stĺpcom.
+// Vľavo a vpravo: len v tom istom riadku. Stĺpec sa pamätá, takže cez široké tlačidlo sa ide rovno ďalej.
+let column = { el: null, x: 0 };
+function nextButton(buttons, from, [dx, dy]) {
+  const box = el => { const r = el.getBoundingClientRect(); return dy ? { a: r.left, b: r.right, near: r.top, far: r.bottom } : { a: r.top, b: r.bottom, near: r.left, far: r.right }; };
+  const d = dx || dy, f = box(from), mid = (f.near + f.far) / 2, aim = dy && column.el === from ? column.x : (f.a + f.b) / 2;
+  const list = buttons.filter(b => b !== from && b.offsetWidth).map(el => { const r = box(el); return { el, r, ahead: ((r.near + r.far) / 2 - mid) * d, gap: Math.max(0, d > 0 ? r.near - f.far : f.near - r.far), off: Math.max(0, r.a - f.b, f.a - r.b), side: Math.max(0, r.a - aim, aim - r.b), mid: Math.abs((r.a + r.b) / 2 - aim) }; })
+    .filter(x => x.ahead > 5 && (dy ? x.ahead > Math.min(f.far - f.near, x.r.far - x.r.near) * .4 : x.off === 0));
+  if (!list.length) return null;
+  const close = list.reduce((m, x) => x.gap < m.gap || (x.gap === m.gap && x.ahead < m.ahead) ? x : m), row = dy ? list.filter(x => x.gap <= close.gap + (close.r.far - close.r.near) * .4) : list;
+  row.sort((p, q) => dy ? p.side - q.side || p.mid - q.mid : p.gap - q.gap || p.mid - q.mid);
+  if (dy) column = { el: row[0].el, x: aim }; return row[0].el;
+}
 addEventListener('keydown', e => {
   if (calib) return calib(e);
   if (asleep) { if (!e.repeat && !['Escape', 'Backspace', 'GoBack'].includes(e.key)) location.reload(); return e.preventDefault(); }
@@ -1121,12 +1201,7 @@ addEventListener('keydown', e => {
   if (!buttons.length) return;
   if (!buttons.includes(from)) return buttons[0].focus();
   if (dir[0] && mode === 'topics' && !paused && pick[from.id]) { Sfx.play('move'); return pick[from.id](dir[0]); }
-  const mid = el => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [fx, fy] = mid(from);
-  let best = null, score = Infinity;
-  for (const b of buttons) {
-    const [x, y] = mid(b), along = (x - fx) * dir[0] + (y - fy) * dir[1], side = Math.abs((x - fx) * dir[1]) + Math.abs((y - fy) * dir[0]);
-    if (along > 5 && along + side * 3 < score) { best = b; score = along + side * 3; }
-  }
+  const best = nextButton(buttons, from, dir);
   if (best) { best.focus(); Sfx.play('move'); }
 });
 // innerWidth na TV zahŕňa aj to, čo prečnieva z okna, preto sa meria clientWidth
@@ -1195,6 +1270,7 @@ async function boot() {
   PACKS = packs.packs; url = info.url;
   WORDS = await get('content/words.json'); SOUL = await get('content/therapy.json'); EXTRA = await get('content/extra.json').catch(() => ({}));
   SMALL = await get('content/img/male.json').catch(() => ({}));
+  MELODIES = await get('content/melodies.json').catch(() => ({})); // bez nich ostanú len bežné otázky
   QUIPS = await get('content/quips.json').catch(() => ({})); // bez hlášok sa hrá normálne
   REMARKS = await get('content/remarks.json').catch(() => ({}));
   SEASONS = await get('content/seasons.json').catch(() => []); season = pickSeason();
@@ -1202,7 +1278,7 @@ async function boot() {
   await Promise.all(PACKS.filter(p => p.id !== 'matika').map(async p => { Q[p.id] = await get(`content/q/${p.id}.json`); }));
   if (!LANG[cfg.lang]) cfg.lang = Object.keys(LANG)[0];
   pickRules(); Sfx.on = cfg.sound;
-  setTheme(THEMES.find(t => t.id === cfg.theme) || THEMES[0]); applyLang(); FX.init($('#fx'));
+  setTheme(todaysTheme()); applyLang(); FX.init($('#fx'));
   $('#ledges').innerHTML = Array.from({ length: TOP }, (_, i) => `<i style="top:${880 - (i + 1) * 80}px"></i>`).join('');
   $('#props').innerHTML = PROPS;
   $('#gala').innerHTML = Array.from({ length: 25 }, (_, i) => `<i style="left:${i * 80 - 14}px;top:${28 + Math.abs(Math.sin(i / 5 * Math.PI)) * 62}px;background:${['#ffd21f', '#e2382d', '#4fb3d9', '#7ac65a'][i % 4]};animation-delay:${-(i % 4) * .4}s"></i>`).join('');

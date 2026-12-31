@@ -14,7 +14,7 @@ const FOODS = {
 const FOOD_IDS = Object.keys(FOODS);
 
 function face(mood, y) {
-  const eye = (x, dx, dy) => `<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="${x + dx}" cy="${y + dy}" r="4.6" fill="${INK}"/>`;
+  const late = -(Math.random() * 5).toFixed(2), eye = (x, dx, dy) => `<g class="oko" style="--z:${late}s"><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="${x + dx}" cy="${y + dy}" r="4.6" fill="${INK}"/></g><path class="zav" opacity="0" style="--z:${late}s" d="M${x - 10} ${y}q10 8 20 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
   const line = d => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
   const L = 46, R = 74, m = y + 20;
   switch (mood) {
@@ -38,16 +38,18 @@ const OVERLAY = {
   crown: `<path d="M36 10 30-14l16 10L60-20 74-4l16-10-6 24z" fill="#ffd21f" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`,
 };
 
-// Vianočné čiapky: [x, y, veľkosť, natočenie] stredu bieleho lemu. Zapína ich téma "vianoce" cez food.hat
+// Sviatočná ozdoba hlavy: [x, y, veľkosť, natočenie] stredu bieleho lemu čiapky. food.hat: 'santa' = Vianoce, 'usi' = Veľká noc
 const HATS = { avokado: [60, 25, .82, -4], syr: [80, 29, .8, -24], vajce: [60, 27, .98, -4], redkovka: [60, 42, .98, -4], mlieko: [60, 20, .92, 0], baklazan: [60, 26, .9, -4], mrkva: [60, 35, .95, -4], klobasa: [60, 25, .95, -4] };
 const santa = (x, y, k, rot) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"><path d="M-24-3C-20-30-6-46 12-46 30-46 42-32 45-14 36-24 28-27 22-25L25-3z" fill="#d3262b"/><path d="M-12-14Q-6-32 8-37" fill="none" stroke="#f0686a" stroke-width="4" stroke-linecap="round"/><rect x="-30" y="-8" width="60" height="15" rx="7.5" fill="#fff"/><circle cx="45" cy="-10" r="8.5" fill="#fff"/></g>`;
+const ears = (x, y, k, rot) => `<g transform="translate(${x} ${y - 2}) rotate(${rot}) scale(${k})" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"><path d="M-17 2C-32-22-30-50-19-50S-3-24-3 1z" fill="#fff"/><path d="M-14-6C-23-24-22-40-18.500-40S-9-22-8-6z" fill="#f7a9bd" stroke="none"/><path d="M3 1C4-22 10-46 22-47 34-48 46-34 43-25 38-31 31-30 27-22 23-12 20-6 17 2z" fill="#fff"/><path d="M9-6C11-22 16-37 23-38 29-39 34-36 36-33 27-34 20-24 14-6z" fill="#f7a9bd" stroke="none"/></g>`;
+const topping = (...at) => food.hat === 'usi' ? ears(...at) : santa(...at);
 function food(id, mood = 'idle', effects = []) {
   const f = FOODS[id] || FOODS.vajce, dark = effects.includes('dark');
   const arms = mood === 'ok' ? 'M20 84Q2 70 4 48M100 84q18-14 16-36' : mood === 'think' ? 'M20 86Q4 96 10 108M100 90q14 2 4-14' : 'M20 86Q6 96 8 112M100 86q14 10 12 26';
-  let inner = `<path d="M46 122v22h-9M74 122v22h9${arms}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${f.body}${face(mood, f.face)}${food.hat && !effects.includes('crown') && !effects.includes('bare') ? santa(...HATS[FOODS[id] ? id : 'vajce']) : ''}`;
+  let inner = `<path d="M46 122v22h-9M74 122v22h9${arms}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${f.body}${face(mood, f.face)}${food.hat && !effects.includes('crown') && !effects.includes('bare') ? topping(...HATS[FOODS[id] ? id : 'vajce']) : ''}`;
   if (dark) inner = `<g opacity=".16">${inner}</g><path d="M34 ${f.face}a11 11 0 0 1 22 0zM64 ${f.face}a11 11 0 0 1 22 0z" fill="#ffe98a"/>`;
   if (effects.includes('flip')) inner = `<g transform="rotate(180 60 74)">${inner}</g>`;
-  return `<svg viewBox="0 0 120 150" overflow="visible" aria-hidden="true">${inner}${effects.map(e => OVERLAY[e] || '').join('')}</svg>`;
+  return `<svg viewBox="0 0 120 150" overflow="visible" aria-hidden="true">${inner}${effects.map(e => id === 'syr' && e === 'crown' ? `<g transform="translate(19 20) rotate(-6 58 0)">${OVERLAY.crown}</g>` : OVERLAY[e] || '').join('')}</svg>`;
 }
 
 function hostArt() {
@@ -58,7 +60,7 @@ function hostArt() {
   <rect x="24" y="14" width="172" height="34" rx="8" fill="#d5452b"/><path d="M40 16v30M62 16v30M84 16v30M106 16v30M128 16v30M150 16v30M172 16v30" stroke="#a83220" stroke-width="5"/>
   <circle cx="82" cy="104" r="23" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="138" cy="104" r="23" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M105 102h10" stroke="${INK}" stroke-width="5"/><g class="pupils"><circle cx="85" cy="106" r="8" fill="${INK}"/><circle cx="135" cy="106" r="8" fill="${INK}"/></g>
   <path d="M110 134c-8-8-22-6-30 4-6 8-16 8-22 2 4 16 26 20 38 12 6-4 10-8 14-8s8 4 14 8c12 8 34 4 38-12-6 6-16 6-22-2-8-10-22-12-30-4z" fill="#f3efe4" stroke="${INK}" stroke-width="4"/>
-  <rect x="44" y="172" width="132" height="50" rx="4" fill="#fffdf6"/><text x="110" y="210" text-anchor="middle" font-family="monospace" font-weight="700" font-size="38" fill="#d5452b">1987</text><path d="M44 62v80" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>${food.hat ? santa(158, 14, 1.25, 8) : ''}</svg>`;
+  <rect x="44" y="172" width="132" height="50" rx="4" fill="#fffdf6"/><text x="110" y="210" text-anchor="middle" font-family="monospace" font-weight="700" font-size="38" fill="#d5452b">1987</text><path d="M44 62v80" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>${food.hat ? topping(158, 14, 1.25, 8) : ''}</svg>`;
 }
 
 // Zabudnuté veci v pozadí police
@@ -87,10 +89,31 @@ const CLAY_ROW = { idle: 0, ready: 0, think: 1, ok: 2, bad: 3, hit: 3 };
 const THINGS = ['ice', 'ketchup', 'mould', 'slam', 'dark', 'flip', 'foil', 'double', 'splat', 'spores', 'bowl', 'crown', 'crystals', 'stars', 'tag', 'paper', 'svet', 'slovensko', 'cesko', 'dejepis', 'matika', 'veda', 'priroda', 'kultura', 'sport', 'jedlo'];
 const HEAD = { avokado: -25, syr: -25, vajce: -9, redkovka: -43, mlieko: -25, baklazan: -41, mrkva: -43, klobasa: -36 }; // kde má postavička vrch hlavy
 const thing = (id, style = '', text = '') => { const n = THINGS.indexOf(id); return `<i class="thing" style="${n < 0 ? `background:url(clay/${id}.webp) center/contain no-repeat` : `background-position:${n % 8 / 7 * 100}% ${Math.floor(n / 8) / 3 * 100}%`};${style}">${text && `<b>${text}</b>`}</i>`; };
+// Emoji majú v 3D vlastné plastelínové ikony z clay/ikony.webp, v 2D ostávajú znaky
+const ICONS = ['🛋️', '🎨', '✏️', '👀', '🧲', '⚖️', '🙋', '💬', '🌡️', '🔢', '👯', '📜', '💞', '🤫', '🎟️', '💋'], SAME = { '✍️': '✏️', '📋': '📜', '💌': '💞', '🤝': '💞', '🎰': '🎟️' };
+const emo = e => { if (!clay()) return e; if (e === '🦠') return thing('mould'); if (e === '🥒') return `<i class="ico">${PROP.cucumber()}</i>`; const n = ICONS.indexOf(SAME[e] || e); return n < 0 ? e : `<i class="ico sheet3" style="background-position:${n % 8 / 7 * 100}% ${Math.floor(n / 8) * 100}%"></i>`; };
+// Viečka na žmurkanie v 3D: farba pokožky a pre riadky 0 pokoj, 1 premýšľa, 3 smutný: ľavé oko x, y, pravé x, y, polomer (v % obrázka, merané z potraviny.webp). Veselá tvár má oči privreté od smiechu
+const LIDS = {
+  avokado: ['#c6c955', { 0: [42.8, 38.5, 57.5, 38.5, 5.4], 1: [40.1, 37.8, 55, 37.6, 5.4], 3: [42.8, 41, 58.1, 41, 5.8] }],
+  syr: ['#f0b531', { 0: [43, 48.9, 58.1, 48.7, 5.4], 1: [41, 46.8, 56.2, 46.7, 5.3], 3: [43, 50.1, 58.1, 50.1, 5.7] }],
+  vajce: ['#dfceb3', { 0: [41.7, 49.2, 58.5, 49.2, 6.1], 1: [41.4, 44.4, 58.3, 45.8, 6], 3: [42, 52.8, 58.5, 52.6, 5.9] }],
+  redkovka: ['#d03c5a', { 0: [41.6, 53.7, 57.5, 53.7, 5.4], 1: [41.2, 52.5, 57.1, 52.6, 5.6], 3: [42.4, 56.4, 58.3, 56.4, 5.6] }],
+  mlieko: ['#dbd6cb', { 0: [43.2, 49.1, 59.8, 49.1, 6.1], 1: [42.2, 48.4, 58.9, 48.2, 6.4], 3: [42.8, 49, 59, 49.2, 6.1] }],
+  baklazan: ['#574252', { 0: [43, 48.5, 58.3, 48.5, 5.4], 1: [40.7, 45, 55.4, 45, 5.4], 3: [43.4, 49, 58.1, 49, 5.7] }],
+  mrkva: ['#f08228', { 0: [43.2, 44.3, 56.8, 44.3, 4.9], 1: [41.8, 43.8, 56, 44.1, 5.2], 3: [43.4, 46, 56.9, 46, 5.3] }],
+  klobasa: ['#ad4d25', { 0: [47.1, 36.1, 58.9, 35.4, 4.6], 1: [50.7, 38.3, 62.4, 38.3, 4.9], 3: [47.8, 38.8, 59.5, 38.6, 4.9] }],
+};
+function lids(id, row) {
+  const [tone, rows] = LIDS[id], e = rows[row]; if (!e) return '';
+  const r = e[4] * 1.07, K = 1.1333, two = f => f(e[0], e[1] * K) + f(e[2], e[3] * K), n = v => v.toFixed(2);
+  const lash = (x, y, d) => `<path d="M${n(x - r * .93)} ${n(y + d * .25)}Q${n(x)} ${n(y + d * 1.55)} ${n(x + r * .93)} ${n(y + d * .25)}" fill="none" stroke="#2a1a14" stroke-width=".95" stroke-linecap="round"/>`;
+  const shine = (x, y) => `<ellipse cx="${n(x - r * .25)}" cy="${n(y - r * .45)}" rx="${n(r * .5)}" ry="${n(r * .28)}" fill="#fff" opacity=".22"/>`;
+  return `<svg class="lids" viewBox="0 0 100 113.33" preserveAspectRatio="none" style="--z:-${(Math.random() * 5).toFixed(2)}s"><g class="pol" opacity="0">${two((x, y) => `<path d="M${n(x - r)} ${n(y)}A${n(r)} ${n(r)} 0 0 1 ${n(x + r)} ${n(y)}Q${n(x)} ${n(y + r * .35)} ${n(x - r)} ${n(y)}z" fill="${tone}"/>` + shine(x, y) + lash(x, y, r * .1))}</g><g class="cel" opacity="0">${two((x, y) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${tone}"/><path d="M${n(x - r * .93)} ${n(y + r * .2)}Q${n(x)} ${n(y + r * 1.75)} ${n(x + r * .93)} ${n(y + r * .2)}Q${n(x)} ${n(y + r)} ${n(x - r * .93)} ${n(y + r * .2)}z" fill="#000" opacity=".16"/>` + shine(x, y) + lash(x, y, r * .55))}</g></svg>`;
+}
 function clayFood(id, mood = 'idle', effects = []) {
   const h = HEAD[id], put = (what, size, x, y, text) => thing(what, `position:absolute;width:${size}px;height:${size}px;left:${x}px;top:${y}px`, text);
   const top = { ketchup: () => put('splat', 176, 0, h + 14), mould: () => put('spores', 172, 2, 22), foil: () => put('bowl', 196, -10, 76), ice: () => put('crystals', 190, -7, 62), slam: () => put('stars', 138, 19, h - 66),
     crown: () => put('crown', 104, 36, h - 76), sale: () => put('tag', 152, 12, 88, '−50 %'), double: () => put('double', 84, 124, h - 4, '×2') };
   const cls = ['dark', 'flip', 'ice'].filter(e => effects.includes(e)).map(e => 'is-' + e).join(' ');
-  return `<div class="sprite ${cls}" style="background-position:${FOOD_IDS.indexOf(id) / 7 * 100}% ${CLAY_ROW[mood] / 3 * 100}%"></div>${effects.map(e => top[e] ? top[e]() : '').join('')}`;
+  return `<div class="sprite ${cls}" style="background-position:${FOOD_IDS.indexOf(id) / 7 * 100}% ${CLAY_ROW[mood] / 3 * 100}%">${LIDS[id] ? lids(id, CLAY_ROW[mood]) : ''}</div>${effects.map(e => top[e] ? top[e]() : '').join('')}`;
 }

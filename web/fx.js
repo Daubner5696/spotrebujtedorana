@@ -1,16 +1,24 @@
 'use strict';
 /* ---------- Častice: jedno plátno v polovičnom rozlíšení, kreslí len keď treba ---------- */
 const FX = (() => {
-  let ctx, parts = [], running = false, last = 0;
+  let ctx, tints = {}, parts = [], running = false, last = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
+  // V 3D sú častice plastelínové: jeden biely obrázok sa pre každú farbu zafarbí len raz
+  function tint(p) {
+    const key = p.shape + p.color; if (tints[key]) return tints[key];
+    const c = tints[key] = document.createElement('canvas'), x = c.getContext('2d'), n = ['dot', 'paper', 'shard'].indexOf(p.shape); c.width = c.height = 64;
+    const put = () => x.drawImage(FX.skin, n * 64, 0, 64, 64, 0, 0, 64, 64);
+    put(); x.globalCompositeOperation = 'multiply'; x.fillStyle = p.color; x.fillRect(0, 0, 64, 64); x.globalCompositeOperation = 'destination-in'; put(); return c;
+  }
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     ctx.clearRect(0, 0, 960, 540);
     parts = parts.filter(p => (p.life -= dt) > 0 && p.y < 1150);
     for (const p of parts) {
       p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
-      ctx.save(); ctx.globalAlpha = Math.min(1, p.life * 3); ctx.translate((960 + (p.x - 960) * FX.zoom) / 2, (880 + (p.y - 880) * FX.zoom) / 2); ctx.rotate(p.r);
+      ctx.save(); ctx.globalAlpha = Math.min(1, p.life * 3); ctx.translate((960 + (p.x - 960) * FX.zoom) / 2, (880 + (p.y - 880) * FX.zoom) / 2); if (!FX.skin || p.shape !== 'dot') ctx.rotate(p.r);
       ctx.fillStyle = p.color; const s = p.size / 2;
+      if (FX.skin) { const k = s * (p.shape === 'dot' ? 1.15 : 1.25); ctx.drawImage(tint(p), -k, -k, k * 2, k * 2); ctx.restore(); continue; }
       if (p.shape === 'shard') { ctx.beginPath(); ctx.moveTo(-s, s * .6); ctx.lineTo(0, -s); ctx.lineTo(s * .7, s * .7); ctx.fill(); }
       else if (p.shape === 'paper') ctx.fillRect(-s, -s * .5, s * 2, s);
       else { ctx.beginPath(); ctx.arc(0, 0, s, 0, 7); ctx.fill(); }
@@ -24,7 +32,7 @@ const FX = (() => {
     good: ['dot', ['#ffd21f', '#fff']], boom: ['dot', ['#ff7a1f', '#ffd21f', '#e2382d', '#4a3a30', '#f3d08c']], confetti: ['paper', ['#e2382d', '#ffd21f', '#3b7fd9', '#4c9a3f', '#fff']],
   };
   return {
-    low: false, zoom: 1, // zoom: nastavená veľkosť obsahu, viď fit() v tv.js
+    low: false, skin: null, zoom: 1, // zoom: nastavená veľkosť obsahu, viď fit() v tv.js
     init(canvas) { ctx = canvas.getContext('2d'); },
     burst(kind, x, y, n = 26) {
       if (this.low) n = Math.ceil(n / 4);
@@ -65,12 +73,12 @@ const Sfx = (() => {
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
     o.connect(g).connect(bus || out); o.start(t); o.stop(t + len);
   }
-  function hiss(freq, len, { at = 0, vol = .4, type = 'lowpass' } = {}) {
+  function hiss(freq, len, { at = 0, vol = .4, type = 'lowpass', bus = out } = {}) {
     if (!ready()) return;
     const t = ac.currentTime + at, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-    s.buffer = noise; f.type = type; f.frequency.value = freq;
+    s.buffer = noise; s.loop = true; f.type = type; f.frequency.value = freq;
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
-    s.connect(f).connect(g).connect(out); s.start(t); s.stop(t + len);
+    s.connect(f).connect(g).connect(bus || out); s.start(t); s.stop(t + len);
   }
   const play = {
     crack: () => { tone(1700 + Math.random() * 900, .09, { vol: .2, type: 'sine' }); hiss(4200, .06, { vol: .3, type: 'highpass' }); }, wipe: () => hiss(900, .16, { vol: .45, type: 'bandpass' }),
@@ -103,13 +111,22 @@ const Sfx = (() => {
       hiss(700, 1.1, { at: .4, vol: .2 });
     },
     shut: () => { hiss(700, .75, { vol: .12 }); tone(85, .35, { at: .86, to: 34, vol: .8, type: 'sine' }); hiss(420, .22, { at: .86, vol: .6 }); [2300, 1850].forEach((f, i) => tone(f, .25, { at: .94 + i * .08, vol: .07, type: 'sine' })); },
+    // šľahačka v spreji: krátke pššt a dlhé vysyčanie s prskaním na konci
+    psst: () => { hiss(5200, .32, { vol: .4, type: 'highpass' }); hiss(2600, .3, { vol: .16, type: 'bandpass' }); },
+    fizz: () => { hiss(4600, 1.5, { vol: .5, type: 'highpass' }); hiss(2300, 1.2, { vol: .2, type: 'bandpass' }); [1.15, 1.3, 1.42, 1.62].forEach((at, i) => hiss(3800 - i * 500, .09, { at, vol: .32 - i * .05, type: 'bandpass' })); },
+    // štebot k veľkonočným otázkam
+    birds: () => { [0, .16, .3, .75, .88, 1.3, 1.42, 1.54].forEach((at, i) => tone(2300 + i % 3 * 420, .09, { at, to: 3300 - i % 2 * 700, vol: .08, type: 'sine' })); },
     // zvončeky k vianočným otázkam (ľudová melódia Jingle Bells, 1857)
     bells: () => [[659, 0], [659, .2], [659, .4], [659, .8], [659, 1], [659, 1.2], [659, 1.6], [784, 1.8], [523, 2], [587, 2.3], [659, 2.4]].forEach(([f, at]) => { tone(f * 2, .5, { at, vol: .13, type: 'sine' }); tone(f * 5.4, .18, { at, vol: .035, type: 'sine' }); hiss(7500, .07, { at, vol: .09, type: 'highpass' }); }),
+    // gong na konci času, krátky, aby neprekryl vyhodnotenie
+    bell: () => { [[196, 1.6, .3], [294, 1.2, .16], [392, 1, .12], [523, .7, .07]].forEach(([f, len, vol]) => tone(f, len, { vol, type: 'sine' })); hiss(900, .12, { vol: .2 }); },
     // polnočný gong: neladné tóny s dlhým dozvukom; neónka: bzučanie a cvakanie
     gong: () => { [[82, 6, .34], [83.4, 6, .22], [123, 5, .2], [164, 4.4, .16], [211, 3.6, .12], [246, 3, .09], [331, 2.2, .07], [447, 1.4, .05]].forEach(([f, len, vol]) => tone(f, len, { vol, type: 'sine' })); hiss(420, .5, { vol: .45 }); hiss(2600, 1.6, { vol: .05, type: 'bandpass' }); [1.4, 2.6].forEach((at, i) => tone(82, 3, { at, vol: .1 / (i + 1), type: 'sine' })); },
     neon: () => { [0, .47, .84].forEach(at => { hiss(3800, .07, { at, vol: .3, type: 'highpass' }); tone(100, .2, { at, vol: .1, type: 'sawtooth' }); }); tone(100, 2, { at: 1.1, vol: .06, type: 'sawtooth' }); [392, 523, 659, 784].forEach((f, i) => tone(f, 1.2, { at: 1.2 + i * .16, vol: .09, type: 'sine' })); },
     good: () => [523, 659, 784].forEach((f, i) => tone(f, .25, { at: i * .08 })), bad: () => [220, 185].forEach((f, i) => tone(f, .3, { at: i * .16, type: 'sawtooth', vol: .15 })),
-    drum: () => { for (let i = 0; i < 16; i++) hiss(300, .06, { at: i * .07, vol: .1 + i * .015 }); }, win: () => [523, 523, 523, 698, 880, 784, 1047].forEach((f, i) => tone(f, .35, { at: [0, .12, .24, .36, .56, .76, .96][i], vol: .3 })),
+    jackpot: () => { [659, 784, 988, 1319, 988, 1319, 1568].forEach((f, i) => tone(f, .18, { at: i * .08, vol: .22 })); for (let i = 0; i < 12; i++) tone(2000 + Math.random() * 1200, .07, { at: .6 + i * .07, vol: .07, type: 'sine' }); },
+    roll: () => { for (let i = 0; i < 25; i++) hiss(i % 2 ? 260 : 320, .07, { at: i * .042, vol: .12 + (i % 2) * .05 }); }, // vírenie na jednu sekundu, dá sa nadväzovať
+  drum: () => { for (let i = 0; i < 16; i++) hiss(300, .06, { at: i * .07, vol: .1 + i * .015 }); }, win: () => [523, 523, 523, 698, 880, 784, 1047].forEach((f, i) => tone(f, .35, { at: [0, .12, .24, .36, .56, .76, .96][i], vol: .3 })),
   };
   // Zakrádavá nočná hudba: basa po špičkách a sem-tam kvapka
   const BASS = [110, 0, 131, 0, 147, 0, 131, 123, 110, 0, 98, 0, 82, 0, 98, 104];
@@ -131,8 +148,40 @@ const Sfx = (() => {
       step++; next += (step % 2 ? .27 : .16) * pace;
     }
   }
+  // Melódie k otázkam (content/melodies.json): noty zahrané na kuchynské nástroje. „E5:1.5“ = nota a počet dôb, „-“ = pomlčka
+  let tuneBus = null, tuneTimer;
+  const STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, pitch = n => 440 * Math.pow(2, (STEP[n[0]] + (n[1] === '#' ? 1 : 0) + 12 * (+n[n.length - 1] + 1) - 69) / 12);
+  const soft = (f, len, at, vol, bus, up) => { // tón s vlastným nábehom: fúkaná fľaša a kvapka
+    const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(up ? f * .65 : f, t); if (up) o.frequency.exponentialRampToValueAtTime(f, t + .03);
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol, t + (up ? .004 : .05)); if (!up) g.gain.setValueAtTime(vol, t + Math.max(.06, len - .06)); g.gain.exponentialRampToValueAtTime(.0008, t + len + (up ? 0 : .12));
+    o.connect(g).connect(bus); o.start(t); o.stop(t + len + .15);
+  };
+  const KITCHEN = {
+    pohar: (f, d, at, v, bus) => { tone(f, 1.5, { at, vol: .42 * v, type: 'sine', bus }); tone(f * 2.32, .6, { at, vol: .08 * v, type: 'sine', bus }); tone(f * 4.25, .2, { at, vol: .04 * v, type: 'sine', bus }); },
+    hrniec: (f, d, at, v, bus) => { tone(f, 1.1, { at, vol: .4 * v, type: 'sine', bus }); tone(f * 2, .6, { at, vol: .12 * v, type: 'sine', bus }); tone(f * 2.76, .32, { at, vol: .12 * v, type: 'sine', bus }); tone(f * 5.4, .12, { at, vol: .06 * v, type: 'sine', bus }); },
+    flasa: (f, d, at, v, bus) => { soft(f, d, at, .24 * v, bus); soft(f * 2, d, at, .045 * v, bus); hiss(f * 2, .12, { at, vol: .16 * v, type: 'bandpass', bus }); hiss(f * 2, d + .1, { at, vol: .04 * v, type: 'bandpass', bus }); },
+    kvapka: (f, d, at, v, bus) => { soft(f, .5, at, .42 * v, bus, true); soft(f * 2, .3, at, .09 * v, bus, true); },
+  };
+  // Hrá dookola s krátkou pauzou, kým ju nevypne melody(null); hudba v pozadí zatiaľ mlčí. Vráti dĺžku v sekundách, 0 = zvuk nejde
+  function melody(song, once) {
+    clearInterval(tuneTimer);
+    if (tuneBus) { const g = tuneBus; tuneBus = null; g.gain.setTargetAtTime(0, ac.currentTime, .12); setTimeout(() => g.disconnect(), 900); }
+    if (!song || !ready()) return 0;
+    const [beat, ...parts] = song, notes = []; let long = 0;
+    for (const [ins, vol, text] of parts) { let t = 0; for (const w of text.split(' ')) { const [n, d] = w.split(':'), len = (d ? +d : 1) * beat; if (n !== '-') notes.push([t, ins, pitch(n), len, vol]); t += len; } long = Math.max(long, t); }
+    notes.sort((a, b) => a[0] - b[0]);
+    const bus = tuneBus = ac.createGain(); bus.connect(out); let from = ac.currentTime + .45, i = 0; // najprv stíchne hudba v pozadí
+    const feed = () => {
+      if (!ready()) return;
+      if (i >= notes.length) { if (ac.currentTime < from + long + (once ? .8 : .3)) return; if (once) { clearInterval(tuneTimer); if (tuneBus === bus) tuneBus = null; return; } i = 0; from = ac.currentTime + 1; }
+      while (i < notes.length && from + notes[i][0] < ac.currentTime + .7) { const [t, ins, f, len, vol] = notes[i++]; KITCHEN[ins](f, len, Math.max(0, from + t - ac.currentTime), vol, bus); }
+    };
+    tuneTimer = setInterval(feed, 150); feed(); return long + .45;
+  }
   function music() {
     if (!ready()) return;
+    if (tuneBus) { band.gain.setTargetAtTime(0, ac.currentTime, .08); next = 0; return; }
     if (cabaret) return show2();
     band.gain.setTargetAtTime(ac.currentTime < talkEnd ? .35 : 1, ac.currentTime, .15);
     const beat = tense ? .17 : .24;
@@ -165,8 +214,8 @@ const Sfx = (() => {
   const clips = {};
   let talking = [];
   const hush = () => { say.last = null; talkEnd = 0; for (const s of talking) try { s.stop(); } catch { /* už dohovoril */ } talking = []; };
-  // Rozbalená nahrávka zaberá asi 5 MB, preto v pamäti ostáva len posledných osem súborov. Keď sa niektorá nerozbalí, uvoľní sa pamäť a skúsi sa ešte raz
-  const KEEP = 8;
+  // Rozbalená nahrávka zaberá asi 5 až 11 MB, preto v pamäti ostáva len posledných päť súborov. Keď sa niektorá nerozbalí, uvoľní sa pamäť a skúsi sa ešte raz
+  const KEEP = 5;
   const unpack = name => fetch(`voice/${name}.mp3`).then(r => r.ok ? r.arrayBuffer().then(b => ac.decodeAudioData(b)) : null);
   const load = name => {
     const c = clips[name] || unpack(name).catch(() => { for (const k in clips) if (k !== name) delete clips[k]; return unpack(name); }).catch(() => { delete clips[name]; return null; });
@@ -196,7 +245,7 @@ const Sfx = (() => {
     talkEnd = ac.currentTime + at; return at - .1;
   }
   return {
-    on: true, hum, say, hush, wake: engine, get humming() { return !!humming; },
+    on: true, hum, say, hush, melody, wake: engine, get live() { return ready(); }, get humming() { return !!humming; },
     play(name) { if (play[name]) play[name](); },
     tune(on) { if (cabaret !== !!on) { cabaret = !!on; step = 0; } },
     music(on, isTense = false) { tense = isTense; clearInterval(timer); if (on) timer = setInterval(music, 150); },

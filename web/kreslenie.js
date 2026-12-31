@@ -58,7 +58,7 @@ const mask = (word, open) => [...word].map((c, i) => /[\s-]/.test(c) ? (c === '-
 async function guessTurn(artist, label, level, chat) {
   const near = x => cfg.level ? x[0] === cfg.level : x[0] === level, picks = fresh('w:', WORDS.words, near, 3), guessers = all().filter(p => p !== artist);
   for (const p of all()) { p.pick = null; p.gain = 0; p.time = 0; p.fx = []; p.guessed = false; mood(p, p === artist ? 'think' : 'idle'); }
-  panel.innerHTML = `<div class="big"><h2 style="font-size:112px">✏️ ${esc(T('d_now', { name: artist.name }))}</h2><p>${esc(T('d_picks'))}</p></div>`; unfold(panel.firstChild); drawCast(); act(artist, 'hop'); Sfx.play('pop');
+  panel.innerHTML = `<div class="big"><h2 style="font-size:112px">${emo('✏️')} ${esc(T('d_now', { name: artist.name }))}</h2><p>${esc(T('d_picks'))}</p></div>`; unfold(panel.firstChild); drawCast(); act(artist, 'hop'); Sfx.play('pop');
   each(p => p === artist ? { v: 'vote', title: 'd_pick', key: label, options: picks.map(i => wordIn(WORDS.words[i], p.lang)) } : wait('d_now', 'd_soon', { name: artist.name }));
   setClock(12000);
   input = (p, m) => { if (p === artist && m.t === 'vote' && picks[m.i] !== undefined && p.pick === null) { p.pick = m.i; p.view.chosen = m.i; Sfx.play('pop'); } };
@@ -149,7 +149,7 @@ async function finishRound(label) {
   each(() => wait('w_tv', '')); await rest(2200);
   await drawAll(() => ({ title: 'd_finish', base }));
   const works = shuffle(all().filter(p => p.paper.strokes.length)).map(p => ({ p }));
-  const w = works.length < 4 ? 500 : works.length === 4 ? 410 : 276;
+  const w = works.length < 4 ? 500 : works.length === 4 ? 372 : 276;
   await exhibit(works, T('d_vote'), `<div class="wallpapers ${works.length > 4 ? 'lots' : ''}">${works.map((_, i) => `<div class="sheet work" data-i="${i}" style="width:${w + 24}px"><div class="page2" style="width:${w}px;height:${w * .75}px"></div><b><em>${i + 1}</em></b></div>`).join('')}</div>`, i => {
     const under = document.createElement('canvas'), b = Paper(under); b.size(640); b.set(base); return [under, works[i].p.paper.canvas];
   });
@@ -261,7 +261,7 @@ async function phoneRound(r, rounds, steps) {
     setNight(Math.min(2, Math.floor((r + s / steps) / rounds * 3)), (r + s / steps) / rounds);
     const drawn = s % 2 === 0; paint(true);
     for (const p of all()) { p.done = false; p.said = ''; p.pick = null; mood(p, 'think'); if (drawn) newPaper(p, 640); } drawCast();
-    panel.innerHTML = `<div class="atelier wide"><div class="desk"><h2>${drawn ? '✏️' : '👀'} ${esc(T(drawn ? s ? 'd_again' : 'd_pass' : 'd_tell'))}</h2><p class="todo">${esc(T(drawn ? 'd_pass2' : 'd_tell2'))}</p><div class="ready"></div><p class="round">${rounds > 1 ? esc(T('d_round', { a: r + 1, b: rounds })) + ' · ' : ''}${esc(T('d_step', { a: s + 1, b: steps }))}</p></div></div>`;
+    panel.innerHTML = `<div class="atelier wide"><div class="desk"><h2>${emo(drawn ? '✏️' : '👀')} ${esc(T(drawn ? s ? 'd_again' : 'd_pass' : 'd_tell'))}</h2><p class="todo">${esc(T(drawn ? 'd_pass2' : 'd_tell2'))}</p><div class="ready"></div><p class="round">${rounds > 1 ? esc(T('d_round', { a: r + 1, b: rounds })) + ' · ' : ''}${esc(T('d_step', { a: s + 1, b: steps }))}</p></div></div>`;
     unfold(panel.firstChild); Sfx.play('whoosh'); each(() => wait('w_tv', '')); await rest(1500);
     if (drawn) {
       await drawAll(p => ({ title: 'd_you', word: askFor(chainOf(p, s), p.lang), note: 'd_rule' }));

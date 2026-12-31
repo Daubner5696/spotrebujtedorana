@@ -99,6 +99,13 @@ const PROP = {
   magnet: () => prop(90, 90, part(oval(45, 45, 38), '#e2382d') + mark('M28 38q6-14 20-15', '#ff9d8e', 8)),
   sun: () => `<svg viewBox="0 0 300 300"><g fill="#ffd21f" opacity=".9"><circle cx="150" cy="150" r="72"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M138 50l12-46 12 46z" transform="rotate(${a} 150 150)"/>`).join('')}</g></svg>`,
 };
+// Skutočné 3D obrázky z clay/p-*.webp: [šírka, výška, počet záberov]. Druhý záber je žmurknutie alebo iný plameň
+const P3 = { cucumber: [220, 484, 2], candle: [132, 330, 2], banana: [174, 300, 2], buns: [385, 220, 2], wrap: [382, 200, 2], whisk: [150, 300, 1], peach: [260, 260, 1], oyster: [277, 240, 1], dough: [402, 220, 1], carton: [626, 200, 1], butter: [374, 220, 1], grater: [209, 300, 1], mustard: [190, 300, 1], spoons: [290, 280, 1], horse: [320, 280, 1], digits: [320, 240, 1], back: [222, 290, 1], chair: [213, 290, 1], bottle: [232, 290, 1], chilli: [150, 150, 1], frost: [330, 405, 1] };
+const shot = k => { const [w, h, n] = P3[k]; return `<svg class="p3" viewBox="0 0 ${w} ${h}" aria-hidden="true"><svg width="${w}" height="${h}" overflow="hidden"><image class="${n > 1 ? k === 'candle' ? 'flame' : 'blink' : ''}" style="--w:-${w}px;animation-delay:-${(Math.random() * 4).toFixed(1)}s" href="clay/p-${k}.webp" width="${w * n}" height="${h}" preserveAspectRatio="none"/></svg></svg>`; };
+for (const k of Object.keys(P3)) { const flat = PROP[k]; PROP[k] = (...a) => clay() || !flat ? shot(k) : flat(...a); }
+// Madam v 3D je zložená z vrstiev, každá sa hýbe vlastným rytmom: telo s tvárou, koniec boa, ruka s mikrofónom a účes
+{ const flat = PROP.madam; PROP.madam = () => clay() ? '<div class="m3"><i class="face"></i><i class="tail"></i><i class="arm"></i><i class="hair"></i></div>' : flat(); }
+
 
 /* ---------- Scény ---------- */
 // x = stred, y = spodok (podlaha je 700), w × h = veľkosť, how = pohyb zo štýlov #story, wait = oneskorenie v sekundách
@@ -115,7 +122,7 @@ const mouldy = html => {
     return `<path d="${d}" fill="url(#mould)" ${clay() ? '' : `stroke="${INK}" stroke-width="1.6"`}/><path d="${d}" fill="none" stroke="#dfeed3" stroke-width="${2.2 * k}" stroke-linecap="round" stroke-dasharray=".1 ${3.4 * k}"/><g fill="#47694c"><circle cx="${x - 3 * k}" cy="${y - k}" r="${2.4 * k}"/><circle cx="${x + 5 * k}" cy="${y + 3 * k}" r="${1.8 * k}"/><circle cx="${x + 4 * k}" cy="${y - 5 * k}" r="${1.3 * k}"/></g>`; };
   return `${html}<svg class="mould3" viewBox="0 0 100 ${clay() ? 113 : 125}"><defs><radialGradient id="mould" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#b9d3a4"/><stop offset=".55" stop-color="#7fa37b"/><stop offset="1" stop-color="#486a50"/></radialGradient></defs>${clay() ? blob(60, 33, .6) + blob(42, 80, .7) + blob(61, 86, .45) : blob(67, 95, .62) + blob(33, 97, .45) + blob(29, 47, .42)}</svg>`; };
 // Kde má postava vrch hlavy, v % jej obrázka. Bublina visí na nej, takže špička mieri na hlavu aj vtedy, keď sa postava nakloní
-const headOf = id => { if (clay()) return [id === 'klobasa' ? 51 : 50, (HEAD[id] + 71) / 2.99 - 1]; const [x, y, k, rot] = HATS[id], a = rot * Math.PI / 180; return food.hat ? [(x + k * (12 * Math.cos(a) + 46 * Math.sin(a))) / 1.2, (y + k * (12 * Math.sin(a) - 46 * Math.cos(a))) / 1.5 - 1] : [x / 1.2, y / 1.5 - 3]; };
+const headOf = id => { if (clay()) return [id === 'klobasa' ? 51 : 50, (HEAD[id] + 71) / 2.99 - 1]; const [x, y, k, rot] = HATS[id], a = rot * Math.PI / 180; return food.hat === 'santa' ? [(x + k * (12 * Math.cos(a) + 46 * Math.sin(a))) / 1.2, (y + k * (12 * Math.sin(a) - 46 * Math.cos(a))) / 1.5 - 1] : [x / 1.2, y / 1.5 - 3]; };
 const talkBubble = (id, kind, flip, how, w, wait) => { const [x, y] = headOf(id); return `<div class="says ${how}" style="--at:${wait}s;width:${w}%;left:${x - w * (flip ? .73 : .27)}%;bottom:${100 - y}%;transform-origin:${flip ? 73 : 27}% 96%">${PROP.bubble(kind, flip)}</div>`; };
 const swap = (id, a, b, wait, plus = 0, fx = []) => `<div class="swap" style="--at:${wait}s;--plus:${plus}s"><div>${look(id, a, fx)}</div><div>${look(id, b, fx)}</div></div>`;
 // Zvuk v danom čase príbehu, n-krát za sebou
@@ -171,13 +178,13 @@ const FISH = 'M60 130C90 60 200 60 250 130L310 80L300 130L310 180L250 130C200 20
 const passOn = (from, to, [a, ca], [b, cb]) => ['', put(PROP.paper(360, 260) + sketch(360, 260, [[a, ca, -9, .1]]), 520, 360, 260, 'handover', { y: 430, wait: 2, z: 3, air: 1 }) + cue('whoosh', 2) + figure(swap(from, 'ready', 'ok', .8), 520, 'cheer', { w: 320 }) + figure(swap(to, 'idle', 'think', 2.6), 1400, 'lean back', { w: 320 }) + put(PROP.paper(360, 260) + sketch(360, 260, [[b, cb, 4, .8]]), 1400, 360, 260, 'popin', { y: 430, wait: 3.7, z: 4, air: 1 }) + cue('pop', 3.7)];
 const drapes = open => `<div class="drape l ${open ? 'open' : ''}"></div><div class="drape r ${open ? 'open' : ''}"></div>`;
 // Nálev so zahmleným sklom: tvár zmizne za parou a ostanú len zavreté oči namaľované na skle
-const shutJar = (x, w, at) => { const jar = clay() ? '<div class="nalev" style="--pose:33.333%"></div>' : hostArt(), fog = clay() ? 'M70 42h80q12 0 12 16v128q0 17-16 17H74q-16 0-16-17V58q0-16 12-16z' : 'M31 52h158v172q0 17-17 17H48q-17 0-17-17z'; return put(`<div class="swap shutjar" style="--at:${at}s;--plus:0s"><div>${jar}</div><div>${jar}<svg viewBox="0 0 220 270" style="position:absolute;top:0;left:0"><path d="${fog}" fill="#dfeef0" opacity="${clay() ? .86 : .94}"/>${mark('M72 118q14 14 28 0M120 118q14 14 28 0M96 168h28', '#6f8f94', 7)}</svg></div></div>`, x, w, w * 1.23); };
+const shutJar = (x, w, at) => { const jar = clay() ? '<div class="nalev" style="--pose:33.333%"></div>' : hostArt(), fog = 'M31 52h158v172q0 17-17 17H48q-17 0-17-17z'; return put(`<div class="swap shutjar" style="--at:${at}s;--plus:0s"><div>${jar}</div><div>${jar}${clay() ? '<div class="frost">' + shot('frost') + '</div>' : `<svg viewBox="0 0 220 270" style="position:absolute;top:0;left:0"><path d="${fog}" fill="#dfeef0" opacity=".94"/>${mark('M72 118q14 14 28 0M120 118q14 14 28 0M96 168h28', '#6f8f94', 7)}</svg>`}</div></div>`, x, w, w * 1.23); };
 const SCENES = {
   spicy: [
     () => ['room', put(PROP.candle(), 960, 130, 325, 'calm', { z: 3, air: 1 }) + puffs(3, 'vapour gold', 960, 160, 100, { y: 300, z: 2, wait: 1 }) + figure(swap('baklazan', 'idle', 'ok', 2.2), 560, 'lean', { w: 290 }) + figure(swap('klobasa', 'idle', 'ok', 2.8), 1360, 'lean back', { w: 290 }) + cue('neon', .1), drapes(false)],
     () => ['room', put(PROP.cucumber(), 960, 220, 484, 'calm', { z: 2 }) + figure(swap('mrkva', 'ok', 'bad', 2.6), 420, 'lean', { w: 270, z: 3 }) + figure(swap('redkovka', 'idle', 'ok', 3), 1500, 'lean back', { w: 250, z: 3 }) + cue('win', 1.9), drapes(true)],
     () => ['room', figure(swap('vajce', 'ok', 'think', 1.4), 470, 'lean', { w: 280, y: 580 }) + figure(swap('vajce', 'ok', 'think', 1.8), 740, 'lean back', { w: 280, y: 580 }) + put(PROP.carton(), 605, 660, 211, '', { z: 3 }) + shutJar(1350, 440, 3.4) + puffs(4, 'vapour', 1350, 300, 160, { y: 420, z: 4, wait: 3.2 }) + cue('shut', 3.4)],
-    () => ['room', shutJar(430, 300, 0) + put(PROP.madam(), 960, 420, 515, 'talk', { z: 3 }) + figure(swap('baklazan', 'idle', 'ok', 2.4), 1480, 'lean back', { w: 270 }) + cue('win', .4), drapes(true)],
+    () => ['room', shutJar(430, 300, 0) + put(PROP.madam().replace('"m3"', '"m3 lipsync"'), 960, 420, 515, clay() ? '' : 'talk', { z: 3 }) + figure(swap('baklazan', 'idle', 'ok', 2.4), 1480, 'lean back', { w: 270 }) + cue('win', .4), drapes(true)],
   ],
   parova: [
     () => ['', figure(swap('vajce', 'idle', 'ok', 1.6), 800, 'lean', { w: 320, y: 570 }) + figure(swap('vajce', 'think', 'ok', 2.2), 1110, 'lean back', { w: 320, y: 570 }) + put(PROP.carton(), 960, 720, 230, '', { z: 3 }) + cue('pop', 1.6)],
