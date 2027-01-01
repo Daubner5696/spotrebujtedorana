@@ -19,8 +19,8 @@
   ["Čo farbí túto planétu do hrdzava?", "Oxid železa", "Síra", "Piesok zo zlata", "Červené riasy", "Na Marse je aj najvyššia sopka slnečnej sústavy, Olympus Mons."],
   ["Ako sa volá tento slávny útvar z plynu a prachu?", "Stĺpy stvorenia", "Prsty boha", "Kozmické komíny", "Nebeské veže", "Je v Orlej hmlovine. Preslávila ho snímka Hubblovho ďalekohľadu z roku 1995."],
   ["Aký vesmírny ďalekohľad má toto zlaté zrkadlo?", "Webbov", "Hubblov", "Keplerov", "Spitzerov", "Zrkadlo skladá 18 šesťuholníkov pokrytých tenučkou vrstvou zlata."],
-  ["Čo je na snímke?", "Medzinárodná vesmírna stanica", "Hubblov ďalekohľad", "Raketa Saturn V", "Sonda Voyager", "Okolo Zeme obehne približne za 90 minút."],
-  ["Ktorá krajina vypustila túto prvú umelú družicu Zeme?", "Sovietsky zväz", "USA", "Nemecko", "Čína", "Sputnik 1 odštartoval 4. októbra 1957 a zo Zeme bolo počuť jeho pípanie."],
+  ["Čo je na snímke?", "Medzinárodná vesmírna stanica", "Hubblov vesmírny ďalekohľad", "Raketa Saturn V", "Sonda Voyager", "Okolo Zeme obehne približne za 90 minút."],
+  ["Ktorá krajina vypustila túto prvú umelú družicu Zeme?", "Sovietsky zväz", "USA", "Veľká Británia", "Čína", "Sputnik 1 odštartoval 4. októbra 1957 a zo Zeme bolo počuť jeho pípanie."],
   ["Ktoré z týchto telies nie je planéta?", "Titan", "Urán", "Merkúr", "Venuša", "Titan je najväčší mesiac Saturnu."],
   ["Ktorá z týchto planét nemá prstence?", "Venuša", "Saturn", "Jupiter", "Urán", "Prstence majú všetky štyri obrie planéty, len Saturnove sú najvýraznejšie."],
   ["Ktorý z týchto astronautov nechodil po Mesiaci?", "Michael Collins", "Neil Armstrong", "Buzz Aldrin", "Alan Shepard", "Collins krúžil nad Mesiacom v lodi, kým kolegovia z Apolla 11 boli dole."]
@@ -43,8 +43,8 @@
   ["What gives this planet its rusty colour?", "Iron oxide", "Sulphur", "Gold sand", "Red algae", "Mars also has the tallest volcano in the solar system, Olympus Mons."],
   ["What is this famous formation of gas and dust called?", "Pillars of Creation", "Fingers of God", "Cosmic Chimneys", "Towers of Heaven", "It lies in the Eagle Nebula. A 1995 Hubble picture made it famous."],
   ["Which space telescope has this golden mirror?", "Webb", "Hubble", "Kepler", "Spitzer", "The mirror is made of 18 hexagons coated with a very thin layer of gold."],
-  ["What is in the picture?", "International Space Station", "Hubble telescope", "Saturn V rocket", "Voyager probe", "It circles the Earth in about 90 minutes."],
-  ["Which country launched this first artificial satellite?", "Soviet Union", "USA", "Germany", "China", "Sputnik 1 was launched on 4 October 1957 and its beeping could be heard on Earth."],
+  ["What is in the picture?", "International Space Station", "Hubble Space Telescope", "Saturn V rocket", "Voyager probe", "It circles the Earth in about 90 minutes."],
+  ["Which country launched this first artificial satellite?", "Soviet Union", "USA", "United Kingdom", "China", "Sputnik 1 was launched on 4 October 1957 and its beeping could be heard on Earth."],
   ["Which of these is not a planet?", "Titan", "Uranus", "Mercury", "Venus", "Titan is Saturn’s largest moon."],
   ["Which of these planets has no rings?", "Venus", "Saturn", "Jupiter", "Uranus", "All four giant planets have rings, but Saturn’s stand out the most."],
   ["Which of these astronauts did not walk on the Moon?", "Michael Collins", "Neil Armstrong", "Buzz Aldrin", "Alan Shepard", "Collins orbited above while his Apollo 11 crewmates were on the surface."]
@@ -67,8 +67,8 @@
   ["Що надає цій планеті іржавого кольору?", "Оксид заліза", "Сірка", "Золотий пісок", "Червоні водорості", "На Марсі є й найвищий вулкан Сонячної системи, Олімп."],
   ["Як називається це славетне утворення з газу й пилу?", "Стовпи Творіння", "Пальці бога", "Космічні димарі", "Небесні вежі", "Воно в туманності Орел. Його прославив знімок телескопа Габбла 1995 року."],
   ["Який космічний телескоп має таке золоте дзеркало?", "Вебба", "Габбла", "Кеплера", "Спітцера", "Дзеркало складається з 18 шестикутників, вкритих тоненьким шаром золота."],
-  ["Що на знімку?", "Міжнародна космічна станція", "Телескоп Габбла", "Ракета «Сатурн-5»", "Зонд «Вояджер»", "Вона облітає Землю приблизно за 90 хвилин."],
-  ["Яка країна запустила цей перший штучний супутник Землі?", "Радянський Союз", "США", "Німеччина", "Китай", "Супутник-1 запустили 4 жовтня 1957 року, і на Землі було чути його писк."],
+  ["Що на знімку?", "Міжнародна космічна станція", "Космічний телескоп Габбла", "Ракета «Сатурн-5»", "Зонд «Вояджер»", "Вона облітає Землю приблизно за 90 хвилин."],
+  ["Яка країна запустила цей перший штучний супутник Землі?", "Радянський Союз", "США", "Велика Британія", "Китай", "Супутник-1 запустили 4 жовтня 1957 року, і на Землі було чути його писк."],
   ["Яке з цих небесних тіл не планета?", "Титан", "Уран", "Меркурій", "Венера", "Титан — найбільший супутник Сатурна."],
   ["Яка з цих планет не має кілець?", "Венера", "Сатурн", "Юпітер", "Уран", "Кільця мають усі чотири планети-гіганти, просто в Сатурна вони найпомітніші."],
   ["Хто з цих астронавтів не ходив по Місяцю?", "Майкл Коллінз", "Ніл Армстронг", "Базз Олдрін", "Алан Шепард", "Коллінз кружляв над Місяцем, поки колеги з «Аполлона-11» були внизу."]

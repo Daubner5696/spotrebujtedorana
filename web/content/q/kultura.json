@@ -32,11 +32,11 @@
   ["Ktorá bohyňa stojí v mušli na tomto obraze?", "Venuša", "Minerva", "Diana", "Juno", "Botticelli ju namaľoval v 15. storočí. Obraz visí vo Florencii."],
   ["Kto pózoval maliarovi Grantovi Woodovi pre túto dvojicu?", "Jeho sestra a zubár", "Jeho rodičia", "Farár s manželkou", "Dvaja herci", "Obraz sa volá Americká gotika. Meno dostal podľa okna v pozadí."],
   ["Ako sa hrá na tento nástroj?", "Bez dotyku", "Sláčikom", "Dychom", "Nohami", "Volá sa teremin. Ruky sa iba pohybujú vo vzduchu pri anténach."],
-  ["Čo rozoznieva struny na tomto nástroji?", "Koleso s kľukou", "Kladivká", "Sláčik", "Brnkadlo", "Volá sa niniera. Koleso sa o struny trie ako nekonečný sláčik."],
-  ["Kto tradične hrá na tieto nástroje?", "Pôvodní Austrálčania", "Maoriovia", "Zuluovia", "Inuiti", "Didžeridu sa vyrába z kmeňa, ktorý zvnútra vyhlodali termity."],
+  ["Čo rozoznieva struny na tomto nástroji?", "Koleso s kľukou", "Drevené kladivká", "Sláčik", "Brnkadlo", "Volá sa niniera. Koleso sa o struny trie ako nekonečný sláčik."],
+  ["Kto tradične hrá na tieto nástroje?", "Pôvodní Austrálčania", "Novozélandskí Maoriovia", "Juhoafrickí Zuluovia", "Inuiti", "Didžeridu sa vyrába z kmeňa, ktorý zvnútra vyhlodali termity."],
   ["Na ktorom z týchto nástrojov sa nehrá sláčikom?", "Klarinet", "Husle", "Viola", "Violončelo", "Do klarinetu sa fúka. Zvuk v ňom tvorí tenký plátok z trstiny."],
   ["Ktorú z týchto rozprávok nenapísal Hans Christian Andersen?", "Popoluška", "Malá morská víla", "Snehová kráľovná", "Škaredé káčatko", "Popoluška je oveľa staršia. Slávne verzie zapísali Perrault a bratia Grimmovci."],
-  ["Ktorú z týchto hier nenapísal William Shakespeare?", "Cyrano z Bergeracu", "Macbeth", "Othello", "Búrka", "Cyrana napísal Francúz Edmond Rostand na konci 19. storočia."]
+  ["Ktorú z týchto hier nenapísal William Shakespeare?", "Cyrano z Bergeracu", "Macbeth", "Othello", "Skrotenie zlej ženy", "Cyrana napísal Francúz Edmond Rostand na konci 19. storočia."]
  ],
  "en": [
   ["What is Harry Potter's school of magic called?", "Hogwarts", "Narnia", "Mordor", "Azkaban", "The school train leaves from platform nine and three-quarters."],
@@ -69,11 +69,11 @@
   ["Which goddess stands in the shell in this painting?", "Venus", "Minerva", "Diana", "Juno", "Botticelli painted her in the 15th century. The picture hangs in Florence."],
   ["Who posed for Grant Wood as this couple?", "His sister and his dentist", "His parents", "A priest and his wife", "Two actors", "The painting is called American Gothic, after the window in the background."],
   ["How do you play this instrument?", "Without touching it", "With a bow", "By blowing", "With your feet", "It is called a theremin. You just move your hands in the air near its antennas."],
-  ["What makes the strings of this instrument sound?", "A wheel with a crank", "Hammers", "A bow", "A pick", "It is a hurdy-gurdy. The wheel rubs the strings like an endless bow."],
-  ["Who traditionally plays these instruments?", "Aboriginal Australians", "Māori", "Zulus", "Inuit", "A didgeridoo is made from a trunk hollowed out by termites."],
+  ["What makes the strings of this instrument sound?", "A wheel with a crank", "Wooden hammers", "A bow", "A pick", "It is a hurdy-gurdy. The wheel rubs the strings like an endless bow."],
+  ["Who traditionally plays these instruments?", "Aboriginal Australians", "The Māori of New Zealand", "The Zulus of South Africa", "Inuit", "A didgeridoo is made from a trunk hollowed out by termites."],
   ["Which of these instruments is not played with a bow?", "Clarinet", "Violin", "Viola", "Cello", "You blow into a clarinet. A thin reed makes the sound."],
   ["Which of these tales was not written by Hans Christian Andersen?", "Cinderella", "The Little Mermaid", "The Snow Queen", "The Ugly Duckling", "Cinderella is much older. Perrault and the Brothers Grimm wrote famous versions."],
-  ["Which of these plays was not written by William Shakespeare?", "Cyrano de Bergerac", "Macbeth", "Othello", "The Tempest", "Cyrano was written by the Frenchman Edmond Rostand in the late 19th century."]
+  ["Which of these plays was not written by William Shakespeare?", "Cyrano de Bergerac", "Macbeth", "Othello", "The Taming of the Shrew", "Cyrano was written by the Frenchman Edmond Rostand in the late 19th century."]
  ],
  "uk": [
   ["Як називається школа чарів Гаррі Поттера?", "Гоґвортс", "Нарнія", "Мордор", "Азкабан", "Потяг до школи вирушає з платформи 9 і 3/4."],
@@ -106,10 +106,10 @@
   ["Яка богиня стоїть у мушлі на цій картині?", "Венера", "Мінерва", "Діана", "Юнона", "Боттічеллі намалював її в XV столітті. Картина висить у Флоренції."],
   ["Хто позував Гранту Вуду для цієї пари?", "Його сестра і стоматолог", "Його батьки", "Священник із дружиною", "Двоє акторів", "Картина зветься «Американська готика» — за вікном на задньому плані."],
   ["Як грають на цьому інструменті?", "Не торкаючись", "Смичком", "Дмухаючи", "Ногами", "Він зветься терменвокс. Руки лише рухаються в повітрі біля антен."],
-  ["Що змушує звучати струни цього інструмента?", "Колесо з ручкою", "Молоточки", "Смичок", "Медіатор", "Це колісна ліра. Колесо треться об струни, мов нескінченний смичок."],
-  ["Хто традиційно грає на цих інструментах?", "Корінні австралійці", "Маорі", "Зулуси", "Інуїти", "Діджериду роблять зі стовбура, який зсередини виїли терміти."],
+  ["Що змушує звучати струни цього інструмента?", "Колесо з ручкою", "Дерев'яні молоточки", "Смичок", "Медіатор", "Це колісна ліра. Колесо треться об струни, мов нескінченний смичок."],
+  ["Хто традиційно грає на цих інструментах?", "Корінні австралійці", "Новозеландські маорі", "Південноафриканські зулуси", "Інуїти", "Діджериду роблять зі стовбура, який зсередини виїли терміти."],
   ["На якому з цих інструментів не грають смичком?", "Кларнет", "Скрипка", "Альт", "Віолончель", "У кларнет дмуть. Звук у ньому створює тоненька тростина."],
   ["Яку з цих казок написав не Ганс Крістіан Андерсен?", "Попелюшка", "Русалонька", "Снігова королева", "Гидке каченя", "«Попелюшка» значно давніша. Відомі версії записали Перро та брати Грімм."],
-  ["Яку з цих п’єс написав не Вільям Шекспір?", "Сірано де Бержерак", "Макбет", "Отелло", "Буря", "«Сірано» написав француз Едмон Ростан наприкінці 19 століття."]
+  ["Яку з цих п’єс написав не Вільям Шекспір?", "Сірано де Бержерак", "Макбет", "Отелло", "Приборкання норовливої", "«Сірано» написав француз Едмон Ростан наприкінці 19 століття."]
  ]
 }

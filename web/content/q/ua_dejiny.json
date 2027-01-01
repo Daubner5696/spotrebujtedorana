@@ -3,7 +3,7 @@
  "sk": [
   ["V ktorom roku vyhlásila Ukrajina nezávislosť?", "1991", "1989", "1993", "1996", "Deň nezávislosti sa oslavuje 24. augusta."],
   ["Kto viedol kozácke povstanie, ktoré sa začalo v roku 1648?", "Bohdan Chmeľnyckyj", "Ivan Mazepa", "Petro Sahajdačnyj", "Pylyp Orlyk", "Jeho portrét je na päťhrivnovej bankovke."],
-  ["Kto podľa legendy založil Kyjev?", "Kyj, Šček, Choryv a Lybiď", "Askold a Dir", "Oleh a Ihor", "Boris a Hlib", "Traja bratia a sestra majú v Kyjeve pamätník."],
+  ["Kto podľa legendy založil Kyjev?", "Kyj, Šček, Choryv a Lybiď", "Kniežatá Askold a Dir", "Oleh a Ihor", "Boris a Hlib", "Traja bratia a sestra majú v Kyjeve pamätník."],
   ["Ktoré knieža pokrstilo Kyjevskú Rus?", "Volodymyr Veľký", "Jaroslav Múdry", "Sviatoslav", "Volodymyr Monomach", "Stalo sa to v roku 988."],
   ["Dcéra ktorého kniežaťa sa stala francúzskou kráľovnou?", "Jaroslava Múdreho", "Volodymyra Veľkého", "Danyla Haličského", "Ihora", "Volala sa Anna a vydala sa za Henricha I."],
   ["Kto bol v roku 1253 korunovaný za kráľa Rusi?", "Danylo Haličský", "Jaroslav Múdry", "Lev Danylovyč", "Roman Mstyslavyč", "Podľa jeho syna Leva dostal meno Ľvov."],
@@ -25,7 +25,7 @@
  "en": [
   ["In which year did Ukraine declare independence?", "1991", "1989", "1993", "1996", "Independence Day is celebrated on 24 August."],
   ["Who led the Cossack uprising that began in 1648?", "Bohdan Khmelnytsky", "Ivan Mazepa", "Petro Sahaidachny", "Pylyp Orlyk", "His portrait is on the five-hryvnia note."],
-  ["Who founded Kyiv, according to legend?", "Kyi, Shchek, Khoryv and Lybid", "Askold and Dir", "Oleh and Ihor", "Borys and Hlib", "The three brothers and their sister have a monument in Kyiv."],
+  ["Who founded Kyiv, according to legend?", "Kyi, Shchek, Khoryv and Lybid", "Princes Askold and Dir", "Oleh and Ihor", "Borys and Hlib", "The three brothers and their sister have a monument in Kyiv."],
   ["Which prince baptised Kyivan Rus?", "Volodymyr the Great", "Yaroslav the Wise", "Sviatoslav", "Volodymyr Monomakh", "It happened in 988."],
   ["Which prince's daughter became queen of France?", "Yaroslav the Wise", "Volodymyr the Great", "Danylo of Halych", "Ihor", "Her name was Anna and she married Henry I."],
   ["Who was crowned king of Rus in 1253?", "Danylo of Halych", "Yaroslav the Wise", "Lev Danylovych", "Roman Mstyslavych", "Lviv is named after his son Lev."],
@@ -47,7 +47,7 @@
  "uk": [
   ["У якому році Україна проголосила незалежність?", "1991", "1989", "1993", "1996", "День Незалежності святкують 24 серпня."],
   ["Хто очолив козацьке повстання, що почалося 1648 року?", "Богдан Хмельницький", "Іван Мазепа", "Петро Сагайдачний", "Пилип Орлик", "Його портрет є на банкноті 5 гривень."],
-  ["Хто за легендою заснував Київ?", "Кий, Щек, Хорив і Либідь", "Аскольд і Дір", "Олег та Ігор", "Борис і Гліб", "Троє братів і сестра мають у Києві пам'ятник."],
+  ["Хто за легендою заснував Київ?", "Кий, Щек, Хорив і Либідь", "Князі Аскольд і Дір", "Олег та Ігор", "Борис і Гліб", "Троє братів і сестра мають у Києві пам'ятник."],
   ["Який князь хрестив Київську Русь?", "Володимир Великий", "Ярослав Мудрий", "Святослав", "Володимир Мономах", "Це сталося 988 року."],
   ["Донька якого князя стала королевою Франції?", "Ярослава Мудрого", "Володимира Великого", "Данила Галицького", "Ігоря", "Її звали Анна, вона вийшла заміж за Генріха I."],
   ["Кого 1253 року коронували королем Русі?", "Данила Галицького", "Ярослава Мудрого", "Лева Даниловича", "Романа Мстиславича", "На честь його сина Лева назвали Львів."],

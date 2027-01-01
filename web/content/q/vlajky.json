@@ -39,7 +39,7 @@
   ["Ktorej krajine patrí táto vlajka?", "Mongolsko", "Kazachstan", "Južná Kórea", "Kirgizsko", "Zlatý znak vľavo sa volá sojombo a je národným symbolom."],
   ["Ktorej krajine patrí táto vlajka?", "Nový Zéland", "Austrália", "Spojené kráľovstvo", "Fidži", "Má štyri červené hviezdy. Austrálska vlajka ich má šesť a sú biele."],
   ["Ktorej krajine patrí táto vlajka?", "Kazachstan", "Uzbekistan", "Mongolsko", "Kirgizsko", "Pod slnkom letí stepný orol."],
-  ["Ktorej krajine patrí táto vlajka?", "Spojené kráľovstvo", "Austrália", "Nový Zéland", "USA", "Spája kríže svätého Juraja, Ondreja a Patrika. Wales v nej nemá nič."],
+  ["Ktorej krajine patrí táto vlajka?", "Spojené kráľovstvo", "Austrália", "Nový Zéland", "Spojené štáty americké", "Spája kríže svätého Juraja, Ondreja a Patrika. Wales v nej nemá nič."],
   ["Na ktorej z týchto vlajok nie je kríž?", "Poľsko", "Švédsko", "Švajčiarsko", "Grécko", "Kríž posunutý k žrdi majú na vlajke všetky severské štáty."],
   ["Na ktorej z týchto vlajok nie je polmesiac?", "Maroko", "Turecko", "Pakistan", "Alžírsko", "Maroko má na červenej vlajke len zelenú päťcípu hviezdu."],
   ["Na ktorej z týchto vlajok nie je vták?", "Srí Lanka", "Albánsko", "Zambia", "Egypt", "Na vlajke Srí Lanky je zlatý lev s mečom."]
@@ -82,7 +82,7 @@
   ["Which country does this flag belong to?", "Mongolia", "Kazakhstan", "South Korea", "Kyrgyzstan", "The golden sign on the left is called the soyombo and is a national symbol."],
   ["Which country does this flag belong to?", "New Zealand", "Australia", "United Kingdom", "Fiji", "It has four red stars. The Australian flag has six, all white."],
   ["Which country does this flag belong to?", "Kazakhstan", "Uzbekistan", "Mongolia", "Kyrgyzstan", "A steppe eagle flies beneath the sun."],
-  ["Which country does this flag belong to?", "United Kingdom", "Australia", "New Zealand", "USA", "It combines the crosses of St George, St Andrew and St Patrick. Wales is not represented."],
+  ["Which country does this flag belong to?", "United Kingdom", "Australia", "New Zealand", "United States", "It combines the crosses of St George, St Andrew and St Patrick. Wales is not represented."],
   ["Which of these flags has no cross on it?", "Poland", "Sweden", "Switzerland", "Greece", "All the Nordic countries have a cross on their flag, set towards the pole."],
   ["Which of these flags has no crescent moon?", "Morocco", "Turkey", "Pakistan", "Algeria", "Morocco’s red flag has only a green five-pointed star."],
   ["Which of these flags has no bird on it?", "Sri Lanka", "Albania", "Zambia", "Egypt", "Sri Lanka’s flag shows a golden lion holding a sword."]
@@ -125,7 +125,7 @@
   ["Якій країні належить цей прапор?", "Монголія", "Казахстан", "Південна Корея", "Киргизстан", "Золотий знак ліворуч зветься сойомбо, це національний символ."],
   ["Якій країні належить цей прапор?", "Нова Зеландія", "Австралія", "Велика Британія", "Фіджі", "На ньому чотири червоні зірки. На австралійському їх шість, і всі білі."],
   ["Якій країні належить цей прапор?", "Казахстан", "Узбекистан", "Монголія", "Киргизстан", "Під сонцем летить степовий орел."],
-  ["Якій країні належить цей прапор?", "Велика Британія", "Австралія", "Нова Зеландія", "США", "Він поєднує хрести святих Георгія, Андрія та Патрика. Уельс на ньому не представлений."],
+  ["Якій країні належить цей прапор?", "Велика Британія", "Австралія", "Нова Зеландія", "Сполучені Штати", "Він поєднує хрести святих Георгія, Андрія та Патрика. Уельс на ньому не представлений."],
   ["На якому з цих прапорів немає хреста?", "Польща", "Швеція", "Швейцарія", "Греція", "Хрест, зсунутий до древка, мають на прапорах усі країни Північної Європи."],
   ["На якому з цих прапорів немає півмісяця?", "Марокко", "Туреччина", "Пакистан", "Алжир", "На червоному прапорі Марокко є лише зелена п’ятикутна зірка."],
   ["На якому з цих прапорів немає птаха?", "Шрі-Ланка", "Албанія", "Замбія", "Єгипет", "На прапорі Шрі-Ланки зображено золотого лева з мечем."]

@@ -1,12 +1,12 @@
 {
  "levels": [1, 1, 1, 1, 1, 2, 1, 1, 2, 2, 2, 2, 2, 1, 2, 1, 2, 3],
  "sk": [
-  ["Čo sa tradične podáva k boršču?", "Pampušky s cesnakom", "Palacinky", "Knedle", "Ryža", "Je to mäkké kysnuté pečivo."],
+  ["Čo sa tradične podáva k boršču?", "Pampušky s cesnakom", "Palacinky s tvarohom", "Knedle", "Ryža so zeleninou", "Je to mäkké kysnuté pečivo."],
   ["Ako sa volá ukrajinské jedlo podobné plneným pirohom?", "Varenyky", "Deruny", "Holubci", "Syrnyky", "Plnia sa zemiakmi, tvarohom, kapustou aj višňami."],
   ["Z čoho sa pripravujú deruny?", "Zo zemiakov", "Z tvarohu", "Z pohánky", "Z kukurice", "Najchutnejšie sú so smotanou."],
   ["Ako sa volá svadobný chlieb?", "Korovaj", "Paska", "Pampuška", "Kalač", "Zdobia ho vtáčiky, kvety a klasy z cesta."],
   ["Čo je hlavnou surovinou štedrovečernej kutie?", "Pšenica", "Ryža", "Zemiaky", "Hrach", "Pridáva sa mak, med a orechy."],
-  ["Z čoho sa robí vianočný ďiduch?", "Zo snopu obilia", "Z vosku", "Z cesta", "Z hliny", "Má pripomínať predkov rodu."],
+  ["Z čoho sa robí vianočný ďiduch?", "Zo snopu obilia", "Z včelieho vosku", "Z medového cesta", "Z hliny", "Má pripomínať predkov rodu."],
   ["Cez čo skáču ľudia na sviatok Ivana Kupala?", "Cez oheň", "Cez potok", "Cez plot", "Cez lavičku", "Dievčatá pri ňom púšťajú po vode vence."],
   ["Ako sa volá dlhý drevený hudobný nástroj Huculov?", "Trembita", "Bandura", "Kobza", "Drymba", "Môže merať tri aj štyri metre."],
   ["Kedy je Deň vyšyvanky?", "Tretí májový štvrtok", "Prvý aprílový pondelok", "24. augusta", "Prvá júnová nedeľa", "Ľudia vtedy prídu vo vyšívanke do práce aj do školy."],
@@ -21,12 +21,12 @@
   ["Čo z tohto nie je ľudový tanec?", "Motanka", "Hopak", "Kolomyjka", "Arkan", "Motanka je látková bábika. Tradične sa vyrába bez ihly a často nemá tvár."]
  ],
  "en": [
-  ["What is traditionally served with borscht?", "Pampushky with garlic", "Pancakes", "Dumplings", "Rice", "They are soft buns made from yeast dough."],
+  ["What is traditionally served with borscht?", "Pampushky with garlic", "Pancakes with curd cheese", "Dumplings", "Rice with vegetables", "They are soft buns made from yeast dough."],
   ["What are Ukrainian filled dumplings called?", "Varenyky", "Deruny", "Holubtsi", "Syrnyky", "They are filled with potato, curd cheese, cabbage or cherries."],
   ["What are deruny made from?", "Potatoes", "Curd cheese", "Buckwheat", "Corn", "They taste best with sour cream."],
   ["What is the wedding bread called?", "Korovai", "Paska", "Pampushka", "Kalach", "It is decorated with birds, flowers and ears of wheat in dough."],
   ["What is the main ingredient of Christmas Eve kutia?", "Wheat", "Rice", "Potatoes", "Peas", "Poppy seeds, honey and nuts are added."],
-  ["What is the Christmas didukh made from?", "A sheaf of grain", "Wax", "Dough", "Clay", "It is meant to recall the family's ancestors."],
+  ["What is the Christmas didukh made from?", "A sheaf of grain", "Beeswax", "Honey dough", "Clay", "It is meant to recall the family's ancestors."],
   ["What do people jump over on Ivan Kupala night?", "A fire", "A stream", "A fence", "A bench", "Girls also float wreaths on the water."],
   ["What is the long wooden instrument of the Hutsuls called?", "Trembita", "Bandura", "Kobza", "Drymba", "It can be three or even four metres long."],
   ["When is Vyshyvanka Day?", "Third Thursday in May", "First Monday in April", "24 August", "First Sunday in June", "People wear embroidered shirts to work and to school."],
@@ -41,12 +41,12 @@
   ["Which of these is not a folk dance?", "Motanka", "Hopak", "Kolomyika", "Arkan", "A motanka is a rag doll. By tradition it is made without a needle and often has no face."]
  ],
  "uk": [
-  ["Що традиційно подають до борщу?", "Пампушки з часником", "Млинці", "Кнедлі", "Рис", "Це м'яка здоба з дріжджового тіста."],
+  ["Що традиційно подають до борщу?", "Пампушки з часником", "Млинці з сиром", "Кнедлі", "Рис з овочами", "Це м'яка здоба з дріжджового тіста."],
   ["Яку страву з тіста начиняють картоплею, сиром або вишнями?", "Вареники", "Деруни", "Голубці", "Сирники", "Їх подають зі сметаною або зі шкварками."],
   ["З чого готують деруни?", "З картоплі", "Із сиру", "З гречки", "З кукурудзи", "Найсмачніші вони зі сметаною."],
   ["Як називається весільний хліб?", "Коровай", "Паска", "Пампушка", "Калач", "Його прикрашають пташками, квітами й колосками з тіста."],
   ["Що є основою різдвяної куті?", "Пшениця", "Рис", "Картопля", "Горох", "Додають мак, мед і горіхи."],
-  ["З чого роблять різдвяного дідуха?", "Зі снопа збіжжя", "З воску", "З тіста", "З глини", "Він має нагадувати про предків роду."],
+  ["З чого роблять різдвяного дідуха?", "Зі снопа збіжжя", "З бджолиного воску", "З медового тіста", "З глини", "Він має нагадувати про предків роду."],
   ["Через що стрибають на Івана Купала?", "Через вогонь", "Через струмок", "Через паркан", "Через лавку", "Дівчата тоді пускають на воду вінки."],
   ["Як називається довгий дерев'яний інструмент гуцулів?", "Трембіта", "Бандура", "Кобза", "Дримба", "Вона може мати три й навіть чотири метри."],
   ["Коли відзначають День вишиванки?", "Третій четвер травня", "Перший понеділок квітня", "24 серпня", "Перша неділя червня", "Люди одягають вишиванку на роботу й до школи."],

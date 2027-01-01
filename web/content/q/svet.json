@@ -26,7 +26,7 @@
   ["Na ktorých dvoch svetadieloch leží Istanbul?", "Európa a Ázia", "Ázia a Afrika", "Európa a Afrika", "Ázia a Austrália", "Rozdeľuje ho úžina Bospor."],
   ["Ktoré mesto je hlavným mestom Kazachstanu?", "Astana", "Almaty", "Taškent", "Biškek", "V rokoch 2019 až 2022 sa volalo Nur‑Sultan."],
   ["V ktorom meste je tento most?", "San Francisco", "New York", "Sydney", "Lisabon", "Most Golden Gate má farbu s názvom medzinárodná oranžová."],
-  ["Za čím chodia ľudia do tejto budovy v Sydney?", "Za operou a koncertmi", "Za žralokmi", "Za športom", "Za lietadlami", "Strechu pokrýva vyše milión keramických dlaždíc."],
+  ["Za čím chodia ľudia do tejto budovy v Sydney?", "Za operou a koncertmi", "Za žralokmi v akváriu", "Za športovými zápasmi", "Za lietadlami", "Strechu pokrýva vyše milión keramických dlaždíc."],
   ["V ktorej krajine nájdete túto stavbu vytesanú do skaly?", "Jordánsko", "Egypt", "Turecko", "Irak", "Volá sa Kláštor a patrí k starovekému mestu Petra."],
   ["Ktorá sopka je na fotke?", "Fudži", "Vezuv", "Etna", "Kilimandžáro", "S výškou 3 776 metrov je to najvyšší vrch Japonska."],
   ["Kto postavil toto mesto v horách?", "Inkovia", "Aztékovia", "Mayovia", "Rimania", "Machu Picchu v Peru leží asi 2 400 metrov nad morom."],
@@ -36,7 +36,7 @@
   ["Nad ktorým mestom stojí táto socha?", "Rio de Janeiro", "Buenos Aires", "Mexiko", "Lima", "Kristus Spasiteľ meria bez podstavca 30 metrov."],
   ["Ktorá z týchto krajín neleží v Afrike?", "Jordánsko", "Keňa", "Maroko", "Ghana", "Jordánsko je v Ázii. Preslávilo ho skalné mesto Petra."],
   ["Ktorý z týchto štátov neleží na ostrove?", "Gambia", "Island", "Kuba", "Madagaskar", "Gambia sa tiahne pozdĺž rieky a okrem pobrežia ju obklopuje Senegal."],
-  ["Ktorá z týchto krajín má prístup k moru?", "Bosna a Hercegovina", "Bolívia", "Paraguaj", "Mongolsko", "Pri meste Neum má Bosna asi 20 kilometrov pobrežia Jadranu."]
+  ["Ktorá z týchto krajín má prístup k moru?", "Bosna a Hercegovina", "Bolívia", "Paraguaj", "Severné Macedónsko", "Pri meste Neum má Bosna asi 20 kilometrov pobrežia Jadranu."]
  ],
  "en": [
   ["What is the capital of Australia?", "Canberra", "Sydney", "Melbourne", "Perth", "It was founded in 1913 as a compromise between Sydney and Melbourne."],
@@ -63,7 +63,7 @@
   ["On which two continents does Istanbul lie?", "Europe and Asia", "Asia and Africa", "Europe and Africa", "Asia and Australia", "The Bosphorus strait divides it."],
   ["What is the capital of Kazakhstan?", "Astana", "Almaty", "Tashkent", "Bishkek", "From 2019 to 2022 it was called Nur‑Sultan."],
   ["Which city is this bridge in?", "San Francisco", "New York", "Sydney", "Lisbon", "The Golden Gate Bridge is painted a colour called International Orange."],
-  ["What do people go to this Sydney building for?", "Opera and concerts", "Sharks", "Sport", "Planes", "Its roof is covered with more than a million ceramic tiles."],
+  ["What do people go to this Sydney building for?", "Opera and concerts", "Sharks in an aquarium", "Sports matches", "Planes", "Its roof is covered with more than a million ceramic tiles."],
   ["In which country is this building carved into the rock?", "Jordan", "Egypt", "Turkey", "Iraq", "It is called the Monastery and belongs to the ancient city of Petra."],
   ["Which volcano is in the photo?", "Mount Fuji", "Vesuvius", "Etna", "Kilimanjaro", "At 3,776 metres, it is the highest mountain in Japan."],
   ["Who built this city in the mountains?", "The Incas", "The Aztecs", "The Maya", "The Romans", "Machu Picchu in Peru lies about 2,400 metres above sea level."],
@@ -73,7 +73,7 @@
   ["Which city does this statue overlook?", "Rio de Janeiro", "Buenos Aires", "Mexico City", "Lima", "Christ the Redeemer is 30 metres tall without its pedestal."],
   ["Which of these countries is not in Africa?", "Jordan", "Kenya", "Morocco", "Ghana", "Jordan is in Asia. It is famous for the rock-cut city of Petra."],
   ["Which of these countries is not on an island?", "The Gambia", "Iceland", "Cuba", "Madagascar", "The Gambia follows a river and, apart from its coast, is surrounded by Senegal."],
-  ["Which of these countries has a sea coast?", "Bosnia and Herzegovina", "Bolivia", "Paraguay", "Mongolia", "Bosnia has about 20 kilometres of Adriatic coast at the town of Neum."]
+  ["Which of these countries has a sea coast?", "Bosnia and Herzegovina", "Bolivia", "Paraguay", "North Macedonia", "Bosnia has about 20 kilometres of Adriatic coast at the town of Neum."]
  ],
  "uk": [
   ["Яка столиця Австралії?", "Канберра", "Сідней", "Мельбурн", "Перт", "Місто заснували 1913 року, бо за титул сперечалися Сідней і Мельбурн."],
@@ -100,7 +100,7 @@
   ["На яких двох частинах світу лежить Стамбул?", "Європа й Азія", "Азія й Африка", "Європа й Африка", "Азія й Австралія", "Його розділяє протока Босфор."],
   ["Яке місто є столицею Казахстану?", "Астана", "Алмати", "Ташкент", "Бішкек", "У 2019–2022 роках воно називалося Нур‑Султан."],
   ["У якому місті цей міст?", "Сан-Франциско", "Нью-Йорк", "Сідней", "Лісабон", "Міст Золоті Ворота має колір, що зветься міжнародний помаранчевий."],
-  ["Для чого люди ходять до цієї будівлі в Сіднеї?", "На оперу й концерти", "Дивитися на акул", "На спорт", "На літаки", "Дах укриває понад мільйон керамічних плиток."],
+  ["Для чого люди ходять до цієї будівлі в Сіднеї?", "На оперу й концерти", "Дивитися на акул в акваріумі", "На спортивні матчі", "На літаки", "Дах укриває понад мільйон керамічних плиток."],
   ["У якій країні ця споруда, вирубана в скелі?", "Йорданія", "Єгипет", "Туреччина", "Ірак", "Вона зветься Монастир і належить до стародавнього міста Петра."],
   ["Який вулкан на фото?", "Фудзі", "Везувій", "Етна", "Кіліманджаро", "Це найвища гора Японії, її висота 3776 метрів."],
   ["Хто збудував це місто в горах?", "Інки", "Ацтеки", "Мая", "Римляни", "Мачу-Пікчу в Перу лежить на висоті близько 2400 метрів над рівнем моря."],
@@ -110,6 +110,6 @@
   ["Над яким містом стоїть ця статуя?", "Ріо-де-Жанейро", "Буенос-Айрес", "Мехіко", "Ліма", "Статуя Христа-Спасителя має 30 метрів без постаменту."],
   ["Яка з цих країн розташована не в Африці?", "Йорданія", "Кенія", "Марокко", "Гана", "Йорданія лежить в Азії. Її прославило скельне місто Петра."],
   ["Яка з цих держав розташована не на острові?", "Гамбія", "Ісландія", "Куба", "Мадагаскар", "Гамбія тягнеться вздовж річки, а навколо неї, крім узбережжя, — Сенегал."],
-  ["Яка з цих країн має вихід до моря?", "Боснія і Герцеговина", "Болівія", "Парагвай", "Монголія", "Біля міста Неум Боснія має близько 20 кілометрів узбережжя Адріатики."]
+  ["Яка з цих країн має вихід до моря?", "Боснія і Герцеговина", "Болівія", "Парагвай", "Північна Македонія", "Біля міста Неум Боснія має близько 20 кілометрів узбережжя Адріатики."]
  ]
 }
