@@ -16,7 +16,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'clay', country: '', topics: [], barena: 'mix', bots: 0, sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
-const VERSION = 59; // zapisuje vydat.py
+const VERSION = 60; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -463,8 +463,9 @@ async function intro() {
   afterIntro = () => { for (const el of [logo, dark, box, digits]) el.getAnimations().forEach(a => a.cancel()); logo.style.display = 'none'; logo.innerHTML = ''; dark.style.opacity = 0; box.classList.remove('on', 'glow'); extras.forEach(el => el.remove()); stage.classList.remove('outro', 'roh'); };
 
   await nap(1100);
-  for (let s = 57; s < 60 && !skipped; s++) { Sfx.play('tick'); turn('23:59:' + s); if (clay()) digits.animate([{ transform: 'none' }, { transform: `scale(${1.012 + (s - 56) * .008})`, offset: .12, easing: IO }, { transform: 'none', offset: .5 }, { transform: 'none' }], 1000); await nap(1000); }
-  if (!skipped) { Sfx.play('gong'); turn('00:00:00'); box.classList.add('glow'); if (clay()) ring3(digits); }
+  // Číslice sa prekreslia naraz a pohyb začne až o dve snímky neskôr, aby TV pri zväčšovaní a zvonení už nič nekreslila
+  for (let s = 57; s < 60 && !skipped; s++) { Sfx.play('tick'); turn('23:59:' + s); if (clay()) at(40, () => digits.animate([{ transform: 'none' }, { transform: `scale(${1.012 + (s - 56) * .008})`, offset: .12, easing: IO }, { transform: 'none', offset: .5 }, { transform: 'none' }], 900)); await nap(1000); }
+  if (!skipped) { Sfx.play('gong'); turn('00:00:00'); box.classList.add('glow'); if (clay()) at(40, () => ring3(digits)); }
   await nap(2100);
 
   // Svetlo sa jemne rozkmitá a rozsvieti, hodiny sa do neho rozplynú
@@ -698,7 +699,7 @@ async function farewell() {
     // Ten istý budík ako v úvode odbije šesť ráno a spoza okraja vyjde slnko
     const alarm = box.querySelector('.alarm'), tick = clockFace(alarm.firstChild, '05:59:59');
     go(alarm, [{ opacity: 0 }, { opacity: 1 }], 350); await later(1000);
-    tick('06:00:00'); Sfx.play('gong'); ring3(alarm.firstChild);
+    tick('06:00:00'); Sfx.play('gong'); await later(40); ring3(alarm.firstChild);
     go(box.querySelector('.sun'), [{ transform: 'translateY(430px) rotate(-14deg)' }, { transform: 'translateY(-16px) rotate(2deg)', offset: .8 }, { transform: 'none' }], 1900);
   }
   go(box.querySelector('.dawn'), [{ opacity: 0, transform: 'translateY(260px)' }, { opacity: 1, transform: 'none' }], 1700); // noc sa končí, zdola svitá
