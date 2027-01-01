@@ -98,6 +98,8 @@ async function samAsk(i, packs) {
   }
   drawTags(); const view2 = p.view;
   await digest(3400, fact.length * 40);
+  // Po komentári vidlička netrpezlivo ťukne o policu a cinkne
+  sam.el.querySelector('.sway').animate([{ transform: 'none' }, { transform: 'rotate(1.6deg)', offset: .35, easing: IN }, { transform: 'rotate(-.9deg)', offset: .55, easing: OUT }, { transform: 'none' }], { duration: 420 / speed }); setTimeout(() => Sfx.play('clink'), 230 / speed); await rest(450);
   if (p.view === view2) show(p, wait('w_tv', ''));
   return back;
 }

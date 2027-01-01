@@ -98,7 +98,7 @@ const Sfx = (() => {
     boom: () => { tone(120, .9, { to: 24, vol: .95, type: 'sine' }); hiss(650, .9, { vol: .95 }); hiss(2600, .35, { vol: .5, type: 'bandpass' }); [0, .13, .24, .4].forEach((at, i) => hiss(900 - i * 120, .14, { at: .45 + at, vol: .32, type: 'bandpass' })); },
     lie: () => { [622, 554, 494, 370].forEach((f, i) => tone(f, .19, { at: i * .13, vol: .17, type: 'square', to: f * .94 })); tone(185, .5, { at: .54, to: 120, vol: .22, type: 'sawtooth' }); },
     pop: () => tone(420, .1, { to: 760 }), ready: () => [660, 990].forEach((f, i) => tone(f, .16, { at: i * .12, vol: .22, type: 'sine' })), tick: () => tone(1100, .04, { vol: .12, type: 'square' }), move: () => tone(520, .05, { vol: .12 }),
-    whoosh: () => hiss(1400, .35, { vol: .2, type: 'bandpass' }), thud: () => { tone(110, .3, { to: 40, vol: .6, type: 'sine' }); hiss(500, .15); },
+    clink: () => [2480, 3970, 6150].forEach((f, i) => tone(f, .42 - i * .1, { vol: .16 - i * .04, type: 'sine' })), whoosh: () => hiss(1400, .35, { vol: .2, type: 'bandpass' }), thud: () => { tone(110, .3, { to: 40, vol: .6, type: 'sine' }); hiss(500, .15); },
     ice: () => [1800, 2300, 2900, 2100].forEach((f, i) => tone(f, .25, { at: i * .05, vol: .12, type: 'sine' })),
     ketchup: () => { hiss(700, .4, { vol: .5 }); tone(190, .3, { to: 70, vol: .3 }); }, mould: () => [160, 150, 170, 140].forEach((f, i) => tone(f, .12, { at: i * .08, type: 'sawtooth', vol: .15 })),
     slam: () => { tone(80, .5, { to: 30, vol: .8, type: 'sine' }); hiss(350, .4, { vol: .7 }); }, dark: () => tone(500, .6, { to: 60, vol: .25, type: 'sine' }),

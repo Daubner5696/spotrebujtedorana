@@ -16,7 +16,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 let SEASONS = [], season = null;
 let LANG, PACKS, MODES, THEMES, ESTIMATES, SORTS, HINTS, LIES, Q = {};
 let cfg = { lang: 'sk', game: 'quiz', mode: '', dmode: '', dtime: 70, smood: 0, theme: '', len: 8, level: 0, gfx: 'clay', country: '', topics: [], barena: 'mix', bots: 0, sound: true, voice: true, story: true, snow: true, ...load('cfg', {}), pmood: 1 }; // Spicy sa nepamätá, po každom zapnutí ho treba znova potvrdiť
-const VERSION = 58; // zapisuje vydat.py
+const VERSION = 59; // zapisuje vydat.py
 let rules, theme, news = null, url = '', ws;
 let used = new Set(load('used2', []));
 const players = new Map();
@@ -24,7 +24,7 @@ const players = new Map();
 const gameOf = m => m.draw ? 'draw' : m.soul ? 'soul' : m.battle ? 'bitka' : 'quiz', quizzing = () => gameOf(rules) === 'quiz', modesNow = () => MODES.filter(m => gameOf(m) === cfg.game), modeKey = () => ({ draw: 'dmode', soul: 'smode', bitka: 'bmode' })[cfg.game] || 'mode';
 const pickRules = () => { if (!modesNow().length) cfg.game = 'quiz'; rules = modesNow().find(m => m.id === cfg[modeKey()]) || modesNow()[0]; };
 let hurried = null; // vyhodnotenie: false = dá sa preskočiť, true = preskočené
-let mode = 'intro', input = null, clock = { left: 0, total: 1, show: false }, paused = false, lonely = false, lonelyT = 0, ending = false, aborted = false, skip = null;
+let pickle = null, mode = 'intro', input = null, clock = { left: 0, total: 1, show: false }, paused = false, lonely = false, lonelyT = 0, ending = false, aborted = false, skip = null;
 
 const L = (obj, l = cfg.lang) => obj[l] || obj.en || Object.values(obj)[0];
 let onPc = false; // PC verzia: má klávesnicu, preto iné texty (kľúč s _pc), kurzor sa skrýva a okno sa vie zavrieť
@@ -43,7 +43,7 @@ function connect() {
 const raw = (id, data) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ to: id, data })); };
 function show(p, view) {
   p.view = view;
-  if (p.online) raw(p.id, { ...view, left: clock.show ? clock.left : 0, me: { name: p.name, look: p.look }, lang: p.lang, theme: colors(), gfx: clay() ? '3d' : '2d', hat: food.hat || false, snd: !!cfg.sound, paused, team: p.team === undefined ? null : { bg: TEAMS[p.team][clay() ? 'deep' : 'light'], name: teamName(p.team, p.lang), c: TEAMS[p.team].c } });
+  if (p.online) raw(p.id, { ...view, left: clock.show ? clock.left : 0, me: { name: p.name, look: p.look }, lang: p.lang, theme: colors(), gfx: clay() ? '3d' : '2d', hat: food.hat || false, snd: !!cfg.sound, paused, pickle: pickle ? 2 : pickling() ? 1 : 0, team: p.team === undefined ? null : { bg: TEAMS[p.team][clay() ? 'deep' : 'light'], name: teamName(p.team, p.lang), c: TEAMS[p.team].c } });
 }
 const each = fn => { for (const p of all()) show(p, fn(p)); };
 const wait = (title, text, v = {}) => ({ v: 'wait', title, text, vars: v });
@@ -74,6 +74,7 @@ function receive(id, m) {
   } else if (m.t === 'look' && open) {
     if (FOODS[m.id] && !all().some(x => x.look === m.id)) { p.look = m.id; greet(p); Sfx.play('pop'); lobbyChanged(); act(p, 'hop'); }
   } else if (m.t === 'start') { if (open && mode !== 'intro' && p === host()) start(); }
+  else if (m.t === 'pickle') pickled();
   else if (input && !paused) input(p, m);
 }
 const all = () => [...players.values()];
@@ -603,7 +604,9 @@ function home(hint = '') {
     const fresh = !p.pinned; p.pinned = true;
     return `<div class="slot on ${fresh ? 'fresh' : ''} ${p.online ? '' : 'gone'}" style="--c:${FOODS[p.look].color}">${look(p.look, p.mood)}<b style="font-size:${fitName(p.name, 108, 30)}px">${esc(p.name)}</b></div>`;
   });
-  draw3(`<div class="home"><h1>${esc(words[0])}<br>${esc(words.slice(1).join(' '))}</h1>
+  // Nadpis drží na dverách ako magnetické písmenká, každé trochu inak nakrivo
+  const letters = w => [...w].map((c, i) => c === ' ' ? ' ' : `<i style="transform:rotate(${[-3, 2, -1, 3, -2, 1, 2, -3, 1][(i + w.length) % 9]}deg) translateY(${[0, 3, -2, 1, -3, 2][i % 6]}px)">${esc(c)}</i>`).join('');
+  draw3(`<div class="home"><h1 class="abc" aria-label="${esc(T('title'))}">${letters(words[0])}<br>${letters(words.slice(1).join(' '))}</h1>
     <div class="lead">${button('start', esc(T('start')), start, s ? '' : 'wide')}${s ? button('season', `<span><small>${esc(T('season', { x: until }))}</small>${esc(L(s.name)).replace(/ (a|and|і|та|й) /, ' $1<br>').replace(/ (?=[^<]*$)/g, '&nbsp;')}<br><em>${esc(T('s_' + seasonMode()))}</em></span>${clay() && s.image ? thing(s.id) : `<i class="emoji">${s.icon}</i>`}`, () => { cfg.seasons = { ...cfg.seasons, [s.id]: after(['mix', 'only', 'off'], seasonMode()) }; saveCfg(); home(); }, 'season ' + seasonMode()) : ''}</div>
     <div class="tiles">${tile('game', rules.draw || rules.soul ? `<i class="emoji">${emo(rules.draw ? '🎨' : '🛋️')}</i>` : art('crown', '👑'), L(rules.name), rules.battle ? T('b_goal') : rules.solo ? T('sam_night') : T('len' + cfg.len))}${rules.battle ? tile('arena', `<i class="emoji spar">${look('redkovka', 'ready')}${look('vajce', 'bad')}</i>`, T(cfg.barena === 'mix' ? 'b_mix' : 'b_arena' + cfg.barena), bots() ? T('b_nbots', { n: bots() }) : '') : rules.soul ? tile('soul', `<i class="emoji">${clay() ? PROP.chilli() : '🌶️'}${spicy() ? '<s class="s18">18+</s>' : ''}</i>`, rules.duo ? T('pmood' + cfg.pmood) : T('mood' + cfg.smood), '') : rules.draw ? tile('words', `<i class="emoji">${emo('✏️')}</i>`, T('d_secs', { n: cfg.dtime }), rules.draw === 'guess' ? T('lvl' + cfg.level) : '') : tile('questions', art('svet', '🌍'), rules.hints || rules.liar ? L(rules.name) : seasonMode() === 'only' ? L(s.name) : `${T('c_' + country())} · ${allTopics() ? T('all') : T('some', { n: chosen().length, m: topics().length })}`, rules.hints || rules.liar ? T('ownq') : T('lvl' + cfg.level))}${tile('look', art('dark', '💡'), T('_name'), `${T('gfx_' + cfg.gfx)} · ${T(cfg.sound ? 'on' : 'off')}`)}</div>
     ${!hint && hello && all().includes(hello.p) ? `<p class="hello"><b>${esc(fullName(hello.p))}</b>${esc(hello.text)}</p>` : `<p>${esc(hint || (news ? T('newhint', { n: news.version }) : all().length ? L(rules.desc) : T('samewifi')))}</p>`}
@@ -623,7 +626,23 @@ function tune() { const ready = spicy() ? loadKab() : redress(), was = stage.cla
 // Opona pri zapnutí a vypnutí Pikantného: zatiahne sa, chladnička sa za ňou prezlečie a až potom sa rozhrnie.
 // Hýbu sa len dva hotové obrázky. OK alebo ťuknutie ju preskočí, ostatné klávesy počkajú
 let veil = null;
-async function curtain(change) {
+// Uhorka na mobile v Pikantnom: opona zakryje hru a spýta sa, druhé ťuknutie vedie rovno do menu. TV neprezradí, kto ťukol
+function pickling() { return mode === 'game' && !ending && !!rules.duo && cfg.pmood === 2; }
+async function pickled() {
+  if (pickle) { if (performance.now() - pickle.at > 900) pickle.sure(true); return; }
+  if (veil || !pickling()) return;
+  const was = paused, sleep = ms => new Promise(r => setTimeout(r, ms)); let end = false;
+  pickle = { at: performance.now() }; const answer = new Promise(r => { pickle.sure = r; });
+  stage.classList.add('pickled'); setPaused(true);
+  await curtain(async el => {
+    const q = document.createElement('div'); q.innerHTML = `<h2>${esc(T('pickle_ask'))}</h2><p>${esc(T('pickle_ask2'))}</p>`; el.append(q);
+    end = await Promise.race([answer, sleep(10000).then(() => false)]); q.remove();
+    if (end) { aborted = true; for (let i = 0; i < 25 && mode === 'game'; i++) await sleep(100); }
+  }, 14000);
+  pickle = null; stage.classList.remove('pickled');
+  if (!end) { setPaused(was); alone(); }
+}
+async function curtain(change, most = 2500) {
   if (veil) return;
   const el = veil = document.createElement('div'), sleep = ms => new Promise(r => setTimeout(r, ms)); el.id = 'opona'; el.innerHTML = '<i></i><i class="r"></i>';
   let hurry = false, moves = [], changed = false;
@@ -637,7 +656,7 @@ async function curtain(change) {
     if (clay()) { const i = new Image(); i.src = 'clay/opona.webp'; loadClay.keep.push(i); await Promise.race([i.decode().catch(() => {}), sleep(800)]); }
     stage.append(el); Sfx.play('whoosh');
     await slide(104, 0, 560, 'cubic-bezier(.3,0,.25,1)');
-    changed = true; await Promise.race([change(), sleep(2500)]); await sleep(hurry ? 60 : 180);
+    changed = true; await Promise.race([change(el), sleep(most)]); await sleep(hurry ? 60 : 180);
     Sfx.play('whoosh'); await slide(0, 104, 680, 'cubic-bezier(.5,0,.3,1)');
   } finally {
     for (const t of ['keydown', 'click']) removeEventListener(t, skip, true);

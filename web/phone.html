@@ -21,14 +21,14 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
   html, body { height:100%; overflow:hidden; background:var(--wall); color:var(--text); font:19px/1.3 var(--cond); user-select:none; -webkit-user-select:none; }
   body { display:flex; flex-direction:column; height:100vh; height:100dvh; background:linear-gradient(var(--wall),var(--wall2)); }
   #me { display:flex; align-items:center; gap:10px; padding:6px 16px; min-height:54px; font-weight:700; font-size:21px; background:var(--paper); color:var(--ink); } #me:empty { visibility:hidden; } #me svg { width:34px; height:42px; }
-  #me { padding-right:66px; } #snd { position:fixed; top:3px; right:8px; width:48px; min-height:48px; padding:10px; background:none; box-shadow:none !important; color:var(--ink); } #snd svg { display:block; width:28px; height:28px; } #snd .x { display:none; } #snd.off .x { display:inline; } #snd.off .w { display:none; }
+  .langs button { white-space:nowrap; padding-left:4px !important; padding-right:4px !important; font-size:min(calc(18px*var(--k,1)),4.3vw) !important; } #me { padding-right:66px; } #pickle { display:none; position:fixed; top:3px; right:58px; width:48px; min-height:48px; padding:7px; background:none !important; box-shadow:none !important; z-index:10; } #pickle svg { display:block; width:34px; height:34px; } .pick #pickle { display:block; } .pick #me { padding-right:116px; } .full #pickle { top:calc(3px + env(safe-area-inset-top)); right:calc(110px + env(safe-area-inset-right)); } .full.pick #me, .full .pick #me { padding-right:calc(168px + env(safe-area-inset-right)) !important; } #snd { position:fixed; top:3px; right:8px; width:48px; min-height:48px; padding:10px; background:none; box-shadow:none !important; color:var(--ink); } #snd svg { display:block; width:28px; height:28px; } #snd .x { display:none; } #snd.off .x { display:inline; } #snd.off .w { display:none; }
   /* Celá obrazovka: vpravo hore pribudne X a zvuk sa posunie vedľa neho */
   #quit { position:fixed; top:0; right:0; z-index:10; display:none; width:60px; min-height:54px; padding:12px 16px; background:none; box-shadow:none !important; color:var(--ink); } #quit svg { display:block; width:28px; height:28px; }
   .full #quit { display:block; top:env(safe-area-inset-top); right:env(safe-area-inset-right); } .full #snd { top:calc(3px + env(safe-area-inset-top)); right:calc(60px + env(safe-area-inset-right)); } .full #me { padding-top:calc(6px + env(safe-area-inset-top)); padding-right:calc(118px + env(safe-area-inset-right)); }
   #time { height:7px; background:var(--pop); transform-origin:left; transform:scaleX(0); }
   main { flex:1; min-height:0; overflow:auto; padding:16px 16px max(16px,env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:calc(12px*var(--k,1)); }
   main.center { justify-content:center; text-align:center; }
-  h1 { font-size:calc(54px*var(--k,1)); line-height:.92; font-weight:700; letter-spacing:-.03em; text-transform:uppercase; text-wrap:balance; }
+  h1 { font-size:min(calc(54px*var(--k,1)),calc((100vw - 48px)/6.4)); line-height:.92; font-weight:700; letter-spacing:-.03em; text-transform:uppercase; text-wrap:balance; }
   h2 { font-size:calc(32px*var(--k,1)); line-height:1.08; font-weight:700; text-wrap:balance; }
   p { text-wrap:pretty; }
   label { font-weight:700; text-align:left; }
@@ -101,7 +101,7 @@ setView(); addEventListener('orientationchange', function () { setTimeout(setVie
 </style>
 </head>
 <body>
-<header id="me"></header><button id="snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor" stroke-linejoin="round"/><path class="w" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><button id="quit" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="time"></div><main id="app"></main>
+<header id="me"></header><button id="pickle" type="button"><svg viewBox="0 0 40 40"><g transform="rotate(-38 20 20)"><rect x="3" y="12" width="34" height="16" rx="8" fill="#4f9a3a" stroke="#24541d" stroke-width="2"/><path d="M9 17h9M22 16h8M12 23h7M24 23h6" stroke="#a9d77a" stroke-width="2" stroke-linecap="round"/><path d="M3 20h-3" stroke="#24541d" stroke-width="3" stroke-linecap="round"/></g></svg></button><button id="snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor" stroke-linejoin="round"/><path class="w" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><button id="quit" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="time"></div><main id="app"></main>
 <div id="turn" role="status"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="42" height="74" rx="8" fill="#fffdf6"/><rect x="34" y="66" width="74" height="42" rx="8" fill="#ffd21f"/><path d="M70 22q26 2 28 28M88 41l10 10 9-11"/></svg><span></span><small></small></div>
 <div id="over" role="status"><h2></h2><p></p></div>
 <script src="art.js"></script>
@@ -126,6 +126,7 @@ const buzz = p => { if (navigator.vibrate) navigator.vibrate(p); };
 // Zvuky hrajú, keď sú zapnuté na TV aj na tomto mobile. Prehliadač ich pustí až po prvom ťuknutí
 let mySound = localStorage.getItem('sound') !== '0', tvSound = true;
 const setSound = () => { Sfx.on = mySound && tvSound; $('#snd').classList.toggle('off', !mySound); $('#snd').setAttribute('aria-pressed', mySound); };
+$('#pickle').onclick = () => { send({ t: 'pickle' }); if (navigator.vibrate) navigator.vibrate(30); };
 $('#snd').onclick = () => { mySound = !mySound; localStorage.setItem('sound', mySound ? '1' : '0'); setSound(); Sfx.play('pop'); };
 for (const e of ['pointerdown', 'pointerup', 'click']) addEventListener(e, () => { Sfx.wake(); stayAwake(); }, true);
 // Aby mobil počas hry nezhasol: oficiálny zámok obrazovky funguje len cez https, preto na pozadí beží neviditeľné video.
@@ -151,7 +152,7 @@ app.addEventListener('click', e => { const b = e.target.closest('button'); if (b
 function cover(a, b) { over.classList.toggle('on', !!a); if (a) { over.children[0].textContent = T(a); over.children[1].textContent = T(b); } }
 const send = m => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
 const join = () => send({ t: 'join', name: localStorage.getItem(key('name')) || '', lang });
-function setLang(l) { lang = l; localStorage.setItem(key('lang'), l); document.documentElement.lang = l; document.title = T('title'); $('#snd').setAttribute('aria-label', T('sound')); $('#quit').setAttribute('aria-label', T('away_x')); }
+function setLang(l) { lang = l; localStorage.setItem(key('lang'), l); document.documentElement.lang = l; document.title = T('title'); $('#snd').setAttribute('aria-label', T('sound')); $('#pickle').setAttribute('aria-label', T('pickle')); $('#quit').setAttribute('aria-label', T('away_x')); }
 
 // Celá obrazovka: prehliadač ju dovolí len na ťuknutie, preto sa zapína pri vstupe do hry. Kde to nejde (iPhone), ostane všetko po starom
 const goFull = () => { const e = document.documentElement; if (document.fullscreenEnabled && !document.fullscreenElement && matchMedia('(pointer:coarse)').matches) e.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); };
@@ -222,7 +223,8 @@ function render(m) {
   if (m.me) { me = m.me; $('#me').innerHTML = pic(me.look) + esc(me.name); }
   if ('team' in m) { document.body.style.background = m.team ? `linear-gradient(${m.team.bg})` : ''; if (m.team) $('#me').insertAdjacentHTML('beforeend', `<span class="team" style="background:${m.team.c}">${esc(m.team.name)}</span>`); }
   for (const [k, c] of Object.entries(m.theme || {})) document.documentElement.style.setProperty('--' + k, c);
-  if (m.paused) cover('pause', 'pause2');
+  document.body.classList.toggle('pick', !!m.pickle);
+  if (m.paused) m.pickle === 2 ? cover('pickle_ask', 'pickle_ask2') : cover('pause', 'pause2');
   frozen = m.paused; total = m.left || 0; deadline = performance.now() + total;
   app.className = ''; sideways(m.v === 'draw');
   // Pípne a zavibruje, keď je hráč na rade. Pri tej istej otázke (nápoveda, chyba, návrat z pauzy) už nie
@@ -291,7 +293,7 @@ function fitRead() { const el = $('.read'); app.classList.toggle('reading', !!el
 function form() {
   app.className = 'center'; $('#me').innerHTML = '';
   const typed = $('#name') ? $('#name').value : localStorage.getItem(key('name')) || '';
-  app.innerHTML = `<h1>${esc(T('title'))}</h1><p>${esc(T('tagline'))}</p><form style="display:grid;gap:12px;margin-top:14px"><div class="row" style="display:grid;grid-template-columns:repeat(3,1fr)">${Object.keys(LANG).map(l => `<button type="button" data-l="${l}" class="${l === lang ? 'on' : ''}">${esc(LANG[l]._name)}</button>`).join('')}</div><label for="name">${esc(T('name'))}</label><input type="text" id="name" maxlength="12" autocomplete="off" required>${switchHtml()}<button class="main">${esc(T('join'))}</button></form>`;
+  app.innerHTML = `<h1>${esc(T('title'))}</h1><p>${esc(T('tagline'))}</p><form style="display:grid;gap:12px;margin-top:14px"><div class="row langs" style="display:grid;grid-template-columns:repeat(3,1fr)">${Object.keys(LANG).map(l => `<button type="button" data-l="${l}" class="${l === lang ? 'on' : ''}">${esc(LANG[l]._name)}</button>`).join('')}</div><label for="name">${esc(T('name'))}</label><input type="text" id="name" maxlength="12" autocomplete="off" required>${switchHtml()}<button class="main">${esc(T('join'))}</button></form>`;
   $('#name').value = typed; wireSwitch();
   app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { setLang(b.dataset.l); form(); });
   $('form').onsubmit = e => {
