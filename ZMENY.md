@@ -2,6 +2,11 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 60
+
+- Budík v úvode a pri vypínaní hry je pre televízor ľahší, aby sa pri zvonení nesekal.
+- Dĺžeň v názve hry na mobile už nevráža do horného riadku.
+
 ## Verzia 59
 
 - V Pikantnom je na mobile malá uhorka: prvé ťuknutie zatiahne oponu a spýta sa, druhé hru ukončí.
