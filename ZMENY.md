@@ -2,6 +2,15 @@
 
 Najnovšia verzia je hore. Texty sú tie isté, ktoré hra ukázala pred aktualizáciou.
 
+## Verzia 59
+
+- V Pikantnom je na mobile malá uhorka: prvé ťuknutie zatiahne oponu a spýta sa, druhé hru ukončí.
+- Názov hry a výber jazyka sa na mobile zmestia aj v ukrajinčine.
+- Názov hry na chladničke vyzerá ako magnetické písmenká.
+- Pri výbere režimu šípka ukáže, že dole je nápoveda s otáznikom.
+- Vidlička v hre pre jedného po komentári cinkne.
+- V 37 otázkach už správnu odpoveď neprezrádza jej dĺžka.
+
 ## Verzia 58
 
 - Pikantné sa zapína a vypína s oponou, chladnička sa prezlečie za ňou.
